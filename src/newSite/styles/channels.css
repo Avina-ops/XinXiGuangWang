@@ -32,45 +32,6 @@
   background: #ffffff12;
   border-color: #ffffff60;
 }
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-.feature-grid.four {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.feature-grid.pair {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.feature-grid article,
-.inquiry {
-  background: white;
-  padding: 26px;
-  border-radius: 14px;
-  border: 1px solid #dce6f5;
-}
-.feature-grid article {
-  border-top: 3px solid #1d88ed;
-}
-.feature-grid h3 {
-  margin: 0;
-}
-.feature-grid p,
-.inquiry p {
-  font-size: 14px;
-  color: var(--text-dim);
-  margin: 10px 0 0;
-}
-.feature-grid.pair article {
-  padding: 18px;
-  font-size: 14px;
-}
-.section-dark .feature-grid article {
-  background: #ffffff08;
-  border-color: #ffffff20;
-}
 .news-list .news-card:nth-child(3n + 2) .news-cover {
   background: linear-gradient(120deg, #087a9b, #5055e2);
 }
@@ -79,41 +40,4 @@
 }
 .news-card:target {
   outline: 2px solid #238af0;
-}
-.inquiry {
-  max-width: 640px;
-  display: grid;
-  gap: 18px;
-}
-.inquiry :is(input, textarea, select) {
-  width: 100%;
-  display: block;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #bdd0ea;
-  background: white;
-  color: inherit;
-  font: inherit;
-  margin-top: 6px;
-}
-.inquiry button {
-  cursor: pointer;
-  justify-content: center;
-  font-size: 16px;
-}
-.inquiry button:disabled {
-  opacity: 0.6;
-}
-@media (max-width: 1000px) {
-  .feature-grid,
-  .feature-grid.four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
-  .feature-grid,
-  .feature-grid.four,
-  .feature-grid.pair {
-    grid-template-columns: 1fr;
-  }
 }

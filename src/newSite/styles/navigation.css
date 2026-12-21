@@ -1,7 +1,5 @@
 .nav-menu.open,
-.footer,
-.cta-section,
-.page-hero {
+.footer {
   background: #080f21;
   color: white;
 }
@@ -36,7 +34,6 @@ main:not(.screens)::before {
 .nav-inner,
 .nav-menu,
 .nav-actions,
-.logo,
 .btn,
 .nav-cta,
 .original-link,
@@ -58,40 +55,9 @@ main:not(.screens)::before {
   font-size: 15px;
 }
 .active,
-.logo-en,
 .hero-eyebrow,
 .hero-badge {
   color: #20deff;
-}
-.logo {
-  gap: 10px;
-  line-height: 1.15;
-}
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #1761ee, #24deee);
-  display: grid;
-  place-items: center;
-}
-.logo-mark:after {
-  content: "";
-  width: 15px;
-  height: 15px;
-  transform: rotate(45deg);
-  border: 2px solid white;
-  border-radius: 4px;
-  background: radial-gradient(white 2px, transparent 3px);
-}
-.logo-cn {
-  font-size: 18px;
-  font-weight: bold;
-}
-.logo-en {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 1.7px;
 }
 .btn,
 .nav-cta,
@@ -153,9 +119,6 @@ main:not(.screens)::before {
 .nav-cta svg {
   width: 14px;
   height: 14px;
-}
-.logo-mark {
-  box-shadow: 0 4px 16px #267afa55;
 }
 @media (max-width: 1399px) {
   .nav-inner {

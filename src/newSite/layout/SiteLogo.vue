@@ -1,9 +1,5 @@
 <template>
-  <RouterLink class="logo" to="/index.html">
-    <div class="logo-mark"></div>
-    <div class="logo-text">
-      <span class="logo-cn">新熙科技</span>
-      <span class="logo-en">XINXI TECHNOLOGY</span>
-    </div>
+  <RouterLink class="nav-brand" to="/index.html" aria-label="新熙科技 首页">
+    <img src="/logo.png" alt="新熙科技" />
   </RouterLink>
 </template>

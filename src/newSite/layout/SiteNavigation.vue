@@ -43,8 +43,8 @@ const route = useRoute();
 watch(() => route.fullPath, () => { open.value = false; });
 const links = [
   { label: "首页", to: "/index.html" },
-  { label: "产品中心", to: "/products.html" },
   { label: "GEO营销", to: "/geo.html" },
+  { label: "产品中心", to: "/products.html" },
   { label: "解决方案", to: "/solutions.html" },
   { label: "技术架构", to: "/technology.html" },
   { label: "客户案例", to: "/cases.html" },

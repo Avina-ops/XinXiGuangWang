@@ -24,30 +24,20 @@ section {
 }
 .section-dark,
 .geo-hero,
-.page-banner,
-.cta-section {
+.page-banner {
   background:
     radial-gradient(ellipse at 85% 35%, #173976, transparent 65%), #09132b;
   color: white;
   --text-dim: #b5c7e2;
   --primary: #5ddaff;
 }
-.glow-orb,
-.cta-orb {
+.glow-orb {
   position: absolute;
   z-index: -1;
   pointer-events: none;
   border-radius: 50%;
   filter: blur(96px);
 }
-/* 公共透明网格背景：底部 CTA 默认启用，其他区块加 .bg-grid 类即可复用 */
-.bg-grid {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-.bg-grid::before,
-.cta-section::before,
 .channel-contact::before {
   content: "";
   position: absolute;
@@ -73,14 +63,12 @@ section {
   margin-bottom: 36px;
 }
 .center,
-.cta-inner,
 .positioning-statement {
   text-align: center;
 }
 .sec-tag,
 .page-banner-tag,
 .geo-kicker,
-.timeline-phase,
 .suite-label,
 .product-id,
 .sku-id,
@@ -135,7 +123,6 @@ section {
 .news-excerpt,
 .pain-desc,
 .suite-desc,
-.timeline-desc,
 .mechanism-desc,
 .sku-row-text,
 .monitor-layer-en,
@@ -197,7 +184,6 @@ section {
 .pain-grid,
 .positioning-grid,
 .sku-grid,
-.timeline,
 .geo-flow,
 .source-levels,
 .geo-compare,
@@ -211,7 +197,6 @@ section {
 .pain-grid,
 .positioning-grid,
 .sku-grid,
-.timeline,
 .geo-flow,
 .source-levels {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -233,7 +218,6 @@ section {
 .pain-card,
 .positioning-item,
 .sku-card,
-.timeline-card,
 .geo-flow-step,
 .source-level,
 .geo-compare-col,
@@ -295,7 +279,6 @@ section {
 .suite-title,
 .pain-title,
 .avi-metric-name,
-.timeline-title,
 .news-title,
 .nm {
   font-size: 20px;
@@ -359,22 +342,6 @@ section {
 .ds {
   font-size: 13px;
   color: var(--text-dim);
-}
-.timeline-item {
-  border-top: 2px solid #2877ed;
-  padding-top: 18px;
-  position: relative;
-}
-.timeline-dot {
-  position: absolute;
-  top: -7px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #2877ed;
-}
-.timeline-card {
-  height: 100%;
 }
 .arch-layer,
 .monitor-layer {

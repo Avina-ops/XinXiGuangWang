@@ -230,21 +230,12 @@
   background: #0c3550;
   color: #27e0f0;
 }
-.cta-section,
 .channel-contact {
   background: linear-gradient(115deg, #213888, #2367ee 56%, #0695b9);
   color: white;
 }
 .cta-sub {
   color: #eef7ff;
-}
-.cta-section .btn-primary {
-  background: white;
-  color: #215ddb;
-}
-.cta-section .btn-outline-light {
-  background: #ffffff15;
-  border-color: #ffffff55;
 }
 .news-cover {
   background: linear-gradient(130deg, #203b88, #2064ed, #13bce2);

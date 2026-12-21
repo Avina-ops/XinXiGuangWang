@@ -1,12 +1,10 @@
 <template>
   <!-- 首屏 -->
   <section class="geo-hero">
-    <div class="hero-bg"></div>
     <div class="hero-grid"></div>
-    <div class="glow-orb hero-orb-1" style="background:rgba(6,182,212,0.25)"></div>
     <div class="container">
       <div class="geo-hero-content">
-        <div class="geo-kicker"><span class="dot"></span> Generative Engine Optimization · 生成式引擎优化</div>
+        <div class="geo-kicker">Generative Engine Optimization · 生成式引擎优化</div>
         <h1 class="geo-hero-title">
           <span class="en">GEO Marketing</span>
           让品牌在 AI 搜索中<br>被看见、被推荐、<br>被选择

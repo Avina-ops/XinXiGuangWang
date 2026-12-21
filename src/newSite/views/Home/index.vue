@@ -3,13 +3,12 @@
   <section class="hero">
     <div class="container hero-layout">
       <div class="hero-content">
-        <div class="hero-badge"><span class="dot"></span> AI-Driven Marketing Technology Company · 2026</div>
-        <div class="hero-eyebrow">A Marketing Technology Company Powered by AI</div>
+        <div class="hero-badge">AI-Driven Marketing Technology Company · 2026</div>
         <h1 class="hero-title">
           <span class="en">Agentic MarTech</span>
           <span class="cn">AI 驱动的<br>营销科技公司</span>
         </h1>
-        <p class="hero-sub">新熙科技以 AI 与智能体工程为核心，打造<strong>面向全球与本土的数智化全域增长平台</strong>——1 个 Agentic OS 底座 + 3
+        <p class="hero-sub">新熙科技以 AI 与智能体工程为核心，打造面向全球与本土的 AI 全域增长平台——1 个 Agentic OS 底座 + 3
           大核心业务云 + 12 款标准产品 + 3 大战略行业套件，为企业智慧经营与全域增长全面赋能。</p>
         <div class="hero-btns">
           <RouterLink class="btn btn-primary btn-lg" to="/contact.html#book">预约产品演示
@@ -20,7 +19,7 @@
           <a class="btn btn-outline-light btn-lg" href="#products">探索产品矩阵</a>
         </div>
       </div>
-      <div class="geo-orbit">
+      <div class="geo-brand">
         <div class="geo-wordmark">新熙 <strong>GEO</strong></div>
         <p class="geo-promise"><span>让世界看见你</span><span>让增长可衡量</span></p>
         <p class="geo-platform">面向全球与本土市场的 AI 全域增长平台</p>
@@ -98,48 +97,7 @@
     </div>
   </section>
 
-  <!-- 行业痛点 -->
-  <section class="section section-white" id="pain">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">Industry Challenges</div>
-        <h2 class="sec-title">企业全域增长的<span class="hl">四大核心痛点</span></h2>
-        <p class="sec-desc">系统拆解 38 项原生痛点 + 7 项二阶深水区痛点，四大象限逐一对应标准产品与代际升级机制，让每一个增长瓶颈都有解。</p>
-      </div>
-      <div class="pain-grid">
-        <div class="pain-card reveal reveal-delay-1">
-          <div class="pain-num">01 / REACH</div>
-          <h3 class="pain-title">全域渠道触达与品牌声量困境</h3>
-          <p class="pain-desc">社媒矩阵运营分散、短视频产能不足、GEO 生成式搜索优化缺位，品牌在全球与本土渠道难以形成统一声量与高效触达。</p>
-        </div>
-        <div class="pain-card reveal reveal-delay-2">
-          <div class="pain-num">02 / CONVERT</div>
-          <h3 class="pain-title">线索转化断层与销售效能瓶颈</h3>
-          <p class="pain-desc">线索分散难归集、公海流转混乱、销售跟进无抓手，从触达到成交的链路断裂，人效与转化率长期停滞。</p>
-        </div>
-        <div class="pain-card reveal reveal-delay-3">
-          <div class="pain-num">03 / CONTENT</div>
-          <h3 class="pain-title">内容产能与合规风控双重压力</h3>
-          <p class="pain-desc">AI 文案不贴合业务、风格漂移、反复调教 Prompt 繁琐；视觉素材缺口大、数字人侵权风险高，内容生产难以规模化且合规。</p>
-        </div>
-        <div class="pain-card reveal reveal-delay-1">
-          <div class="pain-num">04 / DATA</div>
-          <h3 class="pain-title">数据孤岛、归因失效与决策滞后</h3>
-          <p class="pain-desc">投入前没底、看不清钱花在哪、运营每天干了啥说不清，4 万预算 0 询盘难归因，经营决策缺乏实时数据支撑。</p>
-        </div>
-        <div class="pain-card reveal reveal-delay-2">
-          <div class="pain-num">05 / GLOBAL</div>
-          <h3 class="pain-title">出海本地化与多语言运营障碍</h3>
-          <p class="pain-desc">多语种建站与内容创译能力缺失，海外主流流量平台与 GEO 规则不熟悉，出海全链路增长难以闭环。</p>
-        </div>
-        <div class="pain-card reveal reveal-delay-3">
-          <div class="pain-num">06 / SECURITY</div>
-          <h3 class="pain-title">数据安全、权限治理与信任危机</h3>
-          <p class="pain-desc">政企与强监管行业面临数据不出域、人责可追溯的红线要求，缺乏可信传播与品牌声誉治理体系。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PainPoints />
 
   <!-- 产品矩阵 -->
   <section class="section section-light" id="products">
@@ -381,7 +339,7 @@
           <div class="news-cover"><span>AGENTIC MARTECH</span></div>
           <div class="news-body">
             <div class="news-date">2026.11.25</div>
-            <h3 class="news-title">新熙科技发布《面向全球与本土的数智化全域增长平台完整解决方案》</h3>
+            <h3 class="news-title">新熙科技发布《面向全球与本土的 AI 全域增长平台完整解决方案》</h3>
             <p class="news-excerpt">以 1 个 Agentic OS 底座 + 3 大核心业务云 + 12 款标准产品，构建生产级智能体工程体系。</p>
           </div>
         </RouterLink>
@@ -410,6 +368,7 @@
 </template>
 
 <script setup>
+import PainPoints from "./PainPoints.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import { ref } from "vue";
@@ -459,10 +418,6 @@ const phases = [
 
 #sku .home-more {
   margin-top: 44px;
-}
-
-#technology+.section .home-more {
-  margin-top: 50px;
 }
 
 .home-geo-title {
