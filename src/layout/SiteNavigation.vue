@@ -1,21 +1,26 @@
 <template>
   <header :class="{ open, scrolled, hidden }" @click="navigate">
-    <RouterLink class="brand" to="/" aria-label="新熙科技首页">
+    <RouterLink class="brand" to="/original.html" aria-label="新熙科技首页">
       <img :src="logoUrl" alt="新熙科技" />
     </RouterLink>
     <nav id="nav" aria-label="主导航">
-      <RouterLink class="nav-home" to="/" :aria-current="current === 'top' ? 'page' : undefined">首页</RouterLink>
+      <RouterLink class="nav-home" to="/original.html" :aria-current="current === 'top' ? 'page' : undefined">首页
+      </RouterLink>
       <div v-for="item in channels" :key="item.id" class="nav-group">
         <RouterLink :to="'/' + item.id + '.html'">{{ item.title }}</RouterLink>
         <ul v-if="item.menu" class="nav-submenu">
           <li v-for="[label, target] in item.menu" :key="label">
-            <RouterLink v-if="target" :to="target.startsWith('#') ? '/' + item.id + '.html' + target : target">{{ label }}</RouterLink>
+            <RouterLink v-if="target" :to="target.startsWith('#') ? '/' + item.id + '.html' + target : target">{{ label
+              }}</RouterLink>
             <button v-else @click="pending">{{ label }}</button>
           </li>
         </ul>
       </div>
     </nav>
-    <RouterLink class="cta" to="/business.html">预约演示</RouterLink>
+    <div class="nav-actions">
+      <RouterLink class="cta" to="/business.html">预约演示</RouterLink>
+      <a class="cta-ghost" :href="homeUrl">查看原版</a>
+    </div>
     <button id="menu" aria-controls="nav" :aria-expanded="open" @click.stop="open = !open" aria-label="菜单">
       {{ open ? "×" : "☰" }}
     </button>
@@ -52,6 +57,7 @@ import { channels } from "../channels";
 import { useEvent } from "../hooks/useEvent";
 
 const logoUrl = import.meta.env.BASE_URL + "logo.png";
+const homeUrl = import.meta.env.BASE_URL + "home/index.html";
 defineProps({
   current: String,
   scrolled: Boolean,

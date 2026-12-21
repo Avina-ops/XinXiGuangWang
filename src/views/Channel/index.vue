@@ -17,12 +17,16 @@ const examples = [
 </script>
 
 <template>
-  <div data-page="home" class="channel-nav"><SiteNavigation /></div>
+  <div data-page="home" class="channel-nav">
+    <SiteNavigation />
+  </div>
   <Deck v-if="screens[channel.id]" :channel="channel" :key="channel.id" />
   <main v-else-if="channel.id !== 'resources'" class="channel" :key="channel.id">
     <div class="channel-heading">
       <div class="wrap">
-        <small><RouterLink to="/">首页</RouterLink>　/　{{ channel.en }}</small>
+        <small>
+          <RouterLink to="/original.html">首页</RouterLink>　/　{{ channel.en }}
+        </small>
         <h1>{{ channel.title }}</h1>
         <p>{{ channel.intro }}</p>
       </div>
@@ -30,16 +34,20 @@ const examples = [
     <div class="wrap content">
       <section v-if="channel.id === 'technology'">
         <h2>Agentic OS 如何处理一条询盘</h2>
-        <article v-for="(layer,i) in layers" :key="layer.title" class="row">
-          <h3><small>0{{ i+1 }}</small>{{ layer.title }}</h3>
-          <div>{{ layer.description }}<p>{{ examples[i] }}</p></div>
+        <article v-for="(layer, i) in layers" :key="layer.title" class="row">
+          <h3><small>0{{ i + 1 }}</small>{{ layer.title }}</h3>
+          <div>{{ layer.description }}<p>{{ examples[i] }}</p>
+          </div>
         </article>
       </section>
       <section v-else-if="channel.id === 'services'" class="tiles plans">
         <article v-for="plan in plans" :key="plan.code">
-          <small>{{ plan.code }}</small><h2>{{ plan.title }}</h2>
+          <small>{{ plan.code }}</small>
+          <h2>{{ plan.title }}</h2>
           <b>{{ plan.audience }}</b>
-          <ul><li v-for="feature in plan.features" :key="feature">{{ feature }}</li></ul>
+          <ul>
+            <li v-for="feature in plan.features" :key="feature">{{ feature }}</li>
+          </ul>
           <p>{{ plan.description }}</p>
         </article>
       </section>

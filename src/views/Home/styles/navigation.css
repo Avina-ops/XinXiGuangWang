@@ -163,6 +163,28 @@ html:where([data-page="home"]) {
 :where([data-page="home"]) .cta:hover {
   background: #327fff;
 }
+:where([data-page="home"]) .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:where([data-page="home"]) .cta-ghost {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid #ffffff66;
+  border-radius: 4px;
+  background: #ffffff12;
+  color: white;
+  font-size: 15px;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+:where([data-page="home"]) .cta-ghost:hover {
+  background: #ffffff26;
+  border-color: #ffffffaa;
+}
 :where([data-page="home"]) #menu {
   display: none;
 }

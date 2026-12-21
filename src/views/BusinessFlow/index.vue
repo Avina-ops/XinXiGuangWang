@@ -1,6 +1,6 @@
 <template>
   <header>
-    <RouterLink to="/#top">
+    <RouterLink to="/original.html#top">
       <img :src="logoUrl" alt="新熙科技首页" />
     </RouterLink>
     <nav aria-label="官网导航">

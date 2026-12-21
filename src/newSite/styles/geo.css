@@ -1,0 +1,313 @@
+.geo-compare-row {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+}
+.geo-new {
+  background: #f2f8ff;
+  border-color: #8fc6ff;
+}
+.geo-engine-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+}
+.geo-engine-cell,
+.monitor-arrow {
+  text-align: center;
+}
+.geo-engine-strip {
+  width: min(1120px, 90%);
+  margin: 32px auto 0;
+}
+
+/* ===== AVI 品牌可见度指数 ===== */
+.hl-avi {
+  background: linear-gradient(100deg, #4b93f8 0%, #2fd4f2 48%, #4b93f8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.avi-grid {
+  gap: 16px;
+}
+.section-dark .avi-metric {
+  padding: 18px 20px 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+.avi-metric .avi-metric-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+}
+.avi-metric .avi-metric-weight {
+  flex: none;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #5fd8ff;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: 999px;
+}
+.avi-metric .avi-metric-en {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #7f95b5;
+}
+.avi-metric-bar {
+  height: 5px;
+  margin: 10px 0 12px;
+  border-radius: 4px;
+  background: rgba(148, 178, 220, 0.22);
+}
+.avi-metric .avi-metric-target {
+  color: #b9c8dd;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.avi-metric .avi-metric-target strong {
+  color: #5fd8ff;
+  font-weight: 700;
+}
+
+.avi-quote {
+  margin: 0 0 18px;
+  padding: 26px 32px 24px;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+.avi-quote .hl {
+  background: linear-gradient(90deg, #4b93f8 0%, #3fd9f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.avi-quote-sub {
+  max-width: 620px;
+  margin: 10px auto 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+  color: #a9bad3;
+}
+.avi-quote-sub strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.avi-formula {
+  margin: 18px 0 0;
+  padding: 16px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+.avi-formula-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: #4fd4f2;
+}
+.avi-formula-exp {
+  margin-top: 6px;
+  font-size: clamp(12.5px, 1.1vw, 15px);
+  font-weight: 700;
+  line-height: 1.9;
+  color: #fff;
+  white-space: nowrap;
+}
+.avi-formula-exp b {
+  margin: 0 1px;
+  color: #5fd8ff;
+  font-weight: 700;
+}
+.avi-formula-exp .op {
+  margin: 0 6px;
+  color: #9fc0e0;
+  font-weight: 700;
+}
+
+.avi-principle {
+  gap: 14px;
+  margin-top: 14px;
+}
+.section-dark .avi-principle-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  color: #ecf5ff;
+}
+.avi-principle-card .avi-principle-ico {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  color: #5fd8ff;
+  font-size: 16px;
+}
+.avi-principle-ico svg {
+  width: 15px;
+  height: 15px;
+}
+.avi-principle-body {
+  min-width: 0;
+}
+.avi-principle-body h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+}
+.avi-principle-body p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #a9bad3;
+}
+
+/* ===== GEO 全链路闭环四步 ===== */
+.geo-flow-steps {
+  gap: 34px;
+}
+.geo-flow-steps .geo-flow-step {
+  position: relative;
+  padding: 24px 22px;
+  background: #fff;
+  border: 1px solid #e6eef9;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -12px rgba(36, 98, 240, 0.12);
+}
+.geo-flow-steps .geo-flow-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -17px;
+  font: 700 18px/1 var(--font-en);
+  color: #2f7bf6;
+  transform: translate(50%, -50%);
+  pointer-events: none;
+}
+.geo-flow-step .geo-flow-num {
+  margin-bottom: 10px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #2f7bf6;
+  background: linear-gradient(180deg, #2f7bf6 0%, #49b8f2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.geo-flow-step h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0d1b34;
+}
+.geo-flow-step p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #5d6d86;
+}
+
+.avic-track {
+  position: relative;
+  height: 8px;
+  border-radius: 6px;
+  background: #97b7dc42;
+  margin: 10px 0 16px;
+}
+.avi-metric-bar-fill,
+.avic-bar {
+  background: var(--grad-blue);
+  height: 100%;
+  border-radius: inherit;
+}
+.avic-mark {
+  position: absolute;
+  background: #0b2853;
+  top: -3px;
+  height: 14px;
+  width: 2px;
+}
+.avic-metric {
+  margin-top: 20px;
+}
+.avic-metric-val .to,
+.lv {
+  font-weight: bold;
+  color: var(--primary);
+}
+.avic-metric-val .from {
+  margin-right: 8px;
+}
+.monitor-arrow {
+  color: var(--primary);
+}
+.avi-principle,
+.avic-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .geo-flow-steps .geo-flow-step::after {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .avi-quote {
+    padding: 20px 18px;
+    font-size: 18px;
+  }
+  .avi-quote-sub {
+    font-size: 12.5px;
+  }
+  .avi-formula {
+    padding: 14px 16px;
+  }
+  .avi-formula-exp {
+    font-size: 13px;
+    line-height: 2;
+    white-space: normal;
+  }
+  .avi-formula-exp .op {
+    margin: 0 2px;
+  }
+}
+@media (max-width: 760px) {
+  .avi-principle {
+    grid-template-columns: 1fr;
+  }
+}

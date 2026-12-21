@@ -8,14 +8,21 @@
   :where([data-page="home"]) .brand {
     font-size: 17px;
   }
-  :where([data-page="home"]) header .cta {
+  :where([data-page="home"]) header .nav-actions {
     margin-left: auto;
+    gap: 6px;
+  }
+  :where([data-page="home"]) header .cta {
     padding: 8px 14px;
+    font-size: 13px;
+  }
+  :where([data-page="home"]) header .cta-ghost {
+    padding: 7px 10px;
     font-size: 13px;
   }
   :where([data-page="home"]) #menu {
     display: block;
-    margin-left: 18px;
+    margin-left: 12px;
     font-size: 21px;
   }
   :where([data-page="home"]) nav {
@@ -312,13 +319,25 @@
 }
 
 /* 展开详情：原内容上滑退出，展开内容从下方上滑进入 */
-:where([data-page="home"]) #platform.overview-leaving #overview > :is(h2, .label, p, .overview-toggle),
-:where([data-page="home"]) :is(#solutions, #os, #services).overview-leaving > .section-intro,
-:where([data-page="home"]) #platform.overview-collapsing #overview > :is(.platform-stats, .overview-cards),
-:where([data-page="home"]) :is(#solutions, #os, #services).overview-collapsing > :not(.section-intro) {
+:where([data-page="home"])
+  #platform.overview-leaving
+  #overview
+  > :is(h2, .label, p, .overview-toggle),
+:where([data-page="home"])
+  :is(#solutions, #os, #services).overview-leaving
+  > .section-intro,
+:where([data-page="home"])
+  #platform.overview-collapsing
+  #overview
+  > :is(.platform-stats, .overview-cards),
+:where([data-page="home"])
+  :is(#solutions, #os, #services).overview-collapsing
+  > :not(.section-intro) {
   opacity: 0;
   transform: translateY(-48px);
-  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 @keyframes overview-rise {
   from {
@@ -330,13 +349,21 @@
     transform: none;
   }
 }
-:where([data-page="home"]) #overview[data-expanded] > :is(.platform-stats, .overview-cards),
-:where([data-page="home"]) :is(#solutions, #os, #services)[data-expanded] > :not(.section-intro) {
+:where([data-page="home"])
+  #overview[data-expanded]
+  > :is(.platform-stats, .overview-cards),
+:where([data-page="home"])
+  :is(#solutions, #os, #services)[data-expanded]
+  > :not(.section-intro) {
   animation: overview-rise 0.42s cubic-bezier(0.22, 0.78, 0.24, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  :where([data-page="home"]) #overview[data-expanded] > :is(.platform-stats, .overview-cards),
-  :where([data-page="home"]) :is(#solutions, #os, #services)[data-expanded] > :not(.section-intro) {
+  :where([data-page="home"])
+    #overview[data-expanded]
+    > :is(.platform-stats, .overview-cards),
+  :where([data-page="home"])
+    :is(#solutions, #os, #services)[data-expanded]
+    > :not(.section-intro) {
     animation: none;
   }
 }

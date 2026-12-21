@@ -12,8 +12,7 @@ const router = createRouter({
       meta: { page: "channel", title: channel.title + " - 新熙科技" },
     })),
     {
-      path: "/",
-      alias: "/index.html",
+      path: "/original.html",
       component: Home,
       meta: {
         page: "home",
