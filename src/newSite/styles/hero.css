@@ -93,7 +93,8 @@
 }
 .hero-stats-inner {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
 }
 .hero-stat {
   font-size: 13px;

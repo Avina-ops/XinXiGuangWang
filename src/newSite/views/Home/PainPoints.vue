@@ -39,7 +39,7 @@
       </div>
       <div v-for="group in page.groups" :key="group.name">
         <h3 class="group" :style="{ borderColor: group.accent }">{{ group.name }}</h3>
-        <div class="pain-grid" :class="{ pair: group.items.length === 2 }">
+        <div class="pain-grid">
           <article v-for="item in group.items" :key="item.num">
             <h4>{{ item.title }}<span>{{ item.num }}</span></h4>
             <p>{{ item.pain }}</p>
@@ -112,9 +112,6 @@ const vReveal = {
     radial-gradient(ellipse 60% 12% at 100% 96%, #1853a5, transparent 80%),
     linear-gradient(150deg, #050d1c, #091b40);
 }
-.pain-screen > .container {
-  width: min(91%, 1480px);
-}
 header {
   text-align: center;
   margin-bottom: clamp(18px, 3vh, 38px);
@@ -144,9 +141,6 @@ header p {
   max-width: 26em;
   margin: 10px auto 0;
   color: #d5e5fc;
-}
-.pain-grid {
-  gap: clamp(12px, 1.2vw, 20px);
 }
 article, .actions {
   border: 1px solid #89bbff38;
@@ -223,9 +217,6 @@ article p {
   padding-left: 12px;
   margin: clamp(14px, 2.6vh, 30px) 0 12px;
   line-height: 1.3;
-}
-@media (min-width: 561px) {
-  .pain-grid.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .themes { grid-template-columns: 1fr; gap: 12px; }
