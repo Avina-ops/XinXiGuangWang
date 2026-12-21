@@ -3,9 +3,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 20% 110%, #174968, transparent 43%),
-    radial-gradient(ellipse at 90% 36%, #173674, transparent 58%), #090f22;
+  --hero-wave: url("/website/wave.webp");
+  background: #021536;
   padding: 72px 0 0;
 }
 .hero-grid {
@@ -16,17 +15,6 @@
     linear-gradient(#ffffff08 1px, transparent 1px),
     linear-gradient(90deg, #ffffff08 1px, transparent 1px);
   background-size: 58px 58px;
-}
-.hero-visual {
-  position: absolute;
-  right: 6%;
-  top: 18%;
-  width: min(34vw, 420px);
-  z-index: -1;
-}
-.hero-visual svg {
-  width: 100%;
-  height: auto;
 }
 .hero-content {
   max-width: 590px;
@@ -86,4 +74,154 @@
 .hero-stat-num {
   font: bold 36px/1.4 Arial;
   color: #54bfff;
+}
+
+/* 首页波浪图与品牌环 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#031735dc, transparent 140px),
+    linear-gradient(0deg, #020b21a3, transparent 42%),
+    radial-gradient(ellipse at 100% 12%, #020d286b, transparent 50%),
+    radial-gradient(ellipse, #010c27a6, #020d2826 80%),
+    var(--hero-wave) center / cover;
+  filter: brightness(0.9);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: wave-drift 16s ease-in-out infinite alternate;
+  }
+}
+@keyframes wave-drift {
+  to {
+    transform: scale(1.1) translate(-2%, 1%);
+  }
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 76px);
+}
+.geo-orbit {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: min(100%, 60dvh, 580px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #041941d9 12%,
+    #03235991 57%,
+    #217ad624 70%,
+    transparent 71%
+  );
+  box-shadow: inset 0 0 54px #36caff18;
+  text-align: center;
+  text-shadow: 0 2px 18px #001033;
+}
+.geo-orbit::before,
+.geo-orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.geo-orbit::before {
+  inset: 0;
+  padding: 1.5px;
+  background: conic-gradient(
+    from -28deg,
+    #79d8ff,
+    #4dbdff26 17%,
+    #e2bd6c 28%,
+    transparent 42%,
+    #7ddaff 60%,
+    #429fff20 77%,
+    #72dfff
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.geo-orbit::after {
+  inset: 3.5%;
+  border: 1px dashed #80c5ff48;
+}
+.geo-wordmark {
+  font-size: 14cqi;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: 0.03em;
+}
+.geo-wordmark strong {
+  color: #dfbd6a;
+  font-family: "Arial Black", Arial, sans-serif;
+}
+.geo-orbit p {
+  margin: 0;
+  white-space: nowrap;
+}
+.geo-orbit .geo-promise {
+  display: flex;
+  gap: 0.6em;
+  font-size: 6.25cqi;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 4cqi 0 2cqi;
+}
+.geo-platform {
+  color: #c3e3ff;
+  font-size: 3.8cqi;
+}
+.geo-orbit .geo-signature {
+  color: #9fd7ff;
+  font:
+    600 3.45cqi/1.5 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.14em;
+  margin-top: 1.5cqi;
+}
+@media (max-width: 1000px) {
+  .hero-layout {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 32px;
+  }
+  .hero-layout .hero-title {
+    font-size: 4.9vw;
+  }
+  .hero-layout .hero-sub {
+    font-size: 16px;
+  }
+  .hero-layout .hero-btns {
+    gap: 10px;
+  }
+  .hero-layout .btn-lg {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hero-layout .hero-title {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+  .geo-orbit {
+    width: min(100%, 410px);
+  }
+  .hero {
+    --hero-wave: url("/website/wave-mobile.webp");
+  }
 }

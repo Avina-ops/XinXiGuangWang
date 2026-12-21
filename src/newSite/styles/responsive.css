@@ -28,17 +28,10 @@
     padding: 16px;
     z-index: 19;
   }
-  .hero-content {
-    width: 60%;
-  }
 }
 @media (max-width: 720px) {
-  .hero-visual,
   .nav-cta {
     display: none;
-  }
-  .hero-content {
-    width: 100%;
   }
   .hero-stats-inner {
     grid-template-columns: 1fr 1fr;
@@ -105,12 +98,6 @@
   .arch-layer,
   .monitor-layer {
     grid-template-columns: 1fr;
-  }
-  .hero-content {
-    width: 100%;
-  }
-  .hero-visual {
-    display: none;
   }
   .cloud-tab {
     width: 100%;
