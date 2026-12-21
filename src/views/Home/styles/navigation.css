@@ -41,6 +41,9 @@ html:where([data-page="home"]) {
   padding: 0 6%;
   justify-content: space-between;
   z-index: 5;
+  background: #ffffff24;
+  border-bottom: 1px solid #ffffff2e;
+  backdrop-filter: blur(18px);
   transition:
     background 0.25s,
     color 0.25s,
@@ -51,8 +54,8 @@ html:where([data-page="home"]) {
 }
 :where([data-page="home"]) header.scrolled,
 :where([data-page="home"]) header.open {
-  background: #06152f;
-  border-bottom: 1px solid #83bfff22;
+  background: #ffffff3d;
+  border-bottom: 1px solid #ffffff3d;
 }
 :where([data-page="home"]) .brand {
   gap: 10px;
@@ -68,7 +71,8 @@ html:where([data-page="home"]) {
   height: 44px;
 }
 :where([data-page="home"]) nav {
-  gap: 3vw;
+  gap: clamp(4px, 2vw, 44px);
+  white-space: nowrap;
   font-size: 15px;
 }
 :where([data-page="home"]) .nav-group {
@@ -103,17 +107,36 @@ html:where([data-page="home"]) {
       visibility 0.18s;
   }
   :where([data-page="home"])
-    .nav-group:is(:hover, :has(> a:focus-visible))
+    .nav-group:is(:hover, :has(:focus-visible))
     .nav-submenu {
     visibility: visible;
     opacity: 1;
     transform: none;
   }
-  :where([data-page="home"]) .nav-group:hover > a {
-    color: #fff;
-    text-shadow: 0 0 12px #65bdff;
+  :where([data-page="home"]) nav > :is(a, button),
+  :where([data-page="home"]) .nav-group > :is(a, button) {
+    padding: 7px 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition:
+      color 0.2s,
+      background 0.2s,
+      border-color 0.2s,
+      text-shadow 0.2s;
   }
-  :where([data-page="home"]) .nav-submenu li {
+  :where([data-page="home"]) nav > :is(a, button):hover,
+  :where([data-page="home"])
+    .nav-group:is(:hover, :has(:focus-visible))
+    > :is(a, button) {
+    color: #e0c483;
+    background: #d9bc6f1f;
+    border-color: #d9bc6f66;
+    text-shadow: 0 0 12px #d9bc6f80;
+  }
+  :where([data-page="home"]) .nav-submenu li > :is(a, button) {
+    display: block;
+    width: 100%;
+    text-align: left;
     padding: 6px 20px;
     white-space: nowrap;
   }
@@ -122,7 +145,9 @@ html:where([data-page="home"]) {
     background: #468aff24;
   }
 }
-:where([data-page="home"]) nav a:hover,
+:where([data-page="home"]) nav a:hover {
+  color: #e0c483;
+}
 :where([data-page="home"]) footer a:hover {
   color: #479cff;
 }
@@ -178,4 +203,29 @@ html:where([data-page="home"]) {
 }
 :where([data-page="home"]) aside a:is(:hover, :focus-visible) span {
   display: block;
+}
+
+.nav-notice {
+  position: fixed;
+  z-index: 10;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  border: 1px solid #91c6ff55;
+  border-radius: 10px;
+  background: #061b39;
+  color: white;
+  box-shadow: 0 8px 32px #00112e55;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (min-width: 941px) and (max-width: 1250px) {
+  #nav {
+    gap: 0.6vw;
+  }
+  #nav > :is(a, button),
+  #nav .nav-group > :is(a, button) {
+    padding-inline: 0.5vw;
+  }
 }

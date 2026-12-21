@@ -111,7 +111,7 @@ import { useMedia } from "../../../hooks/usePlayback";
 
 const logoUrl = import.meta.env.BASE_URL + "logo.png";
 const dialog = ref(null);
-const hint = "输入企业官网，开启数智化营销诊断。";
+const hint = "输入企业官网，开启 AI 营销诊断。";
 const placeholder = ref(hint);
 const reduced = useMedia("(prefers-reduced-motion: reduce)");
 

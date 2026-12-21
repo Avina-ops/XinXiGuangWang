@@ -11,10 +11,10 @@
 
       <div class="pp-grid">
         <article v-for="item in painPoints" :key="item.num" class="pp-card" :style="{ '--accent': item.accent }">
-          <div class="pp-top">
+          <div class="pp-headline">
+            <h3 class="pp-title">{{ item.title }}</h3>
             <span class="pp-num">{{ item.num }}</span>
           </div>
-          <h3 class="pp-title">{{ item.title }}</h3>
           <p class="pp-pain">{{ item.pain }}</p>
           <div class="pp-solution">
             <span class="pp-arrow">→</span>

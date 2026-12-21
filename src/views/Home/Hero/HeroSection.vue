@@ -10,7 +10,7 @@
         <span>让世界看见你</span>
         <span>让增长可归因</span>
       </div>
-      <p>面向全球与本土市场的AI全域增长平台</p>
+      <p>面向全球与本土市场的 AI 全域增长平台</p>
       <small class="gravity">BE SEEN. BE ATTRIBUTED</small>
     </div>
     <div class="art" :class="{ playing: playing && visible }" aria-hidden="true">
@@ -18,6 +18,14 @@
         <BrandEmblem />
       </div>
     </div>
+    <ul class="hero-plan" aria-label="公司规划体系">
+      <li><strong>1</strong> 个<span>Agentic OS 技术底座</span></li>
+      <li><strong>3</strong> 大<span>核心业务云</span></li>
+      <li><strong>12</strong> 款<span>标准化产品</span></li>
+      <li><strong>3</strong> 大<span>行业增强套件</span></li>
+      <li><strong>71</strong> 项<span>规划能力</span></li>
+      <li><strong>4</strong> 个<span>商业服务版本</span></li>
+    </ul>
     <a class="down" href="#platform" aria-label="探索增长平台">
       ↓
     </a>

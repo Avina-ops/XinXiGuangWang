@@ -11,7 +11,7 @@
       </h2>
       <div class="label">SERVICE PLANS</div>
       <p>
-        不同发展阶段，不同业务需求，灵活的产品组合与企业级服务，帮助企业找到适合自己的数智化增长路径。
+        不同发展阶段，不同业务需求，灵活的产品组合与企业级服务，帮助企业找到适合自己的 AI 增长路径。
       </p>
       <button type="button" class="overview-toggle" ref="trigger" @click="expand"
         aria-controls="service-details service-note">

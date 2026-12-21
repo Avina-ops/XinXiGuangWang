@@ -269,7 +269,7 @@
   :where([data-page="home"]) #os:not([data-expanded]) {
     background:
       linear-gradient(#05122c30, #031433cc 45%, #02102d),
-      var(--lazy-bg, none) 20% center / cover;
+      var(--lazy-bg, none) left center / auto 100% no-repeat;
   }
   :where([data-page="home"]) .platform-scenes {
     opacity: 0.3;

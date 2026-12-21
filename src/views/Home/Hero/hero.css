@@ -45,6 +45,7 @@
   margin-left: 0.13em;
   font-family: Arial, sans-serif;
   letter-spacing: 0.045em;
+  color: #d9bc6f;
 }
 :where([data-page="home"]) .slogan {
   display: flex;
@@ -128,4 +129,67 @@
   right: 6%;
   border: 1px solid #ffffff50;
   border-radius: 50%;
+}
+
+#top .hero-plan {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 0 12%;
+  height: clamp(92px, 12vh, 116px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 6vw repeat(3, 1fr);
+  align-items: center;
+  list-style: none;
+  background: linear-gradient(transparent, #011339b8 42%, #011339e0);
+  color: #acd9ff;
+  font-size: 13px;
+  pointer-events: none;
+}
+.hero-plan li:nth-child(4) {
+  grid-column: 5;
+}
+.hero-plan li:not(:nth-child(3n + 1)) {
+  border-left: 1px solid #a1d9ff40;
+}
+.hero-plan strong {
+  font:
+    600 clamp(26px, 1.9vw, 36px)/1 Arial,
+    sans-serif;
+  color: white;
+}
+.hero-plan span {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(13px, 0.84vw, 16px);
+  line-height: 1.3;
+  color: #e0efff;
+}
+#top :is(.down, #motion) {
+  bottom: calc(clamp(92px, 12vh, 116px) / 2 - 22px);
+}
+@media (max-width: 1100px) {
+  :where([data-page="home"]) #top {
+    padding-bottom: 208px;
+  }
+  #top .hero-plan {
+    height: 200px;
+    padding: 18px 2% 58px;
+    grid-template-columns: repeat(3, 1fr);
+    background: linear-gradient(transparent, #011339ce 20%, #011339ed);
+  }
+  .hero-plan li:nth-child(4) {
+    grid-column: auto;
+  }
+  .hero-plan span {
+    font-size: 12px;
+    margin-top: 3px;
+    text-wrap: balance;
+  }
+  .hero-plan strong {
+    font-size: 23px;
+  }
+  #top :is(.down, #motion) {
+    bottom: 6px;
+  }
 }

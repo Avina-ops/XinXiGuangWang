@@ -110,9 +110,10 @@ const { opened, trigger, details, expand, collapse } = useOverview(props);
 const selected = ref(null);
 let previous;
 const show = (id, event) => {
-  previous = event.currentTarget;
+  previous = event?.currentTarget ?? trigger.value;
   selected.value = id;
 };
+defineExpose({ show });
 const back = async () => {
   selected.value = null;
   await nextTick();
