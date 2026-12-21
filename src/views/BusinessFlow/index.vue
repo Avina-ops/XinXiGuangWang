@@ -4,17 +4,11 @@
       <img :src="logoUrl" alt="新熙科技首页" />
     </RouterLink>
     <nav aria-label="官网导航">
-      <RouterLink to="/#platform">产品中心</RouterLink>
-      <RouterLink to="/#solutions">解决方案</RouterLink>
-      <RouterLink to="/#os">技术创新</RouterLink>
-      <RouterLink to="/#services">客户案例</RouterLink>
-      <RouterLink to="/#contact">资源中心</RouterLink>
-      <RouterLink to="/#contact">关于我们</RouterLink>
+      <RouterLink v-for="page in channels" :key="page.id" :to="'/' + page.id + '.html'">{{ page.title }}</RouterLink>
     </nav>
-    <RouterLink to="#step-1" aria-current="page">
-      预约演示
-    </RouterLink>
+    <button class="book" @click="booking.open()">立即预约</button>
   </header>
+  <Appointment ref="booking" />
   <main>
     <div class="stage">
       <div aria-live="polite">
@@ -44,14 +38,16 @@
         <button id="next" @click="showStep((current + 1) % steps.length)">
           {{ current === steps.length - 1 ? "重新演示 ↻" : "下一步 →" }}
         </button>
-        <RouterLink to="/#contact">返回咨询</RouterLink>
+        <button class="book" @click="booking.open()">预约专属演示</button>
       </div>
     </footer>
   </main>
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { channels } from "../../channels";
+import Appointment from "./Appointment.vue";
+import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useStepControls } from "../../hooks/useStepControls";
 import StepPreview from "./StepPreview.vue";
@@ -129,6 +125,7 @@ const steps = [
   },
 ];
 
+const booking = ref(null);
 const logoUrl = import.meta.env.BASE_URL + "logo.png";
 const router = useRouter();
 const route = useRoute();

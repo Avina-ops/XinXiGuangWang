@@ -13,8 +13,12 @@
         智能体、AI 营销与企业经营能力相结合，为企业提供从技术应用到业务落地的解决方案。
       </p>
       <button type="button" class="overview-toggle" ref="trigger" @click="expand" aria-controls="industry-details">
-        查看更多
+        展开详情
       </button>
+    </div>
+    <div class="suites-banner">
+      <h2>三大战略行业<span>增强套件</span></h2>
+      <p>针对高价值垂直场景深度定制，将平台能力转化为行业专属的确定性增长引擎。</p>
     </div>
     <div id="industry-details" ref="details" :class="{ animate: active }" :style="{ '--shift': -100 * index + '%' }"
       @pointerdown="start" @pointerup="finish" @pointercancel="finish" tabindex="-1" class="industry-slider"

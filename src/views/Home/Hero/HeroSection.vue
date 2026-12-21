@@ -5,10 +5,13 @@
         新熙
         <b>GEO</b>
       </h1>
-      <div class="label">AGENTIC MARTECH</div>
+      <div class="label">
+        AGENTIC MARTECH
+        <span class="label-cn">AI 驱动的营销科技公司</span>
+      </div>
       <div class="slogan">
         <span>让世界看见你</span>
-        <span>让增长可归因</span>
+        <span>让增长可衡量</span>
       </div>
       <p>面向全球与本土市场的 AI 全域增长平台</p>
       <small class="gravity">BE SEEN. BE ATTRIBUTED</small>

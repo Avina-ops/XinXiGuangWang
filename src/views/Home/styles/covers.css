@@ -33,8 +33,12 @@
   padding: 13px 26px;
 }
 :where([data-page="home"]) .section-intro .overview-toggle::after {
-  content: "→";
-  font-size: 18px;
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
 }
 :where([data-page="home"])
   #platform:has(#overview:not([hidden], [data-expanded])) {
@@ -152,14 +156,14 @@
   margin-top: clamp(18px, 3svh, 28px);
   background: linear-gradient(90deg, #9cdfff, transparent);
 }
-:where([data-page="home"]) :is(#top, #clouds, #contact) .label::after {
+:where([data-page="home"]) :is(#top, #clouds, #pain-points, #contact) .label::after {
   margin-inline: auto;
   background: linear-gradient(90deg, transparent, #9cdfff, transparent);
 }
 /* 首页英文副标题：镂空描边 */
 @supports (-webkit-text-stroke: 1px #000) {
   :where([data-page="home"])
-    :is(#top, #platform, #clouds, #solutions, #os, #services, #contact)
+    :is(#top, #platform, #clouds, #solutions, #os, #services, #pain-points, #contact)
     .label {
     color: transparent;
     -webkit-text-stroke: 1px #9ed2ff;

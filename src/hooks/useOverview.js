@@ -4,16 +4,31 @@ export const useOverview = (props) => {
   const opened = ref(false);
   const trigger = ref(null);
   const details = ref(null);
+  const reduced = typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const expand = async () => {
+    const section = trigger.value?.closest("section");
+    if (!reduced) {
+      section?.classList.add("overview-leaving");
+      await wait(280);
+      section?.classList.remove("overview-leaving");
+    }
     opened.value = true;
     await nextTick();
-    trigger.value.closest("section").scrollIntoView({ behavior: "instant" });
-    details.value.focus({ preventScroll: true });
+    section?.scrollIntoView({ behavior: "instant" });
+    details.value?.focus({ preventScroll: true });
   };
   const collapse = async () => {
+    const section = trigger.value?.closest("section");
+    if (!reduced) {
+      section?.classList.add("overview-collapsing");
+      await wait(280);
+      section?.classList.remove("overview-collapsing");
+    }
     opened.value = false;
     await nextTick();
-    trigger.value.focus();
+    trigger.value?.focus();
   };
   watch(
     () => props.reset,

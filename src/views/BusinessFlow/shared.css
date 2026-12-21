@@ -30,7 +30,7 @@
   display: flex;
   gap: clamp(14px, 2vw, 36px);
 }
-:where([data-page="flow"]) header a[aria-current] {
+:where([data-page="flow"]) header button.book {
   color: #76deff;
   border: 1px solid #4caaff;
   border-radius: 6px;
@@ -312,4 +312,18 @@
   :where([data-page="flow"]) footer {
     flex-direction: column;
   }
+}
+
+@media (max-width: 560px) {
+  :where([data-page="flow"]) .actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  :where([data-page="flow"]) .actions button {
+    flex: 1 0 auto;
+    font-size: 14px;
+    padding: 10px;
+  }
+  :where([data-page="flow"]) .actions .book { flex-basis: 100%; }
 }

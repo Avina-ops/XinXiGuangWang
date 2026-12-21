@@ -1,9 +1,16 @@
+import { channels } from "../channels";
 import { createRouter, createWebHistory } from "vue-router";
 import Home from "../views/Home/index.vue";
 
 const router = createRouter({
   history: createWebHistory(new URL(".", location.href).pathname),
   routes: [
+    ...channels.map(channel => ({
+      path: "/" + channel.id + ".html",
+      component: () => import("../views/Channel/index.vue"),
+      props: { channel },
+      meta: { page: "channel", title: channel.title + " - 新熙科技" },
+    })),
     {
       path: "/",
       alias: "/index.html",

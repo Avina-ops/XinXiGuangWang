@@ -21,6 +21,39 @@
 :where([data-page="home"]) #solutions .label {
   margin-bottom: 0;
 }
+/* 展开态顶部标题：深色背景，文字风格与全站 section-intro 一致 */
+:where([data-page="home"]) #solutions .suites-banner {
+  align-self: start;
+  position: relative;
+  z-index: 3;
+  padding: 0;
+  background: none;
+  color: #f2f7ff;
+  text-shadow: 0 1px 8px #031432;
+  box-shadow: none;
+}
+:where([data-page="home"]) .suites-banner h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 50px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: #f2f7ff;
+}
+:where([data-page="home"]) .suites-banner p {
+  max-width: 40em;
+  margin: clamp(10px, 1.6vh, 18px) auto 0;
+  font-size: clamp(16px, 1.05vw, 18px);
+  line-height: 1.8;
+  text-wrap: balance;
+  color: #d4e4fb;
+}
+/* 展开后 banner 从隐藏变为可见，强制 reveal 文字显示 */
+:where([data-page="home"]) #solutions[data-expanded] .suites-banner .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
 :where([data-page="home"]) #solutions .grid {
   margin-top: clamp(18px, 4svh, 50px);
 }
@@ -222,12 +255,15 @@
 /* 行业方案：三栏背景和分隔线使用相同的倾角 */
 @media (min-width: 941px) {
   :where([data-page="home"]) #solutions[data-expanded] {
-    padding: 0;
-    align-content: stretch;
+    padding: clamp(96px, 13vh, 140px) 5vw clamp(40px, 6vh, 72px);
+    align-content: center;
+    grid-template-rows: auto auto;
+    row-gap: clamp(28px, 5vh, 56px);
   }
   :where([data-page="home"]) #solutions[data-expanded] .industry-slider {
     width: 100%;
-    height: 100%;
+    height: clamp(340px, 54vh, 520px);
+    min-height: 0;
     justify-self: stretch;
   }
   :where([data-page="home"]) #solutions[data-expanded] .industry-slider .grid {
@@ -243,8 +279,8 @@
     display: none;
   }
   :where([data-page="home"]) #solutions article {
-    min-height: 100svh;
-    padding: 48px 2vw;
+    min-height: 0;
+    padding: 28px 2vw 36px;
     border-radius: 0;
     overflow: visible;
     background: transparent;

@@ -127,7 +127,8 @@ html:where([data-page="home"]) {
   :where([data-page="home"]) nav > :is(a, button):hover,
   :where([data-page="home"])
     .nav-group:is(:hover, :has(:focus-visible))
-    > :is(a, button) {
+    > :is(a, button),
+  :where([data-page="home"]) nav > .nav-home[aria-current="page"] {
     color: #e0c483;
     background: #d9bc6f1f;
     border-color: #d9bc6f66;

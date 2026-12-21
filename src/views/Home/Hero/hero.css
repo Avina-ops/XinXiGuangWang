@@ -20,7 +20,7 @@
 }
 :where([data-page="home"]) .label {
   font:
-    700 min(3.45vw, 64px)/1.12 "Segoe UI",
+    700 min(2.8vw, 50px)/1.12 "Segoe UI",
     "Helvetica Neue",
     Arial,
     sans-serif;
@@ -31,11 +31,18 @@
 }
 @media (max-width: 940px) {
   :where([data-page="home"]) .label {
-    font-size: min(7.4vw, 46px);
+    font-size: min(5.8vw, 36px);
   }
 }
+:where([data-page="home"]) .label-cn {
+  display: block;
+  margin-top: 6px;
+  font: 500 clamp(24px, 2.4vw, 38px)/1.4 "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: 0.16em;
+  -webkit-text-stroke: 0;
+}
 :where([data-page="home"]) h1 {
-  font-size: clamp(56px, 5.2vw, 88px);
+  font-size: clamp(44px, 4.2vw, 68px);
   line-height: 1.2;
   margin: 0;
   font-weight: 600;
@@ -45,7 +52,11 @@
   margin-left: 0.13em;
   font-family: Arial, sans-serif;
   letter-spacing: 0.045em;
-  color: #d9bc6f;
+}
+/* GEO 与中文副标题共用 logo 金色 */
+:where([data-page="home"]) h1 b,
+:where([data-page="home"]) .label-cn {
+  color: #d8b868;
 }
 :where([data-page="home"]) .slogan {
   display: flex;
@@ -64,9 +75,9 @@
 }
 :where([data-page="home"]) .art {
   position: absolute;
-  width: min(86vw, 86svh);
+  width: clamp(72px, 7vw, 112px);
   aspect-ratio: 144 / 132;
-  top: 51%;
+  top: 20%;
   left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -126,7 +137,8 @@
   font-size: 28px;
 }
 :where([data-page="home"]) #motion {
-  right: 6%;
+  left: calc(50% + 34px);
+  right: auto;
   border: 1px solid #ffffff50;
   border-radius: 50%;
 }
@@ -135,7 +147,7 @@
   position: absolute;
   inset: auto 0 0;
   margin: 0;
-  padding: 0 12%;
+  padding: 0 2vw;
   height: clamp(92px, 12vh, 116px);
   display: grid;
   grid-template-columns: repeat(3, 1fr) 6vw repeat(3, 1fr);
@@ -191,5 +203,9 @@
   }
   #top :is(.down, #motion) {
     bottom: 6px;
+  }
+  #top #motion {
+    left: auto;
+    right: 6%;
   }
 }

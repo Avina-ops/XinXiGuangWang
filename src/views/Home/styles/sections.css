@@ -26,7 +26,7 @@
   }
 }
 :where([data-page="home"])
-  :is(#platform, #solutions, #os, #services, #contact)
+  :is(#platform, #solutions, #os, #services, #pain-points, #contact)
   .section-intro {
   text-align: center;
   text-shadow: 0 1px 8px #031432;
@@ -35,7 +35,7 @@
   display: none;
 }
 :where([data-page="home"])
-  :is(#platform, #solutions, #os, #services, #contact)
+  :is(#platform, #solutions, #os, #services, #pain-points, #contact)
   .section-intro
   > h2 {
   margin: 0;
@@ -45,7 +45,7 @@
   letter-spacing: normal;
 }
 :where([data-page="home"])
-  :is(#platform, #solutions, #os, #services, #contact)
+  :is(#platform, #solutions, #os, #services, #pain-points, #contact)
   .section-intro
   > .label {
   margin: 14px 0 20px;
@@ -55,7 +55,7 @@
   white-space: normal;
 }
 :where([data-page="home"])
-  :is(#platform, #solutions, #os, #services, #contact)
+  :is(#platform, #solutions, #os, #services, #pain-points, #contact)
   .section-intro
   > p {
   max-width: 40em;
@@ -91,7 +91,7 @@
 }
 @media (max-width: 940px) {
   :where([data-page="home"])
-    :is(#platform, #solutions, #os, #services, #contact)
+    :is(#platform, #solutions, #os, #services, #pain-points, #contact)
     .section-intro
     > h2 {
     font-size: clamp(22px, 7vw, 40px);

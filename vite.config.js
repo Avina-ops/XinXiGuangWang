@@ -1,27 +1,26 @@
+import { appointments } from "./appointments.js";
+import { channels } from "./src/channels.js";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { copyFileSync } from "node:fs";
 import { join } from "node:path";
 
-// 静态服务器直接打开演示链接时也能加载 Vue 入口。
-const businessEntry = {
-  name: "business-entry",
+const entries = ["business.html", "业务流程演示.html", ...channels.map(item => item.id + ".html")];
+const staticEntries = {
+  name: "static-entries",
+  configurePreviewServer(server) { server.middlewares.use(appointments); },
   configureServer: (server) => {
+    server.middlewares.use(appointments);
     server.middlewares.use((req, res, next) => {
-      if (
-        [
-          "/business.html",
-          "/" + encodeURIComponent("业务流程演示.html"),
-        ].includes(req.url.split("?")[0])
-      )
+      if (entries.some(file => "/" + encodeURIComponent(file) === req.url.split("?")[0]))
         req.url = "/index.html";
       next();
     });
   },
   writeBundle: ({ dir }) => {
-    for (const file of ["business.html", "业务流程演示.html"]) {
+    for (const file of entries) {
       copyFileSync(join(dir, "index.html"), join(dir, file));
     }
   },
 };
-export default defineConfig({ base: "./", plugins: [vue(), businessEntry] });
+export default defineConfig({ base: "./", plugins: [vue(), staticEntries] });

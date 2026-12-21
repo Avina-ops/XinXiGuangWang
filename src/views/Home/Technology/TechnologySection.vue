@@ -13,7 +13,7 @@
       </p>
       <button type="button" class="overview-toggle" ref="trigger" @click="expand"
         aria-controls="os-details os-capabilities">
-        查看更多
+        展开详情
       </button>
     </div>
     <div id="os-details" ref="details" class="os-layers" tabindex="-1">
@@ -68,36 +68,7 @@
 import { computed, ref } from "vue";
 import { useOverview } from "../../../hooks/useOverview";
 
-const layers = [
-  {
-    title: "业务应用层",
-    labels: ["全域获客云", "可信内容工场", "数智经营云"],
-    description: "连接获客、内容生产与经营管理，覆盖企业增长全链路。",
-  },
-  {
-    title: "智能体工作流编排引擎",
-    subtitle: "Agent Skills · Workflow · HITL",
-    description:
-      "将企业经验、业务流程与工具调用统一编排，让 AI 真正参与业务执行。",
-  },
-  {
-    title: "企业知识中台",
-    description: "让 AI 理解企业知识与业务背景，提供有依据的回答。",
-  },
-  {
-    title: "AI 统一网关",
-    description: "统一管理模型调用，兼顾效果、效率与成本。",
-  },
-  {
-    title: "开放连接总线",
-    description: "连接企业已有的 CRM、ERP、OA 等业务系统。",
-  },
-  {
-    title: "安全治理",
-    caption: "安全治理 · 评测体系 · 全链路追踪",
-    description: "通过评测、审核与追踪，保障业务执行可控、可信。",
-  },
-];
+import { layers } from "../../catalog";
 const props = defineProps({ reset: Number });
 const { opened, trigger, details, expand, collapse } = useOverview(props);
 const active = ref(1);

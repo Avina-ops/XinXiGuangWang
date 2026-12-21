@@ -59,9 +59,12 @@
     0 6px 14px -8px #00142ecc;
 }
 :where([data-page="home"]) .overview-toggle::after {
-  content: "→";
-  font-size: 17px;
-  line-height: 1;
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
 }
 :where([data-page="home"])
   #overview[data-expanded]

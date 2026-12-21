@@ -1,10 +1,9 @@
 <template>
-  <SiteNavigation :current="current" :scrolled="scrolled" :hidden="hidden" @navigate="reset"
-    @cloud="platform.show($event)" />
+  <SiteNavigation :current="current" :scrolled="scrolled" :hidden="hidden" @navigate="reset" />
   <main ref="main">
     <HeroSection :enabled="enabled" :playing="playing" @toggle="enabled = !enabled" />
     <PainPoints />
-    <PlatformSection ref="platform" :reset="resets.platform" :enabled="enabled" :playing="playing" />
+    <PlatformSection :reset="resets.platform" :enabled="enabled" :playing="playing" />
     <SolutionsSection :reset="resets.solutions" :enabled="enabled" :playing="playing" />
     <TechnologySection :reset="resets.os" />
     <ServicesSection :reset="resets.services" />
@@ -28,7 +27,7 @@ import ServicesSection from "./Services/ServicesSection.vue";
 import ContactSection from "./Contact/ContactSection.vue";
 import "./styles/index.css";
 
-const platform = ref(null);
+
 const main = ref(null);
 const reduced = useMedia("(prefers-reduced-motion: reduce)");
 const enabled = ref(!reduced.value);
