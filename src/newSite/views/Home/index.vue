@@ -3,14 +3,19 @@
   <section class="hero">
     <div class="container hero-layout">
       <div class="hero-content">
-        <div class="hero-badge">AI-Driven Marketing Technology Company · 2026</div>
-        <h1 class="hero-title">
-          <span class="en">Agentic MarTech</span>
-          <span class="cn">AI 驱动的<br>营销科技公司</span>
-        </h1>
+        <div class="geo-brand">
+          <h1 class="geo-wordmark">新熙 <strong>GEO</strong></h1>
+          <div class="hero-kicker" lang="en">Agentic MarTech</div>
+          <p class="geo-promise"><span>让世界看见你</span><span>让增长可衡量</span></p>
+          <p class="geo-platform">面向全球与本土市场的 AI 全域增长平台</p>
+        </div>
+        <!-- <h2 class="hero-positioning">AI 驱动的营销科技公司</h2> -->
         <p class="hero-sub">新熙科技以 AI 与智能体工程为核心，打造面向全球与本土的 AI 全域增长平台——1 个 Agentic OS 底座 + 3
           大核心业务云 + 12 款标准产品 + 3 大战略行业套件，为企业智慧经营与全域增长全面赋能。</p>
-        <div class="hero-btns">
+      </div>
+      <div class="hero-actions">
+        <!-- <p class="hero-signature" lang="en">BE SEEN. BE ATTRIBUTED</p> -->
+        <div class="hero-btns reveal">
           <RouterLink class="btn btn-primary btn-lg" to="/contact.html#book">预约产品演示
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -18,12 +23,6 @@
           </RouterLink>
           <a class="btn btn-outline-light btn-lg" href="#products">探索产品矩阵</a>
         </div>
-      </div>
-      <div class="geo-brand">
-        <div class="geo-wordmark">新熙 <strong>GEO</strong></div>
-        <p class="geo-promise"><span>让世界看见你</span><span>让增长可衡量</span></p>
-        <p class="geo-platform">面向全球与本土市场的 AI 全域增长平台</p>
-        <p class="geo-signature" lang="en">BE SEEN. BE ATTRIBUTED</p>
       </div>
     </div>
     <div class="hero-stats">
@@ -40,10 +39,10 @@
           <div class="hero-stat-num"><span>71</span> 项</div>
           <div class="hero-stat-label">标准化原子能力与人机边界</div>
         </div>
-        <div class="hero-stat">
+        <!-- <div class="hero-stat">
           <div class="hero-stat-num"><span>18</span> 个月</div>
           <div class="hero-stat-label">5 人精锐四阶段务实落地路线</div>
-        </div>
+        </div> -->
       </div>
     </div>
   </section>
