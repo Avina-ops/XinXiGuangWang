@@ -1,0 +1,312 @@
+:where([data-page="home"]) dialog summary {
+  font-size: 17px;
+}
+@media (max-width: 940px) {
+  :where([data-page="home"]) header {
+    height: 68px;
+  }
+  :where([data-page="home"]) .brand {
+    font-size: 17px;
+  }
+  :where([data-page="home"]) header .cta {
+    margin-left: auto;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  :where([data-page="home"]) #menu {
+    display: block;
+    margin-left: 18px;
+    font-size: 21px;
+  }
+  :where([data-page="home"]) nav {
+    display: none;
+  }
+  :where([data-page="home"]) .open nav {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px 6%;
+    background: #06152f;
+  }
+  :where([data-page="home"]) .nav-submenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 8px;
+  }
+  :where([data-page="home"]) #top {
+    padding: 82px 5vw;
+  }
+  :where([data-page="home"]) section {
+    padding: 76px 8vw;
+  }
+  :where([data-page="home"]) h1 {
+    font-size: clamp(36px, 10.4vw, 64px);
+    margin: 0;
+  }
+  :where([data-page="home"]) .slogan {
+    flex-direction: column;
+    gap: 0;
+    font-size: clamp(22px, 6vw, 34px);
+  }
+  :where([data-page="home"]) .intro p {
+    font-size: clamp(13px, 3.6vw, 17px);
+    letter-spacing: 0.02em;
+  }
+  :where([data-page="home"]) .down,
+  :where([data-page="home"]) #motion {
+    bottom: 12px;
+  }
+  :where([data-page="home"]) .grid,
+  :where([data-page="home"]) #os,
+  :where([data-page="home"]) #global {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  :where([data-page="home"]) .grid {
+    gap: 12px;
+    margin-top: 24px;
+  }
+  :where([data-page="home"]) .grid article {
+    min-height: 0;
+    padding: 16px 20px;
+  }
+  :where([data-page="home"]) .grid h3 {
+    margin: 6px 0;
+  }
+  :where([data-page="home"]) #global svg {
+    max-height: 240px;
+  }
+  :where([data-page="home"]) aside {
+    right: 0;
+  }
+  :where([data-page="home"]) aside a {
+    width: 24px;
+  }
+  :where([data-page="home"]) .invitation {
+    width: 92vw;
+    grid-template-columns: 1fr;
+  }
+  :where([data-page="home"]) .invitation > .diagnosis {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: clamp(18px, 3svh, 30px);
+  }
+  :where([data-page="home"]) .invitation h2 {
+    font-size: min(8vw, 42px);
+  }
+  :where([data-page="home"]) footer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 12px;
+    padding: 32px 7vw;
+  }
+  :where([data-page="home"]) footer > div {
+    grid-column: 1 / -1;
+  }
+}
+:where([data-page="home"]) .slogan span {
+  display: block;
+}
+:where([data-page="home"]) .ring-frame {
+  position: absolute;
+  inset: 0;
+}
+:where([data-page="home"]) .waiting :is(.reveal, .ring-frame) {
+  opacity: 0;
+}
+/* 逐块入场：每屏设定各自的入场位移，元素按角色使用不同动效。 */
+:where([data-page="home"]) .entering {
+  --slide: 0px;
+  --rise: 18px;
+}
+:where([data-page="home"]) #top.entering {
+  --rise: 22px;
+}
+:where([data-page="home"]) #platform.entering {
+  --rise: 26px;
+}
+:where([data-page="home"]) #solutions.entering {
+  --slide: -46px;
+  --rise: 0px;
+}
+:where([data-page="home"]) #os.entering {
+  --slide: 46px;
+  --rise: 0px;
+}
+:where([data-page="home"]) #services.entering {
+  --rise: 30px;
+}
+:where([data-page="home"]) #contact.entering {
+  --rise: 24px;
+}
+:where([data-page="home"]) .entering .reveal {
+  animation: reveal 0.68s cubic-bezier(0.22, 0.78, 0.24, 1) var(--delay)
+    backwards;
+}
+:where([data-page="home"]) .entering :is(h1, h2).reveal {
+  animation-name: title-in;
+  animation-duration: 0.86s;
+  animation-timing-function: cubic-bezier(0.18, 0.8, 0.22, 1);
+}
+:where([data-page="home"]) .entering .label.reveal {
+  animation-name: caption-in;
+  animation-duration: 0.74s;
+  animation-timing-function: cubic-bezier(0.16, 0.86, 0.24, 1);
+}
+:where([data-page="home"]) .entering p.reveal {
+  animation-name: copy-in;
+  animation-duration: 0.62s;
+}
+:where([data-page="home"]) .entering :is(.overview-toggle, .cta).reveal {
+  animation-name: pop-in;
+  animation-duration: 0.58s;
+  animation-timing-function: cubic-bezier(0.2, 1.4, 0.45, 1);
+}
+:where([data-page="home"]) .entering .ring-frame {
+  animation: ring-arrival 1s cubic-bezier(0.16, 0.72, 0.26, 1) backwards;
+}
+:where([data-page="home"]) #solutions.entering article {
+  animation-name: unfold;
+}
+:where([data-page="home"]) #os.entering article {
+  animation-name: slide;
+}
+:where([data-page="home"]) #global.entering > svg {
+  animation: globe-in 1.45s cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+}
+:where([data-page="home"]) #services[data-expanded].entering .plans article {
+  animation: focus-card 0.95s cubic-bezier(0.2, 0.75, 0.25, 1)
+    var(--plan-delay, 0ms) backwards;
+}
+:where([data-page="home"]) .plans article:nth-child(2) {
+  --plan-delay: 120ms;
+}
+:where([data-page="home"]) .plans article:nth-child(3) {
+  --plan-delay: 240ms;
+}
+:where([data-page="home"]) .plans article:nth-child(4) {
+  --plan-delay: 360ms;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translate(var(--slide, 0px), var(--rise, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--slide, 0px), calc(var(--rise, 18px) + 10px));
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+    filter: blur(0);
+  }
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--slide, 0px), calc(var(--rise, 18px) * 0.55));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ring-arrival {
+  from {
+    opacity: 0.28;
+    transform: scale(1.22);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-4deg) rotateX(1deg) rotateZ(0.2deg)
+      translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(-16deg) rotateX(6deg) rotateZ(1.2deg);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    clip-path: inset(0 75% 0 0 round 16px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 round 16px);
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(42px);
+  }
+}
+@keyframes globe-in {
+  from {
+    opacity: 0;
+    transform: rotate(-32deg) scale(0.8);
+  }
+}
+@keyframes focus-card {
+  from {
+    opacity: 0;
+    transform: translateY(72px) scale(1.14);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:where([data-page="home"]) {
+    scroll-behavior: auto;
+  }
+}
+/* 品牌光幕与轨道 */
+:where([data-page="home"]) #top {
+  isolation: isolate;
+  background: #02163b;
+}

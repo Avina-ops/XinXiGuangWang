@@ -1,0 +1,123 @@
+:where([data-page="home"]) #os {
+  --os-line: #83beee42;
+  row-gap: clamp(32px, 7svh, 84px);
+}
+:where([data-page="home"]) #os[data-expanded] {
+  background:
+    radial-gradient(ellipse at 32% 43%, #123e74, transparent 56%),
+    linear-gradient(120deg, #051932, #030e24);
+}
+:where([data-page="home"]) .os-layers {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: center;
+  gap: min(6vw, 92px);
+}
+:where([data-page="home"]) .os-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3svh, 32px) 10px;
+  text-align: center;
+}
+:where([data-page="home"]) #os .os-stack .gravity {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.32em;
+}
+:where([data-page="home"]) .os-stack button {
+  position: relative;
+  padding: clamp(14px, 2svh, 24px) 0;
+  color: #d3e9ff;
+  font: inherit;
+  font-size: clamp(14px, 1.15vw, 19px);
+  border: 1px solid #89ccff55;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #255388ab, #0b234bea);
+  box-shadow:
+    0 4px #071c39,
+    0 8px 16px #0002;
+  cursor: pointer;
+}
+:where([data-page="home"])
+  .os-stack
+  button:is(:nth-of-type(-n + 2), :last-child) {
+  grid-column: 1 / -1;
+}
+:where([data-page="home"]) .os-stack button:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+:where([data-page="home"]) .os-stack span + span {
+  border-left: 1px solid var(--os-line);
+}
+:where([data-page="home"]) .os-stack button small {
+  display: block;
+  margin-top: 5px;
+  color: #bbdbff;
+  font-size: 0.8em;
+}
+:where([data-page="home"])
+  .os-stack
+  button:nth-of-type(n + 3):nth-of-type(-n + 5)::before,
+:where([data-page="home"]) .os-stack button:nth-of-type(2)::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1px;
+  height: clamp(16px, 3svh, 32px);
+  background: linear-gradient(#479cff66, #86dbff);
+  pointer-events: none;
+}
+:where([data-page="home"]) .os-stack button:last-child {
+  background: #07193399;
+  color: #aad4ff;
+}
+:where([data-page="home"]) .os-stack button:is(:hover, :focus-visible) {
+  border-color: #94e6ff;
+}
+:where([data-page="home"]) .os-stack button[aria-pressed="true"] {
+  background: linear-gradient(110deg, #0869ae, #224db4 58%, #483da1);
+  border-color: #87dfff;
+  color: white;
+  box-shadow:
+    0 4px #133c84,
+    0 0 28px #328bff55;
+}
+:where([data-page="home"]) #os #os-explanation h3 {
+  font-size: clamp(22px, 2vw, 34px);
+  margin-bottom: 16px;
+}
+:where([data-page="home"]) #os-explanation p {
+  color: #bfd7f3;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.9;
+  min-height: 5.7em;
+  margin: 0;
+}
+:where([data-page="home"]) .os-capabilities {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--os-line);
+}
+:where([data-page="home"]) .os-capabilities div {
+  padding: 24px 0 0 clamp(12px, 1.4vw, 26px);
+  border-left: 1px solid var(--os-line);
+}
+:where([data-page="home"]) .os-capabilities div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+:where([data-page="home"]) .os-capabilities dt {
+  font:
+    600 clamp(14px, 1.12vw, 19px)/1.5 Arial,
+    "Microsoft YaHei",
+    sans-serif;
+}
+:where([data-page="home"]) .os-capabilities dd {
+  margin: 10px 0 0;
+  font-size: clamp(12px, 0.88vw, 15px);
+  color: #b1ceeb;
+}

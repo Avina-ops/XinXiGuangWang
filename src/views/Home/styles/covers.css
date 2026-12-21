@@ -1,0 +1,328 @@
+:where([data-page="home"])
+  :is(#platform, #solutions, #os, #services)
+  .section-intro
+  > h2
+  br {
+  display: initial;
+}
+:where([data-page="home"])
+  :is(#platform, #solutions, #os, #services)
+  .section-intro
+  > .label {
+  margin: 18px 0 28px;
+  letter-spacing: 0.055em;
+}
+:where([data-page="home"])
+  :is(#platform, #solutions, #os, #services)
+  .section-intro
+  > p {
+  padding: 0;
+  max-width: 32em;
+  margin: 0 0 36px;
+  color: #f0f6ff;
+  text-wrap: pretty;
+  line-height: 1.95;
+}
+:where([data-page="home"]) #overview > p br {
+  display: none;
+}
+:where([data-page="home"]) .section-intro .overview-toggle {
+  margin: 0;
+  justify-self: start;
+  gap: 14px;
+  padding: 13px 26px;
+}
+:where([data-page="home"]) .section-intro .overview-toggle::after {
+  content: "→";
+  font-size: 18px;
+}
+:where([data-page="home"])
+  #platform:has(#overview:not([hidden], [data-expanded])) {
+  background:
+    radial-gradient(ellipse at 26% 52%, #0b438c, transparent 41%),
+    linear-gradient(248deg, #02091e 14%, #051941 68%, #070b29);
+}
+:where([data-page="home"]) #platform #overview:not([data-expanded]) {
+  margin-left: 55vw;
+}
+:where([data-page="home"]) .cover-art {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+:where([data-page="home"]) #overview[data-expanded] .cover-art {
+  display: none;
+}
+:where([data-page="home"]) .platform-scenes {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  opacity: 0.9;
+}
+:where([data-page="home"]) .platform-scenes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 34% 44% at 70% 51%,
+    #03112bea 20%,
+    #03112bb5 55%,
+    transparent
+  );
+}
+:where([data-page="home"]) .platform-scenes span {
+  position: absolute;
+  width: min(38vw, 74svh);
+  aspect-ratio: 1;
+  background: var(--scene) center / 101% 100%;
+  mask-image:
+    radial-gradient(ellipse closest-side, black 64%, transparent 100%),
+    linear-gradient(130deg, transparent 8%, black 28% 70%, transparent 92%);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+:where([data-page="home"]) .platform-scenes span:first-child {
+  --scene: url("/website/acquisition.png");
+  --arrival: translate(-30%, -14%) scale(1.16);
+  --stagger: 0s;
+  top: 33%;
+  left: 19%;
+  translate: -50% -50%;
+}
+:where([data-page="home"]) .platform-scenes span:nth-child(2) {
+  --scene: url("/website/content.png");
+  --arrival: translate(-16%, 12%) scale(0.7);
+  --stagger: 0.24s;
+  top: 50%;
+  left: 49.5%;
+  translate: -50% -50%;
+}
+:where([data-page="home"]) .platform-scenes span:last-child {
+  --scene: url("/website/business.png");
+  --arrival: translate(18%, 32%) scale(1.12);
+  --stagger: 0.48s;
+  top: 67%;
+  left: 77.5%;
+  translate: -50% -50%;
+}
+:where([data-page="home"]) #solutions:not([data-expanded]) {
+  background: #061731;
+}
+:where([data-page="home"]) #solutions:not([data-expanded])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("/website/industry.png") 70% center / cover no-repeat;
+}
+:where([data-page="home"]) #solutions:not([data-expanded])::before {
+  inset: 0;
+  transform: none;
+  mask-image: none;
+  background:
+    radial-gradient(ellipse at 18% 95%, #00899855, transparent 52%),
+    linear-gradient(
+      100deg,
+      #091438 8%,
+      #082449ed 32%,
+      #06345ec9 51%,
+      transparent 69%
+    );
+}
+:where([data-page="home"]) #os:not([data-expanded]) {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 25%,
+      #0115362b 45%,
+      #031536df 67%,
+      #03122e
+    ),
+    url("/website/workflow.png") 22% center / cover;
+}
+:where([data-page="home"]) #os:not([data-expanded]) > .section-intro {
+  margin-left: 55vw;
+  width: 40vw;
+}
+:where([data-page="home"]) .label::after {
+  content: "";
+  display: block;
+  width: min(48%, 360px);
+  height: 1px;
+  margin-top: clamp(18px, 3svh, 28px);
+  background: linear-gradient(90deg, #9cdfff, transparent);
+}
+:where([data-page="home"]) :is(#top, #clouds, #contact) .label::after {
+  margin-inline: auto;
+  background: linear-gradient(90deg, transparent, #9cdfff, transparent);
+}
+/* 首页英文副标题：镂空描边 */
+@supports (-webkit-text-stroke: 1px #000) {
+  :where([data-page="home"])
+    :is(#top, #platform, #clouds, #solutions, #os, #services, #contact)
+    .label {
+    color: transparent;
+    -webkit-text-stroke: 1px #9ed2ff;
+  }
+}
+:where([data-page="home"]) .service-flights {
+  display: none;
+}
+:where([data-page="home"]) #services:not([data-expanded]) > .service-flights {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  fill: none;
+  stroke: #61bcff22;
+  stroke-width: 1;
+}
+:where([data-page="home"]) .service-flights > path,
+:where([data-page="home"]) .service-flights > g {
+  opacity: 0;
+}
+:where([data-page="home"]) .service-flights use {
+  stroke: #b3f2ffa6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: var(--trail) 120;
+  stroke-dashoffset: 8;
+  filter: drop-shadow(0 0 3px #19dfff) drop-shadow(0 0 8px #248bff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page="home"]) #services.entering .service-flights g {
+    animation: flight-visibility 28s ease-in-out var(--launch) infinite;
+  }
+  :where([data-page="home"]) #services.entering .service-flights use {
+    animation: service-flight 28s linear var(--launch) infinite;
+  }
+}
+@keyframes flight-visibility {
+  0%,
+  24%,
+  100% {
+    opacity: 0;
+  }
+  3%,
+  21% {
+    opacity: 1;
+  }
+}
+@keyframes service-flight {
+  0% {
+    stroke-dashoffset: 8;
+  }
+  24%,
+  100% {
+    stroke-dashoffset: -101;
+  }
+}
+:where([data-page="home"]) #services:not([data-expanded]) {
+  background:
+    linear-gradient(90deg, #080d33 12%, #080d33cc 45%, transparent 70%),
+    url("/website/global.png") 67% center / cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page="home"]) #platform.waiting .platform-scenes {
+    opacity: 0;
+  }
+  :where([data-page="home"]) #platform.entering .platform-scenes span {
+    animation: scene-arrival 1.35s cubic-bezier(0.2, 0.72, 0.2, 1)
+      var(--stagger) backwards;
+  }
+  @keyframes scene-arrival {
+    from {
+      opacity: 0;
+      transform: var(--arrival);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.035);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  :where([data-page="home"]) .entering .cover-art {
+    animation: cover-drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes cover-drift {
+    to {
+      scale: 1.055;
+      rotate: -2deg;
+    }
+  }
+}
+@media (max-width: 940px) {
+  :where([data-page="home"]) #platform #overview:not([data-expanded]),
+  :where([data-page="home"])
+    :is(#solutions, #os, #services):not([data-expanded])
+    > .section-intro {
+    width: 82vw;
+    margin-inline: auto;
+    padding: 100px 0 56px;
+  }
+  :where([data-page="home"]) #os:not([data-expanded]) {
+    background:
+      linear-gradient(#05122c30, #031433cc 45%, #02102d),
+      url("/website/workflow.png") 20% center / cover;
+  }
+  :where([data-page="home"]) .platform-scenes {
+    opacity: 0.3;
+  }
+  :where([data-page="home"]) .platform-scenes span {
+    width: min(72vw, 52svh);
+  }
+  :where([data-page="home"]) .platform-scenes span:first-child {
+    top: 22%;
+    left: 30%;
+  }
+  :where([data-page="home"]) .platform-scenes span:nth-child(2) {
+    top: 52%;
+    left: 66%;
+  }
+  :where([data-page="home"]) .platform-scenes span:last-child {
+    top: 80%;
+    left: 44%;
+  }
+  :where([data-page="home"]) #services:not([data-expanded]) {
+    background:
+      linear-gradient(#080d3377, #080d33dc 62%, #080d3355),
+      url("/website/global.png") 72% center / cover;
+  }
+  :where([data-page="home"]) #solutions:not([data-expanded])::after {
+    background-position: 86% center;
+  }
+  :where([data-page="home"]) #solutions:not([data-expanded])::before {
+    background: linear-gradient(105deg, #091438, #082449e6 57%, #07516b88);
+  }
+}
+@media (max-width: 600px) {
+  :where([data-page="home"]) .platform-scenes {
+    opacity: 0.4;
+  }
+  :where([data-page="home"]) .platform-scenes span:first-child {
+    left: 50%;
+  }
+  :where([data-page="home"]) .platform-scenes span:nth-child(2) {
+    opacity: 0.75;
+  }
+  :where([data-page="home"]) .platform-scenes span:last-child {
+    left: 66%;
+  }
+}
+:root:where([data-page="home"]) {
+  --wave: url("/website/wave.jpg");
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  :root:where([data-page="home"]) {
+    --wave: url("/website/wave-mobile.jpg");
+  }
+}

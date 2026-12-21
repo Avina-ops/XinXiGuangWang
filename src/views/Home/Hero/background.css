@@ -1,0 +1,24 @@
+:where([data-page="home"]) #top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #020b21a3, transparent 42%),
+    radial-gradient(ellipse at 100% 12%, #020d286b, transparent 50%),
+    radial-gradient(ellipse, #010c27a6, #020d2826 80%),
+    var(--wave) center / cover;
+  filter: brightness(0.9);
+  animation: drift 16s ease-in-out infinite alternate paused;
+}
+:where([data-page="home"]) #top:has(.art.playing)::before {
+  animation-play-state: running;
+}
+@keyframes drift {
+  to {
+    transform: scale(1.1) translate(-2%, 1%);
+  }
+}
+:where([data-page="home"]) #top .intro {
+  text-shadow: 0 3px 24px #011334;
+}
+/* 人物留在左侧，流程与正文对齐 */

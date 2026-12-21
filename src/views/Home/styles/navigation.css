@@ -1,0 +1,181 @@
+:where([data-page="home"]) * {
+  box-sizing: border-box;
+  margin: 0;
+}
+html:where([data-page="home"]) {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+:where([data-page="home"]) body {
+  background: #04102b;
+  color: #fff;
+  font:
+    16px/1.65 "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+:where([data-page="home"]) button,
+:where([data-page="home"]) a {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+:where([data-page="home"]) button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+:where([data-page="home"]) header,
+:where([data-page="home"]) nav,
+:where([data-page="home"]) .brand,
+:where([data-page="home"]) footer {
+  display: flex;
+  align-items: center;
+}
+:where([data-page="home"]) header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 82px;
+  padding: 0 6%;
+  justify-content: space-between;
+  z-index: 5;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.35s ease;
+}
+:where([data-page="home"]) header.hidden {
+  transform: translateY(-100%);
+}
+:where([data-page="home"]) header.scrolled,
+:where([data-page="home"]) header.open {
+  background: #06152f;
+  border-bottom: 1px solid #83bfff22;
+}
+:where([data-page="home"]) .brand {
+  gap: 10px;
+  font-size: 21px;
+  font-weight: bold;
+}
+:where([data-page="home"]) .brand img {
+  display: block;
+  width: auto;
+  height: 50px;
+}
+:where([data-page="home"]) footer .brand img {
+  height: 44px;
+}
+:where([data-page="home"]) nav {
+  gap: 3vw;
+  font-size: 15px;
+}
+:where([data-page="home"]) .nav-group {
+  position: relative;
+}
+:where([data-page="home"]) .nav-submenu {
+  list-style: none;
+  padding: 0;
+  font-size: 14px;
+  color: #b4c8e2;
+}
+@media (min-width: 941px) {
+  :where([data-page="home"]) .nav-group {
+    padding-block: 12px;
+  }
+  :where([data-page="home"]) .nav-submenu {
+    position: absolute;
+    top: 100%;
+    left: -20px;
+    width: max-content;
+    min-width: calc(100% + 40px);
+    padding-block: 10px;
+    background: #061b39ed;
+    box-shadow: 0 12px 28px #000b202e;
+    backdrop-filter: blur(14px);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition:
+      opacity 0.18s,
+      transform 0.18s,
+      visibility 0.18s;
+  }
+  :where([data-page="home"])
+    .nav-group:is(:hover, :has(> a:focus-visible))
+    .nav-submenu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  :where([data-page="home"]) .nav-group:hover > a {
+    color: #fff;
+    text-shadow: 0 0 12px #65bdff;
+  }
+  :where([data-page="home"]) .nav-submenu li {
+    padding: 6px 20px;
+    white-space: nowrap;
+  }
+  :where([data-page="home"]) .nav-submenu li:hover {
+    color: white;
+    background: #468aff24;
+  }
+}
+:where([data-page="home"]) nav a:hover,
+:where([data-page="home"]) footer a:hover {
+  color: #479cff;
+}
+:where([data-page="home"]) .cta {
+  display: inline-block;
+  padding: 10px 24px;
+  background: #1467e9;
+  color: white;
+  border-radius: 4px;
+  font-size: 15px;
+}
+:where([data-page="home"]) .cta:hover {
+  background: #327fff;
+}
+:where([data-page="home"]) #menu {
+  display: none;
+}
+:where([data-page="home"]) aside {
+  position: fixed;
+  right: 2.4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+:where([data-page="home"]) aside a {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 28px;
+  height: 29px;
+}
+:where([data-page="home"]) aside a::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #899fc6;
+}
+:where([data-page="home"]) aside a[aria-current]::after {
+  background: #49aeff;
+  outline: 1px solid #459eff;
+  outline-offset: 4px;
+}
+:where([data-page="home"]) aside span {
+  display: none;
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  background: #10295a;
+  color: white;
+  padding: 3px 12px;
+  font-size: 13px;
+}
+:where([data-page="home"]) aside a:is(:hover, :focus-visible) span {
+  display: block;
+}

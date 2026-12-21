@@ -1,0 +1,230 @@
+:where([data-page="home"]) #contact {
+  isolation: isolate;
+  text-align: center;
+  padding: 100px 0 0;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at center, #02091d66, transparent 65%),
+    #02091d url("/website/contact-horizon.png") center top / cover no-repeat;
+}
+:where([data-page="home"]) #contact .invitation > h2 {
+  text-shadow: 0 0 46px #4d9dff59;
+}
+:where([data-page="home"]) .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+:where([data-page="home"]) #contact .contact-actions button {
+  background: transparent;
+  border: 1px solid #80bcff;
+}
+:where([data-page="home"]) #contact .contact-actions a {
+  background: linear-gradient(180deg, #2f8bff, #1467e9 58%, #0f4cb0);
+  box-shadow:
+    0 1px 0 #ffffff45 inset,
+    0 18px 34px -18px #1467e9d9;
+}
+:where([data-page="home"]) #contact .contact-actions .cta:hover {
+  background: linear-gradient(180deg, #4a9dff, #1a74f7 58%, #1360d6);
+}
+:where([data-page="home"]) .invitation {
+  justify-self: center;
+  width: min(82vw, 1160px);
+  padding: clamp(28px, 5vh, 64px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 clamp(32px, 4.5vw, 84px);
+  text-align: left;
+}
+:where([data-page="home"]) .invitation > :not(.diagnosis) {
+  grid-column: 1;
+}
+:where([data-page="home"]) .invitation > .diagnosis {
+  grid-column: 2;
+  grid-row: 1 / 6;
+  align-self: center;
+}
+:where([data-page="home"]) .diagnosis {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: clamp(24px, 2.4vw, 34px);
+  border: 1px solid #8fc6ff4d;
+  border-radius: 8px;
+  background: linear-gradient(158deg, #10406fcc, #041329d9 52%, #0a1d3fcc);
+  box-shadow:
+    0 1px 0 #cbe8ff33 inset,
+    0 0 0 1px #ffffff0a inset,
+    -18px 28px 58px -34px #00050f,
+    0 40px 90px -34px #00040f,
+    0 0 70px -26px #2f7fff99;
+  backdrop-filter: blur(6px);
+}
+:where([data-page="home"]) .diagnosis::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cbe8ffcc, transparent);
+}
+@media (min-width: 941px) {
+  :where([data-page="home"]) .diagnosis {
+    transform: perspective(1000px) rotateY(-16deg) rotateX(6deg) rotateZ(1.2deg);
+    transform-origin: left center;
+    transition:
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.25, 1),
+      box-shadow 0.6s cubic-bezier(0.2, 0.8, 0.25, 1),
+      border-color 0.6s ease;
+    will-change: transform;
+  }
+  :where([data-page="home"]) .diagnosis:hover,
+  :where([data-page="home"]) .diagnosis:focus-within {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) rotateZ(0deg)
+      translateY(-6px);
+    border-color: #a6d8ff80;
+    box-shadow:
+      0 1px 0 #cbe8ff4d inset,
+      0 0 0 1px #ffffff12 inset,
+      0 30px 64px -30px #00040f,
+      0 0 100px -22px #3f92ffe6;
+  }
+  /* 入场时从偏正角度摆到倾斜角度，避免结束时突然跳转。 */
+  :where([data-page="home"]) .entering .diagnosis.reveal {
+    animation-name: card-in;
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+}
+:where([data-page="home"]) .diagnosis h3 {
+  font-size: clamp(18px, 1.35vw, 22px);
+  font-weight: 600;
+}
+:where([data-page="home"]) .diagnosis input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #7fb3ec55;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #020b1e, #071a35);
+  box-shadow:
+    0 1px 0 #ffffff14,
+    inset 0 2px 8px #000000b3;
+  color: #e6f1ff;
+  font: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+:where([data-page="home"]) .diagnosis input:focus {
+  outline: none;
+  border-color: #59b0ff;
+  box-shadow:
+    0 0 0 3px #1467e940,
+    inset 0 2px 8px #000000b3;
+}
+:where([data-page="home"]) .diagnosis input::placeholder {
+  color: #7f9dbd;
+}
+:where([data-page="home"]) .diagnosis-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where([data-page="home"]) .diagnosis-checks li {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #7fb3ec3d;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #16406f66, #06142880);
+  box-shadow:
+    0 1px 0 #ffffff1a inset,
+    0 10px 18px -14px #000;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #cfe0f8;
+}
+:where([data-page="home"]) .diagnosis-checks li::before {
+  content: "✓ ";
+  color: #6fd0ff;
+}
+:where([data-page="home"]) .diagnosis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+:where([data-page="home"]) #contact .diagnosis-actions .cta {
+  margin: 0;
+  padding: 11px 20px;
+  border: 1px solid #6fb6ff59;
+  font-size: 14px;
+  background: linear-gradient(180deg, #2f8bff, #1467e9 58%, #0f4cb0);
+  box-shadow:
+    0 1px 0 #ffffff4d inset,
+    0 14px 26px -14px #1467e9cc;
+}
+:where([data-page="home"]) #contact .diagnosis-actions .cta:hover {
+  background: linear-gradient(180deg, #4a9dff, #1a74f7 58%, #1360d6);
+}
+:where([data-page="home"]) .invitation h2 {
+  margin: 0;
+}
+:where([data-page="home"]) #contact .cta {
+  justify-self: start;
+  margin: 12px 0;
+  padding: 14px 36px;
+}
+:where([data-page="home"]) #contact .invitation.section-intro {
+  text-align: left;
+}
+:where([data-page="home"]) #contact small {
+  display: block;
+  color: #bdd3f5;
+}
+:where([data-page="home"]) footer {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  align-items: start;
+  gap: 3vw;
+  padding: 40px 6vw 20px;
+  background: #05101e;
+  text-align: left;
+  color: #9bbbd8;
+  font-size: 13px;
+}
+:where([data-page="home"]) footer .brand,
+:where([data-page="home"]) footer dt {
+  color: #f2f7ff;
+  font-weight: 600;
+}
+:where([data-page="home"]) footer p {
+  max-width: 18em;
+  margin-top: 20px;
+  line-height: 1.9;
+}
+:where([data-page="home"]) footer dt {
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+:where([data-page="home"]) footer dd + dd {
+  margin-top: 10px;
+}
+:where([data-page="home"]) footer address {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 16px;
+  border-top: 1px solid #79baff26;
+  font-style: normal;
+}
+:where([data-page="home"]) footer address a {
+  margin-left: auto;
+}

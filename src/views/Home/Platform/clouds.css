@@ -1,0 +1,249 @@
+:where([data-page="home"]) #clouds {
+  text-align: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 115%, #11448a, transparent 59%),
+    radial-gradient(ellipse at 50% 0%, #103364, transparent 53%), #020b21;
+}
+:where([data-page="home"]) .cloud-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: #32aeff;
+}
+:where([data-page="home"]) .cloud-sky[data-cloud="1"] {
+  color: #9674ff;
+}
+:where([data-page="home"]) .cloud-sky[data-cloud="2"] {
+  color: #21dbbf;
+}
+:where([data-page="home"]) .cloud-sky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:where([data-page="home"]) .cloud-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 108%, currentColor, transparent),
+    radial-gradient(ellipse 28% 52% at -7% 65%, currentColor, transparent),
+    radial-gradient(ellipse 32% 50% at 107% 76%, currentColor, transparent);
+}
+:where([data-page="home"]) .cloud-sky .near-wave {
+  transform-origin: 50% 90%;
+  translate: 0 7%;
+  animation: cloud-swell 11s ease-in-out infinite alternate paused;
+}
+:where([data-page="home"]) .cloud-sky .light-run {
+  stroke-dasharray: 2 24 0.4 73.6;
+  animation: cloud-current 13s linear infinite paused;
+}
+:where([data-page="home"]) .cloud-sky.playing :is(.near-wave, .light-run) {
+  animation-play-state: running;
+}
+@keyframes cloud-swell {
+  from {
+    transform: translateX(-2%) scaleY(0.94);
+  }
+  to {
+    transform: translateX(2%) scaleY(1.12);
+  }
+}
+@keyframes cloud-current {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page="home"]) .cloud-sky {
+    transition: color 0.85s ease;
+  }
+}
+:where([data-page="home"]) #clouds h2 {
+  margin: 0;
+}
+:where([data-page="home"]) .cloud-copy,
+:where([data-page="home"]) .cloud-panel {
+  width: min(100%, 1400px);
+  margin-inline: auto;
+}
+:where([data-page="home"]) .cloud-list,
+:where([data-page="home"]) .catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+}
+:where([data-page="home"]) .cloud-list {
+  margin-top: clamp(32px, 7svh, 90px);
+}
+:where([data-page="home"]) .cloud-value {
+  display: block;
+  margin-top: 18px;
+  font-size: clamp(15px, 1.25vw, 22px);
+  color: var(--accent);
+}
+:where([data-page="home"]) [data-cloud="0"] {
+  --accent: #72daff;
+}
+:where([data-page="home"]) [data-cloud="1"] {
+  --accent: #c1afff;
+}
+:where([data-page="home"]) [data-cloud="2"] {
+  --accent: #65efd5;
+}
+:where([data-page="home"]) .cloud-list button {
+  font-size: clamp(22px, 2.1vw, 38px);
+  padding: 10px 0;
+  color: #e3eeff;
+  border-bottom: 2px solid transparent;
+}
+:where([data-page="home"]) .cloud-list button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+:where([data-page="home"]) .cloud-panel {
+  --rise: clamp(35px, 7svh, 84px);
+  --disc: clamp(64px, 8.6svh, 94px);
+}
+:where([data-page="home"]) .catalog {
+  position: relative;
+  margin-top: clamp(24px, 5svh, 60px);
+  padding-bottom: var(--rise);
+}
+:where([data-page="home"]) .cloud-arc {
+  position: absolute;
+  width: 100%;
+  height: calc(var(--rise) * 2.25);
+  left: 0;
+  top: calc(var(--disc) * 0.5 - var(--rise) * 1.25);
+  pointer-events: none;
+}
+:where([data-page="home"]) .catalog {
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+:where([data-page="home"]) .catalog button {
+  top: calc(var(--rise) * var(--offset));
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  font-size: clamp(15px, 1.1vw, 20px);
+  color: #d6e7ff;
+}
+:where([data-page="home"]) .catalog button[hidden] {
+  display: none;
+}
+:where([data-page="home"]) .catalog button svg {
+  box-sizing: border-box;
+  width: var(--disc);
+  height: var(--disc);
+  padding: calc(var(--disc) * 0.27);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  background: radial-gradient(circle at 35% 20%, #24528b, #071c41 85%);
+  border: 1px solid #609def73;
+  border-radius: 50%;
+}
+:where([data-page="home"])
+  .catalog
+  button:is(:hover, :focus-visible, [aria-pressed="true"])
+  svg {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 30px #4ab4ff47,
+    inset 0 0 18px #83cdff33;
+}
+@keyframes product-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+}
+:where([data-page="home"]) .cloud-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: clamp(25px, 5svh, 60px);
+}
+:where([data-page="home"]) .product-info {
+  color: #c7d9f3;
+  font-size: clamp(14px, 1vw, 18px);
+}
+:where([data-page="home"]) .product-info strong {
+  color: var(--accent);
+  margin-right: 14px;
+}
+:where([data-page="home"]) #cloud-toggle {
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  color: #d1eaff;
+  font-size: 12px;
+}
+@media (max-width: 940px) {
+  :where([data-page="home"]) #clouds {
+    padding-inline: 4vw;
+  }
+  :where([data-page="home"]) .cloud-panel {
+    --rise: 34px;
+    --disc: 54px;
+  }
+  :where([data-page="home"]) .cloud-list button {
+    font-size: clamp(14px, 3.7vw, 22px);
+  }
+  :where([data-page="home"]) .catalog button {
+    font-size: clamp(11px, 3vw, 15px);
+  }
+  :where([data-page="home"]) .cloud-status {
+    flex-direction: column;
+    gap: 12px;
+  }
+  :where([data-page="home"]) .product-info {
+    min-height: 5em;
+    max-width: 90%;
+  }
+  :where([data-page="home"]) .product-info strong {
+    display: block;
+    margin: 0 0 6px;
+  }
+}
+@media (max-width: 760px) {
+  :where([data-page="home"]) .catalog.dense {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    row-gap: 20px;
+    --disc: clamp(42px, 12vw, 56px);
+    --rise: 14px;
+  }
+  :where([data-page="home"]) .catalog.dense button {
+    grid-column: span 2;
+    top: var(--mobile-rise);
+    gap: 6px;
+  }
+  :where([data-page="home"]) .catalog.dense button:nth-of-type(5) {
+    grid-column: 2 / span 2;
+  }
+  :where([data-page="home"]) .catalog.dense .cloud-arc {
+    display: none;
+  }
+  :where([data-page="home"]) .catalog.dense {
+    --mobile-rise: 0px;
+  }
+  :where([data-page="home"])
+    .catalog.dense
+    button:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(6)) {
+    --mobile-rise: 12px;
+  }
+}

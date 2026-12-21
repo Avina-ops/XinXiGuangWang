@@ -1,0 +1,12 @@
+:where([data-page="home"]) section {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  padding: 112px 8vw 40px;
+  background: linear-gradient(120deg, #06132c, #092451);
+  color: #f2f7ff;
+  overflow: hidden;
+}

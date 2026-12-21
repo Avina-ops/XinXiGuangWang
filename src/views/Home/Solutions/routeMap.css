@@ -1,0 +1,57 @@
+:where([data-page="home"]) #global svg {
+  width: 100%;
+  max-height: 390px;
+}
+:where([data-page="home"]) .routes {
+  stroke: #67dfff;
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+:where([data-page="home"]) .signals {
+  stroke: #e1ffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 3 107;
+  stroke-dashoffset: 4;
+}
+:where([data-page="home"]) .signals use:nth-child(2) {
+  --start: 1.35s;
+}
+:where([data-page="home"]) .signals use:nth-child(3) {
+  --start: 0.55s;
+}
+:where([data-page="home"]) .signals use:nth-child(4) {
+  --start: 1.7s;
+}
+:where([data-page="home"]) .signals use:nth-child(5) {
+  --start: 0.95s;
+}
+:where([data-page="home"]) .signals use:nth-child(6) {
+  --start: 2.1s;
+}
+:where([data-page="home"]) #global.entering .signals use {
+  animation: converge 3s ease-in-out var(--start, 0.25s) infinite;
+}
+:where([data-page="home"]) #global.entering .pulse {
+  transform-origin: 46px -22px;
+  animation: ripple 1.8s ease-out infinite;
+}
+@keyframes converge {
+  from {
+    stroke-dashoffset: 4;
+  }
+  78%,
+  100% {
+    stroke-dashoffset: -101;
+  }
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.55);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}

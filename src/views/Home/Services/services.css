@@ -1,0 +1,325 @@
+:where([data-page="home"]) #services {
+  --line: #8db9ec47;
+  grid-template-columns: minmax(0, 1320px);
+  justify-content: center;
+  gap: clamp(26px, 5svh, 58px);
+  background: radial-gradient(
+    ellipse at 72% 50%,
+    #103364,
+    #041534 60%,
+    #030d22
+  );
+}
+:where([data-page="home"]) #services[data-expanded] {
+  padding-inline: 5vw;
+  overflow-x: clip;
+}
+@media (min-width: 941px) {
+  :where([data-page="home"]) #services[data-expanded] {
+    grid-template-columns: minmax(0, 1760px);
+    padding-inline: 4vw;
+  }
+  :where([data-page="home"]) .plans article {
+    min-height: min(58svh, 660px);
+  }
+  :where([data-page="home"]) .plans article ul {
+    flex: 1;
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+  :where([data-page="home"]) .plans article li {
+    display: flex;
+    align-items: center;
+  }
+}
+:where([data-page="home"]) #services h2 {
+  font-size: clamp(36px, 3.55vw, 56px);
+}
+:where([data-page="home"]) .plans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+:where([data-page="home"]) .plans article {
+  padding: clamp(26px, 3.4svh, 42px) clamp(20px, 1.8vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+@media (min-width: 941px) {
+  :where([data-page="home"]) .plans article + article {
+    position: relative;
+  }
+  :where([data-page="home"]) .plans article + article::before {
+    --divider-inset: 0;
+    --divider-width: clamp(6px, 0.65vw, 10px);
+    --divider-angle: -4deg;
+    left: 0;
+  }
+}
+@media (min-width: 1400px) {
+  :where([data-page="home"]) .plans article + article::before {
+    --divider-angle: -7deg;
+  }
+}
+:where([data-page="home"]) .plans article:first-child {
+  padding-left: 0;
+}
+:where([data-page="home"]) .plans article:last-child {
+  padding-right: 0;
+}
+:where([data-page="home"]) .plans small {
+  margin-bottom: clamp(16px, 2.6svh, 28px);
+  color: #90cfff;
+  letter-spacing: 0.08em;
+  font:
+    800 clamp(16px, 1.55vw, 24px) / 1.2 Arial,
+    sans-serif;
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+:where([data-page="home"]) .plans h3 {
+  font-size: clamp(20px, 1.75vw, 28px);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+:where([data-page="home"]) .plans p {
+  color: #a5c0de;
+  font-size: 14px;
+}
+:where([data-page="home"]) .plans ul {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 16px;
+  width: 100%;
+  color: #e2efff;
+  font-size: 15px;
+}
+:where([data-page="home"]) .plans li {
+  padding: 8px 0;
+  border-bottom: 1px solid #99caff26;
+}
+:where([data-page="home"]) #services[data-expanded] {
+  isolation: isolate;
+}
+:where([data-page="home"]) #services[data-expanded]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --cell: clamp(56px, 5vw, 100px);
+  opacity: 0.35;
+  background:
+    radial-gradient(circle at 2px 2px, #96ecff 1.5px, transparent 2px) 0 0 /
+      calc(3 * var(--cell)) calc(3 * var(--cell)),
+    linear-gradient(90deg, #58baff66 1px, transparent 1px) 1px 0 / var(--cell)
+      var(--cell),
+    linear-gradient(#58baff66 1px, transparent 1px) 0 1px / var(--cell)
+      var(--cell),
+    radial-gradient(ellipse at top right, #006eff70, transparent 46%),
+    radial-gradient(ellipse at bottom left, #008cff70, transparent 46%);
+  mask-image:
+    radial-gradient(ellipse 32% 34% at top right, black, transparent),
+    radial-gradient(ellipse 32% 34% at bottom left, black, transparent),
+    radial-gradient(ellipse 20% 23% at top left, #0009, transparent),
+    radial-gradient(ellipse 20% 23% at bottom right, #0009, transparent);
+}
+:where([data-page="home"]) .plans button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: auto;
+  width: min(100%, 224px);
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid #71cbff;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #125ed2, #0946a4);
+  box-shadow:
+    inset 0 1px 0 #ffffff40,
+    0 5px 20px #006aff40;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+:where([data-page="home"]) .plans button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where([data-page="home"]) .plans button::after {
+  content: "↗";
+  font-size: 18px;
+}
+:where([data-page="home"]) .plans button:is(:hover, :focus-visible) {
+  border-color: #cbf5ff;
+  box-shadow:
+    inset 0 0 20px #20caff66,
+    0 6px 24px #158aff80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page="home"]) .plans button,
+  :where([data-page="home"]) .plans button::after {
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  :where([data-page="home"]) .plans button:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+  }
+  :where([data-page="home"]) .plans button:is(:hover, :focus-visible)::after {
+    transform: translate(3px, -3px);
+  }
+}
+@media (max-width: 1100px) {
+  :where([data-page="home"]) .plans button {
+    gap: 5px;
+    padding-inline: 4px;
+  }
+  :where([data-page="home"]) .plans button::after {
+    display: none;
+  }
+}
+:where([data-page="home"]) .service-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+:where([data-page="home"]) .service-note strong {
+  color: #fff;
+  font-size: clamp(20px, 1.75vw, 28px);
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page="home"])
+    #services[data-expanded]
+    .service-note
+    strong
+    span {
+    animation: type-letter 75ms steps(1, end) var(--delay) backwards;
+  }
+}
+@keyframes type-letter {
+  from {
+    color: #8993a3;
+  }
+  to {
+    color: #fff;
+  }
+}
+:where([data-page="home"]) #plan-dialog small {
+  color: #b1cbea;
+}
+:where([data-page="home"]) #plan-dialog small {
+  font-size: 13px;
+}
+:where([data-page="home"]) #plan-dialog p {
+  margin: 16px 0;
+}
+@media (max-width: 940px) {
+  /* 手机端给两侧多留出安全边距，避免卡片与按钮贴到屏幕边缘。 */
+  :where([data-page="home"]) #services[data-expanded] {
+    padding-inline: calc(5vw + 16px);
+  }
+  :where([data-page="home"]) .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where([data-page="home"]) .plans article {
+    min-width: 0;
+  }
+  :where([data-page="home"]) .plans article:nth-child(odd) {
+    padding-left: 0;
+  }
+  :where([data-page="home"]) .plans article:nth-child(even) {
+    padding-right: 0;
+    border-left: 1px solid var(--line);
+  }
+  :where([data-page="home"]) .plans article:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  :where([data-page="home"]) .plans h3,
+  :where([data-page="home"]) .plans p,
+  :where([data-page="home"]) .plans li {
+    overflow-wrap: anywhere;
+  }
+  :where([data-page="home"]) .plans small {
+    letter-spacing: 0.04em;
+  }
+  :where([data-page="home"]) .service-note {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 560px) {
+  :where([data-page="home"]) .contact-actions {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  :where([data-page="home"]) #contact .contact-actions .cta,
+  :where([data-page="home"]) #contact .diagnosis-actions .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  :where([data-page="home"]) #contact .contact-actions .cta {
+    width: min(128px, 43%);
+  }
+  :where([data-page="home"]) .invitation > .diagnosis {
+    padding: 18px;
+    gap: 12px;
+  }
+  :where([data-page="home"]) .diagnosis-checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  :where([data-page="home"]) .diagnosis-checks li {
+    padding: 5px 8px;
+  }
+  :where([data-page="home"]) #services {
+    padding-inline: 5vw;
+  }
+  :where([data-page="home"]) .plans article {
+    padding: 20px 9px;
+  }
+  :where([data-page="home"]) .plans h3 {
+    font-size: clamp(15px, 4.1vw, 19px);
+    margin: 0 0 6px;
+  }
+  :where([data-page="home"]) .plans p,
+  :where([data-page="home"]) .plans ul,
+  :where([data-page="home"]) .plans button {
+    font-size: 12px;
+  }
+  :where([data-page="home"]) .plans p {
+    min-height: 3.3em;
+  }
+  :where([data-page="home"]) .plans ul {
+    margin: 8px 0;
+  }
+  :where([data-page="home"]) .plans button svg {
+    width: 16px;
+    height: 16px;
+  }
+  :where([data-page="home"]) .plans small {
+    font-size: clamp(13px, 3.6vw, 16px);
+    margin-bottom: 12px;
+  }
+  :where([data-page="home"]) .service-note strong {
+    font-size: 18px;
+  }
+}

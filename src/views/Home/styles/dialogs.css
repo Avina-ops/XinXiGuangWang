@@ -1,0 +1,19 @@
+:where([data-page="home"]) dialog {
+  margin: auto;
+  width: min(90%, 560px);
+  border: none;
+  border-radius: 12px;
+  padding: 36px;
+  background: #0c2248;
+  color: #eef6ff;
+}
+:where([data-page="home"]) dialog::backdrop {
+  background: #020c24aa;
+}
+:where([data-page="home"]) dialog button {
+  float: right;
+  font-size: 24px;
+}
+:where([data-page="home"]) dialog details {
+  padding: 10px 0;
+}

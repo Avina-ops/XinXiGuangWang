@@ -1,0 +1,131 @@
+:where([data-page="home"]) #top {
+  padding: 96px 5vw;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, #062454 8%, transparent 54%),
+    radial-gradient(ellipse at 44% 60%, #0954a0, #042960 62%, #021536);
+}
+:where([data-page="home"]) #top::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 140px;
+  pointer-events: none;
+  background: linear-gradient(#031735dc, transparent);
+}
+:where([data-page="home"]) .intro {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 24px #031b47;
+}
+:where([data-page="home"]) .label {
+  font:
+    700 min(3.45vw, 64px)/1.12 "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  color: #65bdff;
+  margin: 8px 0 clamp(20px, 3.4vh, 38px);
+}
+@media (max-width: 940px) {
+  :where([data-page="home"]) .label {
+    font-size: min(7.4vw, 46px);
+  }
+}
+:where([data-page="home"]) h1 {
+  font-size: clamp(56px, 5.2vw, 88px);
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+:where([data-page="home"]) h1 b {
+  margin-left: 0.13em;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.045em;
+}
+:where([data-page="home"]) .slogan {
+  display: flex;
+  justify-content: center;
+  gap: 0.7em;
+  font-size: clamp(28px, 2.4vw, 44px);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+:where([data-page="home"]) .intro p {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.12vw, 20px);
+  color: #bedfff;
+  letter-spacing: 0.1em;
+}
+:where([data-page="home"]) .art {
+  position: absolute;
+  width: min(86vw, 86svh);
+  aspect-ratio: 144 / 132;
+  top: 51%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.14;
+}
+:where([data-page="home"]) .ring-frame .emblem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* 动画默认暂停，由 .art.playing 统一驱动 */
+:where([data-page="home"]) .emblem-breathe {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: emblem-breathe 9s ease-in-out infinite alternate paused;
+}
+:where([data-page="home"]) .emblem-glint {
+  transform: translateX(-48px);
+  animation: emblem-glint 8s ease-in-out infinite paused;
+}
+:where([data-page="home"]) .art.playing :is(.emblem-breathe, .emblem-glint) {
+  animation-play-state: running;
+}
+@keyframes emblem-glint {
+  0%,
+  20% {
+    transform: translateX(-48px);
+  }
+  90%,
+  100% {
+    transform: translateX(144px);
+  }
+}
+@keyframes emblem-breathe {
+  from {
+    transform: scale(0.98);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+:where([data-page="home"]) .down,
+:where([data-page="home"]) #motion {
+  position: absolute;
+  bottom: 4%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+:where([data-page="home"]) .down {
+  left: calc(50% - 22px);
+  font-size: 28px;
+}
+:where([data-page="home"]) #motion {
+  right: 6%;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+}

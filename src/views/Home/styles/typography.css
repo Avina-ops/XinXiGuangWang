@@ -1,0 +1,91 @@
+:where([data-page="home"]) #platform {
+  background: radial-gradient(ellipse at 50% 10%, #113f79, #031638 70%);
+  grid-template-columns: minmax(0, 1fr);
+}
+:where([data-page="home"]) .industry-slider {
+  min-width: 0;
+}
+:where([data-page="home"]) .industry-controls {
+  display: none;
+}
+@media (max-width: 940px) {
+  :where([data-page="home"]) .industry-slider {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+  :where([data-page="home"]) #solutions .industry-slider .grid {
+    display: flex;
+    gap: 0;
+    transform: translateX(var(--shift, 0%));
+  }
+  :where([data-page="home"]) .industry-slider.animate .grid {
+    transition: transform 0.48s cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  :where([data-page="home"]) .industry-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 16px;
+  }
+  :where([data-page="home"]) .industry-controls button {
+    width: 38px;
+    height: 42px;
+    color: #ceebff;
+  }
+  :where([data-page="home"]) .industry-controls button[data-index]::after {
+    content: "";
+    display: block;
+    margin: auto;
+    width: 8px;
+    height: 8px;
+    background: #7894af;
+    border-radius: 50%;
+  }
+  :where([data-page="home"]) .industry-controls button[aria-current]::after {
+    background: #50d9ff;
+    box-shadow: 0 0 10px #25bfff;
+  }
+  :where([data-page="home"]) .industry-prev,
+  :where([data-page="home"]) .industry-next {
+    font-size: 30px;
+  }
+  :where([data-page="home"]) .industry-prev {
+    margin-right: auto;
+  }
+  :where([data-page="home"]) .industry-next {
+    margin-left: auto;
+  }
+}
+:where([data-page="home"]) #platform h2 {
+  font-size: clamp(30px, 3.7vw, 68px);
+}
+:where([data-page="home"]) #os h2 {
+  font-size: min(3.35vw, 60px);
+}
+:where([data-page="home"]) #os .gravity {
+  margin: 0 0 16px;
+}
+:where([data-page="home"]) .invitation p {
+  max-width: 34em;
+  margin: 0 0 10px;
+  text-wrap: pretty;
+}
+:where([data-page="home"]) #platform p {
+  line-height: 2;
+  max-width: 32em;
+}
+:where([data-page="home"]) .gravity {
+  display: block;
+  margin-top: 20px;
+  color: #acd8ff;
+  font:
+    500 clamp(10px, 0.78vw, 13px) Arial,
+    sans-serif;
+  letter-spacing: 0.26em;
+}
+/* 首屏英文与中文描述同字号 */
+:where([data-page="home"]) #top .gravity {
+  margin-top: 14px;
+  font-size: clamp(16px, 1.15vw, 22px);
+  letter-spacing: 0.2em;
+}

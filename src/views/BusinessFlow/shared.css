@@ -1,0 +1,315 @@
+:where([data-page="flow"]) * {
+  box-sizing: border-box;
+}
+:where([data-page="flow"]) body {
+  margin: 0;
+  color: #f1f7ff;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+:where([data-page="flow"]) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where([data-page="flow"]) header {
+  padding: 14px 5vw;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  background: #06142eee;
+  border-bottom: 1px solid #8fcaff30;
+  font-size: 14px;
+}
+:where([data-page="flow"]) header img {
+  display: block;
+  width: 126px;
+  max-height: 42px;
+  object-fit: contain;
+}
+:where([data-page="flow"]) header nav {
+  display: flex;
+  gap: clamp(14px, 2vw, 36px);
+}
+:where([data-page="flow"]) header a[aria-current] {
+  color: #76deff;
+  border: 1px solid #4caaff;
+  border-radius: 6px;
+  padding: 9px 16px;
+}
+:where([data-page="flow"]) body {
+  background:
+    radial-gradient(ellipse at 76% 42%, #133e82, transparent 52%), #050e23;
+  min-height: 100dvh;
+}
+:where([data-page="flow"]) main {
+  width: min(88%, 1400px);
+  margin: auto;
+  min-height: calc(100dvh - 74px);
+  display: grid;
+  align-content: center;
+  gap: clamp(22px, 5vh, 68px);
+  padding: 24px 0;
+}
+:where([data-page="flow"]) .stage {
+  display: grid;
+  grid-template-columns: 42% 51%;
+  align-items: center;
+  justify-content: space-between;
+}
+:where([data-page="flow"]) small {
+  color: #7fdaff;
+  letter-spacing: 2px;
+}
+:where([data-page="flow"]) h1 {
+  font-size: clamp(32px, 3.4vw, 56px);
+  line-height: 1.24;
+  margin: 20px 0;
+  text-wrap: balance;
+}
+:where([data-page="flow"]) p {
+  color: #bfd1ed;
+  line-height: 1.85;
+  font-size: clamp(16px, 1.15vw, 19px);
+}
+:where([data-page="flow"]) .result {
+  color: #76ebdd;
+  font-size: 15px;
+}
+:where([data-page="flow"]) .screen {
+  position: relative;
+  padding: 12px;
+  border-radius: 24px;
+  border: 1px solid #8cd6ff6b;
+  background: linear-gradient(130deg, #9adfff38, #256fff14);
+  box-shadow:
+    0 35px 90px #001038aa,
+    0 0 80px #2083ff33;
+}
+:where([data-page="flow"]) .screen::before {
+  content: "";
+  position: absolute;
+  inset: -12% -8%;
+  background: radial-gradient(#66caff66 1px, transparent 1px) center / 18px 18px;
+  mask-image: radial-gradient(ellipse, transparent 45%, black 75%, transparent);
+  z-index: -1;
+}
+:where([data-page="flow"]) .window {
+  border-radius: 14px;
+  overflow: hidden;
+  color: #10294f;
+  background: #f3f8ff;
+}
+:where([data-page="flow"]) .bar,
+:where([data-page="flow"]) .row,
+:where([data-page="flow"]) footer,
+:where([data-page="flow"]) .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+:where([data-page="flow"]) .bar {
+  background: #122e5d;
+  padding: 16px 24px;
+  color: #d2eaff;
+  font-size: 14px;
+}
+:where([data-page="flow"]) .bar::before {
+  content: "● ● ●";
+  color: #6cbcff;
+  font-size: 10px;
+}
+:where([data-page="flow"]) .scene {
+  min-height: clamp(270px, 34vh, 380px);
+  padding: clamp(18px, 2vw, 36px);
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  line-height: 1.55;
+}
+:where([data-page="flow"]) .scene b {
+  font-size: clamp(19px, 1.6vw, 28px);
+}
+:where([data-page="flow"]) .row {
+  font-size: 14px;
+  color: #496083;
+  border-top: 1px solid #d2e1f5;
+  padding-top: 12px;
+}
+:where([data-page="flow"]) .row strong {
+  color: #113d7c;
+  text-align: right;
+}
+:where([data-page="flow"]) .query,
+:where([data-page="flow"]) .paper {
+  background: white;
+  border: 1px solid #c3dafa;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #153a8810;
+}
+:where([data-page="flow"]) .query {
+  border-color: #438bff;
+  color: #134ab5;
+}
+:where([data-page="flow"]) .tag {
+  color: #007660;
+  font-weight: 600;
+}
+:where([data-page="flow"]) .warn {
+  color: #a44c00;
+  background: #fff0da;
+  padding: 10px;
+  border-radius: 6px;
+}
+:where([data-page="flow"]) .meter {
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #2672ff 58%, #f69943 58%);
+}
+:where([data-page="flow"]) .pipeline {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+:where([data-page="flow"]) button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  border: 0;
+}
+:where([data-page="flow"]) .pipeline button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: #91a9cb;
+  font-size: clamp(13px, 1vw, 16px);
+  padding: 4px 0;
+}
+:where([data-page="flow"]) .pipeline button:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  right: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 2px;
+  background: #304971;
+}
+:where([data-page="flow"]) .pipeline .lit:not(:first-child)::before {
+  background: linear-gradient(90deg, #2579ff, #6eeaff);
+  box-shadow: 0 0 10px #208dff;
+}
+:where([data-page="flow"]) .pipeline svg {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border: 1px solid #395075;
+  border-radius: 50%;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+:where([data-page="flow"]) .pipeline .lit,
+:where([data-page="flow"]) .pipeline button:hover {
+  color: #78e6ff;
+}
+:where([data-page="flow"]) .lit svg {
+  border-color: #4acbff;
+  background: #103c71;
+}
+:where([data-page="flow"]) .pipeline [aria-current] {
+  color: white;
+}
+:where([data-page="flow"]) [aria-current] svg {
+  background: #146cef;
+  box-shadow:
+    0 0 0 6px #368eff33,
+    0 0 28px #209fff99;
+}
+:where([data-page="flow"]) footer {
+  justify-content: flex-end;
+  color: #a4bfdf;
+  font-size: 14px;
+}
+:where([data-page="flow"]) .actions button,
+:where([data-page="flow"]) .actions a {
+  border: 1px solid #47739e;
+  border-radius: 7px;
+  padding: 11px 20px;
+  color: white;
+}
+:where([data-page="flow"]) .actions #next {
+  background: #1368e8;
+  border-color: #479bff;
+}
+:where([data-page="flow"]) button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+:where([data-page="flow"]) [hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page="flow"]) .scene,
+  :where([data-page="flow"]) .lit:not(:first-child)::before {
+    animation: reveal 0.5s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.25;
+      translate: -10px 0;
+    }
+  }
+}
+@media (max-width: 900px) {
+  :where([data-page="flow"]) header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  :where([data-page="flow"]) header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 12px;
+    gap: 6px;
+  }
+  :where([data-page="flow"]) .stage {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  :where([data-page="flow"]) main {
+    min-height: auto;
+    gap: 20px;
+  }
+  :where([data-page="flow"]) .screen {
+    padding: 6px;
+  }
+  :where([data-page="flow"]) .scene {
+    min-height: 220px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  :where([data-page="flow"]) h1 {
+    font-size: 25px;
+    margin: 10px 0;
+  }
+  :where([data-page="flow"]) p,
+  :where([data-page="flow"]) .result {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+  :where([data-page="flow"]) .pipeline {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 10px;
+  }
+  :where([data-page="flow"]) .pipeline button:nth-child(5)::before {
+    display: none;
+  }
+  :where([data-page="flow"]) footer {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,435 @@
+:where([data-page="home"]) #solutions {
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 56%, #242059, transparent 49%),
+    radial-gradient(ellipse at 2% 55%, #073b68, transparent 44%),
+    radial-gradient(ellipse at 96% 65%, #064354, transparent 44%), #020c22;
+}
+:where([data-page="home"]) #solutions::before {
+  content: "";
+  position: absolute;
+  inset: 30% -30% -50%;
+  z-index: -1;
+  background:
+    linear-gradient(#7dbaff26 1px, transparent 1px),
+    linear-gradient(90deg, #7dbaff26 1px, transparent 1px);
+  background-size: 72px 52px;
+  transform: perspective(420px) rotateX(58deg);
+  mask-image: linear-gradient(transparent, black 65%);
+}
+:where([data-page="home"]) #solutions .label {
+  margin-bottom: 0;
+}
+:where([data-page="home"]) #solutions .grid {
+  margin-top: clamp(18px, 4svh, 50px);
+}
+:where([data-page="home"]) [data-sector="export"] {
+  --light: #64dfff;
+  --aura: #008dff55;
+}
+:where([data-page="home"]) [data-sector="telecom"] {
+  --light: #c1abff;
+  --aura: #714fff66;
+}
+:where([data-page="home"]) [data-sector="public"] {
+  --light: #6affdf;
+  --aura: #00c2ac44;
+}
+:where([data-page="home"]) #solutions article {
+  position: relative;
+  flex: 0 0 100%;
+  isolation: isolate;
+  text-align: left;
+  padding: clamp(72px, 13svh, 150px) clamp(22px, 2.4vw, 48px) 24px;
+  min-height: clamp(380px, 54svh, 600px);
+  background:
+    radial-gradient(ellipse at 85% 8%, var(--aura), transparent 70%), #04142f;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+:where([data-page="home"]) #solutions article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #03112a80, transparent 90%),
+    linear-gradient(transparent 8%, #02102b55 35%, #03112af5 74%);
+}
+:where([data-page="home"]) .sector-art {
+  position: absolute;
+  z-index: -2;
+  top: -16%;
+  left: -29%;
+  width: 208%;
+  height: 92%;
+  opacity: 0.42;
+  pointer-events: none;
+  color: var(--light);
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  stroke-width: 0.8;
+}
+:where([data-page="home"]) .sector-art > g {
+  filter: drop-shadow(0 0 2px var(--light));
+}
+:where([data-page="home"]) .sector-art .flight {
+  stroke: white;
+  stroke-width: 2.6;
+  stroke-dasharray: 9 80;
+  animation: data-flight 3s linear infinite paused;
+}
+:where([data-page="home"]) .sector-art .chip-core {
+  animation: core-glow 2s ease-in-out infinite alternate paused;
+}
+:where([data-page="home"]) .sector-art .scan {
+  animation: audit 3.6s ease-in-out infinite paused;
+}
+:where([data-page="home"])
+  .industry-slider.animate
+  article[aria-hidden="false"]
+  .sector-art
+  :is(.flight, .chip-core, .scan) {
+  animation-play-state: running;
+}
+@keyframes data-flight {
+  to {
+    stroke-dashoffset: -178;
+  }
+}
+@keyframes core-glow {
+  to {
+    fill: #a083ff;
+    stroke-width: 3;
+  }
+}
+@keyframes audit {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page="home"]) .sector-art {
+    transition: transform 0.55s ease;
+  }
+  :where([data-page="home"]) #solutions article:hover .sector-art {
+    transform: scale(1.06);
+  }
+}
+:where([data-page="home"]) #solutions article h3 {
+  margin: auto 0 5px;
+  font-size: clamp(24px, 2.1vw, 38px);
+  text-shadow: 0 2px 14px #03112a;
+}
+:where([data-page="home"]) .sector-en {
+  color: var(--light);
+  font:
+    500 clamp(11px, 0.85vw, 16px) Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+/* 行业英文副标题：放大并改为镂空描边 */
+:where([data-page="home"]) #solutions .sector-en {
+  font-size: clamp(15px, 1.2vw, 22px);
+  letter-spacing: 0.16em;
+}
+@supports (-webkit-text-stroke: 1px #000) {
+  :where([data-page="home"]) #solutions .sector-en {
+    color: transparent;
+    -webkit-text-stroke: 1px #6fc6ff;
+  }
+}
+:where([data-page="home"]) #solutions article p {
+  margin: 18px 0;
+  font-size: clamp(14px, 1vw, 18px);
+  text-wrap: balance;
+}
+:where([data-page="home"]) .abilities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid #a6dcff36;
+  list-style: none;
+  padding: 18px 0;
+  row-gap: 12px;
+  font-size: clamp(13px, 1vw, 17px);
+  margin-top: 0;
+}
+:where([data-page="home"]) .abilities li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 1px;
+  vertical-align: middle;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--light);
+}
+:where([data-page="home"]) .sector-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  color: var(--light);
+  min-height: 44px;
+  font-size: 15px;
+}
+:where([data-page="home"]) .sector-link::after {
+  content: "⟶";
+  font-size: 22px;
+}
+:where([data-page="home"]) .sector-link:hover {
+  text-decoration: underline;
+}
+:where([data-page="home"]) #solutions article {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: 32px;
+  --light: #bbceeb;
+}
+:where([data-page="home"]) #solutions article .sector-art {
+  top: 6%;
+  left: 50%;
+  width: 64%;
+  height: 22%;
+  z-index: 0;
+  opacity: 0.28;
+  translate: -50% 0;
+}
+:where([data-page="home"]) #solutions article h3 {
+  margin-top: 0;
+  color: #d2e4ff;
+}
+:where([data-page="home"]) #solutions .sector-link {
+  align-self: center;
+  color: #edf4ff;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #076cff, #cdefff, #1045a5) 1;
+}
+/* 行业方案：三栏背景和分隔线使用相同的倾角 */
+@media (min-width: 941px) {
+  :where([data-page="home"]) #solutions[data-expanded] {
+    padding: 0;
+    align-content: stretch;
+  }
+  :where([data-page="home"]) #solutions[data-expanded] .industry-slider {
+    width: 100%;
+    height: 100%;
+    justify-self: stretch;
+  }
+  :where([data-page="home"]) #solutions[data-expanded] .industry-slider .grid {
+    position: relative;
+    gap: 0;
+    height: 100%;
+  }
+  :where([data-page="home"]) #solutions[data-expanded] {
+    background: #060e21;
+    overflow: hidden;
+  }
+  :where([data-page="home"]) #solutions[data-expanded]::before {
+    display: none;
+  }
+  :where([data-page="home"]) #solutions article {
+    min-height: 100svh;
+    padding: 48px 2vw;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+    transition: filter 0.5s;
+  }
+  :where([data-page="home"]) #solutions article::after {
+    transform: skewX(-7deg);
+    background: radial-gradient(ellipse at center, #102341, #060e21 75%);
+  }
+  :where([data-page="home"]) #solutions article:nth-child(2)::after {
+    background: radial-gradient(ellipse at center, #142e55, #08142c 75%);
+  }
+  :where([data-page="home"]) #solutions article p {
+    margin: 16px 0 4px;
+  }
+  :where([data-page="home"])
+    #solutions[data-expanded]
+    .industry-slider
+    .grid::before,
+  :where([data-page="home"])
+    #solutions[data-expanded]
+    .industry-slider
+    .grid::after,
+  :where([data-page="home"]) .plans article + article::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset-block: var(--divider-inset, -6%);
+    width: var(--divider-width, 16px);
+    margin-left: calc(var(--divider-width, 16px) / -2);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    background: linear-gradient(
+      180deg,
+      #2b8cff00,
+      #176aff 36%,
+      #def3ff 50%,
+      #176aff 64%,
+      #2b8cff00
+    );
+    filter: drop-shadow(0 0 5px #207aff) drop-shadow(0 0 18px #176affaa);
+    transform: skewX(var(--divider-angle, -7deg));
+    pointer-events: none;
+  }
+  :where([data-page="home"])
+    #solutions[data-expanded]
+    .industry-slider
+    .grid::before {
+    left: 33.333%;
+  }
+  :where([data-page="home"])
+    #solutions[data-expanded]
+    .industry-slider
+    .grid::after {
+    left: 66.666%;
+  }
+  :where([data-page="home"]) #solutions article:is(:hover, :focus-within) {
+    filter: brightness(1.1);
+  }
+  /* 文字下方稀疏的漂浮光点装饰 */
+  :where([data-page="home"]) #solutions article::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 8%;
+    right: 8%;
+    bottom: 4%;
+    height: 26%;
+    background-image:
+      radial-gradient(circle, #8fd4ff 0 1px, transparent 1.8px),
+      radial-gradient(circle, #5aa8ff 0 1px, transparent 1.8px);
+    background-size:
+      150px 130px,
+      230px 190px;
+    background-position:
+      0 0,
+      70px 40px;
+    mask-image: linear-gradient(transparent, black 32%, transparent);
+    opacity: 0.45;
+    animation: sector-dust 26s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes sector-dust {
+    to {
+      background-position:
+        0 -130px,
+        70px -150px;
+    }
+  }
+  :where([data-page="home"]) #solutions .abilities {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 6px;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    font-size: clamp(13px, 0.95vw, 16px);
+    color: #cfe3fb;
+  }
+  :where([data-page="home"]) #solutions .abilities li::before {
+    content: none;
+  }
+  :where([data-page="home"]) #solutions .abilities li + li::before {
+    content: "·";
+    display: inline;
+    margin-right: 6px;
+    background: none;
+    vertical-align: baseline;
+    color: #8fb3d6;
+  }
+  :where([data-page="home"]) #solutions[data-expanded] .grid article {
+    animation: sector-rise 0.72s cubic-bezier(0.18, 0.85, 0.24, 1.08) backwards;
+  }
+  :where([data-page="home"])
+    #solutions[data-expanded]
+    .grid
+    article:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  :where([data-page="home"])
+    #solutions[data-expanded]
+    .grid
+    article:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+}
+@keyframes sector-rise {
+  from {
+    opacity: 0;
+    translate: 0 52px;
+  }
+}
+html:where([data-page="home"]):has(#industry-detail[open]) {
+  overflow: hidden;
+}
+:where([data-page="home"]) #industry-detail {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: clamp(32px, 6vw, 96px) 8vw;
+  background:
+    radial-gradient(ellipse at top right, var(--aura), transparent 65%), #03122b;
+  border: 0;
+  border-radius: 0;
+}
+:where([data-page="home"]) #industry-detail button {
+  float: none;
+  color: var(--light);
+  font-size: 16px;
+  min-height: 44px;
+  margin-bottom: 5vh;
+}
+:where([data-page="home"]) #industry-detail h2 {
+  font-size: clamp(30px, 3.6vw, 60px);
+  margin: 18px 0 38px;
+}
+:where([data-page="home"]) #industry-detail article {
+  max-width: 900px;
+  border-top: 1px solid #85bfff44;
+  padding: 16px 0;
+}
+:where([data-page="home"]) #industry-detail h3 {
+  font-size: clamp(19px, 1.6vw, 28px);
+  color: var(--light);
+}
+:where([data-page="home"]) #industry-detail p {
+  color: #d0e1f7;
+  line-height: 1.9;
+}
+@media (max-width: 940px) {
+  :where([data-page="home"]) #solutions h2 {
+    font-size: clamp(27px, 7vw, 42px);
+  }
+  :where([data-page="home"]) #solutions article {
+    min-height: clamp(320px, 50svh, 470px);
+    padding: 24px 6vw;
+  }
+  :where([data-page="home"]) #solutions article p {
+    margin: 12px 0;
+  }
+  :where([data-page="home"]) .abilities {
+    padding: 14px 0 6px;
+  }
+  :where([data-page="home"]) .industry-controls {
+    margin-top: 8px;
+  }
+}
