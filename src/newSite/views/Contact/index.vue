@@ -1,51 +1,363 @@
+<template>
+  <PageBanner label="CONTACT US" title="联系我们" intro="立即预约产品演示，获取专属您的数智化全域增长解决方案。我们的专家团队将在 24 小时内与您联系。" />
+
+  <section id="book" class="section section-white contact-section">
+    <div class="container contact-grid">
+      <!-- 预约表单 -->
+      <form class="contact-card" @submit.prevent="submit">
+        <div class="sec-tag">BOOK A DEMO</div>
+        <h2 class="sec-title">预约产品演示</h2>
+        <p class="contact-lead">填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。</p>
+        <div class="form-grid">
+          <label>您的姓名 <em>*</em>
+            <input name="name" required maxlength="50" autocomplete="name" placeholder="请输入姓名" />
+          </label>
+          <label>公司名称 <em>*</em>
+            <input name="company" required maxlength="100" autocomplete="organization" placeholder="请输入公司名称" />
+          </label>
+          <label>联系电话 <em>*</em>
+            <input name="phone" type="tel" required pattern="[+]?[0-9]{7,15}" autocomplete="tel"
+              placeholder="请输入联系电话" />
+          </label>
+          <label>电子邮箱
+            <input name="email" type="email" maxlength="100" autocomplete="email" placeholder="请输入邮箱" />
+          </label>
+          <label>所属行业
+            <select v-model="industry" name="industry">
+              <option value="">请选择行业</option>
+              <option v-for="item in industries" :key="item">{{ item }}</option>
+            </select>
+          </label>
+          <label>关注的产品 / 方案
+            <select v-model="interest" name="interest">
+              <option value="">请选择</option>
+              <option v-for="item in interests" :key="item">{{ item }}</option>
+            </select>
+          </label>
+          <label class="form-full">需求描述
+            <textarea name="message" rows="4" maxlength="600" placeholder="请简要描述您的业务需求或场景"></textarea>
+          </label>
+        </div>
+        <button class="btn btn-primary contact-submit" :disabled="status === 'sending'">
+          {{ status === "sending" ? "正在提交…" : "提交预约 →" }}
+        </button>
+        <p class="contact-note">提交即表示您同意我们按照隐私政策处理您的信息，我们将仅在业务范围内使用您的联系方式。</p>
+        <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
+          {{ status === "sent" ? "已收到您的预约申请，顾问将在 24 小时内与您联系。" : "提交失败，请检查信息后重试。" }}
+        </p>
+      </form>
+
+      <!-- 联系信息 + 预约价值 -->
+      <aside class="contact-aside">
+        <div class="contact-info">
+          <h3>联系信息</h3>
+          <div v-for="item in contactInfo" :key="item.label" class="contact-row">
+            <span class="contact-ico"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path v-for="d in item.icon" :key="d" :d="d" />
+              </svg></span>
+            <div>
+              <small>{{ item.label }}</small>
+              <strong>{{ item.value }}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="contact-why">
+          <h3>为什么预约演示？</h3>
+          <ol>
+            <li v-for="(text, i) in whys" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</template>
+
 <script setup>
-import { ref, watch } from "vue";
-import { useRoute } from "vue-router";
+import { ref } from "vue";
 import PageBanner from "../../layout/PageBanner.vue";
 
-const route = useRoute();
-const topics = { consult: "产品咨询", geo: "GEO 诊断", partner: "商务合作", career: "加入我们" };
-const topic = ref("consult");
+const industries = ["制造业", "消费零售", "医疗健康", "教育培训", "本地生活", "商务服务", "政企 / 央国企", "其他"];
+const interests = [
+  "全域获客云",
+  "全栈 GEO 智擎",
+  "可信内容工场",
+  "数智经营云",
+  "出海制造 GTM",
+  "运营商生态",
+  "政企可信传播",
+  "其他",
+];
+
+const contactInfo = [
+  {
+    label: "公司地址",
+    value: "广东省",
+    icon: ["M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z", "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
+  },
+  { label: "咨询热线", value: "欢迎通过预约表单联系", icon: ["M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"] },
+  { label: "商务邮箱", value: "欢迎通过预约表单联系", icon: ["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M22 6l-10 7L2 6"] },
+  { label: "服务时间", value: "周一至周五 9:00 - 18:00", icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M12 6v6l4 2"] },
+];
+
+const whys = [
+  "一对一了解您的业务场景与增长痛点",
+  "现场演示最匹配的产品功能与操作流程",
+  "获取专属的解决方案与报价建议",
+  "无义务咨询，全程专业顾问跟进",
+];
+
+const industry = ref("");
+const interest = ref("");
 const status = ref("");
-watch(() => route.query.topic, value => {
-  topic.value = Object.hasOwn(topics, value) ? value : "consult";
-  status.value = "";
-}, { immediate: true });
 
 async function submit(event) {
-  const form = event.currentTarget;
   if (status.value === "sending") return;
+  const form = event.currentTarget;
+  const data = Object.fromEntries(new FormData(form));
+  const message = [
+    data.industry && `所属行业：${data.industry}`,
+    data.interest && `关注产品：${data.interest}`,
+    data.message && `需求描述：${data.message}`,
+  ].filter(Boolean).join("\n");
   status.value = "sending";
   try {
     const response = await fetch("/home/api/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      body: JSON.stringify({ name: data.name, phone: data.phone, topic: "consult", message }),
     });
     if (response.status !== 201) throw new Error();
     form.reset();
-    topic.value = "consult";
+    industry.value = "";
+    interest.value = "";
     status.value = "sent";
-  } catch { status.value = "error"; }
+  } catch {
+    status.value = "error";
+  }
 }
 </script>
 
-<template>
-  <PageBanner title="联系我们" label="CONTACT US" intro="了解 GEO 诊断或洽谈商务合作。" />
-  <section class="section-light">
-    <form class="inquiry container" @submit.prevent="submit">
-      <h2>提交咨询</h2>
-      <RouterLink class="link-arrow" to="/demo.html">预约产品演示 →</RouterLink>
-      <label>咨询类型<select v-model="topic" name="topic">
-          <option v-for="(label, key) in topics" :key="key" :value="key">{{ label }}</option>
-        </select></label>
-      <label>姓名<input name="name" required maxlength="50" autocomplete="name" /></label>
-      <label>联系电话<input name="phone" type="tel" required pattern="[+]?[0-9]{7,15}" autocomplete="tel"
-          placeholder="7 至 15 位数字，可加国际区号" /></label>
-      <label>需求说明（选填）<textarea name="message" maxlength="600" rows="4"></textarea></label>
-      <p>提交后将保存以上信息，用于联系您处理本次咨询。</p>
-      <button class="btn btn-primary" :disabled="status === 'sending'">提交咨询 →</button>
-      <p role="status">{{ status === 'sent' ? '已收到您的咨询。' : status === 'error' ? '提交失败，请检查信息后重试。' : '' }}</p>
-    </form>
-  </section>
-</template>
+<style scoped>
+.contact-section {
+  background: #fff;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.contact-card {
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid #e1e9f6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 48px -24px #14306b3d;
+}
+
+.contact-card .sec-title {
+  margin: 8px 0 8px;
+}
+
+.contact-lead {
+  margin: 0 0 22px;
+  color: #5d6f8b;
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid label {
+  display: block;
+  color: #10244a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-grid em {
+  color: #e0454a;
+  font-style: normal;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid #e3e9f3;
+  border-radius: 8px;
+  background: #f6f8fc;
+  color: #142545;
+  font: inherit;
+  font-weight: 400;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-grid textarea {
+  resize: vertical;
+}
+
+.form-grid :is(input, select, textarea):focus {
+  outline: none;
+  border-color: #2f7bf6;
+  background: #fff;
+  box-shadow: 0 0 0 3px #2f7bf61f;
+}
+
+.form-full {
+  grid-column: 1 / -1;
+}
+
+.contact-submit {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px 20px;
+  border: 0;
+  background: linear-gradient(96deg, #2263ee, #1fb4e0);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-submit:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.contact-note {
+  margin: 14px 0 0;
+  color: #8b9bb2;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.contact-status {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.contact-status.is-sent {
+  color: #167a4a;
+}
+
+.contact-status.is-error {
+  color: #c22a3a;
+}
+
+.contact-aside {
+  display: grid;
+  gap: 18px;
+}
+
+.contact-info {
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #1b3fb8, #2563eb 55%, #2a7bf2);
+  color: #fff;
+  box-shadow: 0 18px 42px -22px #1b3fb880;
+}
+
+.contact-aside h3 {
+  margin: 0 0 22px;
+  font-size: 20px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 10px 0;
+}
+
+.contact-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff42;
+  border-radius: 9px;
+  background: #ffffff14;
+  color: #fff;
+}
+
+.contact-ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+.contact-row small {
+  display: block;
+  color: #cfe0ff;
+  font-size: 12px;
+}
+
+.contact-row strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.contact-why {
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: #0b1a3c;
+  color: #fff;
+}
+
+.contact-why h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.contact-why ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-why li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: #c7d6ee;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.contact-why li span {
+  color: #2fe0f2;
+  font: 700 12px/1.6 var(--font-en);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 1000px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-grid :is(input, select, textarea) {
+    font-size: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

@@ -7,7 +7,7 @@
   --text-dim: #526680;
 }
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: var(--header-height);
 }
 section,
 .footer {
@@ -47,7 +47,8 @@ section {
   overflow: clip;
 }
 .bg-grid::before,
-.cta-section::before {
+.cta-section::before,
+.channel-contact::before {
   content: "";
   position: absolute;
   inset: 0;

@@ -1,7 +1,3 @@
-<script setup>
-defineProps({ title: String, label: String, intro: String });
-</script>
-
 <template>
   <section class="page-banner channel-banner">
     <div class="container">
@@ -14,3 +10,14 @@ defineProps({ title: String, label: String, intro: String });
     </div>
   </section>
 </template>
+
+<script setup>
+defineProps({
+  label: String,
+  title: {
+    type: String,
+    required: true
+  },
+  intro: String,
+});
+</script>

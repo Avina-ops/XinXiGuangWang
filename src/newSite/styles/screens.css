@@ -1,0 +1,366 @@
+@media (min-width: 1001px) {
+  html:has(main.screens) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+  }
+  .screens > section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-block: calc(var(--header-height) + 3dvh) 3dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .screens > section > .container {
+    margin-block: 0;
+  }
+  .screens > .hero {
+    padding-bottom: 0;
+  }
+  .screens > .hero > .container {
+    margin-block: auto;
+  }
+  .screens > .hero .hero-visual {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .screens + .footer {
+    scroll-snap-align: end;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(main.screens) {
+      scroll-behavior: smooth;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .screens > section:first-child {
+    padding-top: calc(var(--header-height) + 36px);
+  }
+  .screens > .hero {
+    padding-bottom: 0;
+  }
+}
+/* Dense screens use the available width before reducing text size. */
+@media (min-width: 1001px) {
+  .screens > section > .container {
+    width: min(91%, 1280px);
+  }
+  .screens .avic-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .screens .avic-card {
+    padding: 18px;
+  }
+  .screens .avic-name {
+    font-size: 17px;
+  }
+  .screens .avic-score {
+    font-size: 21px;
+  }
+  .screens .monitor-stack {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 18px;
+  }
+  .screens .monitor-layer {
+    display: block;
+    margin: 0;
+    padding: 20px;
+  }
+  .screens .monitor-arrow {
+    display: none;
+  }
+  .screens .monitor-layer-name {
+    margin: 4px 0;
+  }
+  .screens .monitor-layer-body {
+    font-size: 14px;
+  }
+  .screens .monitor-layer-body ul {
+    padding-left: 18px;
+  }
+  .screens .source-levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .screens .source-level {
+    padding: 10px;
+  }
+  .screens .source-level .nm {
+    margin: 3px 0;
+    font-size: 16px;
+  }
+  .screens .product-card {
+    padding: 16px;
+  }
+  .screens .product-desc {
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .screens .product-tags {
+    padding-top: 8px;
+  }
+  .screens .product-name {
+    margin-top: 6px;
+  }
+  .screens .product-card .link-arrow {
+    padding-top: 4px;
+  }
+  .screens #products .home-more,
+  .screens #sku .home-more,
+  .screens .arch-more {
+    margin-top: 2vh;
+  }
+  .screens .cloud-tabs {
+    margin: 0 0 2vh;
+  }
+  .screens .sec-head {
+    margin-bottom: clamp(16px, 3vh, 36px);
+  }
+  .screens .sec-desc {
+    margin-block: 0;
+    font-size: 16px;
+    max-width: 920px;
+  }
+  .screens .sec-title {
+    margin: 6px 0;
+  }
+  .screens .sku-head {
+    padding: 16px;
+  }
+  .screens .sku-body {
+    padding: 16px;
+  }
+  .screens .sku-row {
+    padding-bottom: 10px;
+  }
+  .screens .arch-layer-name {
+    padding: 14px;
+  }
+  .screens .avi-quote {
+    padding: 14px 20px;
+  }
+  .screens .avi-quote-sub {
+    max-width: 1000px;
+    margin-top: 4px;
+  }
+  .screens .avi-formula {
+    padding: 12px;
+    margin-block: 14px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 960px) {
+  .screens > section {
+    padding-block: calc(var(--header-height) + 14px) 14px;
+  }
+  .screens > .hero {
+    padding-bottom: 0;
+  }
+  .screens :is(.hero-title, .geo-hero-title) {
+    font-size: clamp(46px, 7.3vh, 64px);
+  }
+  .screens .hero-btns {
+    margin-block: 20px;
+  }
+  .screens .hero-stats {
+    padding: 12px 0;
+  }
+  .screens .sec-head {
+    margin-bottom: 16px;
+  }
+  .screens .sec-title {
+    font-size: clamp(27px, 4vh, 34px);
+  }
+  .screens .sec-desc {
+    font-size: 14px;
+  }
+  .screens .positioning-statement {
+    margin-bottom: 22px;
+  }
+  .screens .positioning-statement .positioning-title {
+    font-size: 36px;
+  }
+  .screens :is(.pain-card, .mechanism-card, .geo-compare-col) {
+    padding: 18px;
+  }
+  .screens #technology .arch-layer {
+    margin: 8px 0;
+  }
+  .screens .arch-layer-name {
+    padding: 10px 15px;
+  }
+  .screens .arch-layer-items {
+    padding: 8px;
+  }
+  .screens .roadmap {
+    gap: 8px;
+  }
+  .screens .rm-card {
+    padding-block: 8px;
+  }
+  .screens .product-grid,
+  .screens .avi-grid {
+    gap: 12px;
+  }
+  .screens .product-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  .screens .product-card {
+    padding: 12px 14px;
+  }
+  .screens .product-desc {
+    font-size: 13px;
+  }
+  .screens .product-tag {
+    padding: 2px 6px;
+  }
+  .screens .cloud-tab {
+    padding: 6px 16px;
+  }
+  .screens .avi-metric,
+  .screens .avi-principle-card {
+    padding: 12px 16px;
+  }
+  .screens .avi-metric-bar {
+    margin: 6px 0;
+  }
+  .screens .avi-metric-en {
+    margin-top: 3px;
+  }
+  .screens .avi-quote {
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 18px;
+  }
+  .screens .avi-formula {
+    margin: 10px 0;
+    padding: 8px;
+  }
+  .screens .avi-principle {
+    margin-top: 10px;
+  }
+  .screens .avic-card {
+    padding: 14px;
+  }
+  .screens .avic-metric {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .screens .avic-track {
+    margin: 6px 0 10px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 820px) {
+  .screens .avi-formula {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .screens .avi-formula-exp {
+    margin: 0;
+    font-size: 13px;
+  }
+  .screens .avi-quote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .screens .avi-quote-sub {
+    margin: 0;
+    font-size: 13px;
+  }
+  .screens .avi-metric {
+    padding-block: 8px;
+  }
+  .screens .avi-metric-target {
+    line-height: 1.45;
+  }
+  .screens .avi-principle-card {
+    padding: 8px 12px;
+  }
+  .screens .avi-principle-body p {
+    margin-top: 2px;
+  }
+  .screens #products .product-card {
+    display: block;
+    position: relative;
+  }
+  .screens #products .product-name {
+    margin: 0;
+    font-size: 16px;
+  }
+  .screens #products .product-en {
+    line-height: 1.4;
+  }
+  .screens #products .product-desc {
+    margin-top: 3px;
+  }
+  .screens #products .product-tags {
+    padding-top: 4px;
+  }
+  .screens #products .product-icon {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+  }
+  .screens #products :is(.product-name, .product-card-head) {
+    padding-left: 40px;
+  }
+  .screens #products .product-card-head {
+    line-height: 1.2;
+  }
+  .screens #sku .sku-head {
+    padding: 10px 14px;
+  }
+  .screens #sku .sku-name {
+    margin: 3px 0;
+  }
+  .screens #sku .sku-body {
+    padding: 12px;
+  }
+  .screens #sku .sku-row-text {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .screens #sku .sku-price {
+    padding-top: 8px;
+  }
+  .screens #sku .sku-row {
+    padding-bottom: 6px;
+  }
+  .screens #sku .sku-price-text {
+    line-height: 1.4;
+  }
+}
+@media (max-width: 720px) {
+  .screens .hero-title {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+  .screens .hero-btns {
+    margin-block: 20px;
+  }
+  .screens .hero-sub {
+    font-size: 16px;
+  }
+  .screens .hero-eyebrow {
+    margin-top: 14px;
+    font-size: 12px;
+  }
+  .screens .hero-stat-num {
+    font-size: 28px;
+  }
+  .screens .hero-badge {
+    font-size: 11px;
+  }
+  .screens .hero-stats {
+    padding-block: 12px;
+  }
+}

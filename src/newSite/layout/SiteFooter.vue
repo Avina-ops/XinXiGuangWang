@@ -1,7 +1,3 @@
-<script setup>
-import SiteLogo from "./SiteLogo.vue";
-</script>
-
 <template>
   <footer class="footer">
     <div class="container">
@@ -34,7 +30,7 @@ import SiteLogo from "./SiteLogo.vue";
         </div>
         <div class="footer-col">
           <div class="footer-col-title">联系我们</div>
-          <RouterLink to="/demo.html">预约演示</RouterLink>
+          <RouterLink to="/contact.html#book">预约演示</RouterLink>
           <RouterLink to="/contact.html?topic=partner">商务合作</RouterLink>
           <RouterLink to="/contact.html">联系方式</RouterLink>
           <RouterLink to="/contact.html?topic=career">加入我们</RouterLink>
@@ -47,3 +43,7 @@ import SiteLogo from "./SiteLogo.vue";
     </div>
   </footer>
 </template>
+
+<script setup>
+import SiteLogo from "./SiteLogo.vue";
+</script>

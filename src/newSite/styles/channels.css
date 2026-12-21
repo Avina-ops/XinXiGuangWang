@@ -1,5 +1,5 @@
 .channel-banner {
-  padding: clamp(60px, 5vw, 96px) 0;
+  padding: clamp(80px, 10vw, 140px) 0;
   background:
     radial-gradient(ellipse at 80% 0%, #142f63, transparent 54%),
     linear-gradient(#080f21, #101c3a);

@@ -4,10 +4,13 @@
   }
   .nav-menu.open a {
     display: block;
-    padding: 6px;
+    padding: 10px 14px;
   }
   .menu-toggle {
     display: grid;
+    width: 44px;
+    height: 44px;
+    place-content: center;
     gap: 5px;
     cursor: pointer;
   }
@@ -20,7 +23,7 @@
     left: 0;
     display: block;
     position: fixed;
-    top: 64px;
+    top: var(--header-height);
     width: 100%;
     padding: 16px;
     z-index: 19;
@@ -46,8 +49,27 @@
     padding: 9px 12px;
     font-size: 13px;
   }
-  .hero {
-    padding-top: 40px;
+  :root {
+    --header-height: 64px;
+  }
+  .nav-brand {
+    min-width: 0;
+  }
+  .nav-brand img {
+    max-width: 100%;
+    height: 40px;
+    object-fit: contain;
+  }
+  .sec-head {
+    margin-bottom: 24px;
+  }
+  .hero-btns .btn,
+  .cta-btns .btn {
+    min-height: 44px;
+    justify-content: center;
+  }
+  .footer {
+    overflow-wrap: anywhere;
   }
   .nav-actions {
     gap: 10px;
@@ -108,6 +130,13 @@
   .product-grid,
   .avi-grid {
     grid-template-columns: 1fr;
+  }
+  #geo .about-highlights {
+    grid-template-columns: 1fr;
+  }
+  .hero-btns .btn,
+  .cta-btns .btn {
+    width: 100%;
   }
   .about-highlights {
     display: grid;

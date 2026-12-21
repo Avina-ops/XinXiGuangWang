@@ -1,4 +1,3 @@
-.navbar,
 .nav-menu.open,
 .footer,
 .cta-section,
@@ -6,11 +5,33 @@
   background: #080f21;
   color: white;
 }
+:root {
+  --header-height: 82px;
+}
 .navbar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header-height);
   z-index: 20;
-  border-bottom: 1px solid #ffffff14;
+  color: white;
+  background: #ffffff24;
+  border-bottom: 1px solid #ffffff2e;
+  backdrop-filter: blur(18px);
+}
+.navbar.scrolled {
+  background: linear-gradient(#ffffff3d, #ffffff3d), #04102bf5;
+  border-color: #ffffff3d;
+}
+.nav-brand img {
+  display: block;
+  width: auto;
+  height: 50px;
+}
+main:not(.screens)::before {
+  content: "";
+  display: block;
+  height: var(--header-height);
+  background: #04102b;
 }
 .nav-inner,
 .nav-menu,
@@ -25,18 +46,17 @@
   gap: 16px;
 }
 .nav-inner {
-  width: min(95%, 1260px);
+  width: 88%;
   margin: auto;
-  height: 64px;
+  height: 100%;
   justify-content: space-between;
   font-size: 14px;
   white-space: nowrap;
 }
 .nav-menu {
-  gap: clamp(14px, 1.5vw, 30px);
-  color: #c4cbd8;
+  gap: clamp(2px, 2vw - 24px, 32px);
+  font-size: 15px;
 }
-.nav-menu a:hover,
 .active,
 .logo-en,
 .hero-eyebrow,
@@ -109,18 +129,21 @@
   background: none;
   padding: 8px;
 }
-.nav-menu .router-link-exact-active {
-  color: white;
-  position: relative;
+.nav-menu a {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    text-shadow 0.2s;
 }
-.nav-menu .router-link-exact-active::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #22d9ff;
+.nav-menu a:is(:hover, :focus-visible, .router-link-exact-active) {
+  color: #e0c483;
+  background: #d9bc6f1f;
+  border-color: #d9bc6f66;
+  text-shadow: 0 0 12px #d9bc6f80;
 }
 .nav-cta {
   font-size: 14px;
@@ -134,39 +157,22 @@
 .logo-mark {
   box-shadow: 0 4px 16px #267afa55;
 }
-@media (min-width: 1121px) {
-  .nav-menu {
-    gap: clamp(16px, 1.5vw, 28px);
+@media (max-width: 1399px) {
+  .nav-inner {
+    width: 95%;
   }
   .nav-menu a {
-    font-size: 13.5px;
-  }
-  .nav-menu a.router-link-exact-active {
-    color: white;
-  }
-  .nav-cta {
-    font-size: 13px;
-    padding: 9px 18px;
-  }
-}
-@media (min-width: 1570px) {
-  .nav-inner {
-    position: relative;
-  }
-  .original-link {
-    position: absolute;
-    left: calc(100% + 32px);
+    padding-inline: 8px;
   }
 }
 @media (max-width: 1120px) {
   .nav-menu.open {
-    max-height: calc(100dvh - 64px);
+    max-height: calc(100dvh - var(--header-height));
     overflow: auto;
   }
-  .nav-menu .router-link-exact-active {
-    color: #37e4ff;
-  }
-  .nav-menu .router-link-exact-active::after {
-    display: none;
+}
+@media (max-width: 360px) {
+  .nav-brand img {
+    height: 42px;
   }
 }
