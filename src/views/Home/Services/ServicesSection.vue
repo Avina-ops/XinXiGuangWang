@@ -1,6 +1,7 @@
 <template>
   <!-- 企业服务版本 -->
-  <section id="services" :data-expanded="opened ? true : null" @keydown.esc="opened && collapse()">
+  <section id="services" data-lazy-bg="/website/global.webp" data-lazy-bg-mobile="/website/global-mobile.webp"
+    :data-expanded="opened ? true : null" @keydown.esc="opened && collapse()">
     <ServiceFlights :opened="opened" />
     <div class="section-intro">
       <h2>

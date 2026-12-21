@@ -58,8 +58,7 @@
   :where([data-page="home"]) #contact {
     padding: 100px 0 0;
     background-image:
-      linear-gradient(#02091d44, #02091d99 60%, #02091d33),
-      url("/website/contact-horizon.png");
+      linear-gradient(#02091d44, #02091d99 60%, #02091d33), var(--lazy-bg, none);
   }
   :where([data-page="home"]) #contact .invitation {
     padding-block: 46px;

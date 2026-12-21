@@ -1,6 +1,7 @@
 @import "./navigation.css";
 @import "./layout.css";
 @import "../Hero/hero.css";
+@import "../Hero/pain-points.css";
 @import "./elements.css";
 @import "../Solutions/routeMap.css";
 @import "../Contact/contact.css";

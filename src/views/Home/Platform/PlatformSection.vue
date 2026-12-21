@@ -3,9 +3,9 @@
     <div id="overview" :hidden="selected !== null" :data-expanded="opened ? true : null"
       @keydown.esc="opened && collapse()" class="section-intro">
       <div class="cover-art platform-scenes" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span data-lazy-bg="/website/acquisition.webp" data-lazy-var="--scene"></span>
+        <span data-lazy-bg="/website/content.webp" data-lazy-var="--scene"></span>
+        <span data-lazy-bg="/website/business.webp" data-lazy-var="--scene"></span>
       </div>
       <h2 tabindex="-1">
         一个AI增长平台

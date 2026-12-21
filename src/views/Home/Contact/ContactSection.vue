@@ -1,5 +1,6 @@
 <template>
-  <section id="contact" class="dark">
+  <section id="contact" data-lazy-bg="/website/contact-horizon.webp"
+    data-lazy-bg-mobile="/website/contact-horizon-mobile.webp" class="dark">
     <div class="invitation section-intro">
       <h2>
         下一次增长

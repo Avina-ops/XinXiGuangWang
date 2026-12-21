@@ -1,5 +1,6 @@
 <template>
-  <section id="os" :data-expanded="opened ? true : null" @keydown.esc="opened && collapse()" class="dark">
+  <section id="os" data-lazy-bg="/website/workflow.webp" data-lazy-bg-mobile="/website/workflow-mobile.webp"
+    :data-expanded="opened ? true : null" @keydown.esc="opened && collapse()" class="dark">
     <div class="section-intro">
       <h2>
         AI 不止于生成

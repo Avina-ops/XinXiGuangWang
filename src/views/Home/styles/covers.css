@@ -75,7 +75,7 @@
   position: absolute;
   width: min(38vw, 74svh);
   aspect-ratio: 1;
-  background: var(--scene) center / 101% 100%;
+  background: var(--scene, none) center / 101% 100%;
   mask-image:
     radial-gradient(ellipse closest-side, black 64%, transparent 100%),
     linear-gradient(130deg, transparent 8%, black 28% 70%, transparent 92%);
@@ -84,7 +84,6 @@
   mask-composite: intersect;
 }
 :where([data-page="home"]) .platform-scenes span:first-child {
-  --scene: url("/website/acquisition.png");
   --arrival: translate(-30%, -14%) scale(1.16);
   --stagger: 0s;
   top: 33%;
@@ -92,7 +91,6 @@
   translate: -50% -50%;
 }
 :where([data-page="home"]) .platform-scenes span:nth-child(2) {
-  --scene: url("/website/content.png");
   --arrival: translate(-16%, 12%) scale(0.7);
   --stagger: 0.24s;
   top: 50%;
@@ -100,7 +98,6 @@
   translate: -50% -50%;
 }
 :where([data-page="home"]) .platform-scenes span:last-child {
-  --scene: url("/website/business.png");
   --arrival: translate(18%, 32%) scale(1.12);
   --stagger: 0.48s;
   top: 67%;
@@ -116,7 +113,7 @@
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background: url("/website/industry.png") 70% center / cover no-repeat;
+  background: var(--lazy-bg, none) 70% center / cover no-repeat;
 }
 :where([data-page="home"]) #solutions:not([data-expanded])::before {
   inset: 0;
@@ -141,7 +138,7 @@
       #031536df 67%,
       #03122e
     ),
-    url("/website/workflow.png") 22% center / cover;
+    var(--lazy-bg, none) 22% center / cover;
 }
 :where([data-page="home"]) #os:not([data-expanded]) > .section-intro {
   margin-left: 55vw;
@@ -226,7 +223,7 @@
 :where([data-page="home"]) #services:not([data-expanded]) {
   background:
     linear-gradient(90deg, #080d33 12%, #080d33cc 45%, transparent 70%),
-    url("/website/global.png") 67% center / cover;
+    var(--lazy-bg, none) 67% center / cover;
 }
 @media (prefers-reduced-motion: no-preference) {
   :where([data-page="home"]) #platform.waiting .platform-scenes {
@@ -272,7 +269,7 @@
   :where([data-page="home"]) #os:not([data-expanded]) {
     background:
       linear-gradient(#05122c30, #031433cc 45%, #02102d),
-      url("/website/workflow.png") 20% center / cover;
+      var(--lazy-bg, none) 20% center / cover;
   }
   :where([data-page="home"]) .platform-scenes {
     opacity: 0.3;
@@ -295,7 +292,7 @@
   :where([data-page="home"]) #services:not([data-expanded]) {
     background:
       linear-gradient(#080d3377, #080d33dc 62%, #080d3355),
-      url("/website/global.png") 72% center / cover;
+      var(--lazy-bg, none) 72% center / cover;
   }
   :where([data-page="home"]) #solutions:not([data-expanded])::after {
     background-position: 86% center;
@@ -319,10 +316,10 @@
   }
 }
 :root:where([data-page="home"]) {
-  --wave: url("/website/wave.jpg");
+  --wave: url("/website/wave.webp");
 }
 @media (max-width: 640px) and (orientation: portrait) {
   :root:where([data-page="home"]) {
-    --wave: url("/website/wave-mobile.jpg");
+    --wave: url("/website/wave-mobile.webp");
   }
 }

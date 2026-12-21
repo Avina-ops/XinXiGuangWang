@@ -1,5 +1,6 @@
 <template>
-  <section id="solutions" :data-expanded="opened ? true : null" @keydown.esc="opened && collapse()" aria-label="行业解决方案">
+  <section id="solutions" data-lazy-bg="/website/industry.webp" data-lazy-bg-mobile="/website/industry-mobile.webp"
+    :data-expanded="opened ? true : null" @keydown.esc="opened && collapse()" aria-label="行业解决方案">
     <div class="section-intro">
       <h2>
         让智能技术

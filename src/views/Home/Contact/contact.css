@@ -6,7 +6,7 @@
   align-items: center;
   background:
     radial-gradient(ellipse at center, #02091d66, transparent 65%),
-    #02091d url("/website/contact-horizon.png") center top / cover no-repeat;
+    #02091d var(--lazy-bg, none) center top / cover no-repeat;
 }
 :where([data-page="home"]) #contact .invitation > h2 {
   text-shadow: 0 0 46px #4d9dff59;

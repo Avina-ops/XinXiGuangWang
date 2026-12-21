@@ -2,6 +2,7 @@
   <SiteNavigation :current="current" :scrolled="scrolled" :hidden="hidden" @navigate="reset" />
   <main ref="main">
     <HeroSection :enabled="enabled" :playing="playing" @toggle="enabled = !enabled" />
+    <PainPoints />
     <PlatformSection :reset="resets.platform" :enabled="enabled" :playing="playing" />
     <SolutionsSection :reset="resets.solutions" :enabled="enabled" :playing="playing" />
     <TechnologySection :reset="resets.os" />
@@ -15,8 +16,10 @@ import { ref, computed, watch } from "vue";
 import { useEvent } from "../../hooks/useEvent";
 import { useMedia } from "../../hooks/usePlayback";
 import { useSections } from "../../hooks/useSections";
+import { useLazyBackgrounds } from "../../hooks/useLazyBackgrounds";
 import SiteNavigation from "../../layout/SiteNavigation.vue";
 import HeroSection from "./Hero/HeroSection.vue";
+import PainPoints from "./Hero/PainPoints.vue";
 import PlatformSection from "./Platform/PlatformSection.vue";
 import SolutionsSection from "./Solutions/SolutionsSection.vue";
 import TechnologySection from "./Technology/TechnologySection.vue";
@@ -30,6 +33,7 @@ const enabled = ref(!reduced.value);
 const visible = ref(!document.hidden);
 const playing = computed(() => enabled.value && visible.value);
 const { current, scrolled, hidden, resets, reset } = useSections(main, enabled);
+useLazyBackgrounds(main);
 useEvent(document, "visibilitychange", () => {
   visible.value = !document.hidden;
 });
