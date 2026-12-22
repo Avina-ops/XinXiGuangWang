@@ -5,7 +5,7 @@
     </RouterLink>
     <nav aria-label="官网导航">
       <RouterLink v-for="page in channels" :key="page.id" :to="'/' + page.id + '.html'">{{ page.title }}</RouterLink>
-      <button type="button" class="workspace-login" disabled>登录工作台</button>
+      <button type="button" class="workspace-login" disabled>GEO 工作台</button>
     </nav>
     <button class="book" @click="booking.open()">立即预约</button>
   </header>

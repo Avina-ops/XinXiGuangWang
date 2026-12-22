@@ -10,7 +10,7 @@
       </div>
 
       <div class="versions">
-        <article v-for="(plan, i) in plans" :key="plan.id" :class="{ chosen: selected === plan.id }"
+        <article class="reveal" v-for="(plan, i) in plans" :key="plan.id" :class="{ chosen: selected === plan.id }"
           :style="{ '--accent': colors[i] }">
           <div class="plan-face">
             <div class="plan-name">
@@ -43,7 +43,7 @@
         </article>
       </div>
 
-      <div class="plan-links">
+      <div class="plan-links reveal">
         <RouterLink to="/products.html#sku">对比服务版本 <span aria-hidden="true">→</span></RouterLink>
         <RouterLink v-if="selected" class="btn btn-primary consult" :to="'/contact.html?plan=' + selected + '#book'">
           <span>咨询所选版本</span><span aria-hidden="true">联系我们</span>

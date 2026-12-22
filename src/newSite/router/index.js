@@ -7,7 +7,7 @@ const router = createRouter({
       path: "/index.html",
       alias: "/",
       component: () => import("../views/Home/index.vue"),
-      meta: { screens: true, "title":"新熙科技 - AI驱动的营销科技公司 | 数智化全域增长平台","description":"了解新熙科技的 AI 搜索营销、内容生产与销售管理工具，查看适合企业的行业解决方案。"},
+      meta: { screens: true, embedFooter: true, "title":"新熙科技 - AI驱动的营销科技公司 | 数智化全域增长平台","description":"了解新熙科技的 AI 搜索营销、内容生产与销售管理工具，查看适合企业的行业解决方案。"},
     },
     {
       path: "/products.html",

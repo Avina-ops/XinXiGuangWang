@@ -128,10 +128,6 @@
   #site-content #challenges h3 {
     font-size: 15px;
   }
-  #site-content #technology .diagram {
-    row-gap: 6px;
-    grid-template-rows: repeat(6, minmax(52px, 1fr));
-  }
   #site-content #solutions .suite-body {
     padding-block: 12px;
   }

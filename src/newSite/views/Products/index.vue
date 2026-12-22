@@ -19,24 +19,14 @@
     :aria-labelledby="cloud.id + '-title'">
     <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
     <div class="container">
-      <div class="catalog-heading">
-        <template v-if="i === 0">
-          <div class="catalog-title">
-            <h2 :id="cloud.id + '-title'">{{ cloud.label }}</h2>
-            <span class="catalog-sub">{{ cloud.en }} · {{ cloud.products.length }} 款产品</span>
-          </div>
-        </template>
-        <template v-else>
-          <div>
-            <div class="sec-tag">PRODUCT PORTFOLIO</div>
-            <h2 :id="cloud.id + '-title'">{{ cloud.label }}</h2>
-          </div>
-          <div class="cloud-caption">
-            <span>{{ cloud.en }} · {{ cloud.products.length }} 款产品</span>
-          </div>
-        </template>
+      <div class="catalog-heading reveal">
+        <div>
+          <div class="sec-tag">PRODUCT PORTFOLIO</div>
+          <h2 :id="cloud.id + '-title'">{{ cloud.label }}</h2>
+        </div>
+        <div class="cloud-caption">{{ cloud.en }} · {{ cloud.products.length }} 款产品</div>
       </div>
-      <p v-if="i !== 0" class="cloud-intro">{{ cloud.desc.replace(cloud.en + "。", "") }}</p>
+      <p class="cloud-intro reveal">{{ cloud.desc.replace(cloud.en + "。", "") }}</p>
       <ProductGrid class="catalog-grid" :class="{ 'split-layout': cloud.products.length === 2 }"
         :products="cloud.products" />
     </div>
@@ -105,8 +95,8 @@
 
   <!-- 底部 CTA 与页脚合并为同一屏 -->
   <section id="product-demo" class="products-closing">
-    <PageContact class="products-cta" title="找到适合您的产品组合" desc="预约产品演示，我们的顾问团队将根据您的业务场景，推荐最匹配的产品与方案组合。"
-      primary-text="免费预约演示" secondary-text="获取方案报价" />
+    <PageContact eyebrow="GET IN TOUCH" class="products-cta" title="找到适合您的产品组合"
+      desc="预约产品演示，我们的顾问团队将根据您的业务场景，推荐最匹配的产品与方案组合。" primary-text="免费预约演示" secondary-text="获取方案报价" />
     <SiteFooter />
   </section>
 </template>
@@ -526,18 +516,6 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 
 .catalog-heading h2 {
   margin: 6px 0 0
-}
-
-.catalog-title h2 {
-  margin: 0
-}
-
-.catalog-sub {
-  display: block;
-  margin-top: 8px;
-  color: #526680;
-  font-size: clamp(14px, 1.05vw, 16px);
-  line-height: 1.5;
 }
 
 .cloud-caption {

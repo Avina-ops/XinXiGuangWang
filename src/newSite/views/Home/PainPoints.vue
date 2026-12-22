@@ -3,14 +3,14 @@
     <span id="pain-growth" class="anchor"></span><span id="pain-management" class="anchor"></span>
     <div class="container">
       <div class="layout">
-        <div class="intro">
+        <div class="intro reveal">
           <div class="eyebrow">GROWTH CHALLENGES</div>
           <h2 id="challenge-title">增长的难题，<br />从来不止一个</h2>
           <p class="intro-desc">从获客转化到客户留存，企业增长面临多重挑战。基于真实业务场景，提供从诊断到落地的解决方案，助力企业持续增长。</p>
         </div>
 
         <div class="panel">
-          <div class="groups" role="group" aria-label="难题分组">
+          <div class="groups reveal" role="group" aria-label="难题分组">
             <button v-for="(section, i) in sections" :key="section.label" :aria-pressed="active === i"
               @click="active = i">
               {{ section.label }} <sup>{{ section.items.length }}</sup>
@@ -18,7 +18,8 @@
           </div>
 
           <div class="chip-grid">
-            <article v-for="card in cards" :key="card.item.num" class="chip" :style="{ '--accent': current.accent }">
+            <article v-for="card in cards" :key="card.item.num" class="chip reveal"
+              :style="{ '--accent': current.accent }">
               <div class="chip-head">
                 <span class="icon-box">
                   <component :is="card.icon" />
@@ -32,7 +33,7 @@
         </div>
       </div>
 
-      <div class="foot">
+      <div class="foot reveal">
         <RouterLink class="btn btn-lg cta-primary" :to="links[active][1]">
           <component :is="MagicStick" />{{ links[active][0] }}
         </RouterLink>

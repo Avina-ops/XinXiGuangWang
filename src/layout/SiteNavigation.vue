@@ -18,7 +18,7 @@
           </li>
         </ul>
       </div>
-      <button type="button" class="workspace-login" disabled>登录工作台</button>
+      <button type="button" class="workspace-login" disabled>GEO 工作台</button>
     </nav>
     <div class="nav-actions">
       <RouterLink class="cta" to="/business.html">预约演示</RouterLink>

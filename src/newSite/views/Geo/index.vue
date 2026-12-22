@@ -1,4 +1,5 @@
 <script setup>
+import { Document, Link, DataAnalysis } from '@element-plus/icons-vue'
 import { chapters, comparison, metrics, services, layers, industries, faq } from './content'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
@@ -6,6 +7,10 @@ import SiteFooter from '../../layout/SiteFooter.vue'
 const audit = '/contact.html?topic=geo#book'
 const cards = { monitor: layers, avi: metrics }
 const aliases = { avi: 'engines', report: 'scenarios' }
+// 三层示意图：图标与逐层落点
+const layerIcons = [Document, Link, DataAnalysis]
+const layerSteps = ['信源可信', '信源可回溯', '描述可对比']
+const pad = index => String(index + 1).padStart(2, '0')
 </script>
 
 <template>
@@ -33,7 +38,7 @@ const aliases = { avi: 'engines', report: 'scenarios' }
               </RouterLink>
             </div>
           </div>
-          <dl class="overview">
+          <dl class="overview reveal">
             <div>
               <dt>品牌提及</dt>
               <dd>客户搜索同类产品时，AI 是否提到您的品牌？</dd>
@@ -50,7 +55,7 @@ const aliases = { avi: 'engines', report: 'scenarios' }
         </div>
       </template>
       <template v-else>
-        <header class="sec-head">
+        <header v-if="part.id !== 'monitor'" class="sec-head">
           <div class="sec-tag">{{ part.tag }}</div>
           <h2 class="sec-title">{{ part.title }}</h2>
           <p class="sec-desc">{{ part.desc }}<template v-if="part.emphasis"><strong>{{ part.emphasis }}</strong>{{
@@ -58,8 +63,44 @@ const aliases = { avi: 'engines', report: 'scenarios' }
           </p>
         </header>
 
-        <template v-if="part.id === 'search-shift'">
-          <table class="comparison" aria-label="SEO 与 GEO 五项对比">
+        <div v-if="part.id === 'monitor'" class="monitor">
+          <div class="monitor-intro reveal">
+            <div class="sec-tag monitor-tag">{{ part.tag }}</div>
+            <h2 class="monitor-title">{{ part.title }}</h2>
+            <p class="monitor-desc">{{ part.desc }}</p>
+            <ol class="monitor-steps">
+              <li v-for="([name], i) in layers" :key="name">
+                <component :is="layerIcons[i]" />
+                <span><strong>{{ name }}</strong><small>{{ layerSteps[i] }}</small></span>
+              </li>
+            </ol>
+          </div>
+          <ol class="monitor-cards">
+            <li v-for="([name, en, desc, fields], i) in layers" :key="name" class="reveal">
+              <article class="monitor-card">
+                <div>
+                  <div class="monitor-card-top">
+                    <span class="monitor-num">{{ pad(i) }}</span>
+                    <small>{{ en }}</small>
+                  </div>
+                  <h3>{{ name }}</h3>
+                  <p>{{ desc }}</p>
+                </div>
+                <div class="monitor-card-side">
+                  <span class="monitor-icon">
+                    <component :is="layerIcons[i]" />
+                  </span>
+                  <div class="monitor-tags">
+                    <span v-for="field in fields.split('、')" :key="field">{{ field }}</span>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </div>
+
+        <template v-else-if="part.id === 'search-shift'">
+          <table class="comparison reveal" aria-label="SEO 与 GEO 五项对比">
             <thead>
               <tr>
                 <th scope="col">比较维度</th>
@@ -78,9 +119,9 @@ const aliases = { avi: 'engines', report: 'scenarios' }
         </template>
 
         <template v-else-if="cards[part.id]">
-          <p v-if="part.caption" class="metrics-caption">{{ part.caption }}</p>
+          <p v-if="part.caption" class="metrics-caption reveal">{{ part.caption }}</p>
           <div class="dimensions">
-            <article v-for="[name, en, description, fields] in cards[part.id]" :key="name">
+            <article class="reveal" v-for="[name, en, description, fields] in cards[part.id]" :key="name">
               <small>{{ en }}</small>
               <h3>{{ name }}</h3>
               <p>{{ description }}</p>
@@ -90,7 +131,7 @@ const aliases = { avi: 'engines', report: 'scenarios' }
         </template>
 
         <div v-else-if="part.id === 'geo-flow'" class="rows">
-          <article v-for="[stage, en, action, output] in services" :key="en">
+          <article class="reveal" v-for="[stage, en, action, output] in services" :key="en">
             <div><small>{{ en }}</small>
               <h3>{{ stage }}</h3>
             </div>
@@ -100,7 +141,7 @@ const aliases = { avi: 'engines', report: 'scenarios' }
         </div>
 
         <div v-else-if="part.id === 'report'" class="rows">
-          <article v-for="[name, focus, indicators] in industries" :key="name">
+          <article class="reveal" v-for="[name, focus, indicators] in industries" :key="name">
             <h3>{{ name }}</h3>
             <p>{{ focus }}</p>
             <p class="output">{{ indicators }}</p>
@@ -109,12 +150,12 @@ const aliases = { avi: 'engines', report: 'scenarios' }
 
         <template v-else-if="part.id === 'diagnosis'">
           <div class="dimensions">
-            <article v-for="[q, a] in faq" :key="q">
+            <article class="reveal" v-for="[q, a] in faq" :key="q">
               <h3>{{ q }}</h3>
               <p>{{ a }}</p>
             </article>
           </div>
-          <div class="actions">
+          <div class="actions reveal">
             <RouterLink class="btn btn-primary btn-lg cta-swap" :to="audit">
               <span class="cta-label">
                 <span class="cta-idle">申请 GEO 诊断 →</span>
@@ -127,7 +168,7 @@ const aliases = { avi: 'engines', report: 'scenarios' }
     </div>
   </section>
   <section id="geo-closing" class="geo-page geo-closing">
-    <PageContact class="geo-cta" title="从“被看见”，到“被信任”"
+    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="从“被看见”，到“被信任”"
       desc="GEO 不是一次性优化，而是 7×24 监测、月度迭代、季度复盘的持续战略。立即预约免费 GEO 诊断，获取品牌 AVI 可见度指数与专属优化建议。" primary-text="免费 GEO 诊断"
       primary-to="/contact.html?topic=geo#book" secondary-text="查看全栈 GEO 智擎" secondary-to="/products.html#cloud1" />
     <SiteFooter />
@@ -234,6 +275,182 @@ small {
   padding-block: clamp(12px, 2vh, 28px);
 }
 
+/* 三层监测架构：左说明 + 右三层卡片 */
+#monitor {
+  --screen-width: min(92%, 1340px);
+}
+
+.monitor {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: center;
+}
+
+.monitor-tag {
+  color: #6ed0ff;
+}
+
+.monitor-title {
+  margin: 14px 0 16px;
+  font-size: clamp(28px, 2.6vw, 42px);
+  line-height: 1.3;
+}
+
+.monitor-desc {
+  max-width: 27em;
+  margin: 0;
+  color: #a9c2e3;
+}
+
+.monitor-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: clamp(20px, 3vh, 34px) 0 0;
+  padding: clamp(14px, 2vh, 22px) 0 0;
+  border-top: 1px solid #ffffff1f;
+  list-style: none;
+}
+
+.monitor-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6fa8f0;
+  font-size: 18px;
+}
+
+.monitor-steps li:not(:last-child)::after {
+  content: '→';
+  margin-left: 2px;
+  color: #3d6da8;
+  font-size: 14px;
+}
+
+.monitor-steps strong {
+  display: block;
+  color: #e4eeff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#monitor .monitor-steps small {
+  display: block;
+  margin: 0;
+  color: #7d97bd;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.monitor-cards {
+  display: grid;
+  gap: clamp(18px, 2.6vh, 30px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monitor-cards li {
+  position: relative;
+}
+
+/* 层与层之间的下行箭头 */
+.monitor-cards li:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  left: 9%;
+  bottom: 0;
+  translate: 0 50%;
+  color: #4f8cff;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.monitor-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 30px);
+  align-items: center;
+  padding: clamp(16px, 2.3vh, 28px) clamp(18px, 1.9vw, 32px);
+  border: 1px solid #2f6fd6;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #0c1f3f 0%, #11315e 55%, #14396b 100%);
+  box-shadow: inset 0 0 0 1px #17417a, 0 12px 32px #04122b66;
+}
+
+.monitor-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.monitor-num {
+  color: #7ba7ff;
+  font: 700 clamp(20px, 1.6vw, 26px)/1 ui-monospace, Menlo, monospace;
+}
+
+#monitor .monitor-card-top small {
+  margin: 0;
+  color: #6ea8ff;
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+
+.monitor-card h3 {
+  margin: 10px 0 8px;
+  font-size: clamp(18px, 1.35vw, 23px);
+}
+
+.monitor-card p {
+  margin: 0;
+  color: #a6bfe0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.monitor-card-side {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+
+.monitor-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 3.6vw, 58px);
+  aspect-ratio: 1;
+  border: 1px solid #2f74de;
+  border-radius: 12px;
+  background: #0a1e3c;
+  color: #9dbdff;
+  font-size: clamp(20px, 1.6vw, 26px);
+  box-shadow: 0 0 20px #2f6fd640;
+}
+
+.monitor-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-left: clamp(12px, 1.4vw, 20px);
+  border-left: 1px solid #2b5a97;
+}
+
+.monitor-tags span {
+  padding: 8px 6px;
+  border: 1px solid #2a5c9f;
+  border-radius: 6px;
+  background: #0d2342;
+  color: #c8dcf7;
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .rows article {
   display: grid;
   grid-template-columns: 1fr 2fr 1.35fr;
@@ -312,9 +529,19 @@ small {
 
   .pair,
   .dimensions,
-  .rows article {
+  .rows article,
+  .monitor,
+  .monitor-card {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .monitor {
+    gap: 28px;
+  }
+
+  .monitor-cards li:not(:last-child)::after {
+    left: 50%;
   }
 
   .geo-page {
@@ -338,18 +565,36 @@ small {
   line-height: 1.5
 }
 
-.comparison thead th {
-  background: #122f56;
-  color: white;
-  font-size: 1.12em
-}
-
 .comparison th:first-child {
   width: 19%
 }
 
+.comparison thead th {
+  color: #fff;
+  font-size: 1.12em;
+  font-weight: 700
+}
+
+/* 比较维度列：行标签，用浅底深字与右侧两组数据拉开层级 */
+.comparison thead th:first-child {
+  background: #e8eef7;
+  color: #122f56;
+  font-weight: 600
+}
+
+/* SEO 列：深海军蓝 */
+.comparison thead th:nth-child(2) {
+  background: #122f56
+}
+
+/* GEO 列：品牌亮蓝 */
 .comparison thead th:last-child {
   background: #165dda
+}
+
+/* 表头栏间细分隔线，强化三栏边界 */
+.comparison thead th+th {
+  border-left: 1px solid #ffffff2e
 }
 
 .comparison tbody td:last-child {
@@ -381,6 +626,18 @@ small {
   .comparison thead span {
     display: block;
     font-size: 12px
+  }
+
+  .monitor-steps {
+    display: none;
+  }
+
+  .monitor-tags {
+    padding-left: 10px;
+  }
+
+  .monitor-tags span {
+    font-size: 12px;
   }
 }
 </style>

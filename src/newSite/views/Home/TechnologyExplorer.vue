@@ -1,38 +1,79 @@
 <template>
-  <section id="technology" class="technology">
+  <section id="technology" ref="section" class="technology" aria-labelledby="os-title">
     <div class="tech-wrap">
-      <div class="tech-heading">
-        <div>
-          <small>TECHNICAL ARCHITECTURE</small>
-          <h2>Agentic OS<br>企业智能体如何协同运行</h2>
-          <p>从接入业务系统到调用模型与工具，沿一次任务的执行路径，了解数据、权限和成本如何管理。</p>
-        </div>
-        <div class="switch" role="group" aria-label="技术视图">
-          <button v-for="(view, i) in views" :key="view" :aria-pressed="mode === i" @click="mode = i">{{ view }}</button>
-        </div>
+      <div class="os-intro reveal">
+        <div class="eyebrow">AGENTIC OS</div>
+        <h2 id="os-title">让 AI 智能体协同工作<br>让企业增长更高效</h2>
+        <p>连接企业知识、业务系统与 AI 模型，让智能体分工处理获客、内容制作、销售跟进和效果分析。关键决策由团队审核。</p>
+        <RouterLink to="/technology.html" class="os-link">
+          深入了解技术架构
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </RouterLink>
       </div>
-      <div class="explorer" :class="{ engineering: mode }">
-        <div :key="mode" class="diagram" role="group" :aria-label="views[mode]">
-          <button v-for="(item, i) in items" :key="item.title" :aria-pressed="selected[mode] === i"
-            :aria-expanded="selected[mode] === i" @click="selected[mode] = i">
-            <svg v-if="mode" class="mechanism-symbol" fill="none" stroke="currentColor" stroke-width="1.6"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path v-for="d in item.icon" :key="d" :d="d" />
+
+      <div class="simulation reveal" :class="{ running: playing }">
+        <div class="network" role="group" aria-label="选择智能体查看分工">
+          <svg class="connections" viewBox="0 0 720 400" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <ellipse cx="360" cy="200" rx="290" ry="171" stroke="#799ed840" stroke-dasharray="2 7" />
+            <ellipse cx="360" cy="200" rx="335" ry="144" stroke="#799ed82e" />
+            <g v-for="(agent, i) in agents" :key="agent.name">
+              <path :d="agent.path" stroke="#70b9ff4d" />
+              <path v-if="i === active" class="signal" :d="agent.path" stroke="#7ee7ff" stroke-width="2"
+                stroke-linecap="round" pathLength="100" stroke-dasharray="22 78" />
+            </g>
+          </svg>
+          <div class="core" aria-hidden="true">
+            <svg viewBox="0 0 260 260" fill="none">
+              <defs>
+                <radialGradient id="os-sphere" cx=".43" cy=".38" r=".65">
+                  <stop stop-color="#153e86" />
+                  <stop offset=".65" stop-color="#0a2967" />
+                  <stop offset=".92" stop-color="#1967c8" />
+                  <stop offset="1" stop-color="#73dfff" />
+                </radialGradient>
+                <linearGradient id="os-thread" x2="1" y2="1">
+                  <stop stop-color="#85fbff" />
+                  <stop offset=".5" stop-color="#337bff" stop-opacity=".14" />
+                  <stop offset="1" stop-color="#b2dfff" />
+                </linearGradient>
+              </defs>
+              <circle cx="130" cy="130" r="122" stroke="#7fcbff55" stroke-dasharray="1 6" />
+              <g class="threads" stroke="url(#os-thread)" stroke-width=".9">
+                <ellipse v-for="n in 32" :key="n" cx="130" cy="130" rx="116" ry="81"
+                  :transform="'rotate(' + (n * 5.625) + ' 130 130)'" />
+              </g>
+              <circle cx="130" cy="130" r="80" fill="url(#os-sphere)" stroke="#87edff" />
+              <circle cx="130" cy="130" r="73" stroke="#82cfff55" />
             </svg>
-            <span v-else class="layer-index">0{{ i + 1 }}</span>
-            <span>{{ mode ? names[i] : layerTitles[i] }}</span>
-            <span class="indicator" aria-hidden="true">→</span>
+            <span>Agentic OS</span>
+          </div>
+          <button v-for="(agent, i) in agents" :key="agent.name" type="button" class="agent"
+            :style="{ left: agent.x, top: agent.y }" :aria-pressed="i === active" aria-controls="agent-example"
+            @click="select(i)">
+            <span class="symbol">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path :d="agent.icon" />
+              </svg>
+            </span>
+            {{ agent.name }}智能体
           </button>
-          <div class="explanation" :key="current.title" :style="{ '--row': selected[mode] + 2 }" aria-live="polite">
-            <small>{{ mode ? 'ENGINEERING' : 'LAYER' }}　/　0{{ selected[mode] + 1 }}</small>
-            <h3>{{ mode ? current.title : layerTitles[selected[mode]] }}</h3>
-            <p>{{ mode ? current.desc : descriptions[selected[mode]] }}</p>
-            <div v-if="mode" class="example">应用示例<p>{{ examples[selected[mode]] }}</p>
-            </div>
-            <ul v-else>
-              <li v-for="label in current.items" :key="label">{{ label }}</li>
-            </ul>
-            <RouterLink to="/technology.html">深入技术架构　↗</RouterLink>
+        </div>
+        <div class="example">
+          <div class="example-head">
+            <span>协同示例</span>海外询盘跟进
+            <button type="button" class="playback" :aria-label="paused ? '继续演示' : '暂停演示'" @click="paused = !paused">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path :d="paused ? 'M7 4v16l13-8Z' : 'M6 5h4v14H6zM14 5h4v14h-4z'" />
+              </svg>
+            </button>
+          </div>
+          <div id="agent-example" :aria-live="paused ? 'polite' : 'off'" aria-atomic="true">
+            <p v-for="(agent, i) in agents" :key="agent.name" :aria-hidden="i !== active">
+              <span>{{ agent.task }}</span>{{ agent.example }}
+            </p>
           </div>
         </div>
       </div>
@@ -41,308 +82,371 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
-import { layers, mechanisms } from "../../data/architecture";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
-const views = ["六层分布式架构", "六大核心工程机制"];
-const mode = ref(0);
-const selected = ref([0, 0]);
-const ordered = [...layers].reverse();
-const items = computed(() => mode.value ? mechanisms : ordered);
-const current = computed(() => items.value[selected.value[mode.value]]);
-// 展示名称按方案口径统一；架构数据仍与技术页共用，不复制组件清单。
-const layerTitles = ["统一接入层", "业务应用与编排层", "能力中台与公共服务层", "智能体协同编排层", "数据与智能底座层", "基础设施与云服务层"];
-const descriptions = [
-  "官网、门户与 API 接收业务请求，汇聚企业微信、短视频平台和海外媒体的客户询盘，交给业务系统处理。",
-  "三大业务云与行业套件围绕同一条询盘分配任务，让获客、内容与销售团队协同推进。",
-  "AI 统一网关、FinOps、内容生成、身份权限及审计日志提供共用能力，统一校验访问范围并记录任务成本。",
-  "通过工具调用与人工审核编排检索资料、起草回复等步骤，让智能体与业务人员按节点协作。",
-  "关联企业知识、客户数据与模型，为产品推荐、结果比对和效果分析提供依据。",
-  "调配计算、存储与网络资源，支持业务高峰期的弹性扩展与多地备份。",
+const agents = [
+  {
+    name: "获客", task: "识别商机",
+    example: "海外买家从英文官网询问工业泵选型。获客智能体提取流量、扬程和交付地区，登记询盘来源。",
+    x: "15%", y: "22%", path: "M108 88 H171 C240 88 244 200 360 200",
+    icon: "M18 10a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-4 4V2m0 3h4m-3 11 6 6",
+  },
+  {
+    name: "内容", task: "准备回复",
+    example: "内容智能体根据询盘参数查找产品规格书，起草英文选型建议，并附上对应的资料出处。",
+    x: "85%", y: "22%", path: "M360 200 C476 200 480 88 549 88 H612",
+    icon: "M13 3H5v18h14v-8M8 8h4m-4 4h2m3-1 7-7 2 2-7 7-3 1zM8 17h8",
+  },
+  {
+    name: "销售", task: "安排跟进",
+    example: "销售智能体把英文草稿交给客户经理核对。负责人确认报价和交期后发送回复，并安排下次回访。",
+    x: "85%", y: "78%", path: "M360 200 C476 200 480 312 549 312 H612",
+    icon: "M3 4h18v13H10l-6 4v-4H3zM8 10l3 3 5-6",
+  },
+  {
+    name: "分析", task: "复盘渠道",
+    example: "分析智能体把这条询盘的来源、报价和跟进记录关联起来，帮助团队比较不同渠道的有效询盘与成交情况。",
+    x: "15%", y: "78%", path: "M108 312 H171 C240 312 244 200 360 200",
+    icon: "M3 3v18h18M7 16v-3m5 3V9m5 7v-5M6 9l6-5 4 2 5-4",
+  },
 ];
-const names = ["上下文工程", "AI Foundry", "权限与审计", "MCP / A2A", "运行观测与评估", "CID-CORE"];
-const examples = [
-  "收到英文询盘后，调取对应型号的最新规格书和客户采购记录。",
-  "将多语种产品介绍的生成、核对与发布流程封装为可复用的技能。",
-  "销售只能读取获授权的报价单，系统记录访问时间与审批人。",
-  "询盘助手调用库存系统，将交期确认交给订单助手。",
-  "用同一组客户问题对比模型更新前后的回答质量与耗时。",
-  "为批量翻译和复杂选型分配不同模型，分别统计调用成本。",
-];
+const section = ref(null);
+const active = ref(0);
+const visible = ref(false);
+const paused = ref(false);
+const playing = computed(() => visible.value && !paused.value);
+
+function select(i) {
+  paused.value = true;
+  active.value = i;
+}
+
+watch(playing, (run, _, onCleanup) => {
+  if (!run) return;
+  const timer = setInterval(() => {
+    active.value = (active.value + 1) % agents.length;
+  }, 6000);
+  onCleanup(() => clearInterval(timer));
+});
+
+let observer;
+let motion;
+function syncMotion() {
+  if (motion.matches) paused.value = true;
+}
+onMounted(() => {
+  motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  syncMotion();
+  motion.addEventListener("change", syncMotion);
+  observer = new IntersectionObserver(([entry]) => {
+    visible.value = entry.intersectionRatio >= .25;
+  }, { threshold: .25 });
+  observer.observe(section.value);
+});
+onUnmounted(() => {
+  observer?.disconnect();
+  motion?.removeEventListener("change", syncMotion);
+});
 </script>
 
 <style scoped>
 .technology {
-  color: #fff;
-  background: radial-gradient(ellipse at 23% 56%, #103974, transparent 54%), #051329;
-  padding: clamp(56px, 8vh, 96px) 0;
-}
-
-.technology::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(#a4cdff0d 1px, transparent 1px), linear-gradient(90deg, #a4cdff0d 1px, transparent 1px);
-  background-size: 58px 58px;
-  mask-image: linear-gradient(90deg, black, transparent 80%);
+  color: white;
+  background: radial-gradient(ellipse at 72% 44%, #103774 0%, #091f47 26%, transparent 58%), #04132b;
 }
 
 .tech-wrap {
-  width: min(1440px, 90%);
-  margin: 0 auto
+  display: grid;
+  grid-template-columns: var(--intro-columns);
+  gap: var(--column-gap);
+  align-items: center;
 }
 
-.tech-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: end;
-  margin-bottom: clamp(28px, 4vh, 56px)
+.eyebrow {
+  color: #86e0ff
 }
 
-small {
-  font: 600 13px Arial;
-  letter-spacing: .16em;
-  color: #87dcff
+.os-intro h2 {
+  margin: 20px 0 24px
 }
 
-h2 {
-  margin: 12px 0 0;
-  font-size: clamp(28px, 2.55vw, 46px);
-  line-height: 1.32
+.os-intro p {
+  color: #bfcee4;
+  line-height: 1.9;
+  font-size: var(--intro-size);
+  max-width: 26em;
+  margin: 0
 }
 
-.tech-heading p {
-  margin: 12px 0 0;
-  color: #c3d5ed;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.7;
-  max-width: 760px
+.os-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: clamp(28px, 5vh, 54px);
+  border-bottom: 1px solid #80dcff;
+  padding-bottom: 8px;
+  color: #8ae5ff;
+  font-size: 17px;
+}
+
+.os-link:hover {
+  color: white
+}
+
+.simulation {
+  container-type: inline-size;
+  min-width: 0
+}
+
+.network {
+  position: relative;
+  height: clamp(316px, 55cqi, 52dvh)
+}
+
+.connections,
+.core svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0
+}
+
+.core,
+.agent {
+  position: absolute;
+  transform: translate(-50%, -50%)
+}
+
+.core {
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(38cqi, 43dvh);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #1877ff70, transparent 70%);
+}
+
+.core span {
+  position: relative;
+  font: 600 min(3.3cqi, 3.7dvh)/1.2 var(--font-en);
+  letter-spacing: -.025em;
 }
 
 button {
   background: none;
-  color: inherit;
-  border: none;
+  border: 0;
   font: inherit;
+  color: inherit;
   cursor: pointer
 }
 
-.switch {
-  display: flex;
-  border-radius: 40px;
-  padding: 5px;
-  background: #ffffff0d;
-  border: 1px solid #ffffff30
+button:focus-visible,
+.os-link:focus-visible {
+  outline: 2px solid #9ceeff;
+  outline-offset: 5px
 }
 
-.switch button {
-  padding: 10px 19px;
-  border-radius: inherit;
-  white-space: nowrap;
-  color: #bdd2ed
-}
-
-.switch [aria-pressed=true] {
-  background: #eaf6ff;
-  color: #0a396e
-}
-
-.diagram {
+.agent {
   display: grid;
-  grid-template-columns: var(--equal-columns);
-  column-gap: var(--column-gap);
-  row-gap: 12px;
-  grid-template-rows: repeat(6, minmax(58px, 1fr));
+  justify-items: center;
+  gap: 10px;
+  padding: 8px;
+  font-size: clamp(16px, 2.25cqi, 21px);
+  white-space: nowrap;
+  color: #d1def5;
 }
 
-.diagram button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  grid-column: 1;
-  padding: 12px 9%;
-  font-size: clamp(17px, 1.3vw, 22px);
-  color: #c5def9;
-  isolation: isolate;
+.symbol {
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 8.5cqi, 80px);
+  aspect-ratio: 1;
+  border: 1px solid #79baf98c;
+  border-radius: 50%;
+  color: #a7d9ff;
+  background: #092349;
 }
 
-.diagram button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(100deg, #133f7b, #0b2345);
-  border: 1px solid #6aaaf759;
-  border-radius: 10px;
-  transform: skewX(-24deg);
-  box-shadow: 0 5px 0 #031533, 0 6px 0 #4287d461;
+.symbol svg {
+  width: 46%;
+  height: 46%
 }
 
-.diagram button[aria-pressed=true]::before {
-  background: linear-gradient(105deg, #155ad9, #0776ab);
-  border-color: #81dcff;
-  box-shadow: 0 5px 0 #104698, 0 6px 0 #80dfff;
-}
-
-.diagram button:hover::before {
-  border-color: #a7e5ff
-}
-
-.diagram button[aria-pressed=true] {
+.agent[aria-pressed=true],
+.agent:hover {
   color: white
 }
 
-.layer-index {
-  font: 16px monospace;
-  color: #a5e9ff
-}
-
-.indicator {
-  margin-left: auto;
-  opacity: 0
-}
-
-[aria-pressed=true] .indicator {
-  opacity: 1
-}
-
-.explanation {
-  grid-column: 2;
-  grid-row: 1 / 7;
-  align-self: center
-}
-
-h3 {
-  margin: 16px 0;
-  font-size: clamp(25px, 2.2vw, 38px);
-  line-height: 1.3
-}
-
-p {
-  color: #c3d5ed;
-  font-size: clamp(16px, 1.2vw, 19px);
-  line-height: 1.8;
-  margin: 10px 0
-}
-
-ul {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  list-style: none;
-  padding: 0;
-  margin: 26px 0
-}
-
-li {
-  border: 1px solid #83c7ff47;
-  border-radius: 7px;
-  padding: 5px 12px;
-  color: #cce6ff
-}
-
-.explanation a {
-  display: inline-block;
-  margin-top: 14px;
-  padding-bottom: 6px;
-  color: #86e2ff;
-  border-bottom: 1px solid #86e2ff88
-}
-
-.engineering .diagram button::before {
-  transform: none;
-  box-shadow: none;
-  border-radius: 14px
-}
-
-.mechanism-symbol {
-  width: 26px;
-  height: 26px;
-  color: #93e3ff
+.agent[aria-pressed=true] .symbol,
+.agent:hover .symbol {
+  color: #031d43;
+  background: #8de7ff;
+  box-shadow: 0 0 0 6px #77daff1a, 0 0 36px #409bff55;
 }
 
 .example {
-  color: #8ddbff;
-  border-left: 2px solid;
-  margin: 28px 0;
-  padding-left: 18px
+  width: min(92%, 680px);
+  margin: 16px auto 0;
+  border-top: 1px solid #a1ceff47;
+  padding-top: 14px;
+}
+
+.example-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 17px
+}
+
+.example-head span {
+  color: #91b9e6;
+  font-size: 14px
+}
+
+.playback {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #8ab5e380;
+  border-radius: 50%;
+}
+
+.playback svg {
+  width: 16px;
+  height: 16px
+}
+
+.playback:hover {
+  background: #195199
+}
+
+#agent-example {
+  display: grid
+}
+
+#agent-example p {
+  grid-area: 1/1;
+  color: #c4d4ec;
+  margin: 10px 0 0;
+  font-size: clamp(16px, 2cqi, 18px);
+  line-height: 1.8;
+}
+
+#agent-example span {
+  margin-right: 1em;
+  color: #83e2ff
+}
+
+#agent-example [aria-hidden=true] {
+  visibility: hidden
 }
 
 @media(prefers-reduced-motion:no-preference) {
-
-  .diagram,
-  .explanation {
-    animation: show-tech .3s ease-out
+  .threads {
+    transform-origin: center;
+    animation: spin 36s linear infinite paused
   }
 
-  .diagram button::before {
-    transition: transform .3s, border-color .3s
+  .signal {
+    animation: flow 2s linear infinite paused
   }
 
-  .explorer:not(.engineering) button[aria-pressed=true]::before {
-    transform: skewX(-24deg) translateX(12px)
+  .running :is(.threads, .signal) {
+    animation-play-state: running
+  }
+
+  .symbol {
+    transition: background .3s, color .3s, box-shadow .3s
+  }
+
+  #agent-example [aria-hidden=false] {
+    animation: appear .32s ease-out
   }
 }
 
-@keyframes show-tech {
+@keyframes spin {
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -100
+  }
+}
+
+@keyframes appear {
   from {
-    opacity: .15;
-    transform: translateY(10px)
+    opacity: 0;
+    transform: translateY(6px)
   }
 }
 
-@media(max-width:1050px) {
-  .tech-heading {
-    flex-direction: column;
-    align-items: start
-  }
-
-  .diagram {
-    column-gap: 24px
-  }
-}
-
-@media(max-width:760px) {
+@media(max-width: 960px) {
   .tech-wrap {
-    width: calc(100% - 40px)
+    grid-template-columns: 1fr;
+    gap: 24px
   }
 
-  .switch {
+  .os-intro p {
+    max-width: 36em
+  }
+
+  .network {
+    height: clamp(290px, 56cqi, 380px)
+  }
+
+  .example {
     width: 100%
   }
+}
 
-  .switch button {
-    flex: 1;
-    padding: 10px 2px;
-    font-size: clamp(13px, 3.6vw, 16px)
+@media(max-width: 560px) {
+  .tech-wrap {
+    gap: 12px
   }
 
-  .diagram {
-    grid-template-columns: 1fr;
-    grid-template-rows: none
+  .os-intro h2 {
+    margin: 12px 0
   }
 
-  .diagram button {
-    padding: 14px;
-    gap: 14px
+  .os-intro p {
+    line-height: 1.65
   }
 
-  .diagram button::before,
-  .explorer:not(.engineering) button[aria-pressed=true]::before {
-    transform: none
+  .network {
+    height: clamp(238px, 65cqi, 290px)
   }
 
-  .explanation {
-    grid-column: 1;
-    grid-row: var(--row);
-    padding: 16px 10px 24px
+  .example {
+    margin-top: 8px;
+    padding-top: 10px
   }
 
-  .indicator {
-    transform: rotate(90deg)
+  .os-link {
+    margin-top: 20px
+  }
+
+  .core {
+    width: 45cqi
+  }
+
+  .core span {
+    font-size: 3.8cqi
+  }
+
+  .agent {
+    font-size: 14px;
+    padding: 4px;
+    gap: 6px
+  }
+
+  .symbol {
+    width: 44px
   }
 }
 </style>

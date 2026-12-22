@@ -1,7 +1,7 @@
 const targets = [
   ".reveal", ".sec-head", ".rm-item", ".catalog-head", ".contact-card",
   ".hero-content > *", ".geo-brand", ".hero-stat", ".geo-hero-content > *",
-  ".page-banner > .container > *", ".cta-title", ".cta-sub", ".cta-btns",
+  ".page-banner > .container > *", ".cta-en", ".cta-title", ".cta-sub", ".cta-btns",
 ].join(",");
 
 export function observeEntrances(root) {
@@ -26,14 +26,14 @@ export function observeEntrances(root) {
       const parent = target.parentElement;
       const index = groups.get(parent) || 0;
       groups.set(parent, index + 1);
-      const order = target.className.match(/reveal-delay-(\d+)/)?.[1] ?? index;
+      const order = target.getAttribute("class")?.match(/reveal-delay-(\d+)/)?.[1] ?? index;
       // Independent translate preserves existing hover and layout transforms.
       const animation = target.animate([
-        { opacity: 0, translate: "0 32px" },
+        { opacity: 0, translate: "0 18px" },
         { opacity: 1, translate: "0 0" },
       ], {
-        duration: 1400,
-        delay: Math.min(order, 4) * 180,
+        duration: 620,
+        delay: Math.min(order, 4) * 85,
         easing: "cubic-bezier(.32,.08,.22,1)",
         fill: "backwards",
       });

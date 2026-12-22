@@ -49,7 +49,7 @@
 
   <section class="section section-white about-section" id="about">
     <div class="container identity">
-      <div class="identity-intro">
+      <div class="identity-intro reveal">
         <div class="sec-tag">WHO WE ARE</div>
         <h2>致力于成为一家在 AI 时代，为企业智慧经营与全域增长全面赋能的营销科技公司。</h2>
         <span class="intro-rule" aria-hidden="true"></span>
@@ -58,7 +58,7 @@
 
       <div class="capabilities">
         <div class="capability-list" role="group" aria-label="企业能力">
-          <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row"
+          <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row reveal"
             :class="{ open: openIndex === i }">
             <button type="button" class="capability-row-head" :aria-expanded="openIndex === i"
               @click="toggleCapability(i)">
@@ -92,7 +92,7 @@
         <p class="sec-desc">按业务环节选择产品，既可独立使用，也可组合用于获客、内容生产与销售管理。</p>
       </div>
       <div class="cloud-directory">
-        <div v-for="cloud in clouds" :key="cloud.id" class="cloud-band">
+        <div v-for="cloud in clouds" :key="cloud.id" class="cloud-band reveal">
           <div class="cloud-heading">
             <h3>{{ cloud.label.split(" · ")[1] }}</h3>
             <RouterLink :to="'/products.html#' + cloud.id">
@@ -115,9 +115,9 @@
   <!-- 旗舰产品 GEO -->
   <section id="geo" class="section section-dark">
     <div class="container featured">
-      <div>
+      <div class="reveal">
         <div class="sec-tag">FEATURED PRODUCT / XINXI GEO</div>
-        <h2>让品牌在 AI 搜索中<br>被看见、被推荐、被选择</h2>
+        <h2>让品牌在 AI 搜索中<br><span class="geo-h2-line">被看见、被推荐、被选择</span></h2>
         <p>全栈 GEO 智擎把品牌提及、引用来源和推荐顺位放在同一份分析中，帮助团队判断下一步该优化哪些内容。</p>
         <div class="metrics">
           <RouterLink to="/geo.html#avi">AVI 六维评估 <span>↗</span></RouterLink>
@@ -130,7 +130,31 @@
           </RouterLink>
         </div>
       </div>
-      <div class="geo-flow" aria-label="GEO 营销四步流程">
+      <div class="geo-flow reveal" aria-label="GEO 营销四步流程">
+        <svg class="geo-flow-curve" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="geo-curve-stroke" x1="40" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#3f8fe0" stop-opacity=".15" />
+              <stop offset=".18" stop-color="#58b6ff" />
+              <stop offset=".5" stop-color="#9beaff" />
+              <stop offset=".82" stop-color="#58b6ff" />
+              <stop offset="1" stop-color="#3f8fe0" stop-opacity=".15" />
+            </linearGradient>
+          </defs>
+          <path class="geo-flow-path"
+            d="M90 105C150 105 210 175 270 175C330 175 390 105 450 105C510 105 570 175 630 175" />
+          <path class="geo-flow-path-flow"
+            d="M90 105C150 105 210 175 270 175C330 175 390 105 450 105C510 105 570 175 630 175" />
+          <g class="geo-flow-chevron" transform="translate(180 140) rotate(30.3)">
+            <path d="M-7 -6 0.5 0 -7 6" />
+          </g>
+          <g class="geo-flow-chevron" transform="translate(360 140) rotate(-30.3)">
+            <path d="M-7 -6 0.5 0 -7 6" />
+          </g>
+          <g class="geo-flow-chevron" transform="translate(540 140) rotate(30.3)">
+            <path d="M-7 -6 0.5 0 -7 6" />
+          </g>
+        </svg>
         <template v-for="(step, i) in geoSteps" :key="step.name">
           <div class="geo-flow-node">
             <span class="geo-flow-icon" aria-hidden="true">
@@ -160,13 +184,6 @@
             <strong class="geo-flow-title">{{ step.name }}</strong>
             <span class="geo-flow-desc">{{ step.question }}</span>
           </div>
-          <span v-if="i < geoSteps.length - 1" class="geo-flow-arrow" aria-hidden="true">
-            <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M1 6h27m-5-4 5 4-5 4" />
-            </svg>
-            <i>+</i>
-          </span>
         </template>
       </div>
     </div>
@@ -194,6 +211,7 @@
         <div>
           <div class="sec-tag">News &amp; Insights</div>
           <h2 class="sec-title">新闻动态与行业洞察</h2>
+          <p class="sec-desc">了解新熙科技的产品动态、行业观察与客户实践。</p>
         </div>
         <RouterLink class="link-arrow" to="/news.html">查看全部动态
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -230,10 +248,13 @@
     </div>
   </section>
 
-  <!-- H11 预约咨询 -->
-  <PageContact id="contact" eyebrow="GET IN TOUCH" title="让增长，在全球与本土同时发生" desc="告诉我们目标市场与业务需求，围绕您关心的产品和场景安排演示。"
-    primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请 GEO 诊断" secondary-hover-text="联系我们"
-    secondary-to="/contact.html?topic=geo#book" />
+  <!-- H11 预约咨询与页脚合并为同一屏 -->
+  <section id="contact" class="home-closing">
+    <PageContact eyebrow="GET IN TOUCH" title="让增长，在全球与本土同时发生" desc="告诉我们目标市场与业务需求，围绕您关心的产品和场景安排演示。"
+      primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请 GEO 诊断" secondary-hover-text="联系我们"
+      secondary-to="/contact.html?topic=geo#book" />
+    <SiteFooter />
+  </section>
 </template>
 
 <script setup>
@@ -243,6 +264,7 @@ import ProductGrid from "../../layout/ProductGrid.vue";
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import PageContact from "../../layout/PageContact.vue";
+import SiteFooter from "../../layout/SiteFooter.vue";
 import ServicePlans from "./ServicePlans.vue";
 import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
@@ -706,10 +728,14 @@ section[id] .hero-stats-inner {
   color: #83d8ff
 }
 
-.featured h2 {
-  font-size: clamp(28px, 3.5vw, 50px);
+#geo .featured h2 {
+  font-size: clamp(28px, 3.05vw, 44px);
   line-height: 1.35;
   margin: 20px 0
+}
+
+.geo-h2-line {
+  white-space: nowrap
 }
 
 .featured p,
@@ -759,27 +785,94 @@ section[id] .hero-stats-inner {
 }
 
 .geo-flow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  --geo-icon: clamp(50px, 4.4vw, 66px);
+  position: relative;
   width: 100%;
-  min-width: 0
+  min-width: 0;
+  aspect-ratio: 720 / 320
+}
+
+.geo-flow-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none
+}
+
+.geo-flow-path {
+  fill: none;
+  stroke: url(#geo-curve-stroke);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px #4aa8ff80)
+}
+
+.geo-flow-path-flow {
+  fill: none;
+  stroke: #dff6ff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: .5 20;
+  vector-effect: non-scaling-stroke;
+  opacity: .85;
+  animation: geoFlowDash 1.5s linear infinite
+}
+
+.geo-flow-chevron {
+  fill: none;
+  stroke: #c6eeff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 4px #4aa8ffcc)
+}
+
+@keyframes geoFlowDash {
+  to {
+    stroke-dashoffset: -20.5
+  }
 }
 
 .geo-flow-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 1 1 0;
-  min-width: 0;
+  width: 23%;
+  transform: translate(-50%, calc(var(--geo-icon) / -2));
   text-align: center
+}
+
+.geo-flow-node:nth-of-type(1) {
+  --x: 12.5%;
+  --y: 32.8125%
+}
+
+.geo-flow-node:nth-of-type(2) {
+  --x: 37.5%;
+  --y: 54.6875%
+}
+
+.geo-flow-node:nth-of-type(3) {
+  --x: 62.5%;
+  --y: 32.8125%
+}
+
+.geo-flow-node:nth-of-type(4) {
+  --x: 87.5%;
+  --y: 54.6875%
 }
 
 .geo-flow-icon {
   display: grid;
   place-items: center;
-  width: clamp(50px, 5vw, 68px);
-  height: clamp(50px, 5vw, 68px);
+  width: var(--geo-icon);
+  height: var(--geo-icon);
   border-radius: 50%;
   background: linear-gradient(160deg, #ffffff, #eaf4ff);
   color: #1f6fd0;
@@ -798,7 +891,7 @@ section[id] .hero-stats-inner {
 }
 
 .geo-flow-title {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: clamp(14px, 1.2vw, 18px);
   font-weight: 700;
   color: #fff;
@@ -806,30 +899,9 @@ section[id] .hero-stats-inner {
 }
 
 .geo-flow-desc {
-  margin-top: 8px;
-  font-size: clamp(11px, 0.95vw, 14px)
-}
-
-.geo-flow-arrow {
-  flex: 0 0 clamp(26px, 3vw, 46px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: clamp(20px, 2.4vw, 30px);
-  color: #5aa7e6
-}
-
-.geo-flow-arrow svg {
-  width: 100%;
-  height: auto
-}
-
-.geo-flow-arrow i {
-  font-style: normal;
-  font-size: 18px;
-  line-height: 1;
-  color: #47718f
+  margin-top: 6px;
+  font-size: clamp(11px, 0.95vw, 14px);
+  text-wrap: balance
 }
 
 @media(max-width:960px) {
@@ -839,30 +911,36 @@ section[id] .hero-stats-inner {
   }
 }
 
+@media(max-width:620px) {
+  .geo-flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 0;
+    aspect-ratio: auto
+  }
+
+  .geo-flow-curve {
+    display: none
+  }
+
+  .geo-flow-node {
+    position: static;
+    width: auto;
+    transform: none
+  }
+
+  .geo-flow-title {
+    margin-top: 12px
+  }
+}
+
 @media(max-width:520px) {
-  .featured h2 {
+  #geo .featured h2 {
     font-size: min(7.5vw, 32px)
   }
 
   .geo-actions .btn {
     width: 100%
-  }
-
-  .geo-flow {
-    flex-wrap: wrap;
-    gap: 22px 0
-  }
-
-  .geo-flow-node {
-    flex: 0 0 calc(50% - 23px)
-  }
-
-  .geo-flow-arrow {
-    display: none
-  }
-
-  .geo-flow-title {
-    margin-top: 12px
   }
 
   .metrics {
@@ -873,6 +951,10 @@ section[id] .hero-stats-inner {
 @media(prefers-reduced-motion:reduce) {
   .diagnosis span {
     transition: none
+  }
+
+  .geo-flow-path-flow {
+    animation: none
   }
 }
 
@@ -888,6 +970,14 @@ section[id] .hero-stats-inner {
 
 #news .news-body {
   padding: var(--home-inset);
+}
+
+#news .sec-head {
+  margin-bottom: 10px;
+}
+
+#news .sec-title {
+  margin-bottom: 0;
 }
 
 @media (min-width: 1001px) {
@@ -928,16 +1018,138 @@ section[id] .hero-stats-inner {
     padding-inline: 16px;
   }
 
-  #technology :deep(.tech-heading) {
-    margin-bottom: 12px;
-  }
-
-  #technology :deep(.explorer) {
-    row-gap: 8px;
-  }
 
   #products .cloud-band {
     padding-block: 2.2dvh;
+  }
+}
+
+/* 末屏：CTA 与页脚合并占满同一屏 */
+.home-closing,
+#contact.home-closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.home-closing :deep(.channel-contact) {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: center;
+  min-height: 0;
+  padding: calc(var(--header-height) + clamp(18px, 3.4dvh, 44px)) 0 clamp(20px, 4dvh, 48px);
+}
+
+.home-closing :deep(.footer) {
+  padding-block: clamp(18px, 2.9dvh, 40px);
+}
+
+.home-closing :deep(.footer-bottom) {
+  margin-top: clamp(12px, 1.9dvh, 24px);
+  padding-top: clamp(10px, 1.4dvh, 16px);
+}
+
+@media (min-width: 1001px) {
+  #contact.home-closing {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+/* 较矮的桌面视口：收紧 CTA 与页脚，保证两部分始终落在同一屏内 */
+@media (min-width: 1001px) and (max-height: 820px) {
+  #contact.home-closing :deep(.channel-contact) {
+    padding: calc(var(--header-height) + 8px) 0 10px;
+  }
+
+  #contact.home-closing :deep(.cta-en) {
+    font-size: 13px;
+  }
+
+  #contact.home-closing :deep(.cta-title) {
+    margin: 6px 0 8px;
+    font-size: min(3.2vw, 36px);
+    line-height: 1.24;
+  }
+
+  #contact.home-closing :deep(.cta-sub) {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  #contact.home-closing :deep(.cta-btns) {
+    margin-top: 16px;
+  }
+
+  #contact.home-closing :deep(.cta-btns .btn) {
+    padding: 11px 24px;
+  }
+
+  #contact.home-closing :deep(.footer) {
+    padding-block: 12px;
+  }
+
+  #contact.home-closing :deep(.footer-top) {
+    gap: 12px 20px;
+  }
+
+  #contact.home-closing :deep(.footer-brand img) {
+    height: 40px;
+  }
+
+  #contact.home-closing :deep(.footer-col-title) {
+    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  #contact.home-closing :deep(.footer-col a),
+  #contact.home-closing :deep(.footer-brand-desc),
+  #contact.home-closing :deep(.footer-slogan) {
+    padding: 2px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #contact.home-closing :deep(.footer-bottom) {
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 620px) {
+  #contact.home-closing :deep(.channel-contact) {
+    padding: calc(var(--header-height) + 4px) 0 6px;
+  }
+
+  #contact.home-closing :deep(.cta-title) {
+    margin: 4px 0 6px;
+    font-size: min(3vw, 32px);
+  }
+
+  #contact.home-closing :deep(.cta-btns) {
+    margin-top: 12px;
+  }
+
+  #contact.home-closing :deep(.footer) {
+    padding-block: 8px;
+  }
+
+  #contact.home-closing :deep(.footer-col a),
+  #contact.home-closing :deep(.footer-brand-desc),
+  #contact.home-closing :deep(.footer-slogan) {
+    padding: 1px 0;
+    line-height: 1.45;
+  }
+
+  #contact.home-closing :deep(.footer-bottom) {
+    margin-top: 6px;
+    padding-top: 6px;
   }
 }
 </style>

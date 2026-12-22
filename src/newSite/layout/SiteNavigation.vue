@@ -7,7 +7,7 @@
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="open = false">
         <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{ item.label }}</RouterLink>
         <RouterLink class="mobile-contact" :to="contactTo">{{ isGeo ? "申请 GEO 诊断" : "联系我们 / 预约演示" }}</RouterLink>
-        <button type="button" class="workspace-login" disabled>登录工作台</button>
+        <button type="button" class="workspace-login" disabled>GEO 工作台</button>
       </nav>
       <div class="nav-actions">
         <RouterLink class="nav-cta" :to="contactTo">{{ isGeo ? '申请 GEO 诊断' : '预约演示' }}
