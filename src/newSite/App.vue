@@ -1,17 +1,19 @@
 <template>
   <SiteNavigation />
-  <main ref="main" :class="{ screens: $route.meta.screens }">
+  <main id="site-content" ref="main" :class="{ screens: $route.meta.screens }">
     <RouterView />
   </main>
-  <SiteFooter />
+  <SiteFooter v-if="!route.meta.embedFooter" />
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
 import { observeEntrances } from "./entrances";
 import SiteNavigation from "./layout/SiteNavigation.vue";
 import SiteFooter from "./layout/SiteFooter.vue";
 
+const route = useRoute();
 const main = ref(null);
 let disconnect;
 onMounted(() => {

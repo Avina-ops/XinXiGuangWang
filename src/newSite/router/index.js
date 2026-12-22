@@ -7,17 +7,17 @@ const router = createRouter({
       path: "/index.html",
       alias: "/",
       component: () => import("../views/Home/index.vue"),
-      meta: { screens: true, "title":"新熙科技 - AI驱动的营销科技公司 | 数智化全域增长平台","description":"新熙科技（广东新熙科技有限公司）是一家AI驱动的营销科技公司，以Agentic MarTech为核心，1个Agentic OS底座+3大核心业务云+12款标准产品+3大战略行业套件，为企业智慧经营与全域增长全面赋能。"},
+      meta: { screens: true, "title":"新熙科技 - AI驱动的营销科技公司 | 数智化全域增长平台","description":"了解新熙科技的 AI 搜索营销、内容生产与销售管理工具，查看适合企业的行业解决方案。"},
     },
     {
       path: "/products.html",
       component: () => import("../views/Products/index.vue"),
-      meta: {"title":"产品中心 - 新熙科技｜AI驱动的营销科技公司","description":"新熙科技产品中心：全域获客云、可信内容工场、数智经营云三大业务云，12款标准产品与3大战略行业套件。"},
+      meta: { screens: true, embedFooter: true, "title":"产品中心 - 新熙科技｜AI驱动的营销科技公司","description":"新熙科技产品中心：全域获客云、可信内容工场、数智经营云三大业务云，12款标准产品与服务版本对比。"},
     },
     {
       path: "/geo.html",
       component: () => import("../views/Geo/index.vue"),
-      meta: { screens: true, "title":"全栈GEO智擎 - AI搜索营销 - 新熙科技｜AI驱动的营销科技公司","description":"新熙科技全栈 GEO 智擎覆盖海内外 14+ 主流 AI 引擎，通过 AVI 品牌可见度指数分析品牌提及率、推荐顺位与信息准确性，提供 AI 搜索诊断、引用溯源和内容优化服务。"},
+      meta: { screens: true, embedFooter: true, "title":"新熙 GEO｜生成式引擎优化与品牌可见度监测","description":"了解新熙全栈 GEO 智擎如何通过品牌提及监测、引用溯源与 AVI 指数分析 AI 搜索表现，了解评估方法与服务流程。"},
     },
     {
       path: "/solutions.html",

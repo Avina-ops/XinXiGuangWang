@@ -4,7 +4,7 @@
   <!-- 三大行业解决方案 -->
   <section v-for="(suite, i) in suites" :id="suite.id" :key="suite.id" class="section"
     :class="i === 1 ? 'section-light' : 'section-white'">
-    <div class="container about-intro">
+    <div class="container about-intro split-layout with-intro">
       <div>
         <div class="sec-tag">{{ suite.tag }}</div>
         <h2 class="sec-title">{{ suite.title }}<br><span class="hl">{{ suite.focus }}</span></h2>

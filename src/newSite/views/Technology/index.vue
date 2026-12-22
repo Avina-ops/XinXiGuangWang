@@ -19,7 +19,7 @@
           <span>{{ item.label }}</span>
         </div>
       </div>
-      <div class="strength-grid">
+      <div class="strength-grid split-layout">
         <article v-for="item in strengths" :key="item.title" class="strength-card reveal">
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>

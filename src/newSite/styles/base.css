@@ -17,8 +17,15 @@ svg {
   height: 1.25em;
   vertical-align: middle;
 }
+/* Shared by the hero and the other two-column sections. */
+#site-content {
+  --column-gap: clamp(24px, 2.5vw, 40px);
+  --equal-columns: repeat(2, minmax(0, 1fr));
+  --intro-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
 .container,
 .hero-stats-inner {
-  width: min(1120px, 90%);
+  width: var(--screen-width, min(1120px, 90%));
   margin: auto;
 }

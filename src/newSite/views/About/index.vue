@@ -3,7 +3,7 @@
 
   <!-- 公司简介 -->
   <section class="section section-white">
-    <div class="container about-intro">
+    <div class="container about-intro split-layout with-intro">
       <div>
         <div class="sec-tag">WHO WE ARE</div>
         <h2 class="sec-title">AI 驱动的<span class="hl">营销科技公司</span></h2>

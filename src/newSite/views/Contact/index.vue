@@ -1,13 +1,16 @@
 <template>
-  <PageBanner label="CONTACT US" title="联系我们" intro="立即预约产品演示，获取专属您的数智化全域增长解决方案。我们的专家团队将在 24 小时内与您联系。" />
+  <PageBanner v-if="isGeo" label="REQUEST A GEO AUDIT" title="申请 GEO 诊断"
+    intro="提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。" />
+  <PageBanner v-else label="CONTACT US" title="联系我们" intro="立即预约产品演示，获取专属您的数智化全域增长解决方案。我们的专家团队将在 24 小时内与您联系。" />
 
   <section id="book" class="section section-white contact-section">
-    <div class="container contact-grid">
+    <div class="container contact-grid split-layout">
       <!-- 预约表单 -->
       <form class="contact-card" @submit.prevent="submit">
-        <div class="sec-tag">BOOK A DEMO</div>
-        <h2 class="sec-title">预约产品演示</h2>
-        <p class="contact-lead">填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。</p>
+        <div class="sec-tag">{{ isGeo ? "GEO AUDIT" : "BOOK A DEMO" }}</div>
+        <h2 class="sec-title">{{ isGeo ? "申请 GEO 诊断" : "预约产品演示" }}</h2>
+        <p class="contact-lead">{{ isGeo ? "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
+        </p>
         <div class="form-grid">
           <label>您的姓名 <em>*</em>
             <input name="name" required maxlength="50" autocomplete="name" placeholder="请输入姓名" />
@@ -35,15 +38,16 @@
             </select>
           </label>
           <label class="form-full">需求描述
-            <textarea name="message" rows="4" maxlength="600" placeholder="请简要描述您的业务需求或场景"></textarea>
+            <textarea :value="initialMessage" name="message" rows="4" maxlength="600"
+              :placeholder="isGeo ? '请填写品牌名称、目标市场和客户常问的问题' : '请简要描述您的业务需求或场景'"></textarea>
           </label>
         </div>
         <button class="btn btn-primary contact-submit" :disabled="status === 'sending'">
-          {{ status === "sending" ? "正在提交…" : "提交预约 →" }}
+          {{ status === "sending" ? "正在提交…" : isGeo ? "提交诊断申请 →" : "提交预约 →" }}
         </button>
         <p class="contact-note">提交即表示您同意我们按照隐私政策处理您的信息，我们将仅在业务范围内使用您的联系方式。</p>
         <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
-          {{ status === "sent" ? "已收到您的预约申请，顾问将在 24 小时内与您联系。" : "提交失败，请检查信息后重试。" }}
+          {{ status === "sent" ? isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : "已收到您的预约申请，顾问将在 24 小时内与您联系。" : "提交失败，请检查信息后重试。" }}
         </p>
       </form>
 
@@ -62,9 +66,9 @@
           </div>
         </div>
         <div class="contact-why">
-          <h3>为什么预约演示？</h3>
+          <h3>{{ isGeo ? "诊断前需要准备什么？" : "为什么预约演示？" }}</h3>
           <ol>
-            <li v-for="(text, i) in whys" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
+            <li v-for="(text, i) in (isGeo ? materials : whys)" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
           </ol>
         </div>
       </aside>
@@ -74,10 +78,13 @@
 
 <script setup>
 import { ref } from "vue";
+import { useRoute } from "vue-router";
+import { plans } from "../../data/plans";
 import PageBanner from "../../layout/PageBanner.vue";
 
 const industries = ["制造业", "消费零售", "医疗健康", "教育培训", "本地生活", "商务服务", "政企 / 央国企", "其他"];
 const interests = [
+  ...plans.map(plan => plan.name),
   "全域获客云",
   "全栈 GEO 智擎",
   "可信内容工场",
@@ -99,6 +106,7 @@ const contactInfo = [
   { label: "服务时间", value: "周一至周五 9:00 - 18:00", icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M12 6v6l4 2"] },
 ];
 
+const materials = ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"];
 const whys = [
   "一对一了解您的业务场景与增长痛点",
   "现场演示最匹配的产品功能与操作流程",
@@ -107,7 +115,12 @@ const whys = [
 ];
 
 const industry = ref("");
-const interest = ref("");
+const route = useRoute();
+const isGeo = route.query.topic === "geo";
+const interest = ref(isGeo ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? "");
+const sector = new Map([["b2b", "B2B 企业"], ["export", "出海品牌"], ["local", "本地生活"], ["ecommerce", "跨境电商"], ["professional", "专业服务"], ["enterprise", "大型企业"]]).get(route.query.industry);
+const market = new Map([["domestic", "国内市场"], ["global", "海外市场"]]).get(route.query.market);
+const initialMessage = isGeo ? [sector, market].filter(Boolean).join(" / ") : "";
 const status = ref("");
 
 async function submit(event) {
@@ -115,6 +128,7 @@ async function submit(event) {
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form));
   const message = [
+    isGeo && "申请 GEO 诊断",
     data.industry && `所属行业：${data.industry}`,
     data.interest && `关注产品：${data.interest}`,
     data.message && `需求描述：${data.message}`,

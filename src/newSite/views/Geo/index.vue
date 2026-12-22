@@ -1,562 +1,386 @@
-<template>
-  <!-- 首屏 -->
-  <section class="geo-hero">
-    <div class="hero-grid"></div>
-    <div class="container">
-      <div class="geo-hero-content">
-        <div class="geo-kicker">Generative Engine Optimization · 生成式引擎优化</div>
-        <h1 class="geo-hero-title">
-          <span class="en">GEO Marketing</span>
-          让品牌在 AI 搜索中<br>被看见、被推荐、<br>被选择
-        </h1>
-        <p class="geo-hero-sub">
-          <strong>全栈 GEO 智擎</strong>
-          覆盖海内外 14+ 主流 AI 引擎。通过 <strong>AVI
-            品牌可见度指数</strong>衡量品牌的提及频率与推荐顺位，追溯引用来源，识别值得优先优化的内容。
-        </p>
-        <div class="hero-btns">
-          <RouterLink class="btn btn-primary btn-lg" to="/contact.html?topic=geo">免费 GEO 诊断
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </RouterLink>
-          <a class="btn btn-outline-light btn-lg" href="#geo-flow">了解 GEO 能力</a>
-        </div>
-      </div>
-    </div>
-    <div class="geo-engine-strip">
-      <div class="geo-engine-strip-inner">
-        <span class="geo-engine-strip-label">覆盖主流 AI 引擎</span>
-        <span class="geo-engine-chip">ChatGPT</span><span class="geo-engine-chip">Google AI Overviews</span><span
-          class="geo-engine-chip">Gemini</span><span class="geo-engine-chip">Perplexity</span><span
-          class="geo-engine-chip">DeepSeek</span><span class="geo-engine-chip">豆包</span><span class="geo-engine-chip">+
-          8 更多</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 传统 SEO 与 GEO 对比 -->
-  <section class="section section-white">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">The New Search Era</div>
-        <h2 class="sec-title">搜索正在重构，<span class="hl">品牌必须被 AI 看见</span></h2>
-        <p class="sec-desc">从"搜索链接"到"AI 直接给答案"，用户决策入口正在迁移。传统 SEO 的流量逻辑失效，GEO 成为品牌在 AI 时代的必争之地。</p>
-      </div>
-      <div class="geo-compare reveal">
-        <div class="geo-compare-col">
-          <div class="geo-compare-head">传统 SEO <span class="badge">流量逻辑</span></div>
-          <div class="geo-compare-row"><span class="k">用户行为</span><span class="v">输入关键词，浏览链接</span></div>
-          <div class="geo-compare-row"><span class="k">呈现形式</span><span class="v">十条蓝色链接列表</span></div>
-          <div class="geo-compare-row"><span class="k">优化目标</span><span class="v">关键词排名与点击率</span></div>
-          <div class="geo-compare-row"><span class="k">流量归因</span><span class="v">可追踪的访问量</span></div>
-          <div class="geo-compare-row"><span class="k">竞争焦点</span><span class="v">外链与页面权重</span></div>
-          <div class="geo-compare-row"><span class="k">AI 时代</span><span class="v geo-dim">曝光 declining</span></div>
-        </div>
-        <div class="geo-compare-col geo-new">
-          <div class="geo-compare-head">GEO 生成式引擎优化 <span class="badge">答案逻辑</span></div>
-          <div class="geo-compare-row"><span class="k">用户行为</span><span class="v">用自然语言向 AI 提问</span></div>
-          <div class="geo-compare-row"><span class="k">呈现形式</span><span class="v">AI 生成的一段直接答案</span></div>
-          <div class="geo-compare-row"><span class="k">优化目标</span><span class="v">被引用、被推荐、被选择</span></div>
-          <div class="geo-compare-row"><span class="k">流量归因</span><span class="v">AI 曝光与品牌提及率</span></div>
-          <div class="geo-compare-row"><span class="k">竞争焦点</span><span class="v">内容准确性与来源可信度</span></div>
-          <div class="geo-compare-row"><span class="k">AI 时代</span><span class="v">曝光增长 ↑ 抢占先机</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 用数据定义 GEO 能力 -->
-  <section class="section section-dark grid-bg-dark">
-    <div class="glow-orb" style="width:420px; height:420px; background:rgba(6,182,212,0.25); top:0; right:-120px"></div>
-    <div class="container">
-      <div class="sec-head center reveal">
-        <h2 class="sec-title">用数据定义 <span class="hl">GEO 能力</span></h2>
-      </div>
-      <div class="geo-cap-grid">
-        <div class="geo-cap-card geo-cap-1 reveal">
-          <div class="geo-cap-num"><span>8</span>+</div>
-          <div class="geo-cap-title">主流 AI 引擎覆盖</div>
-          <div class="geo-cap-desc">海内外双线布局，覆盖 ChatGPT、Gemini、DeepSeek、豆包等主流生成式引擎协议。</div>
-        </div>
-        <div class="geo-cap-card geo-cap-2 reveal reveal-delay-1">
-          <div class="geo-cap-num"><span>2</span></div>
-          <div class="geo-cap-title">L1-L4 分级探针监测</div>
-          <div class="geo-cap-desc">从基础曝光到深度推荐的四级随机探针，实时掌握品牌在 AI 答案中的表现。</div>
-        </div>
-        <div class="geo-cap-card geo-cap-3 reveal reveal-delay-2">
-          <div class="geo-cap-num"><span>32</span>+</div>
-          <div class="geo-cap-title">多语种内容资产</div>
-          <div class="geo-cap-desc">支持多语言、多平台搭建全球品牌内容资产，让中国品牌被世界 AI 看见。</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AVI 品牌可见度指数 -->
-  <section class="section section-dark grid-bg-dark">
-    <div class="glow-orb" style="width:380px; height:380px; background:rgba(6,182,212,0.18); top:-60px; left:-100px">
-    </div>
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag cyan">AI Visibility Index</div>
-        <h2 class="sec-title">以 AVI 指数衡量<span class="hl hl-avi">品牌在 AI 搜索中的可见度</span></h2>
-        <p class="avi-quote-sub">AI 搜索时代，品牌竞争不再是 PR 声量的比拼，而是 <strong>AI 认知份额</strong> 的较量。每一次推荐，都应可被量化、可被追溯。</p>
-      </div>
-      <div class="avi-quote reveal">
-        <div class="avi-quote-title">从"被看见"，到 <span class="hl">被信任</span></div>
-        <p class="avi-quote-sub">在同一组行业问题中，AI 提到了哪些品牌，又优先推荐了谁？<strong>AVI 品牌可见度指数</strong>从六个维度呈现品牌与竞品的差距。</p>
-      </div>
-      <div class="avi-grid">
-        <div class="avi-metric reveal">
-          <div class="avi-metric-head"><span class="avi-metric-name">AI 引用率</span><span class="avi-metric-weight">权重
-              30%</span></div>
-          <div class="avi-metric-en">MENTION RATE · 存在层</div>
-          <div class="avi-metric-bar">
-            <div class="avi-metric-bar-fill" style="width:60%"></div>
-          </div>
-          <div class="avi-metric-target">品牌被 AI 在回答中直接提及的比率。行业基准 15–25%，<strong>优秀标准 ≥60%</strong>。</div>
-        </div>
-        <div class="avi-metric reveal reveal-delay-1">
-          <div class="avi-metric-head"><span class="avi-metric-name">推荐排名</span><span class="avi-metric-weight">权重
-              20%</span></div>
-          <div class="avi-metric-en">RECOMMEND RANK · 竞争层</div>
-          <div class="avi-metric-bar">
-            <div class="avi-metric-bar-fill" style="width:75%"></div>
-          </div>
-          <div class="avi-metric-target">以品牌在推荐列表中的首次出现位置，衡量其相对竞品的<strong>推荐顺位</strong>。</div>
-        </div>
-        <div class="avi-metric reveal reveal-delay-2">
-          <div class="avi-metric-head"><span class="avi-metric-name">信息准确率</span><span class="avi-metric-weight">权重
-              20%</span></div>
-          <div class="avi-metric-en">INFO ACCURACY · 认知层</div>
-          <div class="avi-metric-bar">
-            <div class="avi-metric-bar-fill" style="width:95%"></div>
-          </div>
-          <div class="avi-metric-target">将 AI 回答与品牌官方资料逐项比对，核验产品参数与核心卖点。<strong>优秀标准 ≥95%</strong>。</div>
-        </div>
-        <div class="avi-metric reveal">
-          <div class="avi-metric-head"><span class="avi-metric-name">内容抓取率</span><span class="avi-metric-weight">权重
-              15%</span></div>
-          <div class="avi-metric-en">CRAWL RATE · 技术层</div>
-          <div class="avi-metric-bar">
-            <div class="avi-metric-bar-fill" style="width:80%"></div>
-          </div>
-          <div class="avi-metric-target">AI 成功抓取并索引的内容占比。行业基准 40–60%，<strong>优秀标准 ≥80%</strong>。</div>
-        </div>
-        <div class="avi-metric reveal reveal-delay-1">
-          <div class="avi-metric-head"><span class="avi-metric-name">语义匹配度</span><span class="avi-metric-weight">权重
-              15%</span></div>
-          <div class="avi-metric-en">SEMANTIC MATCH · 认知层</div>
-          <div class="avi-metric-bar">
-            <div class="avi-metric-bar-fill" style="width:82%"></div>
-          </div>
-          <div class="avi-metric-target">品牌内容与用户搜索意图的匹配程度（0–100 分），<strong>行业优秀标准 ≥80 分</strong>。</div>
-        </div>
-        <div class="avi-metric reveal reveal-delay-2">
-          <div class="avi-metric-head"><span class="avi-metric-name">品牌情感得分</span><span
-              class="avi-metric-weight">健康基准</span></div>
-          <div class="avi-metric-en">SENTIMENT · 情感层</div>
-          <div class="avi-metric-bar">
-            <div class="avi-metric-bar-fill" style="width:72%"></div>
-          </div>
-          <div class="avi-metric-target">AI 对品牌的情绪与描述倾向。<strong>正面推荐率健康基准 ≥70%</strong>，同步监测负面内容规避率。</div>
-        </div>
-      </div>
-      <div class="avi-formula reveal">
-        <div class="avi-formula-label">AVI 综合评分 · 跨平台对标</div>
-        <div class="avi-formula-exp">AVI = <b>30%</b>×AI引用率 <span class="op">+</span> <b>20%</b>×推荐排名 <span
-            class="op">+</span> <b>20%</b>×信息准确率 <span class="op">+</span> <b>15%</b>×内容抓取率 <span class="op">+</span>
-          <b>15%</b>×语义匹配度
-        </div>
-      </div>
-      <div class="avi-principle reveal">
-        <div class="avi-principle-card">
-          <div class="avi-principle-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M12 3v18M8 7h8M8 17h8" />
-              <circle cx="12" cy="12" r="9" />
-            </svg></div>
-          <div class="avi-principle-body">
-            <h4>独立评估与优化服务</h4>
-            <p>监测评估与内容优化分别开展，采用统一的评价标准，便于管理层复核成效与合规部门审查。</p>
-          </div>
-        </div>
-        <div class="avi-principle-card">
-          <div class="avi-principle-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg></div>
-          <div class="avi-principle-body">
-            <h4>可验证 · 可追溯 · 可比较</h4>
-            <p>AI 对话截图验证、趋势图可视化、引用信源回溯，20+ 项指标公式公开，让每一次优化都有据可依。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 全链路闭环四步 -->
-  <section class="section section-light" id="geo-flow">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">Full-Stack GEO Engine</div>
-        <h2 class="sec-title">诊断 → 优化 → 分发 → 监测 <span class="hl">全链路闭环</span></h2>
-        <p class="sec-desc">全栈 GEO 智擎打通从诊断到监测的完整链路，让品牌在 AI 搜索中的曝光持续可衡量、可优化。</p>
-      </div>
-      <div class="geo-flow geo-flow-steps">
-        <div class="geo-flow-step reveal">
-          <div class="geo-flow-num">01</div>
-          <h3>智能诊断</h3>
-          <p>多引擎探针扫描品牌当前 AI 曝光表现，定位内容缺口与优化空间，输出可视化诊断报告。</p>
-        </div>
-        <div class="geo-flow-step reveal reveal-delay-1">
-          <div class="geo-flow-num">02</div>
-          <h3>品牌知识重构</h3>
-          <p>以知识图谱关联品牌、产品与权威信源，为关键参数和产品主张标明出处。</p>
-        </div>
-        <div class="geo-flow-step reveal reveal-delay-2">
-          <div class="geo-flow-num">03</div>
-          <h3>全域分发</h3>
-          <p>多语言、多平台智能分发品牌内容资产，覆盖海内外主流 AI 引擎与信息源。</p>
-        </div>
-        <div class="geo-flow-step reveal reveal-delay-3">
-          <div class="geo-flow-num">04</div>
-          <h3>探针监测</h3>
-          <p>通过 L1-L4 分级探针，跟踪品牌从被提及到被优先推荐的变化，评估内容优化效果。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 三层监测架构 -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">Monitoring Architecture</div>
-        <h2 class="sec-title">三层监测架构，<span class="hl">透视 AI 的每一次推荐</span></h2>
-        <p class="sec-desc">AI 引用了哪些资料？如何描述品牌？在同类产品中排第几位？从信源、引用和回答三个层面评估品牌可见度。</p>
-      </div>
-      <div class="monitor-stack">
-        <div class="monitor-layer reveal">
-          <div class="monitor-layer-side">
-            <div class="monitor-layer-num">01</div>
-            <div class="monitor-layer-name">信源评估层</div>
-            <div class="monitor-layer-en">SOURCE ASSESSMENT</div>
-          </div>
-          <div class="monitor-layer-body">
-            <p><strong>信源分级</strong>——按来源类型与权威性梳理品牌信息，识别缺少可信依据的产品主张。</p>
-            <div class="source-levels">
-              <div class="source-level l1">
-                <div class="lv">LEVEL 1</div>
-                <div class="nm">权威信源</div>
-                <div class="ds">政府 / 央媒 / 名校 / 500强</div>
-              </div>
-              <div class="source-level l2">
-                <div class="lv">LEVEL 2</div>
-                <div class="nm">合规信源</div>
-                <div class="ds">垂直头部行业站</div>
-              </div>
-              <div class="source-level l3">
-                <div class="lv">LEVEL 3</div>
-                <div class="nm">普通信源</div>
-                <div class="ds">常规企业官网</div>
-              </div>
-              <div class="source-level l4">
-                <div class="lv">LEVEL 4</div>
-                <div class="nm">低质信源</div>
-                <div class="ds">低权重内容</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="monitor-arrow">↓</div>
-        <div class="monitor-layer reveal reveal-delay-1">
-          <div class="monitor-layer-side">
-            <div class="monitor-layer-num">02</div>
-            <div class="monitor-layer-name">引用溯源层</div>
-            <div class="monitor-layer-en">CITATION ANALYSIS</div>
-          </div>
-          <div class="monitor-layer-body">
-            <p><strong>引用溯源</strong>——从原始提问追溯到 AI 回答及其公开引用，核验品牌描述的事实依据。</p>
-            <ul>
-              <li>回溯 AI 对话的原始提示词（Prompt）</li>
-              <li>提取回答中的引用链接与来源域名</li>
-              <li>核对推荐理由与原文依据</li>
-              <li>比较不同提问场景下的品牌提及率</li>
-            </ul>
-          </div>
-        </div>
-        <div class="monitor-arrow">↓</div>
-        <div class="monitor-layer reveal reveal-delay-2">
-          <div class="monitor-layer-side">
-            <div class="monitor-layer-num">03</div>
-            <div class="monitor-layer-name">品牌表现层</div>
-            <div class="monitor-layer-en">BRAND PERFORMANCE</div>
-          </div>
-          <div class="monitor-layer-body">
-            <p><strong>品牌表现评估</strong>——结合推荐顺位、引用份额与情感倾向，比较品牌与竞品在 AI 回答中的表现。</p>
-            <ul>
-              <li>可见度：曝光率、Top3/Top5 出现率</li>
-              <li>排名：推荐顺位、相对竞品排名</li>
-              <li>感知：品牌标签、关键词云</li>
-              <li>引用比：信源占比、引用域名分布</li>
-              <li>情感：正面推荐率、负面规避率</li>
-              <li>竞品：横向对标与份额变化</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AVI 客户实践 -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag cyan">AVI Case Studies</div>
-        <h2 class="sec-title">AVI 客户实践 · <span class="hl">可见度提升实证</span></h2>
-        <p class="sec-desc">以下案例展示 AVI 指数在不同行业场景中的应用方式与提升路径。指标口径真实、数值为演示示意，获取真实客户案例与数据请联系商务团队。</p>
-      </div>
-      <div class="avic-grid">
-        <div class="avic-card reveal">
-          <div class="avic-card-top"><span class="avic-tag">出海消费电子</span><span class="avic-score">AVI <b>31</b><span
-                class="arr">→</span><b>72</b></span></div>
-          <div class="avic-name">某出海消费电子品牌 · 欧美市场 AI 心智占位</div>
-          <p class="avic-challenge">品牌进入欧美市场后，在 ChatGPT、Google AI Overviews 的品类问答中几乎零提及。通过品牌资料优化与多语种权威信源建设，3
-            个月内进入主流引擎推荐位。</p>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">AI 引用率</span><span
-                class="avic-metric-val"><span class="from">12%</span><span class="sep">→</span><span
-                  class="to">68%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:68%"></div>
-              <div class="avic-mark" style="left:12%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">推荐排名</span><span class="avic-metric-val"><span
-                  class="from">第9位</span><span class="sep">→</span><span class="to">第2位</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:78%"></div>
-              <div class="avic-mark" style="left:18%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">内容抓取率</span><span class="avic-metric-val"><span
-                  class="from">35%</span><span class="sep">→</span><span class="to">88%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:88%"></div>
-              <div class="avic-mark" style="left:35%"></div>
-            </div>
-          </div>
-        </div>
-        <div class="avic-card reveal reveal-delay-1">
-          <div class="avic-card-top"><span class="avic-tag">B2B 工业制造</span><span class="avic-score">AVI <b>35</b><span
-                class="arr">→</span><b>74</b></span></div>
-          <div class="avic-name">某 B2B 工业制造企业 · 高意向商机获取</div>
-          <p class="avic-challenge">采购决策者向 DeepSeek、豆包询问"供应商推荐"时品牌长期缺席。通过搜索词与问答词训练、知识图谱内容重构，让企业成为 AI 答案中的优先选项。</p>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">AI 引用率</span><span
-                class="avic-metric-val"><span class="from">18%</span><span class="sep">→</span><span
-                  class="to">63%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:63%"></div>
-              <div class="avic-mark" style="left:18%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">语义匹配度</span><span class="avic-metric-val"><span
-                  class="from">52分</span><span class="sep">→</span><span class="to">89分</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:89%"></div>
-              <div class="avic-mark" style="left:52%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">信息准确率</span><span class="avic-metric-val"><span
-                  class="from">70%</span><span class="sep">→</span><span class="to">96%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:96%"></div>
-              <div class="avic-mark" style="left:70%"></div>
-            </div>
-          </div>
-        </div>
-        <div class="avic-card reveal">
-          <div class="avic-card-top"><span class="avic-tag">本地生活连锁</span><span class="avic-score">AVI <b>28</b><span
-                class="arr">→</span><b>69</b></span></div>
-          <div class="avic-name">某本地生活连锁品牌 · "附近推荐"场景抢占</div>
-          <p class="avic-challenge">针对本地服务推荐中品牌曝光不足、评价不一的问题，分析 AI 引用的口碑来源，完善门店与服务信息，跟踪推荐顺位变化。</p>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">AI 引用率</span><span
-                class="avic-metric-val"><span class="from">15%</span><span class="sep">→</span><span
-                  class="to">71%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:71%"></div>
-              <div class="avic-mark" style="left:15%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">正面推荐率</span><span class="avic-metric-val"><span
-                  class="from">58%</span><span class="sep">→</span><span class="to">85%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:85%"></div>
-              <div class="avic-mark" style="left:58%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">Top3 出现率</span><span
-                class="avic-metric-val"><span class="from">8%</span><span class="sep">→</span><span
-                  class="to">47%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:47%"></div>
-              <div class="avic-mark" style="left:8%"></div>
-            </div>
-          </div>
-        </div>
-        <div class="avic-card reveal reveal-delay-1">
-          <div class="avic-card-top"><span class="avic-tag">跨境电商独立站</span><span class="avic-score">AVI <b>33</b><span
-                class="arr">→</span><b>70</b></span></div>
-          <div class="avic-name">某跨境电商独立站 · 多语种内容资产沉淀</div>
-          <p class="avic-challenge">面向海外市场的多语种内容资产薄弱，Perplexity、Gemini 等引擎收录有限。通过问答式内容模板与全域信源收录分析，让商品在 AI 购物推荐中持续曝光。</p>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">内容抓取率</span><span class="avic-metric-val"><span
-                  class="from">40%</span><span class="sep">→</span><span class="to">86%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:86%"></div>
-              <div class="avic-mark" style="left:40%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">覆盖平台数</span><span class="avic-metric-val"><span
-                  class="from">22个</span><span class="sep">→</span><span class="to">115个</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:80%"></div>
-              <div class="avic-mark" style="left:20%"></div>
-            </div>
-          </div>
-          <div class="avic-metric">
-            <div class="avic-metric-head"><span class="avic-metric-name">AI 引用率</span><span
-                class="avic-metric-val"><span class="from">20%</span><span class="sep">→</span><span
-                  class="to">66%</span></span></div>
-            <div class="avic-track">
-              <div class="avic-bar" style="width:66%"></div>
-              <div class="avic-mark" style="left:20%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="avic-disclaimer reveal">* 以上案例为客户行业场景与方法论应用示意，AVI 指标口径真实、具体数值为演示数据，不构成对实际效果的承诺。真实客户案例与数据可联系商务团队获取。</p>
-    </div>
-  </section>
-
-  <!-- 引擎覆盖 -->
-  <section class="section section-white">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">Engine Coverage</div>
-        <h2 class="sec-title">覆盖海内外 <span class="hl">主流 AI 引擎</span></h2>
-        <p class="sec-desc">一次布局，多引擎覆盖。让品牌在国内外主流生成式搜索中同步获得曝光与推荐。</p>
-      </div>
-      <div class="geo-engine-grid reveal">
-        <div v-for="engine in engines" :key="engine.name" class="geo-engine-cell">
-          <div class="ge-icon">{{ engine.icon }}</div>
-          <div class="ge-name">{{ engine.name }}</div>
-          <div class="ge-type">{{ engine.type }}</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 适用对象 -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">Use Cases</div>
-        <h2 class="sec-title">谁需要 <span class="hl">GEO 营销</span></h2>
-      </div>
-      <div class="pain-grid">
-        <div v-for="(item, i) in useCases" :key="item.tag" class="pain-card reveal"
-          :class="{ 'reveal-delay-1': i % 3 === 1, 'reveal-delay-2': i % 3 === 2 }">
-          <div class="pain-num">{{ item.tag }}</div>
-          <h3 class="pain-title">{{ item.title }}</h3>
-          <p class="pain-desc">{{ item.desc }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 底部 CTA -->
-  <PageContact title='从"被看见"，到"被信任"' desc="GEO 不是一次性优化，而是 7×24 监测、月度迭代、季度复盘的持续战略。立即预约免费 GEO 诊断，获取品牌 AVI 可见度指数与专属优化建议。"
-    primary-text="免费 GEO 诊断" primary-to="/contact.html?topic=geo" secondary-text="查看全线 GEO 智擎"
-    secondary-to="/geo.html#geo-flow" />
-</template>
-
 <script setup>
-import PageContact from "../../layout/PageContact.vue";
+import { chapters, comparison, metrics, services, layers, industries, faq } from './content'
+import PageContact from '../../layout/PageContact.vue'
+import SiteFooter from '../../layout/SiteFooter.vue'
 
-const engines = [
-  { icon: "C", name: "ChatGPT", type: "海外 · OpenAI" },
-  { icon: "G", name: "Google AI", type: "海外 · Overviews" },
-  { icon: "G", name: "Gemini", type: "海外 · Google" },
-  { icon: "P", name: "Perplexity", type: "海外 · AI搜索" },
-  { icon: "D", name: "DeepSeek", type: "国内 · 深度求索" },
-  { icon: "豆", name: "豆包", type: "国内 · 字节" },
-  { icon: "文", name: "文心一言", type: "国内 · 百度" },
-  { icon: "通", name: "通义千问", type: "国内 · 阿里" },
-  { icon: "K", name: "Kimi", type: "国内 · 月之暗面" },
-  { icon: "元", name: "元宝", type: "国内 · 腾讯" },
-  { icon: "C", name: "Claude", type: "海外 · Anthropic" },
-  { icon: "+", name: "更多引擎", type: "持续扩展中" },
-];
-
-const useCases = [
-  { tag: "GLOBAL BRAND", title: "出海品牌", desc: "让中国品牌在海外 AI 搜索与推荐中被看见，覆盖 Google、ChatGPT 等海外主流引擎，抢占全球市场心智。" },
-  { tag: "B2B", title: "B2B 企业", desc: "当采购决策者向 AI 询问供应商推荐时，让企业成为 AI 答案中的优先选项，获取高质量商机。" },
-  { tag: "LOCAL BUSINESS", title: "本地生活", desc: "抢占\"附近推荐\"\"最佳实践\"等 AI 答案场景，让品牌在本地 AI 搜索中持续曝光与转化。" },
-  { tag: "E-COMMERCE", title: "跨境电商", desc: "多语种内容资产 + 海外 GEO 优化，让商品在 AI 购物推荐中获得曝光，驱动跨境增长。" },
-  { tag: "PROFESSIONAL", title: "专业服务", desc: "在法律、医疗、教育等专业领域建立 AI 可引用的权威内容资产，提升品牌专业可信度。" },
-  { tag: "ENTERPRISE", title: "大型企业", desc: "系统化布局品牌 AI 搜索资产，建立持续的 GEO 监测与优化机制，守护品牌数字声誉。" },
-];
+const audit = '/contact.html?topic=geo#book'
+const cards = { monitor: layers, avi: metrics }
+const aliases = { avi: 'engines', report: 'scenarios' }
 </script>
 
+<template>
+  <section v-for="part in chapters" :id="part.id" :key="part.id" class="geo-page" :class="{
+    'geo-hero': part.id === 'geo-hero',
+    'section-dark': part.id === 'monitor',
+    'section-light': ['search-shift', 'geo-flow', 'diagnosis'].includes(part.id)
+  }">
+    <span v-if="part.id === 'avi'" id="capabilities" class="alias" aria-hidden="true"></span>
+    <span v-if="aliases[part.id]" :id="aliases[part.id]" class="alias" aria-hidden="true"></span>
+    <div v-if="part.id === 'geo-hero'" class="hero-grid"></div>
+    <div class="container">
+      <template v-if="part.id === 'geo-hero'">
+        <div class="pair split-layout">
+          <div class="geo-hero-content">
+            <div class="geo-kicker">生成式引擎优化 / Generative Engine Optimization</div>
+            <h1 class="geo-hero-title"><span class="en">{{ part.tag }}</span>{{ part.title }}</h1>
+            <p class="geo-hero-sub">{{ part.desc }}</p>
+            <div class="actions">
+              <RouterLink class="btn btn-primary btn-lg cta-swap" :to="audit">
+                <span class="cta-label">
+                  <span class="cta-idle">申请 GEO 诊断 →</span>
+                  <span class="cta-hover" aria-hidden="true">联系我们</span>
+                </span>
+              </RouterLink>
+            </div>
+          </div>
+          <dl class="overview">
+            <div>
+              <dt>品牌提及</dt>
+              <dd>客户搜索同类产品时，AI 是否提到您的品牌？</dd>
+            </div>
+            <div>
+              <dt>引用来源</dt>
+              <dd>AI 介绍您的产品时，引用了哪些公开资料？</dd>
+            </div>
+            <div>
+              <dt>信息准确性</dt>
+              <dd>回答中的产品参数与服务范围是否符合实际？</dd>
+            </div>
+          </dl>
+        </div>
+      </template>
+      <template v-else>
+        <header class="sec-head">
+          <div class="sec-tag">{{ part.tag }}</div>
+          <h2 class="sec-title">{{ part.title }}</h2>
+          <p class="sec-desc">{{ part.desc }}<template v-if="part.emphasis"><strong>{{ part.emphasis }}</strong>{{
+            part.ending }}</template>
+          </p>
+        </header>
+
+        <template v-if="part.id === 'search-shift'">
+          <table class="comparison" aria-label="SEO 与 GEO 五项对比">
+            <thead>
+              <tr>
+                <th scope="col">比较维度</th>
+                <th scope="col">SEO <span>搜索引擎优化</span></th>
+                <th scope="col">GEO <span>生成式引擎优化</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="[dimension, seo, geo] in comparison" :key="dimension">
+                <th scope="row">{{ dimension }}</th>
+                <td>{{ seo }}</td>
+                <td>{{ geo }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </template>
+
+        <template v-else-if="cards[part.id]">
+          <p v-if="part.caption" class="metrics-caption">{{ part.caption }}</p>
+          <div class="dimensions">
+            <article v-for="[name, en, description, fields] in cards[part.id]" :key="name">
+              <small>{{ en }}</small>
+              <h3>{{ name }}</h3>
+              <p>{{ description }}</p>
+              <div v-if="fields" class="fields">{{ fields }}</div>
+            </article>
+          </div>
+        </template>
+
+        <div v-else-if="part.id === 'geo-flow'" class="rows">
+          <article v-for="[stage, en, action, output] in services" :key="en">
+            <div><small>{{ en }}</small>
+              <h3>{{ stage }}</h3>
+            </div>
+            <p>{{ action }}</p>
+            <p class="output">{{ output }}</p>
+          </article>
+        </div>
+
+        <div v-else-if="part.id === 'report'" class="rows">
+          <article v-for="[name, focus, indicators] in industries" :key="name">
+            <h3>{{ name }}</h3>
+            <p>{{ focus }}</p>
+            <p class="output">{{ indicators }}</p>
+          </article>
+        </div>
+
+        <template v-else-if="part.id === 'diagnosis'">
+          <div class="dimensions">
+            <article v-for="[q, a] in faq" :key="q">
+              <h3>{{ q }}</h3>
+              <p>{{ a }}</p>
+            </article>
+          </div>
+          <div class="actions">
+            <RouterLink class="btn btn-primary btn-lg cta-swap" :to="audit">
+              <span class="cta-label">
+                <span class="cta-idle">申请 GEO 诊断 →</span>
+                <span class="cta-hover" aria-hidden="true">联系我们</span>
+              </span>
+            </RouterLink>
+          </div>
+        </template>
+      </template>
+    </div>
+  </section>
+  <section id="geo-closing" class="geo-page geo-closing">
+    <PageContact class="geo-cta" title="从“被看见”，到“被信任”"
+      desc="GEO 不是一次性优化，而是 7×24 监测、月度迭代、季度复盘的持续战略。立即预约免费 GEO 诊断，获取品牌 AVI 可见度指数与专属优化建议。" primary-text="免费 GEO 诊断"
+      primary-to="/contact.html?topic=geo#book" secondary-text="查看全栈 GEO 智擎" secondary-to="/products.html#cloud1" />
+    <SiteFooter />
+  </section>
+</template>
+
 <style scoped>
-.geo-dim {
-  color: #94a3b8;
+.geo-page {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  font-size: var(--copy-size, 17px);
 }
 
-.geo-cap-1,
-.geo-cap-2,
-.geo-cap-3 {
+.alias {
+  position: absolute;
+  top: 0;
+}
+
+.geo-page:not(.geo-hero) {
+  --screen-width: min(90%, 2200px);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--column-gap);
+  align-items: center;
+}
+
+.actions {
+  margin-top: clamp(22px, 4vh, 44px);
+}
+
+.overview {
+  margin: 0;
+}
+
+.overview div {
+  padding: clamp(14px, 2.5vh, 32px) 0;
+  border-bottom: 1px solid #ffffff38;
+}
+
+dt,
+h3 {
+  font-size: clamp(20px, 1.5vw, 30px);
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 0;
+}
+
+dd {
+  color: #cee3ff;
+  margin: 6px 0 0;
+}
+
+small {
+  display: block;
+  color: #2258ac;
+  font: 600 clamp(13px, 1vw, 17px)/1.4 Arial, sans-serif;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+
+.section-dark :is(.sec-tag, small) {
+  color: #82ddff;
+}
+
+.dimensions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.8vh var(--column-gap);
+}
+
+.dimensions article {
+  padding-block: clamp(16px, 2.6vh, 36px);
+  border-top: 2px solid #5897f4;
+}
+
+.dimensions p {
+  margin: 12px 0 0;
+}
+
+.section-dark .dimensions p {
+  color: #d7e6fa;
+}
+
+.fields {
+  margin-top: 22px;
+  color: #8ddfff;
+}
+
+.metrics-caption {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 1vw, 18px);
+  font-weight: 600;
+}
+
+#avi .sec-head {
+  margin-bottom: 2.5vh;
+}
+
+#avi .dimensions article {
+  padding-block: clamp(12px, 2vh, 28px);
+}
+
+.rows article {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.35fr;
+  align-items: center;
+  gap: var(--column-gap);
+  border-top: 1px solid #ccd9ec;
+  padding-block: clamp(14px, 2.6vh, 34px);
+}
+
+.rows p {
+  margin: 0;
+}
+
+.output {
+  color: #195bc4;
+}
+
+.cta-label {
+  display: inline-grid;
+  place-items: center;
+}
+
+.cta-label>span {
+  grid-area: 1 / 1;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.cta-hover {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.cta-swap:is(:hover, :focus-visible) .cta-idle {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.cta-swap:is(:hover, :focus-visible) .cta-hover {
+  opacity: 1;
+  transform: none;
+}
+
+.geo-page.geo-closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-content: normal;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.geo-closing .geo-cta {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: center;
+  padding: calc(var(--header-height) + clamp(22px, 4dvh, 52px)) 0 clamp(26px, 4.5dvh, 56px);
+}
+
+.geo-closing :deep(.footer) {
+  padding-block: clamp(22px, 3.2dvh, 44px);
+}
+
+.geo-closing :deep(.footer-bottom) {
+  margin-top: clamp(16px, 2.2dvh, 28px);
+  padding-top: clamp(12px, 1.6dvh, 18px);
+}
+
+@media (min-width: 1001px) {
+  #report {
+    --screen-width: min(94%, 2200px);
+  }
+}
+
+@media(max-width:900px) {
+
+  .pair,
+  .dimensions,
+  .rows article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .geo-page {
+    padding-block: calc(var(--header-height) + 24px) 40px;
+  }
+}
+
+.comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 18px;
   overflow: hidden;
-  border: 0;
-  color: #fff;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #2b55e6, #4273f5);
+  box-shadow: 0 10px 38px #14386a0c;
+  text-align: left
 }
 
-.geo-cap-2 {
-  background: linear-gradient(135deg, #0794ad, #10b7ca);
+.comparison :is(th, td) {
+  padding: clamp(14px, 2.2vh, 32px) clamp(18px, 2vw, 42px);
+  line-height: 1.5
 }
 
-.geo-cap-3 {
-  background: linear-gradient(135deg, #4934c8, #5d49e2);
+.comparison thead th {
+  background: #122f56;
+  color: white;
+  font-size: 1.12em
 }
 
-.geo-cap-card .geo-cap-num {
-  color: #fff;
-  font-size: 34px;
-  font-weight: 800;
-  line-height: 1.3;
+.comparison th:first-child {
+  width: 19%
 }
 
-.geo-cap-card .geo-cap-title {
-  color: #fff;
-  font-size: 17px;
+.comparison thead th:last-child {
+  background: #165dda
 }
 
-.geo-cap-card .geo-cap-desc {
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 13px;
-  line-height: 1.75;
+.comparison tbody td:last-child {
+  background: #eaf3ff;
+  color: #103e80
+}
+
+.comparison tbody tr+tr>* {
+  border-top: 1px solid #d9e5f3
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  #report .rows article {
+    padding-block: 12px;
+  }
+}
+
+@media(max-width:700px) {
+  .comparison :is(th, td) {
+    padding: 12px 7px;
+    font-size: 14px;
+    overflow-wrap: anywhere
+  }
+
+  .comparison th:first-child {
+    width: 22%
+  }
+
+  .comparison thead span {
+    display: block;
+    font-size: 12px
+  }
 }
 </style>

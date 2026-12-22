@@ -3,6 +3,9 @@
     scroll-snap-type: y mandatory;
     scroll-padding-top: 0;
   }
+  .screens {
+    --screen-width: min(91%, 1280px);
+  }
   .screens > section {
     display: flex;
     flex-direction: column;
@@ -42,7 +45,7 @@
 /* Dense screens use the available width before reducing text size. */
 @media (min-width: 1001px) {
   .screens > section > .container {
-    width: min(91%, 1280px);
+    width: var(--screen-width);
   }
   .screens .avic-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

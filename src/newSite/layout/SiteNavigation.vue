@@ -6,11 +6,11 @@
       </RouterLink>
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="open = false">
         <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{ item.label }}</RouterLink>
-        <RouterLink class="mobile-contact" to="/contact.html">联系我们 / 预约演示</RouterLink>
+        <RouterLink class="mobile-contact" :to="contactTo">{{ isGeo ? "申请 GEO 诊断" : "联系我们 / 预约演示" }}</RouterLink>
         <button type="button" class="workspace-login" disabled>登录工作台</button>
       </nav>
       <div class="nav-actions">
-        <RouterLink class="nav-cta" to="/contact.html#book">预约演示
+        <RouterLink class="nav-cta" :to="contactTo">{{ isGeo ? '申请 GEO 诊断' : '预约演示' }}
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 
 const open = ref(false);
@@ -40,6 +40,8 @@ onMounted(() => {
 });
 onUnmounted(() => window.removeEventListener("scroll", updateHeader));
 const route = useRoute();
+const isGeo = computed(() => route.path === "/geo.html");
+const contactTo = computed(() => isGeo.value ? "/contact.html?topic=geo#book" : "/contact.html#book");
 watch(() => route.fullPath, () => { open.value = false; });
 const links = [
   { label: "首页", to: "/index.html" },

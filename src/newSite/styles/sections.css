@@ -419,10 +419,27 @@ section {
   .product-grid:has(> :nth-child(7):last-child) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
 }
 @media (max-width: 560px) {
   .product-grid:has(> :nth-child(2):last-child) {
     grid-template-columns: 1fr;
+  }
+}
+
+/* The hero keeps its own measure. Let subsequent sections grow more slowly
+   than the viewport on wide displays, without setting side margins. */
+@media (min-width: 1001px) {
+  #site-content > section ~ section {
+    --screen-width: min(90%, 52vw + 512px, 1760px);
+  }
+  #site-content .split-layout {
+    grid-template-columns: var(--equal-columns);
+    column-gap: var(--column-gap);
+  }
+  #site-content .split-layout.with-intro {
+    grid-template-columns: var(--intro-columns);
+  }
+  #site-content .contact-grid.split-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 }

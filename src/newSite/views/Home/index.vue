@@ -1,6 +1,6 @@
 <template>
   <!-- 首屏 -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
@@ -47,51 +47,36 @@
     </div>
   </section>
 
-  <!-- 我们是谁 -->
-  <section class="section section-white positioning-section">
-    <div class="container">
-      <div class="positioning-statement reveal">
-        <div class="sec-tag">Who We Are</div>
-        <h2 class="positioning-title">致力于成为一家在 <span class="hl">AI 时代</span>，<br>为企业智慧经营与全域增长<br>全面赋能的<span
-            class="hl">营销科技公司</span></h2>
-        <p class="positioning-en">A marketing technology company dedicated to empowering enterprises' intelligent
-          management and omnichannel growth in the age of AI.</p>
+  <section class="section section-white about-section" id="about">
+    <div class="container identity">
+      <div class="identity-intro">
+        <div class="sec-tag">WHO WE ARE</div>
+        <h2>致力于成为一家在 AI 时代，为企业智慧经营与全域增长全面赋能的营销科技公司。</h2>
+        <span class="intro-rule" aria-hidden="true"></span>
+        <p class="intro-sub">用 AI 连接营销与增长<br />让每一家企业，都拥有更智能的增长引擎</p>
       </div>
-      <div class="positioning-grid">
-        <RouterLink class="positioning-item reveal" to="/products.html">
-          <div class="positioning-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path d="M3 3v18h18M7 15l4-5 3 3 5-7" />
-            </svg></div>
-          <h3>全域增长</h3>
-          <p>覆盖获客、转化、私域到复购的全链路增长能力，让每一分投入可衡量。</p>
-          <span class="positioning-more">了解详情 →</span>
-        </RouterLink>
-        <RouterLink class="positioning-item reveal reveal-delay-1" to="/products.html">
-          <div class="positioning-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path d="M12 2a5 5 0 0 0-5 5v2a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5zM19 14a5 5 0 0 1-5 5M5 14a5 5 0 0 0 5 5" />
-            </svg></div>
-          <h3>内容智能</h3>
-          <p>知识溯源驱动的文案、视觉、视频可信内容工场，实现规模化合规生产。</p>
-          <span class="positioning-more">了解详情 →</span>
-        </RouterLink>
-        <RouterLink class="positioning-item reveal reveal-delay-2" to="/solutions.html">
-          <div class="positioning-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z" />
-            </svg></div>
-          <h3>全球出海</h3>
-          <p>多语种建站、海外 GEO 与展会 GTM，护航中国品牌抢占全球市场。</p>
-          <span class="positioning-more">了解详情 →</span>
-        </RouterLink>
-        <RouterLink class="positioning-item reveal reveal-delay-3" to="/technology.html">
-          <div class="positioning-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <rect height="18" rx="2" width="18" x="3" y="3" />
-              <path d="M9 9h6v6H9zM9 1v2M15 1v2M9 21v2M15 21v2" />
-            </svg></div>
-          <h3>智能体底座</h3>
-          <p>Agentic OS 与六大工程机制，构建生产级智能体基础设施。</p>
-          <span class="positioning-more">了解详情 →</span>
-        </RouterLink>
+
+      <div class="capabilities">
+        <div class="capability-list" role="group" aria-label="企业能力">
+          <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row"
+            :class="{ open: openIndex === i }">
+            <button type="button" class="capability-row-head" :aria-expanded="openIndex === i"
+              @click="toggleCapability(i)">
+              <span class="row-title">{{ item.name }}<small lang="en">{{ item.en }}</small></span>
+              <span class="row-desc">{{ item.desc }}</span>
+              <span class="row-toggle" aria-hidden="true">{{ openIndex === i ? "−" : "+" }}</span>
+            </button>
+            <div v-show="openIndex === i" class="capability-row-detail">
+              <p>{{ item.detail }}</p>
+              <div class="detail-tags">
+                <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
+              </div>
+              <RouterLink class="btn btn-primary" :to="item.to">
+                {{ item.action }} <span aria-hidden="true">→</span>
+              </RouterLink>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -102,19 +87,23 @@
   <section class="section section-light" id="products">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag">Product Matrix</div>
-        <h2 class="sec-title">三大业务云 · <span class="hl">12 款标准产品</span></h2>
-        <p class="sec-desc">乐高式产品矩阵，覆盖从全域获客、可信内容生产到数智经营的全链路，产品边界清晰、销售易打包、客户按需起步。</p>
+        <div class="sec-tag">PRODUCT PORTFOLIO</div>
+        <h2 class="sec-title">三大业务云，12 款标准产品</h2>
+        <p class="sec-desc">按业务环节选择产品，既可独立使用，也可组合用于获客、内容生产与销售管理。</p>
       </div>
-      <div class="cloud-tabs reveal">
-        <button v-for="cloud in clouds" :key="cloud.id" class="cloud-tab" :class="{ active: selected.id === cloud.id }"
-          :aria-pressed="selected.id === cloud.id" @click="selected = cloud">
-          {{ cloud.label }} <span class="cnt">{{ cloud.products.length }} 款</span>
-        </button>
+      <div class="cloud-directory">
+        <div v-for="cloud in clouds" :key="cloud.id" class="cloud-band">
+          <div class="cloud-heading">
+            <h3>{{ cloud.label.split(" · ")[1] }}</h3>
+            <RouterLink :to="'/products.html#' + cloud.id">
+              了解{{ categories[cloud.id] }}产品 <span aria-hidden="true">→</span>
+            </RouterLink>
+          </div>
+          <ProductGrid :products="cloud.products" compact />
+        </div>
       </div>
-      <ProductGrid :products="selected.products" compact />
       <div class="reveal home-more">
-        <RouterLink class="btn btn-outline" to="/products.html">查看全部产品详情
+        <RouterLink class="btn btn-outline" to="/products.html">查看全部产品
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -124,200 +113,79 @@
   </section>
 
   <!-- 旗舰产品 GEO -->
-  <section class="section section-dark grid-bg-dark" id="geo">
-    <div class="glow-orb" style="width:460px; height:460px; background:rgba(6,182,212,0.28); top:5%; right:-120px">
-    </div>
-    <div class="glow-orb" style="width:340px; height:340px; background:rgba(37,99,235,0.22); bottom:-100px; left:-80px">
-    </div>
-    <div class="container">
-      <div class="about-intro">
-        <div class="reveal">
-          <div class="sec-tag cyan">Flagship Product · GEO Marketing</div>
-          <h2 class="sec-title home-geo-title">让品牌在 <span class="hl">AI 搜索中</span><br>被看见、被推荐、被选择</h2>
-          <p class="about-text home-geo-text">当用户不再输入关键词，而是向 AI 提问——我们的旗舰产品<strong>全栈 GEO
-              智擎</strong>，通过合规原子源重构与 L1-L4 探针监测，让品牌内容成为 AI 答案的一部分。以 <strong>AVI
-              品牌可见度指数</strong>六维量化 AI 表现，让每一次推荐可量化、可审计、可横评。</p>
-          <div class="about-highlights home-geo-highlights">
-            <div class="about-highlight home-geo-item">
-              <div class="about-highlight-num">14+</div>
-              <div class="about-highlight-label">主流 AI 引擎覆盖</div>
-            </div>
-            <div class="about-highlight home-geo-item">
-              <div class="about-highlight-num">L1-L4</div>
-              <div class="about-highlight-label">分级探针监测体系</div>
-            </div>
-            <div class="about-highlight home-geo-item is-wide">
-              <div class="about-highlight-num">AVI</div>
-              <div class="about-highlight-label">六维品牌可见度指数 · 引用率 / 推荐排名 / 信息准确率 / 抓取率 / 语义匹配 / 情感</div>
-            </div>
-          </div>
-          <div class="home-geo-btns">
-            <RouterLink class="btn btn-primary" to="/geo.html">深入了解 GEO 营销
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M5 12h14M13 6l6 6-6 6" />
+  <section id="geo" class="section section-dark">
+    <div class="container featured">
+      <div>
+        <div class="sec-tag">FEATURED PRODUCT / XINXI GEO</div>
+        <h2>让品牌在 AI 搜索中<br>被看见、被推荐、被选择</h2>
+        <p>全栈 GEO 智擎把品牌提及、引用来源和推荐顺位放在同一份分析中，帮助团队判断下一步该优化哪些内容。</p>
+        <div class="metrics">
+          <RouterLink to="/geo.html#avi">AVI 六维评估 <span>↗</span></RouterLink>
+          <RouterLink to="/geo.html#monitor">三层监测架构 <span>↗</span></RouterLink>
+        </div>
+        <div class="geo-actions">
+          <RouterLink class="btn btn-primary" to="/geo.html">深入了解 GEO 营销</RouterLink>
+          <RouterLink class="btn btn-outline-light diagnosis" to="/contact.html?topic=geo#book">
+            <span>申请 GEO 诊断</span><span aria-hidden="true">联系我们</span>
+          </RouterLink>
+        </div>
+      </div>
+      <div class="geo-flow" aria-label="GEO 营销四步流程">
+        <template v-for="(step, i) in geoSteps" :key="step.name">
+          <div class="geo-flow-node">
+            <span class="geo-flow-icon" aria-hidden="true">
+              <svg v-if="i === 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.4 15.4 21 21" />
               </svg>
-            </RouterLink>
-            <RouterLink class="btn btn-outline-light" to="/contact.html?topic=geo">免费 GEO 诊断</RouterLink>
+              <svg v-else-if="i === 1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3.5h8.5L19 8v12.5H6z" />
+                <path d="M14.5 3.5V8H19" />
+                <path d="M9 12.5h6M9 16.5h6" />
+              </svg>
+              <svg v-else-if="i === 2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.8 17.8a3.7 3.7 0 0 1 .3-7.35 5.2 5.2 0 0 1 9.9-1.1 3.75 3.75 0 0 1 .4 7.45" />
+                <path d="M12 20v-7M9.3 15.2 12 12.5l2.7 2.7" />
+              </svg>
+              <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5V5M4 19.5h16" />
+                <path d="m7.5 14.5 4-4 3 2.5 5-6" />
+                <path d="M16.5 7h3v3" />
+              </svg>
+            </span>
+            <strong class="geo-flow-title">{{ step.name }}</strong>
+            <span class="geo-flow-desc">{{ step.question }}</span>
           </div>
-        </div>
-        <div class="reveal reveal-delay-1">
-          <div class="home-geo-panel">
-            <div class="home-geo-panel-title">GEO 全链路闭环</div>
-            <div class="home-geo-steps">
-              <div v-for="step in geoSteps" :key="step.num" class="home-geo-step">
-                <div class="home-geo-step-num">{{ step.num }}</div>
-                <div class="home-geo-step-name">{{ step.name }}</div>
-                <div class="home-geo-step-desc">{{ step.desc }}</div>
-              </div>
-            </div>
-          </div>
-        </div>
+          <span v-if="i < geoSteps.length - 1" class="geo-flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M1 6h27m-5-4 5 4-5 4" />
+            </svg>
+            <i>+</i>
+          </span>
+        </template>
       </div>
     </div>
   </section>
 
-  <!-- 三大战略行业增强套件 -->
-  <section class="section section-white">
+  <!-- 行业解决方案 -->
+  <section id="solutions" class="section section-white">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag">Strategic Suites</div>
-        <h2 class="sec-title">三大战略行业<span class="hl">增强套件</span></h2>
-        <p class="sec-desc">针对高价值垂直场景深度定制，将平台能力转化为行业专属的确定性增长引擎。</p>
+        <div class="sec-tag">INDUSTRY SOLUTIONS</div>
+        <h2 class="sec-title">行业解决方案</h2>
+        <p class="sec-desc">针对高价值垂直场景深度定制，提供 AI 服务运营、海外市场拓展和可信传播三类行业解决方案。</p>
       </div>
-      <IndustrySuites chinese-labels />
+      <IndustrySuites />
     </div>
   </section>
 
-  <!-- 四档商业化分层方案 -->
-  <section class="section section-light" id="sku">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">Commercial SKU</div>
-        <h2 class="sec-title">四档商业化<span class="hl">分层方案</span></h2>
-        <p class="sec-desc">从极简入门到私有化大单，四档 SKU 组合矩阵覆盖不同规模客户需求，透明计费、按需起步、弹性扩展。</p>
-      </div>
-      <div class="sku-grid">
-        <div class="sku-card sku-1 reveal">
-          <div class="sku-head">
-            <div class="sku-id">SKU-1</div>
-            <div class="sku-name">启航普惠版</div>
-            <div class="sku-sub">小微 / 运营商礼包</div>
-          </div>
-          <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">目标客群</div>
-              <div class="sku-row-text">个体工商户、小微制造 / 商贸、一人公司（OPC）</div>
-            </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">智站通（基础）+ 智名片 + 智文 / 智图基础工场 + 智播矩阵 / 矩阵通（轻享）+ 轻量 GEO 体验</div>
-            </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">深度捆绑运营商宽带 / AI 云电脑 / 基础 Token 套餐，极低门槛规模化走量</div>
-            </div>
-          </div>
-        </div>
-        <div class="sku-card sku-2 reveal reveal-delay-1">
-          <div class="sku-head">
-            <div class="sku-id">SKU-2</div>
-            <div class="sku-name">全域增长标准版</div>
-            <div class="sku-sub">国内成长型主力 SaaS</div>
-          </div>
-          <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">目标客群</div>
-              <div class="sku-row-text">实体制造、商务服务、医疗健康、教育培训、本地生活、新零售</div>
-            </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">全部 12 款通用标准产品全量开放（全域获客云 + 可信内容工场 + 数智经营云）+ 行业预置 SKILL.md 套件</div>
-            </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">年度 SaaS 订阅 + 透明 FinOps 算力 / 场景任务包（告别黑箱计费）</div>
-            </div>
-          </div>
-        </div>
-        <div class="sku-card sku-3 reveal reveal-delay-2">
-          <div class="sku-head">
-            <div class="sku-id">SKU-3</div>
-            <div class="sku-name">全球出海专业版</div>
-            <div class="sku-sub">外贸 / 制造增强包</div>
-          </div>
-          <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">目标客群</div>
-              <div class="sku-row-text">出口工厂、广交会与海外参展商、跨境电商 B2B 品牌</div>
-            </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">智站通（60+ 语种与 B2A 门户）+ 全栈 GEO 智擎 + 鹰眼拓客 + 智文 / 智视创译 + 增长闭环云 + 套件 B（广交会 GTM）</div>
-            </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">平台费 + 独立站 / GEO 基建付费 + 常态化托管营（Retainer），高预付、高 NRR</div>
-            </div>
-          </div>
-        </div>
-        <div class="sku-card sku-4 reveal reveal-delay-3">
-          <div class="sku-head">
-            <div class="sku-id">SKU-4</div>
-            <div class="sku-name">政企可信旗舰版</div>
-            <div class="sku-sub">DICT / 私有化大单</div>
-          </div>
-          <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">目标客群</div>
-              <div class="sku-row-text">央国企集团、政府宣传 / 融媒、金融医疗等强监管龙头、运营商各省分</div>
-            </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">专属 VPC / 全链路可信私有化底座 + 可信内容工场 + 国内外声誉 / 舆情（套件 C）+ 零信任网关 + 套件 A（FinOps 网关）+ 定制
-                Skills</div>
-            </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">DICT 集成建设费 + 私有化年度运维订阅费 + 伴随式专项治理运营费</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="reveal home-more">
-        <RouterLink class="btn btn-primary" to="/contact.html">获取专属方案报价
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </RouterLink>
-      </div>
-    </div>
-  </section>
-
-  <!-- 技术架构（公共组件：首页与技术架构页共用） -->
-  <ArchitectureBlock tag="Technical Architecture" title="六层分布式架构 · " hl="生产级智能体工程"
-    desc="异构云与原生共治理，以六层分布式参考架构 + 多纵治理体系，支撑 71 项标准化原子能力稳定运行。" mech-title="六大核心" mech-hl="工程机制" more />
-
-  <!-- 18 个月落地路线 -->
-  <section id="roadmap" class="section section-white roadmap-section">
-    <div class="container">
-      <div class="sec-head center roadmap-head">
-        <div class="roadmap-tag">Delivery Roadmap</div>
-        <h2 class="roadmap-title">18 个月 · <span class="hl">四阶段务实落地</span></h2>
-        <p class="roadmap-desc">立足"存量业务运营 + 精准扩编 5 人"，制定 Buy / Assemble / Build 三分区边界，V1 → V2 双版本交付，四条防烂尾红线保障落地。</p>
-      </div>
-      <div class="roadmap">
-        <span class="rm-line" aria-hidden="true"></span>
-        <article v-for="(p, i) in phases" :key="p.phase" class="rm-item" :class="i % 2 === 0 ? 'is-right' : 'is-left'">
-          <div class="rm-card">
-            <div class="rm-phase">{{ p.phase }}</div>
-            <h3 class="rm-title">{{ p.title }}</h3>
-            <p class="rm-desc">{{ p.desc }}</p>
-          </div>
-          <span class="rm-dot" aria-hidden="true"></span>
-        </article>
-      </div>
-    </div>
-  </section>
+  <ServicePlans />
+  <TechnologyExplorer />
 
   <!-- 新闻动态与行业洞察 -->
   <section class="section section-light" id="news">
@@ -362,156 +230,714 @@
     </div>
   </section>
 
-  <!-- 底部 CTA -->
-  <PageContact title="让增长，在全球与本土同时发生" desc="立即预约产品演示，获取专属您的数智化全域增长解决方案。我们的专家团队将在 24 小时内与您联系。" />
+  <!-- H11 预约咨询 -->
+  <PageContact id="contact" eyebrow="GET IN TOUCH" title="让增长，在全球与本土同时发生" desc="告诉我们目标市场与业务需求，围绕您关心的产品和场景安排演示。"
+    primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请 GEO 诊断" secondary-hover-text="联系我们"
+    secondary-to="/contact.html?topic=geo#book" />
 </template>
 
 <script setup>
 import PainPoints from "./PainPoints.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
 import ProductGrid from "../../layout/ProductGrid.vue";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import PageContact from "../../layout/PageContact.vue";
-import ArchitectureBlock from "../../layout/ArchitectureBlock.vue";
+import ServicePlans from "./ServicePlans.vue";
+import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
 
-const selected = ref(clouds[0]);
+const capabilities = [
+  {
+    name: "全域增长", en: "CUSTOMER GROWTH",
+    desc: "从搜索曝光到销售跟进，追踪每条商机的来源与进展。",
+    detail: "把 AI 搜索、官网询盘和销售记录串起来，查看哪些渠道带来了有效询盘，哪些客户还需要跟进。",
+    tags: ["AI 搜索洞察", "全网可追踪", "销售跟单"],
+    to: "#products", action: "查看产品矩阵",
+  },
+  {
+    name: "内容智能", en: "CONTENT AI",
+    desc: "将企业知识转化为风格一致、出处可查的图文与视频。",
+    detail: "用同一份产品规格书生成官网文案、海报和视频脚本。发布前，审核人员可回到原文核对参数与表述。",
+    tags: ["知识资产", "风格一致", "来源可查"],
+    to: "/products.html#cloud2", action: "探索可信内容工场",
+  },
+  {
+    name: "全球出海", en: "GLOBAL EXPANSION",
+    desc: "以多语种网站和海外 AI 搜索承接国际采购需求。",
+    detail: "根据目标市场的采购习惯调整产品页和常见问答，让海外买家用当地语言查找规格、索取样品并提交询盘。",
+    tags: ["多语种站点", "海外 AI 搜索", "询盘承接"],
+    to: "/solutions.html#global", action: "查看出海方案",
+  },
+  {
+    name: "智能体底座", en: "AGENTIC OS",
+    desc: "连接业务知识、模型与工具，在关键环节引入人工审核。",
+    detail: "智能体从企业知识库查找依据，调用业务工具生成草稿。涉及价格或交付承诺时，交由负责人确认后再发布。",
+    tags: ["企业知识库", "模型与工具", "人工审核"],
+    to: "#technology", action: "查看技术架构",
+  },
+];
+const categories = { cloud1: "获客", cloud2: "内容", cloud3: "经营" };
+const openIndex = ref(-1);
+function toggleCapability(i) {
+  openIndex.value = openIndex.value === i ? -1 : i;
+}
 
 const geoSteps = [
-  { num: "01", name: "智能诊断", desc: "多引擎探针扫描，定位曝光缺口" },
-  { num: "02", name: "合规重构", desc: "知识图谱驱动原子源重构" },
-  { num: "03", name: "全域分发", desc: "多语言多平台内容资产分发" },
-  { num: "04", name: "探针监测", desc: "L1-L4 监测 + 数据飞轮迭代" },
-];
-
-const phases = [
-  {
-    phase: "PHASE 01 · 0-3 个月",
-    title: "筑基与验证",
-    desc: "完成 Buy / Assemble / Build 边界划定，搭建 Agentic OS 最小可用底座，选取 1-2 个高价值场景快速验证，跑通首个闭环。",
-  },
-  {
-    phase: "PHASE 02 · 3-8 个月",
-    title: "V1 版本交付与场景铺开",
-    desc: "交付 V1 版本，开放全域获客云与可信内容工场核心能力，完成 3 大业务云主链路打通，形成可复制的行业打法。",
-  },
-  {
-    phase: "PHASE 03 · 8-14 个月",
-    title: "V2 版本与行业套件深化",
-    desc: "交付 V2 版本，上线 3 大战略行业增强套件，完善 71 项原子能力与人机边界，构建数据飞轮与评测体系。",
-  },
-  {
-    phase: "PHASE 04 · 14-18 个月",
-    title: "规模化与生态共建",
-    desc: "完成规模化复制与伙伴生态建设，沉淀行业最佳实践，形成自我演进的智能体运营体系，实现确定性增长。",
-  },
+  { name: "智能诊断", question: "哪些问题未提及品牌？" },
+  { name: "品牌知识优化", question: "哪些产品事实缺少出处？" },
+  { name: "多渠道发布", question: "哪些语言与页面需要更新？" },
+  { name: "持续监测", question: "同组问题的推荐顺位如何变化？" },
 ];
 </script>
 
 <style scoped>
+#solutions {
+  background: #fff
+}
+
+/* Shared by the eleven home sections, including child component roots. */
+section {
+  --home-width: var(--screen-width, 90%);
+  --home-gap: clamp(20px, 1.8vw, 40px);
+  --home-inset: clamp(22px, 2vw, 42px);
+  --home-space: clamp(24px, 4dvh, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+section[id]:not(.hero) {
+  padding-block: calc(var(--header-height) + var(--home-space)) var(--home-space);
+}
+
+section[id] :deep(.container),
+section[id] :deep(.tech-wrap),
+section[id] .hero-stats-inner {
+  width: var(--home-width);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.hero>.container {
+  margin-block: auto;
+}
+
+@media (min-width:1001px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(255px, 1fr);
+    gap: var(--column-gap);
+  }
+
+  .hero-layout>.hero-content {
+    left: auto;
+    max-width: none;
+  }
+
+  .hero-layout .hero-actions {
+    width: 100%;
+  }
+
+  .geo-brand .geo-promise {
+    font-size: min(6.5cqi, 5.2dvh, 48px);
+  }
+
+  .hero-layout .hero-content .hero-sub {
+    font-size: clamp(16px, 1.15vw, 18px);
+  }
+
+  .hero {
+    padding-top: calc(var(--header-height) + 3dvh);
+  }
+}
+
+@media (max-width:760px) {
+  section {
+    --home-width: calc(100% - 40px);
+    --home-gap: 18px;
+    --home-inset: 20px;
+  }
+}
+
+@media (min-width:1001px) and (max-height:960px) {
+  .hero {
+    padding-top: calc(var(--header-height) + 14px)
+  }
+
+  .hero .hero-btns {
+    margin-block: 20px
+  }
+
+  .hero-stats {
+    padding: 12px 0
+  }
+}
+
+@media (max-width:1000px) {
+  .hero {
+    padding-top: calc(var(--header-height) + 36px)
+  }
+}
+
+@media (max-width:720px) {
+  .hero .hero-btns {
+    margin-block: 20px
+  }
+
+  .hero-stat-num {
+    font-size: 28px
+  }
+
+  .hero-stats {
+    padding-block: 12px
+  }
+}
+
+.about-section {
+  --cap-accent: #2f7cf6;
+  background:
+    linear-gradient(128deg, transparent 0 26%, #e9f2ff80 26% 40%, transparent 40%),
+    linear-gradient(312deg, transparent 0 56%, #eef5ff75 56% 70%, transparent 70%),
+    #ffffff;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: var(--equal-columns);
+  align-items: center;
+  gap: var(--column-gap);
+}
+
+.identity-intro .sec-tag {
+  color: var(--cap-accent);
+  letter-spacing: .16em
+}
+
+.identity h2 {
+  font-size: clamp(28px, 2.9vw, 42px);
+  line-height: 1.5;
+  font-weight: 700;
+  margin: 16px 0 0;
+  text-wrap: pretty
+}
+
+.intro-rule {
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin: 26px 0 20px;
+  border-radius: 2px;
+  background: var(--cap-accent)
+}
+
+.intro-sub {
+  margin: 0;
+  color: #6a7f9c;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.85
+}
+
+.capabilities {
+  min-width: 0
+}
+
+.capability-list {
+  border-top: 1px solid #dbe5f2
+}
+
+.capability-row {
+  border-bottom: 1px solid #dbe5f2
+}
+
+.capability-row-head {
+  font: inherit;
+  color: inherit;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 20px);
+  width: 100%;
+  padding: clamp(16px, 1.7vw, 24px) 4px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s
+}
+
+.capability-row-head:hover {
+  background: #f5f9ff
+}
+
+.row-title {
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 700;
+  color: #17345f;
+  line-height: 1.4
+}
+
+.capabilities small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: #6f88ab;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap
+}
+
+.row-desc {
+  color: #5a7091;
+  font-size: clamp(15px, 1vw, 21px);
+  line-height: 1.7
+}
+
+.row-toggle {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--cap-accent);
+  font-size: 20px;
+  line-height: 1
+}
+
+.capability-row.open .row-toggle {
+  background: var(--cap-accent);
+  color: #fff
+}
+
+.capability-row-detail {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 28px;
+  gap: clamp(12px, 1.2vw, 20px);
+  padding: 0 4px clamp(20px, 2vw, 28px)
+}
+
+.capability-row-detail> :not(.detail-tags) {
+  grid-column: 2 / 3
+}
+
+.capability-row-detail p {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 16px);
+  color: #5a7091;
+  line-height: 1.8
+}
+
+.detail-tags {
+  grid-column: 2 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px
+}
+
+.detail-tags span {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #e7f1ff;
+  color: #2c63b8;
+  font-size: 12px;
+  font-weight: 600
+}
+
+.capability-row-detail .btn {
+  gap: 12px;
+  justify-self: start
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .capability-row-detail> :not(.detail-tags) {
+    animation: settle-copy .28s ease-out backwards
+  }
+}
+
+@keyframes settle-copy {
+  from {
+    opacity: 0;
+    transform: translateY(-8px)
+  }
+}
+
+.cloud-directory {
+  border-block: 1px solid #d6e1ef
+}
+
+.cloud-band {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+  align-items: start;
+  gap: 28px;
+  padding: clamp(20px, 3.6dvh, 46px) 0;
+}
+
+.cloud-band+.cloud-band {
+  border-top: 1px solid #d6e1ef
+}
+
+.cloud-heading h3 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.4
+}
+
+.cloud-heading a {
+  color: #165dda;
+  font-size: 15px
+}
+
+.cloud-heading a:hover {
+  text-decoration: underline
+}
+
+@media (min-width: 1001px) and (max-width: 1340px) {
+  .identity {
+    grid-template-columns: var(--intro-columns);
+  }
+
+  .capability-row-head,
+  .capability-row-detail {
+    grid-template-columns: 138px minmax(0, 1fr) 24px;
+    gap: 12px;
+  }
+
+  .capabilities small {
+    font-size: 11px
+  }
+}
+
+@media(max-width:1000px) {
+  .identity {
+    grid-template-columns: 1fr;
+    gap: clamp(26px, 4vh, 44px)
+  }
+
+  .intro-rule {
+    margin: 18px 0 14px
+  }
+}
+
+@media(max-width:900px) {
+  .cloud-band {
+    grid-template-columns: 1fr;
+    gap: 22px
+  }
+
+  .cloud-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+  }
+
+  .cloud-heading h3 {
+    margin: 0
+  }
+}
+
+@media(max-width:760px) {
+
+  .capability-row-head,
+  .capability-row-detail {
+    grid-template-columns: 120px minmax(0, 1fr) 28px
+  }
+}
+
+@media(max-width:520px) {
+  .capability-row-head {
+    grid-template-columns: 1fr 28px;
+    row-gap: 8px
+  }
+
+  .capability-row-head .row-title {
+    grid-column: 1
+  }
+
+  .capability-row-head .row-desc {
+    grid-column: 1 / -1;
+    grid-row: 2
+  }
+
+  .capability-row-head .row-toggle {
+    grid-column: 2;
+    grid-row: 1
+  }
+
+  .capability-row-detail {
+    grid-template-columns: 1fr
+  }
+
+  .capability-row-detail> :not(.detail-tags) {
+    grid-column: 1
+  }
+
+  .detail-tags {
+    grid-column: 1
+  }
+}
+
 .home-more {
-  margin-top: 48px;
+  margin-top: var(--home-space);
   text-align: center;
 }
 
-#sku .home-more {
-  margin-top: 44px;
+
+
+#geo {
+  background: radial-gradient(ellipse at right center, #123766, transparent 70%), #07182f;
+  color: white;
 }
 
-.home-geo-title {
-  margin-bottom: 20px;
+.featured {
+  display: grid;
+  grid-template-columns: var(--intro-columns);
+  align-items: center;
+  gap: var(--column-gap);
+  font-size: clamp(16px, 1.35vw, 18px);
 }
 
-.home-geo-text {
-  color: var(--text-dim);
+.featured .sec-tag,
+.metrics span {
+  color: #83d8ff
 }
 
-.home-geo-text strong {
-  color: #fff;
+.featured h2 {
+  font-size: clamp(28px, 3.5vw, 50px);
+  line-height: 1.35;
+  margin: 20px 0
 }
 
-.home-geo-highlights {
-  margin-top: 26px;
+.featured p,
+.geo-flow-desc {
+  color: #c3d3e9;
+  line-height: 1.75
 }
 
-.home-geo-item {
-  background: rgba(255, 255, 255, 0.05);
-  border-left-color: var(--cyan);
-}
-
-.home-geo-item .about-highlight-num {
-  color: var(--cyan);
-}
-
-.home-geo-item .about-highlight-label {
-  color: var(--text-dim);
-}
-
-.home-geo-item.is-wide {
-  grid-column: 1 / -1;
-  background: rgba(6, 182, 212, 0.1);
-}
-
-.home-geo-btns {
+.metrics,
+.geo-actions {
   display: flex;
   gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 30px;
+  flex-wrap: wrap
 }
 
-.home-geo-panel {
-  padding: 30px;
-  border: 1px solid rgba(34, 211, 238, 0.2);
-  border-radius: 20px;
-  background: rgba(19, 34, 82, 0.7);
-  backdrop-filter: blur(10px);
+.metrics {
+  margin: 32px 0;
+  gap: 12px 32px
 }
 
-.home-geo-panel-title {
-  margin-bottom: 20px;
-  color: var(--cyan);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
+.metrics a {
+  border-bottom: 1px solid #83d8ff66;
+  padding-bottom: 6px
 }
 
-.home-geo-steps {
+.metrics a:hover {
+  color: #83d8ff
+}
+
+.diagnosis {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  place-items: center
 }
 
-.home-geo-step {
-  padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+.diagnosis span {
+  grid-area: 1/1;
+  transition: opacity .26s
 }
 
-.home-geo-step-num {
-  margin-bottom: 8px;
-  color: var(--cyan);
-  font-family: var(--font-en);
-  font-size: 26px;
-  font-weight: 800;
+.diagnosis span+span,
+.diagnosis:is(:hover, :focus-visible) span:first-child {
+  opacity: 0
 }
 
-.home-geo-step-name {
-  margin-bottom: 6px;
-  color: #fff;
+.diagnosis:is(:hover, :focus-visible) span+span {
+  opacity: 1
+}
+
+.geo-flow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-width: 0
+}
+
+.geo-flow-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center
+}
+
+.geo-flow-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(50px, 5vw, 68px);
+  height: clamp(50px, 5vw, 68px);
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffffff, #eaf4ff);
+  color: #1f6fd0;
+  box-shadow: 0 10px 26px -10px #4aa8ff99, inset 0 0 0 1px #cfe4ff;
+  transition: transform .28s ease, box-shadow .28s ease
+}
+
+.geo-flow-icon svg {
+  width: 52%;
+  height: 52%
+}
+
+.geo-flow-node:hover .geo-flow-icon {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -10px #4aa8ffbb, inset 0 0 0 1px #cfe4ff
+}
+
+.geo-flow-title {
+  margin-top: 18px;
+  font-size: clamp(14px, 1.2vw, 18px);
   font-weight: 700;
+  color: #fff;
+  white-space: nowrap
 }
 
-.home-geo-step-desc {
-  color: var(--text-dim);
-  font-size: 12px;
-  line-height: 1.7;
+.geo-flow-desc {
+  margin-top: 8px;
+  font-size: clamp(11px, 0.95vw, 14px)
 }
 
-@media (max-width: 560px) {
-  .home-geo-steps {
+.geo-flow-arrow {
+  flex: 0 0 clamp(26px, 3vw, 46px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(20px, 2.4vw, 30px);
+  color: #5aa7e6
+}
+
+.geo-flow-arrow svg {
+  width: 100%;
+  height: auto
+}
+
+.geo-flow-arrow i {
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1;
+  color: #47718f
+}
+
+@media(max-width:960px) {
+  .featured {
     grid-template-columns: 1fr;
+    gap: 36px
+  }
+}
+
+@media(max-width:520px) {
+  .featured h2 {
+    font-size: min(7.5vw, 32px)
+  }
+
+  .geo-actions .btn {
+    width: 100%
+  }
+
+  .geo-flow {
+    flex-wrap: wrap;
+    gap: 22px 0
+  }
+
+  .geo-flow-node {
+    flex: 0 0 calc(50% - 23px)
+  }
+
+  .geo-flow-arrow {
+    display: none
+  }
+
+  .geo-flow-title {
+    margin-top: 12px
+  }
+
+  .metrics {
+    gap: 14px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .diagnosis span {
+    transition: none
+  }
+}
+
+#news .news-list,
+
+#sku :deep(.versions) {
+  gap: var(--home-gap);
+}
+
+#news .news-cover {
+  min-height: clamp(150px, 23dvh, 310px);
+}
+
+#news .news-body {
+  padding: var(--home-inset);
+}
+
+@media (min-width: 1001px) {
+
+  #products :deep(.product-list) {
+    gap: clamp(16px, 3dvh, 38px) var(--home-gap);
+  }
+
+  #news .news-body {
+    padding-block: clamp(24px, 4dvh, 52px);
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 900px) {
+  section {
+    --home-space: clamp(14px, 2dvh, 18px);
+  }
+
+  .sec-head {
+    margin-bottom: 20px;
+  }
+
+}
+
+@media (min-width: 1001px) and (max-height: 800px) {
+  .cloud-band {
+    padding-block: 2.6dvh;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1100px) {
+  #sku :deep(.versions) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #sku :deep(.versions article) {
+    padding-inline: 16px;
+  }
+
+  #technology :deep(.tech-heading) {
+    margin-bottom: 12px;
+  }
+
+  #technology :deep(.explorer) {
+    row-gap: 8px;
+  }
+
+  #products .cloud-band {
+    padding-block: 2.2dvh;
   }
 }
 </style>

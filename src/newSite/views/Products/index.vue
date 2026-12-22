@@ -1,47 +1,49 @@
 <template>
-  <PageBanner label="PRODUCT CENTER" title="产品中心" intro="按业务需求了解 12 款标准产品，比较订阅服务与私有化部署方式。" />
+  <PageBanner id="products-hero" class="products-banner" label="PRODUCT CENTER" title="产品中心"
+    intro="按业务需求了解 12 款标准产品，比较订阅服务与私有化部署方式。">
+    <nav id="clouds" class="cloud-nav" aria-label="三大核心业务云">
+      <h2>三大核心业务云 · <span>全链路覆盖</span></h2>
+      <RouterLink v-for="(cloud, i) in clouds" :key="cloud.id" :to="'#' + cloud.id">
+        <span class="number">0{{ i + 1 }}</span>
+        {{ cloud.label.split(" · ")[1] }}
+        <small>{{ cloud.products.length }} 款产品</small>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+      </RouterLink>
+    </nav>
+  </PageBanner>
 
-  <!-- 三大核心业务云 -->
-  <section class="section section-white">
+  <section v-for="(cloud, i) in clouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
+    :class="i === 1 ? 'section-white' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
+    :aria-labelledby="cloud.id + '-title'">
+    <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
     <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">Three Core Clouds</div>
-        <h2 class="sec-title">三大核心业务云 · <span class="hl">全链路覆盖</span></h2>
-        <p class="sec-desc">从全域获客到可信内容生产，再到数智经营决策，三大业务云相互协同，构建完整的增长闭环。</p>
+      <div class="catalog-heading">
+        <template v-if="i === 0">
+          <div class="catalog-title">
+            <h2 :id="cloud.id + '-title'">{{ cloud.label }}</h2>
+            <span class="catalog-sub">{{ cloud.en }} · {{ cloud.products.length }} 款产品</span>
+          </div>
+        </template>
+        <template v-else>
+          <div>
+            <div class="sec-tag">PRODUCT PORTFOLIO</div>
+            <h2 :id="cloud.id + '-title'">{{ cloud.label }}</h2>
+          </div>
+          <div class="cloud-caption">
+            <span>{{ cloud.en }} · {{ cloud.products.length }} 款产品</span>
+          </div>
+        </template>
       </div>
-      <div class="pain-grid">
-        <div v-for="(cloud, i) in topClouds" :key="cloud.title" class="pain-card reveal"
-          :class="{ 'reveal-delay-1': i === 1, 'reveal-delay-2': i === 2 }" :style="{ borderTopColor: cloud.accent }">
-          <div class="pain-num" :style="{ color: cloud.accent }">{{ cloud.tag }}</div>
-          <h3 class="pain-title">{{ cloud.title }}</h3>
-          <p class="pain-desc">{{ cloud.desc }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12 款标准产品全景 -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <div class="sec-tag">Full Product List</div>
-          <h2 class="sec-title">12 款标准产品全景</h2>
-        </div>
-      </div>
-      <template v-for="cloud in clouds" :key="cloud.id">
-        <h3 :id="cloud.id" class="catalog-head" :style="{ color: cloud.titleColor }">
-          <span class="catalog-bar" :style="{ background: cloud.accent }"></span>
-          {{ cloud.label }}
-          <span class="catalog-en">{{ cloud.en }}</span>
-        </h3>
-        <ProductGrid class="catalog-grid" :products="cloud.products" />
-      </template>
+      <p v-if="i !== 0" class="cloud-intro">{{ cloud.desc.replace(cloud.en + "。", "") }}</p>
+      <ProductGrid class="catalog-grid" :class="{ 'split-layout': cloud.products.length === 2 }"
+        :products="cloud.products" />
     </div>
   </section>
 
   <!-- 服务版本与选型 -->
-  <section class="section section-light" id="sku">
+  <section class="section sku-section" id="sku">
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">Service Plans</div>
@@ -49,90 +51,46 @@
         <p class="sec-desc">从轻量订阅到私有化部署，四种服务版本分别面向小微企业、成长型企业、出海品牌与政企机构。</p>
       </div>
       <div class="sku-grid">
-        <div class="sku-card sku-1 reveal">
-          <div class="sku-head">
-            <div class="sku-id">方案 01</div>
-            <div class="sku-name">启航普惠版</div>
-            <div class="sku-sub">小微企业轻量接入</div>
-          </div>
+        <article v-for="(plan, i) in plans" :key="plan.id" class="sku-card reveal"
+          :class="[{ 'is-featured': plan.id === 'growth' }, i && 'reveal-delay-' + i]">
+          <header class="sku-head">
+            <span class="sku-icon" aria-hidden="true">
+              <component :is="planIcons[plan.id]" />
+            </span>
+            <div>
+              <h3 class="sku-name">{{ plan.name }}</h3>
+              <p class="sku-sub">{{ plan.subtitle }}</p>
+            </div>
+          </header>
           <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">适用对象</div>
-              <div class="sku-row-text">个体工商户、小微制造 / 商贸、一人公司（OPC）</div>
+            <div class="sku-group">
+              <div class="sku-label">适用对象</div>
+              <p class="sku-audience">{{ plan.audience }}</p>
             </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">智站通（基础）+ 智名片 + 智文 / 智图基础工场 + 智播矩阵 / 矩阵通（轻享）+ 轻量 GEO 体验</div>
+            <div class="sku-group">
+              <div class="sku-label">包含产品与套件</div>
+              <ul class="sku-list">
+                <li v-for="item in splitProducts(plan.products)" :key="item">
+                  <svg class="sku-check" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 8.4 6.4 11.8 13 4.6" />
+                  </svg>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
             </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">可与运营商宽带、AI 云电脑或基础模型调用套餐组合订购</div>
-            </div>
-          </div>
-        </div>
-        <div class="sku-card sku-2 reveal reveal-delay-1">
-          <div class="sku-head">
-            <div class="sku-id">方案 02</div>
-            <div class="sku-name">全域增长标准版</div>
-            <div class="sku-sub">成长型企业 SaaS 订阅</div>
-          </div>
-          <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">适用对象</div>
-              <div class="sku-row-text">实体制造、商务服务、医疗健康、教育培训、本地生活、新零售</div>
-            </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">全套标准产品与预设行业模板</div>
-            </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">年度 SaaS 订阅与算力或业务任务包组合计费</div>
+            <p v-if="plan.id === 'growth'" class="sku-scenario">{{ plan.scenario }}</p>
+            <div class="sku-meta">
+              <div class="sku-meta-row">
+                <span>部署方式</span>
+                <strong>{{ plan.deployment }}</strong>
+              </div>
+              <div class="sku-meta-row">
+                <span>定价与收费模式</span>
+                <p>{{ plan.price }}</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="sku-card sku-3 reveal reveal-delay-2">
-          <div class="sku-head">
-            <div class="sku-id">方案 03</div>
-            <div class="sku-name">全球出海专业版</div>
-            <div class="sku-sub">海外获客与多语种营销</div>
-          </div>
-          <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">适用对象</div>
-              <div class="sku-row-text">出口工厂、广交会与海外参展商、跨境电商 B2B 品牌</div>
-            </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">智站通（60+ 语种与 B2A 门户）+ 全栈 GEO 智擎 + 鹰眼拓客 + 智文 / 智视创译 + 增长闭环云 + 广交会营销套件</div>
-            </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">费用包括平台使用费、独立站建设与 GEO 优化服务费，以及持续运营托管费</div>
-            </div>
-          </div>
-        </div>
-        <div class="sku-card sku-4 reveal reveal-delay-3">
-          <div class="sku-head">
-            <div class="sku-id">方案 04</div>
-            <div class="sku-name">政企可信旗舰版</div>
-            <div class="sku-sub">系统集成与私有化部署</div>
-          </div>
-          <div class="sku-body">
-            <div class="sku-row">
-              <div class="sku-row-label">适用对象</div>
-              <div class="sku-row-text">央国企集团、政府宣传 / 融媒、金融医疗等行业重点企业、运营商省级公司</div>
-            </div>
-            <div class="sku-row">
-              <div class="sku-row-label">包含产品与套件</div>
-              <div class="sku-row-text">专属 VPC 或私有化部署、可信内容工场、品牌声誉与舆情监测、零信任网关、FinOps 成本管理网关及定制智能体技能</div>
-            </div>
-            <div class="sku-price">
-              <div class="sku-price-label">定价与收费模式</div>
-              <div class="sku-price-text">费用包括系统集成建设费、年度运维费及专项治理服务费</div>
-            </div>
-          </div>
-        </div>
+        </article>
       </div>
       <div class="reveal plan-actions">
         <RouterLink class="btn btn-outline" to="/solutions.html">查看行业解决方案 →</RouterLink>
@@ -145,37 +103,30 @@
     </div>
   </section>
 
-  <!-- 底部 CTA -->
-  <PageContact title="找到适合您的产品组合" desc="预约产品演示，我们的顾问团队将根据您的业务场景，推荐最匹配的产品与方案组合。" primary-text="免费预约演示"
-    secondary-text="获取方案报价" />
+  <!-- 底部 CTA 与页脚合并为同一屏 -->
+  <section id="product-demo" class="products-closing">
+    <PageContact class="products-cta" title="找到适合您的产品组合" desc="预约产品演示，我们的顾问团队将根据您的业务场景，推荐最匹配的产品与方案组合。"
+      primary-text="免费预约演示" secondary-text="获取方案报价" />
+    <SiteFooter />
+  </section>
 </template>
 
 <script setup>
+import { Promotion, TrendCharts, Ship, OfficeBuilding } from "@element-plus/icons-vue";
+import { plans } from "../../data/plans";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageContact from "../../layout/PageContact.vue";
+import SiteFooter from "../../layout/SiteFooter.vue";
 import { clouds } from "../../data/products";
 
-const topClouds = [
-  {
-    tag: "CLOUD 01 · 7 PRODUCTS",
-    title: "全域获客云",
-    accent: "#2563EB",
-    desc: clouds[0].desc,
-  },
-  {
-    tag: "CLOUD 02 · 3 PRODUCTS",
-    title: "可信内容工场",
-    accent: "#06B6D4",
-    desc: clouds[1].desc,
-  },
-  {
-    tag: "CLOUD 03 · 2 PRODUCTS",
-    title: "数智经营云",
-    accent: "#4F46E5",
-    desc: clouds[2].desc,
-  },
-];
+const planIcons = {
+  starter: Promotion,
+  growth: TrendCharts,
+  global: Ship,
+  enterprise: OfficeBuilding,
+};
+const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 </script>
 
 <style scoped>
@@ -184,54 +135,658 @@ const topClouds = [
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-  margin-top: 40px;
+  margin-top: 26px;
 }
 
-.catalog-head {
+#sku {
+  background: #f4f7fc;
+  padding-block: clamp(44px, 5.2vw, 70px);
+}
+
+#sku .sec-head {
+  margin-bottom: clamp(24px, 3.4vh, 36px);
+}
+
+#sku .sec-title {
+  color: #0b1a33;
+}
+
+#sku .sec-title .hl {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+#sku .sec-desc {
+  max-width: 720px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.7;
+  color: #68768a;
+}
+
+#sku .sku-grid {
+  gap: 14px;
+  align-items: stretch;
+}
+
+#sku .sku-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 20px;
+  border: 1px solid #e7edf7;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 8px 26px #1438780a;
+}
+
+#sku .sku-card>* {
+  position: relative;
+  z-index: 1;
+}
+
+#sku .sku-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 24px;
-  font-size: 22px;
-  font-weight: 800;
+  margin: 0;
+  padding: 0 0 18px;
+  border-bottom: 1px solid #e9eff7;
+  background: none;
+  color: inherit;
 }
 
-.catalog-bar {
-  display: inline-block;
-  width: 6px;
-  height: 24px;
-  border-radius: 3px;
+#sku .sku-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2f9bff, #1a63ef);
+  color: #fff;
+  font-size: 20px;
 }
 
-.catalog-en {
-  color: #94a3b8;
+#sku .sku-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+#sku .sku-name {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0e1d36;
+}
+
+#sku .sku-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #8a98ad;
+}
+
+#sku .sku-body {
+  padding: 18px 0 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+#sku .sku-group+.sku-group {
+  margin-top: 16px;
+}
+
+#sku .sku-label {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #8b9ab0;
+}
+
+#sku .sku-audience {
+  margin: 0;
   font-size: 13px;
-  font-weight: 500;
+  line-height: 1.65;
+  color: #4d5b70;
 }
 
-.catalog-grid {
-  margin-bottom: 60px;
+#sku .sku-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
-.catalog-grid:last-child {
-  margin-bottom: 0;
+#sku .sku-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #4d5b70;
+}
+
+#sku .sku-check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2.5px;
+  fill: none;
+  stroke: #2f80ed;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#sku .sku-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #edf2f8;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#sku .sku-scenario {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #ffffffeb;
+}
+
+#sku .sku-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #edf2f8;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#sku .sku-scenario+.sku-meta {
+  margin-top: 16px;
+}
+
+#sku .sku-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#sku .sku-meta-row>span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8b9ab0;
+}
+
+#sku .sku-meta-row>strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0e1d36;
+}
+
+#sku .sku-meta-row>p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5a687c;
+}
+
+#sku .sku-card.is-featured {
+  border-color: transparent;
+  background: linear-gradient(135deg, #0c7dee 0%, #219df5 55%, #1a7ff0 100%);
+  box-shadow: 0 16px 38px #1c7cf03d;
+  color: #fff;
+}
+
+#sku .sku-card.is-featured::before {
+  content: "";
+  position: absolute;
+  top: -92px;
+  right: -76px;
+  width: 240px;
+  height: 240px;
+  border: 16px solid #ffffff1a;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 26px #ffffff12,
+    0 0 0 54px #ffffff0d;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#sku .is-featured .sku-head {
+  border-bottom-color: #ffffff2e;
+}
+
+#sku .is-featured .sku-icon {
+  background: #fff;
+  color: #1a6fea;
+}
+
+#sku .is-featured .sku-name {
+  color: #fff;
+}
+
+#sku .is-featured .sku-sub {
+  color: #ffffffc7;
+}
+
+#sku .is-featured .sku-label,
+#sku .is-featured .sku-meta-row>span {
+  color: #ffffffb8;
+}
+
+#sku .is-featured .sku-audience,
+#sku .is-featured .sku-list li,
+#sku .is-featured .sku-meta-row>strong,
+#sku .is-featured .sku-meta-row>p {
+  color: #fff;
+}
+
+#sku .is-featured .sku-check {
+  stroke: #fff;
+}
+
+#sku .is-featured .sku-meta {
+  border-top-color: #ffffff2e;
+}
+
+@media (max-width: 1000px) {
+  #sku .sku-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 560px) {
-  .catalog-head {
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    font-size: 19px;
-    margin-bottom: 16px;
+  #sku .sku-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .catalog-en {
-    flex-basis: 100%;
-    padding-left: 16px;
+  #sku .sku-card {
+    padding: 22px 20px 20px;
+  }
+}
+
+.products-banner {
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
+  padding-block: clamp(32px, 6dvh, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.products-banner :deep(.container) {
+  display: grid;
+  grid-template-columns: var(--equal-columns);
+  column-gap: var(--column-gap);
+  align-content: center;
+  width: min(90%, 1280px);
+}
+
+.products-banner :deep(.container > :not(.cloud-nav)) {
+  grid-column: 1
+}
+
+.products-banner :deep(.page-banner-tag) {
+  align-self: end
+}
+
+.products-banner :deep(.page-banner-desc) {
+  margin: 0 0 16px
+}
+
+.cloud-nav {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: center;
+  width: min(100%, 510px);
+  justify-self: end;
+}
+
+.cloud-nav h2 {
+  margin: 0 0 18px;
+  font-size: clamp(21px, 1.75vw, 30px);
+  line-height: 1.4;
+}
+
+.cloud-nav h2 span,
+.cloud-nav .number,
+.cloud-nav svg {
+  color: #83dcff
+}
+
+.cloud-nav a {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 26px);
+  border-top: 1px solid #ffffff30;
+  padding: 15px 0;
+  font-size: clamp(17px, 1.3vw, 21px);
+}
+
+.cloud-nav a:last-child {
+  border-bottom: 1px solid #ffffff30
+}
+
+.cloud-nav .number {
+  font: 14px var(--font-en);
+  letter-spacing: .08em
+}
+
+.cloud-nav small {
+  margin-left: auto;
+  color: #c7d6eb;
+  font-size: 14px
+}
+
+.cloud-nav a:is(:hover, :focus-visible) {
+  color: #83dcff
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .cloud-nav svg {
+    transition: transform .25s
   }
 
-  .catalog-grid {
-    margin-bottom: 36px;
+  .cloud-nav a:hover svg {
+    transform: translateX(5px)
+  }
+}
+
+.cloud-screen {
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
+  padding-block: clamp(32px, 5dvh, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#catalog {
+  position: absolute;
+  top: 0
+}
+
+.catalog-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(22px, 3.6dvh, 48px);
+}
+
+.catalog-heading h2 {
+  margin: 6px 0 0
+}
+
+.catalog-title h2 {
+  margin: 0
+}
+
+.catalog-sub {
+  display: block;
+  margin-top: 8px;
+  color: #526680;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.5;
+}
+
+.cloud-caption {
+  text-align: right;
+  color: #526680;
+  font-size: 15px
+}
+
+.cloud-caption h3 {
+  margin: 0;
+  color: #12386b;
+  font-size: clamp(20px, 1.6vw, 28px)
+}
+
+.cloud-intro {
+  margin: -8px 0 30px;
+  font-size: var(--intro-size);
+  color: #526680
+}
+
+.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-card) {
+  padding: clamp(24px, 2.6vw, 46px)
+}
+
+.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-card-head) {
+  gap: 14px;
+  padding-bottom: 14px
+}
+
+.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-icon) {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 23px
+}
+
+.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-name) {
+  font-size: clamp(21px, 1.7vw, 30px)
+}
+
+.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-desc) {
+  margin-top: 16px
+}
+
+.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-tags) {
+  padding-top: 30px
+}
+
+@media(min-width: 1001px) {
+
+  /* 第二屏：上三下四，卡片更小巧 */
+  #cloud1 .catalog-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: clamp(12px, 1vw, 18px)
+  }
+
+  #cloud1 :deep(.product-card) {
+    grid-column: span 2;
+    padding: clamp(12px, 1.5dvh, 18px) clamp(12px, 1.1vw, 16px)
+  }
+
+  #cloud1 :deep(.product-card:first-child) {
+    grid-column: 2 / span 2
+  }
+
+  #cloud1 :deep(.product-card-head) {
+    gap: 9px;
+    padding-bottom: 8px
+  }
+
+  #cloud1 :deep(.product-icon) {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px
+  }
+
+  #cloud1 :deep(.product-name) {
+    font-size: 16.5px;
+    line-height: 1.3
+  }
+
+  #cloud1 :deep(.product-en) {
+    margin-top: 1px;
+    font-size: 11.5px;
+    line-height: 1.35
+  }
+
+  #cloud1 :deep(.product-desc) {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.55
+  }
+
+  #cloud1 :deep(.product-tags) {
+    gap: 5px;
+    padding-top: 8px
+  }
+
+  #cloud1 :deep(.product-tag) {
+    padding: 2px 7px;
+    font-size: 11px
+  }
+
+  #cloud1 :deep(.link-arrow) {
+    padding-top: 6px;
+    font-size: 12.5px
+  }
+}
+
+@media(min-width:1001px) and (max-height:960px) {
+  #cloud1 {
+    padding-block: 20px
+  }
+
+  #cloud1 .catalog-heading {
+    margin-bottom: 18px
+  }
+
+  #cloud1 :deep(.product-icon) {
+    width: 28px;
+    height: 28px;
+    font-size: 15px
+  }
+
+  #cloud1 :deep(.product-name) {
+    font-size: 16px
+  }
+
+  #cloud1 :deep(.product-desc) {
+    font-size: 13.8px
+  }
+}
+
+@media(min-width:1001px) and (max-height:820px),
+(min-width:1001px) and (max-width:1200px) and (max-height:960px) {
+  #cloud1 {
+    padding-block: 14px
+  }
+
+  #cloud1 .catalog-heading {
+    margin-bottom: 14px
+  }
+
+  #cloud1 .catalog-grid {
+    gap: 12px
+  }
+
+  #cloud1 :deep(.product-card) {
+    padding: 11px 13px
+  }
+
+  #cloud1 :deep(.product-icon) {
+    width: 27px;
+    height: 27px;
+    font-size: 14px
+  }
+
+  #cloud1 :deep(.product-card-head) {
+    gap: 8px;
+    padding-bottom: 7px
+  }
+
+  #cloud1 :deep(.product-desc) {
+    margin-top: 6px;
+    line-height: 1.5;
+    font-size: 13.5px
+  }
+
+  #cloud1 :deep(.product-tags) {
+    gap: 4px;
+    padding-top: 7px
+  }
+}
+
+@media(max-width: 850px) {
+  .products-banner :deep(.container) {
+    display: block
+  }
+
+  .cloud-nav {
+    width: 100%;
+    margin-top: 38px
+  }
+
+  .catalog-heading {
+    flex-direction: column;
+    align-items: start
+  }
+
+  .cloud-caption {
+    text-align: left
+  }
+}
+
+@media(max-width: 560px) {
+  .products-banner {
+    padding-block: 44px
+  }
+
+  .cloud-nav a {
+    padding-block: 12px
+  }
+
+  .cloud-nav small {
+    font-size: 13px
+  }
+}
+
+/* 末屏：CTA 与页脚合并占满同一屏 */
+.products-closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.products-closing .products-cta {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: center;
+  padding: calc(var(--header-height) + clamp(22px, 4dvh, 52px)) 0 clamp(26px, 4.5dvh, 56px);
+}
+
+.products-closing :deep(.footer) {
+  padding-block: clamp(22px, 3.2dvh, 44px);
+}
+
+.products-closing :deep(.footer-bottom) {
+  margin-top: clamp(16px, 2.2dvh, 28px);
+  padding-top: clamp(12px, 1.6dvh, 18px);
+}
+
+@media (min-width: 1001px) {
+
+  #products-hero,
+  section.cloud-screen[id],
+  #sku.sku-section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-block: calc(var(--header-height) + 2dvh) 2dvh;
+  }
+}
+
+@media (max-width: 1000px) {
+  #products-hero {
+    padding-top: calc(var(--header-height) + 36px);
   }
 }
 </style>

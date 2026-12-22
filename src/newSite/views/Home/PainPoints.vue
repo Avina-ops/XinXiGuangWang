@@ -1,339 +1,410 @@
 <template>
-  <section id="pain" v-reveal class="pain-screen" aria-labelledby="pain-title">
+  <section id="challenges" class="section challenges" aria-labelledby="challenge-title">
+    <span id="pain-growth" class="anchor"></span><span id="pain-management" class="anchor"></span>
     <div class="container">
-      <header>
-        <div class="step">01 / 03</div>
-        <h2 id="pain-title">增长的难题，<wbr>从来不止一个</h2>
-        <div class="caption" lang="en">38 PAIN POINTS, ONE PLATFORM</div>
-        <p>从品牌在 AI 搜索中的可见度，到销售团队的询盘转化，按业务场景探索 45 项增长需求与对应方案。</p>
-      </header>
-      <div class="pain-grid">
-        <article v-for="item in painPoints" :key="item.num">
-          <h3>{{ item.title }}<span>{{ item.num }}</span></h3>
-          <p>{{ item.pain }}</p>
-          <div class="answer"><b>{{ item.product }}：</b>{{ item.solution }}</div>
-        </article>
-      </div>
-      <div class="actions">
-        <div>
-          <strong>从第一步数字化，到全球化增长</strong>
-          不同发展阶段，不同业务需求，灵活的产品组合与企业级服务，帮助企业找到适合自己的 AI 增长路径。
+      <div class="layout">
+        <div class="intro">
+          <div class="eyebrow">GROWTH CHALLENGES</div>
+          <h2 id="challenge-title">增长的难题，<br />从来不止一个</h2>
+          <p class="intro-desc">从获客转化到客户留存，企业增长面临多重挑战。基于真实业务场景，提供从诊断到落地的解决方案，助力企业持续增长。</p>
         </div>
-        <span>下滑查看 10 个增长难题 ↓</span>
-        <RouterLink class="btn btn-primary" to="/contact.html#book">预约产品演示</RouterLink>
-      </div>
-    </div>
-  </section>
 
-  <section v-for="page in pages" :id="page.id" :key="page.id" v-reveal class="pain-screen" :aria-label="page.title">
-    <div class="container">
-      <header>
-        <div class="step">{{ page.step }} / 03</div>
-        <h2>{{ page.title }}</h2>
-      </header>
-      <div class="themes">
-        <div v-for="theme in page.themes" :key="theme.title">
-          <strong>{{ theme.title }}</strong>
-          <p>{{ theme.text }}</p>
+        <div class="panel">
+          <div class="groups" role="group" aria-label="难题分组">
+            <button v-for="(section, i) in sections" :key="section.label" :aria-pressed="active === i"
+              @click="active = i">
+              {{ section.label }} <sup>{{ section.items.length }}</sup>
+            </button>
+          </div>
+
+          <div class="chip-grid">
+            <article v-for="card in cards" :key="card.item.num" class="chip" :style="{ '--accent': current.accent }">
+              <div class="chip-head">
+                <span class="icon-box">
+                  <component :is="card.icon" />
+                </span>
+                <h3>{{ card.item.question || card.item.title }}</h3>
+              </div>
+              <p class="pain">{{ card.item.pain }}</p>
+              <p class="solution"><span>{{ card.item.product }}</span>{{ card.item.solution }}</p>
+            </article>
+          </div>
         </div>
       </div>
-      <div v-for="group in page.groups" :key="group.name">
-        <h3 class="group" :style="{ borderColor: group.accent }">{{ group.name }}</h3>
-        <div class="pain-grid">
-          <article v-for="item in group.items" :key="item.num">
-            <h4>{{ item.title }}<span>{{ item.num }}</span></h4>
-            <p>{{ item.pain }}</p>
-            <div class="answer"><b>{{ item.product }}：</b>{{ item.solution }}</div>
-          </article>
-        </div>
+
+      <div class="foot">
+        <RouterLink class="btn btn-lg cta-primary" :to="links[active][1]">
+          <component :is="MagicStick" />{{ links[active][0] }}
+        </RouterLink>
+        <RouterLink class="btn btn-lg cta-secondary" to="/contact.html#book">
+          <component :is="Calendar" />预约演示
+        </RouterLink>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
+import { computed, ref, watch } from "vue";
+import { useRoute } from "vue-router";
+import {
+  Tools, VideoCamera, Search, TrendCharts, UserFilled, Calendar,
+  Monitor, Promotion, ShoppingCart, Picture, EditPen, Files,
+  Aim, DataAnalysis, Connection, Coin, MagicStick,
+} from "@element-plus/icons-vue";
 import { painPoints, moreGroups } from "../../../views/Home/Hero/painPoints";
 
-const pages = [
+const iconMap = {
+  "01": Tools,
+  "02": VideoCamera,
+  "03": Search,
+  "04": TrendCharts,
+  "05": UserFilled,
+  "06": Calendar,
+  "07": Monitor,
+  "08": Promotion,
+  "09": ShoppingCart,
+  "10": Picture,
+  "11": EditPen,
+  "12": Aim,
+  "13": DataAnalysis,
+  "14": Connection,
+  "15": Coin,
+  "16": Files,
+};
+
+const examples = [
+  ["为什么 AI 介绍了同类产品，却没有提到我的品牌？", "核对典型提问与引用缺口，补充可验证的产品资料。"],
+  ["多语种网站上线后，如何承接海外询盘？", "用智站通建站，按市场适配内容，再用增长闭环云登记询盘。"],
+  ["哪些渠道带来了有效询盘？", "关联渠道、线索状态与成交记录，按来源比较成交率。"],
+];
+
+const sections = [
+  { label: "高频难题", accent: "#4f9dff", items: painPoints, feature: [2, examples[0]] },
   {
-    id: "pain-growth",
-    step: "02",
-    title: "从建站到获客，内容如何持续带来商机？",
-    groups: moreGroups.slice(0, 2),
-    themes: [
-      { title: "全域渠道触达与品牌声量困境", text: "社媒矩阵运营分散、短视频产能不足、GEO 生成式搜索优化缺位，品牌在全球与本土渠道难以形成统一声量与高效触达。" },
-      { title: "出海本地化与多语言运营障碍", text: "多语种建站与内容创译能力缺失，海外主流流量平台与 GEO 规则不熟悉，出海全链路增长难以闭环。" },
-      { title: "内容产能与合规风控双重压力", text: "AI 文案不贴合业务、风格漂移、反复调教 Prompt 繁琐；视觉素材缺口大、数字人侵权风险高，内容生产难以规模化且合规。" },
-    ],
+    label: "建站与获客", accent: "#35c6c0",
+    items: [...moreGroups[0].items, ...moreGroups[1].items], feature: [1, examples[1]],
   },
   {
-    id: "pain-management",
-    step: "03",
-    title: "从线索到决策，如何看清每一笔投入？",
-    groups: moreGroups.slice(2),
-    themes: [
-      { title: "线索转化断层与销售效能瓶颈", text: "线索分散难归集、公海流转混乱、销售跟进无抓手，从触达到成交的链路断裂，人效与转化率长期停滞。" },
-      { title: "数据孤岛、归因失效与决策滞后", text: "投入前没底、看不清钱花在哪、运营每天干了啥说不清，4 万预算 0 询盘难归因，经营决策缺乏实时数据支撑。" },
-      { title: "数据安全、权限治理与信任危机", text: "政企与强监管行业面临数据不出域、人责可追溯的红线要求，缺乏可信传播与品牌声誉治理体系。" },
-    ],
+    label: "线索与决策", accent: "#a78bfa",
+    items: [...moreGroups[2].items, ...moreGroups[3].items], feature: [1, examples[2]],
   },
 ];
 
-const observers = new WeakMap();
-const vReveal = {
-  mounted(section) {
-    if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+const links = [
+  ["了解 GEO 评估指标", "/geo.html#avi"],
+  ["查看获客产品", "/products.html#cloud1"],
+  ["查看经营产品", "/products.html#cloud3"],
+];
 
-    const observer = new IntersectionObserver((entries) => {
-      let order = 0;
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        target.animate(
-          [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 520, delay: order++ * 75, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" },
-        );
-      }
-    }, { rootMargin: "0px 0px -4% 0px" });
-    section.querySelectorAll("header, .themes > div, .group, article, .actions").forEach(el => observer.observe(el));
-    observers.set(section, observer);
-  },
-  unmounted(section) {
-    observers.get(section)?.disconnect();
-  },
-};
+const active = ref(0);
+const current = computed(() => sections[active.value]);
+const cards = computed(() => current.value.items.map((item, i) => ({
+  item: i === current.value.feature[0]
+    ? { ...item, question: current.value.feature[1][0], solution: current.value.feature[1][1] }
+    : item,
+  icon: iconMap[item.num],
+})));
+
+const route = useRoute();
+const hashes = ["#challenges", "#pain-growth", "#pain-management"];
+watch(() => route.hash, hash => {
+  const i = hashes.indexOf(hash);
+  if (i >= 0) active.value = i;
+}, { immediate: true });
 </script>
 
 <style scoped>
-.pain-screen {
-  color: #f3f7ff;
-  background:
-    radial-gradient(ellipse 48% 65% at 50% 0%, #465977, transparent 90%),
-    radial-gradient(ellipse 60% 12% at 100% 96%, #1853a5, transparent 80%),
-    linear-gradient(150deg, #050d1c, #091b40);
+.section.challenges {
+  position: relative;
+  color: white;
+  padding-block: max(calc(var(--header-height) + 18px), 9dvh) clamp(44px, 6dvh, 80px);
+  background: radial-gradient(ellipse at 82% 30%, #10285c 0%, transparent 58%),
+    linear-gradient(180deg, #030a21 0%, #061331 55%, #020b23 100%);
 }
 
-header {
-  text-align: center;
-  margin-bottom: clamp(18px, 3vh, 38px);
+.anchor {
+  position: absolute;
+  top: 0
+}
+
+.challenges .container {
+  width: min(1440px, 92%)
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--intro-columns);
+  gap: var(--column-gap);
+  align-items: center
+}
+
+@media (min-width: 1001px) {
+  .layout {
+    grid-template-columns: minmax(0, .56fr) minmax(0, 1.44fr)
+  }
+}
+
+.intro {
+  align-self: center
+}
+
+.eyebrow {
+  color: #8ea4c4;
+  font: 600 12px Arial;
+  letter-spacing: .18em
 }
 
 h2 {
-  margin: 0;
-  font-size: clamp(26px, 3vw, 50px);
-  line-height: 1.35;
-  text-shadow: 0 3px 8px #051636;
+  font-size: clamp(30px, 3.1vw, 46px);
+  margin: 18px 0 22px;
+  font-weight: 600;
+  line-height: 1.32
 }
 
-.caption {
-  margin: 8px auto 14px;
-  font: 800 clamp(14px, 2vw, 38px)/1.4 Arial, sans-serif;
-  letter-spacing: .08em;
-  color: #122747;
-  -webkit-text-stroke: 1px #95d5ff;
-}
-
-.caption::after {
-  content: "";
-  display: block;
-  width: min(68%, 360px);
-  height: 1px;
-  margin: 8px auto;
-  background: linear-gradient(90deg, transparent, #90d8ff, transparent);
-}
-
-header p {
+.intro-desc {
   max-width: 26em;
-  margin: 10px auto 0;
-  color: #d5e5fc;
-}
-
-article,
-.actions {
-  border: 1px solid #89bbff38;
-  border-radius: 14px;
-  padding: clamp(16px, 1.4vw, 26px);
-}
-
-article {
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(120deg, #123568, #0c2146);
-  box-shadow: inset 0 1px #74caff4a;
-}
-
-article :is(h3, h4) {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
   margin: 0;
-  font-size: clamp(17px, 1.25vw, 22px);
-  line-height: 1.35;
-}
-
-article span {
-  font: bold 1.85em/1 Arial, sans-serif;
-  color: #86baff80;
-}
-
-article p {
-  margin: 10px 0 12px;
+  color: #aabcd4;
   font-size: 15px;
-  color: #bfd4f2;
+  line-height: 1.9
 }
 
-.answer {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px dashed #a5cdff42;
-  font-size: 14px;
-}
-
-.answer::before {
-  content: "→ ";
-  color: #69caff;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #ffffff10;
-  margin-top: 20px;
-  padding-block: 14px;
-  font-size: 14px;
-  color: #c6dcfc;
-}
-
-.actions div {
-  flex: 1;
-}
-
-.actions strong {
-  display: block;
-  color: white;
-  font-size: 19px;
-}
-
-.btn {
-  min-height: 44px;
-  justify-content: center;
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
-  color: white;
-  font-size: 14px;
+  padding: 0
 }
 
-.btn:hover {
-  filter: brightness(1.18);
+.groups {
+  display: flex;
+  gap: 12px;
+  margin-bottom: clamp(18px, 2.4vh, 30px)
 }
 
-.step {
-  color: #94d9ff;
-  font: 700 13px/1.5 Arial, sans-serif;
-  letter-spacing: .18em;
-  margin-bottom: 6px;
+.groups button {
+  padding: 9px 16px;
+  background: #ffffff0e;
+  border: 1px solid #ffffff38;
+  border-radius: 9px;
+  color: #c9d8ec;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background .2s, border-color .2s, color .2s
 }
 
-.themes {
+.groups button[aria-pressed=true] {
+  background: linear-gradient(120deg, #2462f0, #20a9d8);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 18px #0b3a8a55
+}
+
+sup {
+  margin-left: 3px;
+  color: inherit;
+  font: 11px Arial;
+  opacity: .8
+}
+
+button:hover {
+  color: #91e2ff
+}
+
+.groups button[aria-pressed=true]:hover {
+  color: #fff
+}
+
+.chip-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: clamp(18px, 1.8vw, 26px)
 }
 
-.themes strong {
-  color: #a6ddff;
+.chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(172px, 21vh, 200px);
+  padding: clamp(16px, 1.5vw, 22px);
+  border-radius: 15px;
+  background: linear-gradient(160deg, #f8fbff 0%, #eaf2fd 100%);
+  border: 1px solid #ffffff;
+  box-shadow: 0 12px 28px #01081c3d;
+  color: #152e57;
+  transition: transform .22s, box-shadow .22s
 }
 
-.themes p {
-  margin: 5px 0 0;
+.chip:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px #01081c66
+}
+
+.chip-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px
+}
+
+.icon-box {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 8px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, white);
+  font-size: 16px
+}
+
+#challenges .chip h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-top: 3px;
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance
+}
+
+#challenges .pain {
+  margin: 0;
+  color: #627697;
+  font-size: 12.5px;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden
+}
+
+#challenges .solution {
+  margin: auto 0 0;
+  padding-top: 11px;
+  color: #35517d;
+  font-size: 11.5px;
+  line-height: 1.55;
+  border-top: 1px solid #dce6f5
+}
+
+#challenges .solution span {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: color-mix(in srgb, var(--accent) 78%, #0a2a5c);
+  background: color-mix(in srgb, var(--accent) 13%, white);
+  font-size: 10.5px;
+  font-weight: 700
+}
+
+.foot {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: clamp(22px, 3.2vh, 42px);
+  flex-wrap: wrap
+}
+
+.foot .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 28px;
+  border-radius: 30px;
   font-size: 14px;
-  color: #c5d6ef;
+  border: 1px solid transparent
 }
 
-.group {
-  border-left: 4px solid;
-  padding-left: 12px;
-  margin: clamp(14px, 2.6vh, 30px) 0 12px;
-  line-height: 1.3;
+.cta-primary {
+  background: linear-gradient(120deg, #2462f0, #20caed);
+  color: #fff
 }
 
-@media (max-width: 900px) {
-  .themes {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
+.cta-primary:hover {
+  filter: brightness(1.08)
 }
 
-@media (min-width: 1001px) and (max-height: 850px) {
-  header {
+.cta-secondary {
+  background: #ffffff0a;
+  border-color: #ffffff59 !important;
+  color: #dbe9fb
+}
+
+.cta-secondary:hover {
+  background: #ffffff1a;
+  color: #fff
+}
+
+@media (min-width: 1001px) and (max-height: 820px) {
+  .groups {
     margin-bottom: 14px;
   }
 
-  .themes p {
-    font-size: 13px;
-    line-height: 1.5;
+  .chip-head {
+    margin-bottom: 7px;
   }
 
-  .group {
-    margin: 14px 0 8px;
-    font-size: 17px;
+  .solution {
+    padding-top: 8px;
   }
 
-  h2 {
-    font-size: 32px;
-  }
-
-  .caption {
-    font-size: 20px;
-  }
-
-  header p {
-    max-width: none;
-    font-size: 14px;
-  }
-
-  article {
-    padding: 13px 16px;
-  }
-
-  article p {
-    margin: 6px 0;
-    font-size: 14px;
-  }
-
-  .answer {
-    padding-top: 6px;
-  }
-
-  .actions {
-    margin-top: 12px;
-    padding-block: 10px;
+  .foot {
+    margin-top: 18px;
   }
 }
 
 @media (max-width: 1000px) {
-  .actions {
-    flex-wrap: wrap;
+  .layout {
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 4vh, 44px)
   }
 
-  .actions div {
-    flex-basis: 100%;
+  .intro-desc {
+    max-width: 640px
   }
 }
 
-@media (max-width: 600px) {
-  .actions .btn {
-    width: 100%;
+@media (max-width: 900px) {
+  .chip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
   }
+}
 
-  .caption {
-    color: #9bd6ff;
-    -webkit-text-stroke: 0;
+@media (max-width: 760px) {
+  .challenges .container {
+    width: calc(100% - 40px)
   }
 
   h2 {
-    text-wrap: balance;
+    margin: 14px 0 16px
+  }
+
+  .groups {
+    gap: 8px;
+    flex-wrap: wrap
+  }
+
+  .chip {
+    min-height: 0
+  }
+}
+
+@media (max-width: 520px) {
+  .chip-grid {
+    grid-template-columns: 1fr
+  }
+
+  .foot .btn {
+    width: 100%;
+    justify-content: center
   }
 }
 </style>

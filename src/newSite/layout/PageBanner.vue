@@ -7,6 +7,7 @@
       <div class="breadcrumb">
         <RouterLink to="/index.html">首页</RouterLink> / <span>{{ title }}</span>
       </div>
+      <slot />
     </div>
   </section>
 </template>

@@ -18,7 +18,7 @@
     </div>
     <div class="suites-banner">
       <h2>三大战略行业<span>增强套件</span></h2>
-      <p>针对高价值垂直场景深度定制，将平台能力转化为行业专属的确定性增长引擎。</p>
+      <p>针对高价值垂直场景深度定制，提供 AI 服务运营、海外市场拓展和可信传播三类行业解决方案。</p>
     </div>
     <div id="industry-details" ref="details" :class="{ animate: active }" :style="{ '--shift': -100 * index + '%' }"
       @pointerdown="start" @pointerup="finish" @pointercancel="finish" tabindex="-1" class="industry-slider"
