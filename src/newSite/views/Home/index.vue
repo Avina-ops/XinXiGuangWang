@@ -1010,6 +1010,17 @@ section[id] .hero-stats-inner {
   }
 }
 
+@media (min-width: 1001px) and (max-height: 960px) {
+  #products .cloud-band { padding-block: 1.6dvh }
+  #products :deep(.product-list) { row-gap: 12px }
+  #products :deep(.product-list li) { padding-block: 8px }
+}
+@media (min-width: 1001px) and (max-height: 820px) {
+  #sku :deep(.plan-links) { margin-top: 12px }
+  #products .sec-desc { max-width: 52em }
+  #products :deep(.product-list li) { padding: 6px 10px }
+}
+
 /* 末屏：CTA 与页脚合并占满同一屏 */
 .home-closing,
 #contact.home-closing {

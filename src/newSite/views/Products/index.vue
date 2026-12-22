@@ -761,4 +761,28 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
     padding-top: calc(var(--header-height) + 36px);
   }
 }
+/* Compact the comparison, keeping every feature and the shared heading scale. */
+@media (min-width:1001px) and (max-height:960px) {
+  #sku .sec-desc { max-width: 52em }
+  #sku .sec-head { margin-bottom: 16px }
+  #sku .sku-card { padding: 16px }
+  #sku .sku-head { padding-bottom: 10px }
+  #sku .sku-body { padding-top: 10px }
+  #sku .sku-list { gap: 4px }
+  #sku .sku-group + .sku-group { margin-top: 8px }
+  #sku .sku-meta { padding-top: 8px; gap: 4px }
+  #sku .plan-actions { margin-top: 16px }
+}
+@media (min-width:1001px) and (max-height:820px) {
+  #sku.sku-section { padding-block: calc(var(--header-height) + 8px) 8px }
+  #sku .sku-card { padding: 12px }
+  #sku .sku-head { gap: 8px }
+  #sku .sku-name { font-size: 17px }
+  #sku .sku-meta-row { display: block }
+  #sku .sku-meta-row > :is(p, strong) { display: inline }
+  #sku .sku-meta-row > span { margin-right: 8px }
+  #sku .sku-list { gap: 2px }
+  #sku .sku-label { margin-bottom: 2px }
+  #sku .plan-actions { margin-top: 10px }
+}
 </style>
