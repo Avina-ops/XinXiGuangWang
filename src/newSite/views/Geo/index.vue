@@ -26,8 +26,8 @@ const pad = index => String(index + 1).padStart(2, '0')
       <template v-if="part.id === 'geo-hero'">
         <div class="pair split-layout">
           <div class="geo-hero-content">
-            <div class="geo-kicker">生成式引擎优化 / Generative Engine Optimization</div>
-            <h1 class="geo-hero-title"><span class="en">{{ part.tag }}</span>{{ part.title }}</h1>
+            <div class="geo-kicker">{{ part.tag }}</div>
+            <h1 class="geo-hero-title">{{ part.title }}</h1>
             <p class="geo-hero-sub">{{ part.desc }}</p>
             <div class="actions">
               <RouterLink class="btn btn-primary btn-lg cta-swap" :to="audit">
@@ -58,7 +58,7 @@ const pad = index => String(index + 1).padStart(2, '0')
         <header v-if="part.id !== 'monitor'" class="sec-head">
           <div class="sec-tag">{{ part.tag }}</div>
           <h2 class="sec-title">{{ part.title }}</h2>
-          <p class="sec-desc">{{ part.desc }}<template v-if="part.emphasis"><strong>{{ part.emphasis }}</strong>{{
+          <p class="sec-desc">{{ part.desc }}<template v-if="part.emphasis">{{ part.emphasis }}{{
             part.ending }}</template>
           </p>
         </header>
@@ -277,7 +277,23 @@ small {
 
 /* 三层监测架构：左说明 + 右三层卡片 */
 #monitor {
+  position: relative;
   --screen-width: min(92%, 1340px);
+}
+
+/* 卡片背后的大面积冷色光，让发光边框有依托 */
+#monitor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(46% 44% at 72% 48%, #1c56b738, transparent 72%),
+    radial-gradient(32% 30% at 10% 82%, #1a4f9e26, transparent 72%);
+  pointer-events: none;
+}
+
+#monitor>.container {
+  position: relative;
 }
 
 .monitor {
@@ -311,6 +327,7 @@ small {
   margin: clamp(20px, 3vh, 34px) 0 0;
   padding: clamp(14px, 2vh, 22px) 0 0;
   border-top: 1px solid #ffffff1f;
+  box-shadow: 0 -1px 14px #2f6fd629;
   list-style: none;
 }
 
@@ -320,6 +337,10 @@ small {
   gap: 8px;
   color: #6fa8f0;
   font-size: 18px;
+}
+
+.monitor-steps li>svg {
+  filter: drop-shadow(0 0 7px #4f8cff99);
 }
 
 .monitor-steps li:not(:last-child)::after {
@@ -358,6 +379,24 @@ small {
   position: relative;
 }
 
+/* 每层卡片外圈的蓝色光晕，缓慢呼吸 */
+.monitor-cards li::before {
+  content: '';
+  position: absolute;
+  inset: 4% -1%;
+  border-radius: 24px;
+  background: radial-gradient(58% 68% at 50% 50%, #3d8dff73, transparent 72%);
+  filter: blur(20px);
+  pointer-events: none;
+  animation: monitor-halo 7s ease-in-out infinite;
+}
+
+@keyframes monitor-halo {
+  50% {
+    opacity: .38;
+  }
+}
+
 /* 层与层之间的下行箭头 */
 .monitor-cards li:not(:last-child)::after {
   content: '↓';
@@ -368,18 +407,41 @@ small {
   color: #4f8cff;
   font-size: 15px;
   line-height: 1;
+  text-shadow: 0 0 10px #4f8cffcc;
 }
 
 .monitor-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(14px, 2vw, 30px);
   align-items: center;
   padding: clamp(16px, 2.3vh, 28px) clamp(18px, 1.9vw, 32px);
-  border: 1px solid #2f6fd6;
+  border: 1px solid transparent;
   border-radius: 14px;
-  background: linear-gradient(100deg, #0c1f3f 0%, #11315e 55%, #14396b 100%);
-  box-shadow: inset 0 0 0 1px #17417a, 0 12px 32px #04122b66;
+  background:
+    linear-gradient(100deg, #0c1f3f 0%, #11315e 55%, #14396b 100%) padding-box,
+    linear-gradient(135deg, #a8ccff 0%, #2a5fa8 34%, #16386b 64%, #74aeff 100%) border-box;
+  box-shadow:
+    0 0 26px #2f7bff59,
+    0 0 62px #1f4fb83d,
+    0 0 1px #a8caff80,
+    0 14px 34px #04122b80,
+    inset 0 1px 0 #b3d2ff45,
+    inset 0 0 28px #1b4f9e33;
+}
+
+/* 卡片顶边的发光扫线 */
+.monitor-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a8ccff, transparent);
+  box-shadow: 0 0 14px #6fa8ff;
+  pointer-events: none;
 }
 
 .monitor-card-top {
@@ -389,8 +451,9 @@ small {
 }
 
 .monitor-num {
-  color: #7ba7ff;
+  color: #8fb8ff;
   font: 700 clamp(20px, 1.6vw, 26px)/1 ui-monospace, Menlo, monospace;
+  text-shadow: 0 0 14px #4f8dffb3;
 }
 
 #monitor .monitor-card-top small {
@@ -424,12 +487,14 @@ small {
   place-items: center;
   width: clamp(46px, 3.6vw, 58px);
   aspect-ratio: 1;
-  border: 1px solid #2f74de;
+  border: 1px solid transparent;
   border-radius: 12px;
-  background: #0a1e3c;
-  color: #9dbdff;
+  background:
+    linear-gradient(#0a1e3c, #0a1e3c) padding-box,
+    linear-gradient(150deg, #a6ccff, #2a5fa8 55%, #5b9bff) border-box;
+  color: #a9c6ff;
   font-size: clamp(20px, 1.6vw, 26px);
-  box-shadow: 0 0 20px #2f6fd640;
+  box-shadow: 0 0 20px #2f74de59, inset 0 0 16px #2f74de3d;
 }
 
 .monitor-tags {
@@ -437,18 +502,20 @@ small {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding-left: clamp(12px, 1.4vw, 20px);
-  border-left: 1px solid #2b5a97;
+  border-left: 1px solid #3a72bd;
+  box-shadow: -1px 0 10px #2f6fd63d;
 }
 
 .monitor-tags span {
   padding: 8px 6px;
-  border: 1px solid #2a5c9f;
+  border: 1px solid #33689f;
   border-radius: 6px;
   background: #0d2342;
   color: #c8dcf7;
   font-size: 13px;
   text-align: center;
   white-space: nowrap;
+  box-shadow: inset 0 0 12px #2f6fd626;
 }
 
 .rows article {

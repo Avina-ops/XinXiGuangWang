@@ -514,9 +514,11 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   margin-bottom: clamp(22px, 3.6dvh, 48px);
 }
 
-.catalog-heading h2 {
-  margin: 6px 0 0
+.cloud-screen .catalog-heading {
+  margin-bottom: 0;
+  align-items: center;
 }
+.cloud-screen .cloud-intro { margin-bottom: clamp(16px, 2.5vh, 30px) }
 
 .cloud-caption {
   text-align: right;
@@ -524,11 +526,7 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   font-size: 15px
 }
 
-.cloud-caption h3 {
-  margin: 0;
-  color: #12386b;
-  font-size: clamp(20px, 1.6vw, 28px)
-}
+
 
 .cloud-intro {
   margin: -8px 0 30px;
@@ -631,9 +629,7 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
     padding-block: 20px
   }
 
-  #cloud1 .catalog-heading {
-    margin-bottom: 18px
-  }
+
 
   #cloud1 :deep(.product-icon) {
     width: 28px;
@@ -656,9 +652,7 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
     padding-block: 14px
   }
 
-  #cloud1 .catalog-heading {
-    margin-bottom: 14px
-  }
+
 
   #cloud1 .catalog-grid {
     gap: 12px

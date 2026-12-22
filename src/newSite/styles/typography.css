@@ -141,3 +141,51 @@
     margin-block: 8px;
   }
 }
+
+/* 首页、GEO、产品中心使用相同的章节层级。首页首屏保留独立品牌字标。 */
+#site-content.screens > section ~ section {
+  --title-before: clamp(8px, 1.2dvh, 14px);
+  --title-after: clamp(10px, 1.6dvh, 18px);
+}
+#site-content.screens > section ~ section :is(.sec-tag, .eyebrow, .sec-head small, .cta-en) {
+  display: block;
+  margin-block: 0;
+  font: 600 var(--eyebrow-size)/1.45 var(--font-en);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#site-content.screens > section ~ section h2 {
+  margin-block: var(--title-before) var(--title-after);
+  font-size: var(--heading-size);
+  line-height: 1.28;
+}
+#site-content.screens > section ~ section :is(.sec-desc, .cta-sub, .intro-sub, .intro-desc,
+  .monitor-desc, .cloud-intro, .featured h2 + p, .os-intro h2 + p, .sec-head h2 + p) {
+  font-size: var(--intro-size);
+  font-weight: 400;
+  line-height: 1.7;
+  margin-top: 0;
+  text-wrap: pretty;
+}
+#site-content.screens :is(.geo-hero-title, .page-banner-title) {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+#site-content.screens :is(.geo-kicker, .page-banner-tag) {
+  font: 600 clamp(13px, 1vw, 16px)/1.45 var(--font-en);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#site-content.screens :is(.hero-content .hero-sub, .geo-hero-sub, .page-banner-desc) {
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.7;
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: reduce) {
+  #site-content.screens :is(section, section *, section::before, section::after) {
+    animation: none !important;
+    transition: none !important;
+  }
+  html:has(#site-content.screens) { scroll-behavior: auto }
+}

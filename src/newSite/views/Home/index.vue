@@ -708,8 +708,6 @@ section[id] .hero-stats-inner {
   text-align: center;
 }
 
-
-
 #geo {
   background: radial-gradient(ellipse at right center, #123766, transparent 70%), #07182f;
   color: white;
@@ -726,16 +724,6 @@ section[id] .hero-stats-inner {
 .featured .sec-tag,
 .metrics span {
   color: #83d8ff
-}
-
-#geo .featured h2 {
-  font-size: clamp(28px, 3.05vw, 44px);
-  line-height: 1.35;
-  margin: 20px 0
-}
-
-.geo-h2-line {
-  white-space: nowrap
 }
 
 .featured p,
@@ -935,9 +923,7 @@ section[id] .hero-stats-inner {
 }
 
 @media(max-width:520px) {
-  #geo .featured h2 {
-    font-size: min(7.5vw, 32px)
-  }
+
 
   .geo-actions .btn {
     width: 100%
@@ -1054,9 +1040,7 @@ section[id] .hero-stats-inner {
 
 @media (min-width: 1001px) {
   #contact.home-closing {
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100dvh;
   }
 }
 
@@ -1064,21 +1048,6 @@ section[id] .hero-stats-inner {
 @media (min-width: 1001px) and (max-height: 820px) {
   #contact.home-closing :deep(.channel-contact) {
     padding: calc(var(--header-height) + 8px) 0 10px;
-  }
-
-  #contact.home-closing :deep(.cta-en) {
-    font-size: 13px;
-  }
-
-  #contact.home-closing :deep(.cta-title) {
-    margin: 6px 0 8px;
-    font-size: min(3.2vw, 36px);
-    line-height: 1.24;
-  }
-
-  #contact.home-closing :deep(.cta-sub) {
-    font-size: 15px;
-    line-height: 1.5;
   }
 
   #contact.home-closing :deep(.cta-btns) {
@@ -1125,11 +1094,6 @@ section[id] .hero-stats-inner {
 @media (min-width: 1001px) and (max-height: 620px) {
   #contact.home-closing :deep(.channel-contact) {
     padding: calc(var(--header-height) + 4px) 0 6px;
-  }
-
-  #contact.home-closing :deep(.cta-title) {
-    margin: 4px 0 6px;
-    font-size: min(3vw, 32px);
   }
 
   #contact.home-closing :deep(.cta-btns) {
