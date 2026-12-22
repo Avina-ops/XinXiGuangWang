@@ -1,10 +1,10 @@
 <template>
-  <PageBanner label="TECHNOLOGY ARCHITECTURE" title="技术架构" intro="异构云与原生共治理，以六层分布式参考架构 + 多纵治理体系，构建面向未来的生产级智能体工程基础设施。" />
+  <PageBanner label="TECHNOLOGY ARCHITECTURE" title="技术架构" intro="以六层分布式架构连接企业数据、模型与业务应用，将权限控制、运行监测与成本管理贯穿智能体执行全过程。" />
 
   <ArchitectureBlock tag="SIX LAYER ARCHITECTURE" title="六层分布式" hl="参考架构"
-    desc="从统一接入到基础设施，六层架构逐层解耦，配合贯穿全局的治理体系，支撑 71 项标准化原子能力稳定运行。"
+    desc="从统一接入到基础设施，六层架构逐层解耦，配合贯穿全局的治理体系，支撑 71 项标准化能力组件稳定运行。"
     note="多纵治理体系贯穿全局：安全合规 · 可观测性 · 质量管理 · 成本控制 · DevOps · 数据治理" mech-tag="CORE ENGINEERING" mech-title="六大核心"
-    mech-hl="工程机制" mech-desc="深度解构上下文工程、AI Foundry、权限合规、MCP/A2A、可观测性与智能中枢，构建生产级智能体工程代际跃迁。" />
+    mech-hl="工程机制" mech-desc="从上下文构建、工具调用到权限审计与运行评估，六项工程机制贯穿智能体执行任务的全过程。" />
 
   <!-- 稳定可靠的技术底座 -->
   <section class="section section-dark grid-bg-dark">
@@ -38,7 +38,7 @@ import PageContact from "../../layout/PageContact.vue";
 import ArchitectureBlock from "../../layout/ArchitectureBlock.vue";
 
 const numbers = [
-  { value: "36 项", label: "标准化原子能力" },
+  { value: "36 项", label: "标准化能力组件" },
   { value: "7+", label: "AI 引擎协议覆盖" },
   { value: "3 层", label: "分布式参考架构" },
   { value: "10 个", label: "核心功能子系统" },

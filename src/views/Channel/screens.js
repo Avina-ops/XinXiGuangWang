@@ -1,3 +1,4 @@
+import { aboutExtras, platform, resources, scenarios } from "./sections";
 import { clouds } from "../catalog";
 
 const suites = [
@@ -70,10 +71,12 @@ export const screens = {
       title: c.name, text: c.value, products: true,
       items: c.products.map(p => [p.name, p.description, undefined, p.intro, undefined, p.en, p.tags])
     })),
+    platform,
     { id: "suites", label: "Industry suites", title: "三大战略行业增强套件",
       items: suites.map(s => [s.title, s.text, "/solutions.html#" + s.id]) }
   ],
-  solutions: [...suites, { id: "industries", label: "Industries", title: "更多行业应用场景", items: industries }],
+  solutions: [...suites, { id: "industries", label: "Industries", title: "更多行业应用场景", items: industries }, scenarios],
+  resources,
   cases: [
     { id: "stories", label: "Scenario examples", title: "行业实践示例", text: "以下场景用于说明产品应用，不代表真实客户业绩。",
       items: [
@@ -94,6 +97,7 @@ export const screens = {
       items: [["使命","用 AI 帮助企业找到客户、传递专业知识、看清增长来源。"],["愿景","让面向本土与全球市场的企业都能用好智能营销工具。"],["创新","从真实业务问题出发，检验技术能带来的改变。"],["可信","尊重资料授权，保留内容依据，让关键决策由人确认。"]] },
     { id: "strength", label: "Our strengths", title: "核心能力", items: values.filter((_,i) => [0,1,2,5].includes(i)) },
     { id: "roadmap", label: "Roadmap", title: "18 个月发展规划", text: "以下为规划阶段，具体交付以实际发布为准。",
-      items: [["基础验证","搭建 Agentic OS 基础能力，验证首个业务场景。"],["V1 · 产品协同","连接获客、内容生产与商机跟进流程。"],["V2 · 行业深化","完善三大增强套件和能力评测机制。"],["生态共建","与合作伙伴共同沉淀可复用的行业方案。"]] }
+      items: [["基础验证","搭建 Agentic OS 基础能力，验证首个业务场景。"],["V1 · 产品协同","连接获客、内容生产与商机跟进流程。"],["V2 · 行业深化","完善三大增强套件和能力评测机制。"],["生态共建","与合作伙伴共同沉淀可复用的行业方案。"]] },
+    ...aboutExtras
   ]
 };

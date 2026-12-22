@@ -10,16 +10,19 @@
         <RouterLink :to="'/' + item.id + '.html'">{{ item.title }}</RouterLink>
         <ul v-if="item.menu" class="nav-submenu">
           <li v-for="[label, target] in item.menu" :key="label">
-            <RouterLink v-if="target" :to="target.startsWith('#') ? '/' + item.id + '.html' + target : target">{{ label
-              }}</RouterLink>
+            <RouterLink v-if="target" :to="target.startsWith('#') ? '/' + item.id + '.html' + target : target">
+              {{ label
+              }}
+            </RouterLink>
             <button v-else @click="pending">{{ label }}</button>
           </li>
         </ul>
       </div>
+      <button type="button" class="workspace-login" disabled>登录工作台</button>
     </nav>
     <div class="nav-actions">
       <RouterLink class="cta" to="/business.html">预约演示</RouterLink>
-      <a class="cta-ghost" :href="homeUrl">查看原版</a>
+      <a class="cta-ghost" :href="homeUrl">查看新版</a>
     </div>
     <button id="menu" aria-controls="nav" :aria-expanded="open" @click.stop="open = !open" aria-label="菜单">
       {{ open ? "×" : "☰" }}
@@ -87,3 +90,15 @@ useEvent(document, "keydown", (event) => {
   if (event.key === "Escape") open.value = false;
 });
 </script>
+
+<style scoped>
+button.workspace-login {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;
+  padding: 6px;
+}
+</style>

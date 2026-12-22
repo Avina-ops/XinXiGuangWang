@@ -1,6 +1,5 @@
 <template>
-  <PageBanner label="PRODUCT CENTER" title="产品中心"
-    intro="1 个 Agentic OS 底座 + 3 大核心业务云 + 12 款标准产品 + 3 大战略行业套件，乐高式产品矩阵覆盖企业全域增长全链路。" />
+  <PageBanner label="PRODUCT CENTER" title="产品中心" intro="按业务需求了解 12 款标准产品，比较订阅服务与私有化部署方式。" />
 
   <!-- 三大核心业务云 -->
   <section class="section section-white">
@@ -41,14 +40,108 @@
     </div>
   </section>
 
-  <!-- 三大战略行业增强套件 -->
-  <section class="section section-white">
+  <!-- 服务版本与选型 -->
+  <section class="section section-light" id="sku">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag">Strategic Suites</div>
-        <h2 class="sec-title">三大战略行业<span class="hl">增强套件</span></h2>
+        <div class="sec-tag">Service Plans</div>
+        <h2 class="sec-title">服务版本<span class="hl">与部署方式</span></h2>
+        <p class="sec-desc">从轻量订阅到私有化部署，四种服务版本分别面向小微企业、成长型企业、出海品牌与政企机构。</p>
       </div>
-      <IndustrySuites />
+      <div class="sku-grid">
+        <div class="sku-card sku-1 reveal">
+          <div class="sku-head">
+            <div class="sku-id">方案 01</div>
+            <div class="sku-name">启航普惠版</div>
+            <div class="sku-sub">小微企业轻量接入</div>
+          </div>
+          <div class="sku-body">
+            <div class="sku-row">
+              <div class="sku-row-label">适用对象</div>
+              <div class="sku-row-text">个体工商户、小微制造 / 商贸、一人公司（OPC）</div>
+            </div>
+            <div class="sku-row">
+              <div class="sku-row-label">包含产品与套件</div>
+              <div class="sku-row-text">智站通（基础）+ 智名片 + 智文 / 智图基础工场 + 智播矩阵 / 矩阵通（轻享）+ 轻量 GEO 体验</div>
+            </div>
+            <div class="sku-price">
+              <div class="sku-price-label">定价与收费模式</div>
+              <div class="sku-price-text">可与运营商宽带、AI 云电脑或基础模型调用套餐组合订购</div>
+            </div>
+          </div>
+        </div>
+        <div class="sku-card sku-2 reveal reveal-delay-1">
+          <div class="sku-head">
+            <div class="sku-id">方案 02</div>
+            <div class="sku-name">全域增长标准版</div>
+            <div class="sku-sub">成长型企业 SaaS 订阅</div>
+          </div>
+          <div class="sku-body">
+            <div class="sku-row">
+              <div class="sku-row-label">适用对象</div>
+              <div class="sku-row-text">实体制造、商务服务、医疗健康、教育培训、本地生活、新零售</div>
+            </div>
+            <div class="sku-row">
+              <div class="sku-row-label">包含产品与套件</div>
+              <div class="sku-row-text">全套标准产品与预设行业模板</div>
+            </div>
+            <div class="sku-price">
+              <div class="sku-price-label">定价与收费模式</div>
+              <div class="sku-price-text">年度 SaaS 订阅与算力或业务任务包组合计费</div>
+            </div>
+          </div>
+        </div>
+        <div class="sku-card sku-3 reveal reveal-delay-2">
+          <div class="sku-head">
+            <div class="sku-id">方案 03</div>
+            <div class="sku-name">全球出海专业版</div>
+            <div class="sku-sub">海外获客与多语种营销</div>
+          </div>
+          <div class="sku-body">
+            <div class="sku-row">
+              <div class="sku-row-label">适用对象</div>
+              <div class="sku-row-text">出口工厂、广交会与海外参展商、跨境电商 B2B 品牌</div>
+            </div>
+            <div class="sku-row">
+              <div class="sku-row-label">包含产品与套件</div>
+              <div class="sku-row-text">智站通（60+ 语种与 B2A 门户）+ 全栈 GEO 智擎 + 鹰眼拓客 + 智文 / 智视创译 + 增长闭环云 + 广交会营销套件</div>
+            </div>
+            <div class="sku-price">
+              <div class="sku-price-label">定价与收费模式</div>
+              <div class="sku-price-text">费用包括平台使用费、独立站建设与 GEO 优化服务费，以及持续运营托管费</div>
+            </div>
+          </div>
+        </div>
+        <div class="sku-card sku-4 reveal reveal-delay-3">
+          <div class="sku-head">
+            <div class="sku-id">方案 04</div>
+            <div class="sku-name">政企可信旗舰版</div>
+            <div class="sku-sub">系统集成与私有化部署</div>
+          </div>
+          <div class="sku-body">
+            <div class="sku-row">
+              <div class="sku-row-label">适用对象</div>
+              <div class="sku-row-text">央国企集团、政府宣传 / 融媒、金融医疗等行业重点企业、运营商省级公司</div>
+            </div>
+            <div class="sku-row">
+              <div class="sku-row-label">包含产品与套件</div>
+              <div class="sku-row-text">专属 VPC 或私有化部署、可信内容工场、品牌声誉与舆情监测、零信任网关、FinOps 成本管理网关及定制智能体技能</div>
+            </div>
+            <div class="sku-price">
+              <div class="sku-price-label">定价与收费模式</div>
+              <div class="sku-price-text">费用包括系统集成建设费、年度运维费及专项治理服务费</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal plan-actions">
+        <RouterLink class="btn btn-outline" to="/solutions.html">查看行业解决方案 →</RouterLink>
+        <RouterLink class="btn btn-primary" to="/contact.html">获取专属方案报价
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </RouterLink>
+      </div>
     </div>
   </section>
 
@@ -58,7 +151,6 @@
 </template>
 
 <script setup>
-import IndustrySuites from "../../layout/IndustrySuites.vue";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageContact from "../../layout/PageContact.vue";
@@ -87,6 +179,14 @@ const topClouds = [
 </script>
 
 <style scoped>
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
 .catalog-head {
   display: flex;
   align-items: center;

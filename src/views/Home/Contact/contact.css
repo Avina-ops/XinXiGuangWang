@@ -228,3 +228,29 @@
 :where([data-page="home"]) footer address a {
   margin-left: auto;
 }
+
+#contact .invitation > .consult-options {
+  grid-column: 1 / -1;
+  margin-top: 22px;
+  padding: 20px;
+  background: #041635dc;
+  border: 1px solid #8bbaff40;
+  border-radius: 12px;
+  text-align: left;
+}
+#contact .consult-options details {
+  padding: 10px 0;
+  border-bottom: 1px solid #8bbaff33;
+}
+#contact .consult-options summary {
+  cursor: pointer;
+}
+#contact .consult-options p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #cee2ff;
+}
+#contact .consult-options button {
+  margin-top: 14px;
+  color: #99ceff;
+}

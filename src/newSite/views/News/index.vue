@@ -16,7 +16,7 @@
             <div class="news-date">{{ post.date }}</div>
             <h3 class="news-title">{{ post.title }}</h3>
             <p class="news-excerpt">{{ post.text }}</p>
-            <RouterLink class="link-arrow" :to="post.to">阅读全文 →</RouterLink>
+            <RouterLink class="link-arrow" :to="post.to">查看相关专题 →</RouterLink>
           </div>
         </article>
       </div>
@@ -47,14 +47,14 @@ const groups = [
         type: "PRODUCT",
         date: "2026.10.18",
         title: "全栈 GEO 智擎升级：覆盖海内外 14+ 主流 AI 引擎",
-        text: "助力中国品牌在 AI 搜索时代被看见，通过合规原子源重构与 L1-L4 探针监测，实现从内容资产到全球曝光的全链路优化。",
+        text: "通过跨平台监测，从提及频率、引用来源与推荐顺位分析品牌在 AI 搜索中的表现。",
         to: "/geo.html",
       },
       {
         type: "INDUSTRY",
         date: "2026.09.12",
         title: "三大战略行业套件发布，深耕出海、运营商与政企场景",
-        text: "将平台能力转化为行业专属的确定性增长引擎，让垂直场景落地更快、更深，覆盖运营商生态、出海制造与政企可信传播。",
+        text: "本次发布的套件分别面向运营商、出海制造企业和政企机构，支持费用核对、展会线索跟进和政策信息发布。",
         to: "/solutions.html",
       },
     ],

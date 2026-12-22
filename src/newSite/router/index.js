@@ -17,7 +17,7 @@ const router = createRouter({
     {
       path: "/geo.html",
       component: () => import("../views/Geo/index.vue"),
-      meta: { screens: true, "title":"全栈GEO智擎 - AI搜索营销 - 新熙科技｜AI驱动的营销科技公司","description":"新熙科技全栈GEO智擎：覆盖海内外14+主流AI引擎，合规原子源重构与L1-L4探针监测，以AVI品牌可见度指数（AI引用率/推荐排名/信息准确率等六维指标）让GEO效果可量化、可审计、可横评，实现诊断-优化-分发-监测全链路GEO营销。"},
+      meta: { screens: true, "title":"全栈GEO智擎 - AI搜索营销 - 新熙科技｜AI驱动的营销科技公司","description":"新熙科技全栈 GEO 智擎覆盖海内外 14+ 主流 AI 引擎，通过 AVI 品牌可见度指数分析品牌提及率、推荐顺位与信息准确性，提供 AI 搜索诊断、引用溯源和内容优化服务。"},
     },
     {
       path: "/solutions.html",

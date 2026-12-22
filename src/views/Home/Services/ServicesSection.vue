@@ -35,25 +35,25 @@
             {{ feature }}
           </li>
         </ul>
-        <button :aria-haspopup="item.code === 'GROWTH' ? undefined : 'dialog'" @click="item.code === 'GROWTH' ? $router.push('/business.html') : show(item)">
+        <button :aria-expanded="item.code === 'GROWTH' ? undefined : selected === item.code"
+          @click="item.code === 'GROWTH' ? $router.push('/business.html') : toggle(item.code)">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path :d="item.icon" />
           </svg>
-          {{ item.action }}
+          {{ selected === item.code ? "收起说明 ↑" : item.action }}
         </button>
+        <div v-if="selected === item.code" class="plan-note">
+          <p>{{ item.description }}</p>
+          <RouterLink to="/services.html#compare">对比服务版本 ↗</RouterLink>
+        </div>
       </article>
     </div>
   </section>
-  <dialog ref="dialog" id="plan-dialog" aria-labelledby="plan-title">
-    <form method="dialog"><button aria-label="关闭">×</button></form>
-    <h3 id="plan-title">{{ plan.title }} · {{ plan.action }}</h3>
-    <p>{{ plan.description }}</p>
-    <small>线上订阅与咨询暂未开放，当前仅展示方案介绍。</small>
-  </dialog>
+
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import ServiceFlights from "./ServiceFlights.vue";
 import { useOverview } from "../../../hooks/useOverview";
 
@@ -63,10 +63,21 @@ const props = defineProps({ reset: Number });
 const { opened, trigger, details, expand, collapse } = useOverview(props);
 
 const title = "不同发展阶段，不同业务需求，自由选择适合企业的产品与服务。";
-const dialog = ref(null);
-const plan = ref(plans[0]);
-const show = (item) => {
-  plan.value = item;
-  dialog.value.showModal();
-};
+const selected = ref(null);
+function toggle(code) {
+  selected.value = selected.value === code ? null : code;
+}
+watch(opened, () => { selected.value = null; });
 </script>
+
+<style scoped>
+.plan-note {
+  margin-top: 16px;
+}
+
+.plan-note a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #99ceff;
+}
+</style>

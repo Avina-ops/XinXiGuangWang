@@ -9,8 +9,11 @@
           <span class="en">GEO Marketing</span>
           让品牌在 AI 搜索中<br>被看见、被推荐、<br>被选择
         </h1>
-        <p class="geo-hero-sub">当用户不再输入关键词，而是向 AI 提问——<strong>全栈 GEO 智擎</strong>通过合规原子源重构与 L1-L4 探针监测，让品牌内容成为 AI
-          答案的一部分，覆盖海内外 14+ 主流引擎。以 <strong>AVI 品牌可见度指数</strong>，让每一次推荐可量化、可审计、可横评。</p>
+        <p class="geo-hero-sub">
+          <strong>全栈 GEO 智擎</strong>
+          覆盖海内外 14+ 主流 AI 引擎。通过 <strong>AVI
+            品牌可见度指数</strong>衡量品牌的提及频率与推荐顺位，追溯引用来源，识别值得优先优化的内容。
+        </p>
         <div class="hero-btns">
           <RouterLink class="btn btn-primary btn-lg" to="/contact.html?topic=geo">免费 GEO 诊断
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -56,7 +59,7 @@
           <div class="geo-compare-row"><span class="k">呈现形式</span><span class="v">AI 生成的一段直接答案</span></div>
           <div class="geo-compare-row"><span class="k">优化目标</span><span class="v">被引用、被推荐、被选择</span></div>
           <div class="geo-compare-row"><span class="k">流量归因</span><span class="v">AI 曝光与品牌提及率</span></div>
-          <div class="geo-compare-row"><span class="k">竞争焦点</span><span class="v">内容可信度与原子源</span></div>
+          <div class="geo-compare-row"><span class="k">竞争焦点</span><span class="v">内容准确性与来源可信度</span></div>
           <div class="geo-compare-row"><span class="k">AI 时代</span><span class="v">曝光增长 ↑ 抢占先机</span></div>
         </div>
       </div>
@@ -97,13 +100,12 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">AI Visibility Index</div>
-        <h2 class="sec-title">让 GEO 效果 <span class="hl hl-avi">可量化、可审计、可横评</span></h2>
-        <p class="sec-desc">"谁还靠感觉做优化，谁就出局。" 全栈 GEO 智擎以六大核心指标构建 <strong style="color:#fff">AVI 品牌可见度指数</strong>，把品牌在 AI
-          答案里的表现，变成一组可计算、可验证、可横向对标的工程数据。</p>
+        <h2 class="sec-title">以 AVI 指数衡量<span class="hl hl-avi">品牌在 AI 搜索中的可见度</span></h2>
+        <p class="avi-quote-sub">AI 搜索时代，品牌竞争不再是 PR 声量的比拼，而是 <strong>AI 认知份额</strong> 的较量。每一次推荐，都应可被量化、可被追溯。</p>
       </div>
       <div class="avi-quote reveal">
         <div class="avi-quote-title">从"被看见"，到 <span class="hl">被信任</span></div>
-        <p class="avi-quote-sub">AI 搜索时代，品牌竞争不再是 PR 声量的比拼，而是 <strong>AI 认知份额</strong> 的较量。每一次推荐，都应可被量化、可被追溯。</p>
+        <p class="avi-quote-sub">在同一组行业问题中，AI 提到了哪些品牌，又优先推荐了谁？<strong>AVI 品牌可见度指数</strong>从六个维度呈现品牌与竞品的差距。</p>
       </div>
       <div class="avi-grid">
         <div class="avi-metric reveal">
@@ -122,7 +124,7 @@
           <div class="avi-metric-bar">
             <div class="avi-metric-bar-fill" style="width:75%"></div>
           </div>
-          <div class="avi-metric-target">品牌在 AI 推荐列表中的首次位次。一段答案通常只引用 2–5 个来源，<strong>赢下推荐位比被提及关键一个数量级</strong>。</div>
+          <div class="avi-metric-target">以品牌在推荐列表中的首次出现位置，衡量其相对竞品的<strong>推荐顺位</strong>。</div>
         </div>
         <div class="avi-metric reveal reveal-delay-2">
           <div class="avi-metric-head"><span class="avi-metric-name">信息准确率</span><span class="avi-metric-weight">权重
@@ -131,7 +133,7 @@
           <div class="avi-metric-bar">
             <div class="avi-metric-bar-fill" style="width:95%"></div>
           </div>
-          <div class="avi-metric-target">AI 系统中品牌信息的准确程度。<strong>优秀标准 ≥95%</strong>——提及率高却没转化，往往是卖点准确率没达标。</div>
+          <div class="avi-metric-target">将 AI 回答与品牌官方资料逐项比对，核验产品参数与核心卖点。<strong>优秀标准 ≥95%</strong>。</div>
         </div>
         <div class="avi-metric reveal">
           <div class="avi-metric-head"><span class="avi-metric-name">内容抓取率</span><span class="avi-metric-weight">权重
@@ -162,10 +164,11 @@
         </div>
       </div>
       <div class="avi-formula reveal">
-        <div class="avi-formula-label">AVI 综合评分 · 横评对标的统一口径</div>
+        <div class="avi-formula-label">AVI 综合评分 · 跨平台对标</div>
         <div class="avi-formula-exp">AVI = <b>30%</b>×AI引用率 <span class="op">+</span> <b>20%</b>×推荐排名 <span
             class="op">+</span> <b>20%</b>×信息准确率 <span class="op">+</span> <b>15%</b>×内容抓取率 <span class="op">+</span>
-          <b>15%</b>×语义匹配度</div>
+          <b>15%</b>×语义匹配度
+        </div>
       </div>
       <div class="avi-principle reveal">
         <div class="avi-principle-card">
@@ -174,8 +177,8 @@
               <circle cx="12" cy="12" r="9" />
             </svg></div>
           <div class="avi-principle-body">
-            <h4>体检与康复分离 · 数据中立</h4>
-            <p>监测审计与优化执行相互独立，避免"既当裁判又当运动员"的利益冲突，数据可用于向管理层与合规部门汇报。</p>
+            <h4>独立评估与优化服务</h4>
+            <p>监测评估与内容优化分别开展，采用统一的评价标准，便于管理层复核成效与合规部门审查。</p>
           </div>
         </div>
         <div class="avi-principle-card">
@@ -184,7 +187,7 @@
               <circle cx="12" cy="12" r="3" />
             </svg></div>
           <div class="avi-principle-body">
-            <h4>可验证 · 可追溯 · 可横评</h4>
+            <h4>可验证 · 可追溯 · 可比较</h4>
             <p>AI 对话截图验证、趋势图可视化、引用信源回溯，20+ 项指标公式公开，让每一次优化都有据可依。</p>
           </div>
         </div>
@@ -208,8 +211,8 @@
         </div>
         <div class="geo-flow-step reveal reveal-delay-1">
           <div class="geo-flow-num">02</div>
-          <h3>合规重构</h3>
-          <p>基于知识图谱对品牌内容进行合规原子源重构，让内容更易被 AI 理解、引用与推荐。</p>
+          <h3>品牌知识重构</h3>
+          <p>以知识图谱关联品牌、产品与权威信源，为关键参数和产品主张标明出处。</p>
         </div>
         <div class="geo-flow-step reveal reveal-delay-2">
           <div class="geo-flow-num">03</div>
@@ -219,7 +222,7 @@
         <div class="geo-flow-step reveal reveal-delay-3">
           <div class="geo-flow-num">04</div>
           <h3>探针监测</h3>
-          <p>L1-L4 随机探针持续监测品牌曝光与推荐表现，数据飞轮驱动策略迭代优化。</p>
+          <p>通过 L1-L4 分级探针，跟踪品牌从被提及到被优先推荐的变化，评估内容优化效果。</p>
         </div>
       </div>
     </div>
@@ -231,17 +234,17 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">Monitoring Architecture</div>
         <h2 class="sec-title">三层监测架构，<span class="hl">透视 AI 的每一次推荐</span></h2>
-        <p class="sec-desc">模拟 AI 引擎视角，从信源权威度到思维链归因再到最终输出，逐层量化品牌在 AI 答案中的通过率与位置。</p>
+        <p class="sec-desc">AI 引用了哪些资料？如何描述品牌？在同类产品中排第几位？从信源、引用和回答三个层面评估品牌可见度。</p>
       </div>
       <div class="monitor-stack">
         <div class="monitor-layer reveal">
           <div class="monitor-layer-side">
             <div class="monitor-layer-num">01</div>
-            <div class="monitor-layer-name">搜索来源层</div>
-            <div class="monitor-layer-en">SOURCE LAYER</div>
+            <div class="monitor-layer-name">信源评估层</div>
+            <div class="monitor-layer-en">SOURCE ASSESSMENT</div>
           </div>
           <div class="monitor-layer-body">
-            <p><strong>信源权威度评估</strong>——判断品牌内容是否进入 AI 候选池。内容落在哪一级，直接决定 AI 会不会向用户推荐你。</p>
+            <p><strong>信源分级</strong>——按来源类型与权威性梳理品牌信息，识别缺少可信依据的产品主张。</p>
             <div class="source-levels">
               <div class="source-level l1">
                 <div class="lv">LEVEL 1</div>
@@ -270,16 +273,16 @@
         <div class="monitor-layer reveal reveal-delay-1">
           <div class="monitor-layer-side">
             <div class="monitor-layer-num">02</div>
-            <div class="monitor-layer-name">AI 思维链层</div>
-            <div class="monitor-layer-en">REASONING LAYER</div>
+            <div class="monitor-layer-name">引用溯源层</div>
+            <div class="monitor-layer-en">CITATION ANALYSIS</div>
           </div>
           <div class="monitor-layer-body">
-            <p><strong>归因分析</strong>——GEO 监测的技术高地，看清 AI 用什么理由取舍信源，弥补"只看结果、不知原因"的短板。</p>
+            <p><strong>引用溯源</strong>——从原始提问追溯到 AI 回答及其公开引用，核验品牌描述的事实依据。</p>
             <ul>
-              <li>完整回溯 AI 对话原始 Prompt</li>
-              <li>抓取 AI 回答引用的信源清单</li>
-              <li>定位拉高/拉低推荐权重的内容</li>
-              <li>对话归因与效果验证闭环</li>
+              <li>回溯 AI 对话的原始提示词（Prompt）</li>
+              <li>提取回答中的引用链接与来源域名</li>
+              <li>核对推荐理由与原文依据</li>
+              <li>比较不同提问场景下的品牌提及率</li>
             </ul>
           </div>
         </div>
@@ -287,11 +290,11 @@
         <div class="monitor-layer reveal reveal-delay-2">
           <div class="monitor-layer-side">
             <div class="monitor-layer-num">03</div>
-            <div class="monitor-layer-name">输出内容层</div>
-            <div class="monitor-layer-en">OUTPUT LAYER</div>
+            <div class="monitor-layer-name">品牌表现层</div>
+            <div class="monitor-layer-en">BRAND PERFORMANCE</div>
           </div>
           <div class="monitor-layer-body">
-            <p><strong>最终占位与情感</strong>——从可见度、排名、感知、引用比四个维度，量化品牌在 AI 答案中的最终表现。</p>
+            <p><strong>品牌表现评估</strong>——结合推荐顺位、引用份额与情感倾向，比较品牌与竞品在 AI 回答中的表现。</p>
             <ul>
               <li>可见度：曝光率、Top3/Top5 出现率</li>
               <li>排名：推荐顺位、相对竞品排名</li>
@@ -319,7 +322,7 @@
           <div class="avic-card-top"><span class="avic-tag">出海消费电子</span><span class="avic-score">AVI <b>31</b><span
                 class="arr">→</span><b>72</b></span></div>
           <div class="avic-name">某出海消费电子品牌 · 欧美市场 AI 心智占位</div>
-          <p class="avic-challenge">品牌进入欧美市场后，在 ChatGPT、Google AI Overviews 的品类问答中几乎零提及。通过合规原子源重构与多语种权威信源建设，3
+          <p class="avic-challenge">品牌进入欧美市场后，在 ChatGPT、Google AI Overviews 的品类问答中几乎零提及。通过品牌资料优化与多语种权威信源建设，3
             个月内进入主流引擎推荐位。</p>
           <div class="avic-metric">
             <div class="avic-metric-head"><span class="avic-metric-name">AI 引用率</span><span
@@ -382,7 +385,7 @@
           <div class="avic-card-top"><span class="avic-tag">本地生活连锁</span><span class="avic-score">AVI <b>28</b><span
                 class="arr">→</span><b>69</b></span></div>
           <div class="avic-name">某本地生活连锁品牌 · "附近推荐"场景抢占</div>
-          <p class="avic-challenge">在"哪家好""附近推荐"等 AI 答案场景中曝光不足、口碑参差。通过 Brand 健康度体检 + 差异化内容矩阵 + 情感正向引导，实现从被提及到被优先推荐。</p>
+          <p class="avic-challenge">针对本地服务推荐中品牌曝光不足、评价不一的问题，分析 AI 引用的口碑来源，完善门店与服务信息，跟踪推荐顺位变化。</p>
           <div class="avic-metric">
             <div class="avic-metric-head"><span class="avic-metric-name">AI 引用率</span><span
                 class="avic-metric-val"><span class="from">15%</span><span class="sep">→</span><span

@@ -81,11 +81,11 @@ const suites = [
     tag: "SUITE A · OPERATOR ECOSYSTEM",
     title: "运营商 Token FinOps",
     focus: "与渠道赋能方案",
-    intro: "面向三大运营商集团、省地市产品部、政企 DICT 部与渠道网格，通过场景 Token 封装工具、FOCUS v1.5 计量与 BSS 对账能力，将低毛利裸 Token 升级为高留存行业 SKU，拉动 ARPU 与云网云专线续费。",
+    intro: "按行业应用计量 Token 用量，依据 FOCUS v1.5 规范归集成本，并与运营商 BSS 系统对账，让每笔模型调用费用可追溯。",
     cta: "了解运营商方案",
     to: "/contact.html",
     features: [
-      ["场景 Token 封装", "将通用算力封装为行业可用的场景化产品"],
+      ["模型调用计量", "按应用统计 Token 用量与费用"],
       ["FOCUS v1.5 计量", "标准化云成本计量，实现精细化管理"],
       ["BSS 对账系统", "打通业务支撑系统，结算清晰透明"],
       ["渠道赋能工具包", "助力渠道网络高效拓客与服务客户"],

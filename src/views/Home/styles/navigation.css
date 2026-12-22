@@ -252,3 +252,31 @@ html:where([data-page="home"]) {
     padding-inline: 0.5vw;
   }
 }
+
+@media (min-width: 941px) {
+  header #nav {
+    gap: clamp(4px, 2.6vw - 26px, 34px);
+  }
+}
+@media (min-width: 941px) and (max-width: 1450px) {
+  header #nav > a,
+  header #nav .nav-group > a {
+    padding-inline: 5px;
+  }
+  header:has(#nav) {
+    padding-inline: 2%;
+  }
+}
+@media (min-width: 941px) and (max-width: 1130px) {
+  header #nav {
+    font-size: 13px;
+    gap: 2px;
+  }
+  header .nav-actions :is(.cta, .cta-ghost) {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  header .brand img {
+    height: 40px;
+  }
+}

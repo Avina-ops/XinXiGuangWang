@@ -64,7 +64,7 @@ const stories = [
     cover: "GLOBAL",
     audience: "出海制造企业",
     tag: "出海制造 · GTM",
-    title: "从广交会到全年数字增长飞轮",
+    title: "让一次参展成为全年获客的起点",
     text: "通过智站通多语种建站、全栈 GEO 智擎与展中扫码捕获，将 5 天展会流量沉淀为可长期运营的数字资产。",
     metrics: [
       { value: "60+", label: "语种覆盖" },
@@ -108,11 +108,11 @@ const stories = [
     cover: "OPERATOR",
     audience: "运营商省公司",
     tag: "运营商 · 渠道赋能",
-    title: "裸 Token 升级为高留存行业 SKU",
-    text: "借助场景 Token 封装、FOCUS 计量与 BSS 对账，将低毛利算力转化为高留存行业产品，拉动 ARPU 增长。",
+    title: "从模型调用到行业应用结算",
+    text: "按行业应用归集模型调用成本，将符合 FOCUS 规范的费用明细与 BSS 账单逐项核对。",
     metrics: [
-      { value: "ARPU", label: "价值提升" },
-      { value: "高留存", label: "行业 SKU" },
+      { value: "FOCUS", label: "费用计量" },
+      { value: "BSS", label: "账单核对" },
     ],
   },
   {
@@ -120,7 +120,7 @@ const stories = [
     audience: "本土服务品牌",
     tag: "本地生活 · GEO 优化",
     title: "在 AI 搜索时代被看见",
-    text: "通过全栈 GEO 智擎的合规原子源重构与 L1-L4 探针监测，持续提升品牌在主流 AI 引擎中的曝光与推荐率。",
+    text: "围绕品类选购与品牌对比等问题，追溯 AI 引用的信源，针对产品信息缺漏与描述偏差优化品牌内容。",
     metrics: [
       { value: "L1-L4", label: "探针监测" },
       { value: "持续", label: "曝光优化" },
@@ -155,8 +155,8 @@ const reasons = [
     icon: ["M3 3v18h18", "M7 15l4-5 3 3 5-7"],
   },
   {
-    title: "务实落地",
-    text: "18 个月四阶段路线，5 人精锐团队即可启动，V1/V2 双版本交付保障落地。",
+    title: "分阶段交付",
+    text: "从需求确认到场景验证，逐阶段核对业务目标、实施范围与交付成果。",
     icon: ["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"],
   },
 ];

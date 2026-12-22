@@ -67,7 +67,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">MILESTONES</div>
         <h2 class="sec-title">发展<span class="hl">路线图</span></h2>
-        <p class="sec-desc">18 个月四阶段务实落地，从筑基验证到规模化生态共建，每一步都扎实可控。</p>
+        <p class="sec-desc">四阶段务实落地，从筑基验证到规模化生态共建，每一步都扎实可控。</p>
       </div>
       <div class="roadmap about-roadmap">
         <span class="rm-line" aria-hidden="true"></span>
@@ -94,9 +94,9 @@ import PageContact from "../../layout/PageContact.vue";
 
 const highlights = [
   { value: "12+3", label: "标准产品 + 战略行业套件" },
-  { value: "71 项", label: "标准化原子能力" },
+  { value: "71 项", label: "标准化能力组件" },
   { value: "100%", label: "全链路营销覆盖" },
-  { value: "18 月", label: "四阶段务实落地路线" },
+  { value: "18 个月", label: "产品发展规划" },
 ];
 
 const missions = [
@@ -125,7 +125,7 @@ const missions = [
 const strengths = [
   {
     title: "全栈产品能力",
-    text: "1 个底座、3 大业务云、12 款标准品、3 大套件，构成完整的乐高式产品矩阵。",
+    text: "基于 Agentic OS 平台，企业可按需组合使用 12 款标准产品和三大行业套件。",
     icon: ["M12 2 2 7l10 5 10-5-10-5z", "M2 12l10 5 10-5", "M2 17l10 5 10-5"],
   },
   {
@@ -140,7 +140,7 @@ const strengths = [
   },
   {
     title: "务实交付",
-    text: "18 个月四阶段路线，5 人精锐团队即可启动，V1/V2 双版本交付。",
+    text: "以真实业务流程为验证场景，分阶段推进产品部署、运行评估与持续优化。",
     icon: ["M5 21V4", "M5 5h11l-2 4 2 4H5"],
   },
 ];
@@ -148,23 +148,23 @@ const strengths = [
 const milestones = [
   {
     phase: "PHASE 01",
-    title: "筑基与验证",
-    desc: "划定 Buy / Assemble / Build 边界，搭建 Agentic OS 最小可用底座，选取高价值场景快速验证闭环。",
+    title: "核心平台与场景验证",
+    desc: "以 Agentic OS 为基础，在典型业务流程中验证智能体的任务执行与人工审核机制。",
   },
   {
     phase: "PHASE 02",
-    title: "V1 版本交付",
-    desc: "交付 V1 版本，开放全域获客云与可信内容工场核心能力，打通三大业务云主链路。",
+    title: "业务云协同",
+    desc: "计划发布全域获客云与可信内容工场的核心功能，贯通内容发布、线索获取与销售跟进流程。",
   },
   {
     phase: "PHASE 03",
-    title: "V2 版本与行业深化",
-    desc: "交付 V2 版本，上线三大战略行业套件，完善 71 项原子能力与数据飞轮评测体系。",
+    title: "行业套件发布",
+    desc: "面向制造业出海、运营商和政企传播推出行业套件，完善各场景的审核规则与效果评估标准。",
   },
   {
     phase: "PHASE 04",
-    title: "规模化与生态共建",
-    desc: "完成规模化复制与伙伴生态建设，沉淀行业最佳实践，形成自我演进的智能体运营体系。",
+    title: "行业伙伴协作",
+    desc: "与行业伙伴共同提炼项目经验，形成可复用的实施方案与服务规范。",
   },
 ];
 </script>

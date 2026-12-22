@@ -5,6 +5,7 @@
     </RouterLink>
     <nav aria-label="官网导航">
       <RouterLink v-for="page in channels" :key="page.id" :to="'/' + page.id + '.html'">{{ page.title }}</RouterLink>
+      <button type="button" class="workspace-login" disabled>登录工作台</button>
     </nav>
     <button class="book" @click="booking.open()">立即预约</button>
   </header>
@@ -140,3 +141,15 @@ const showStep = (index) => {
 };
 useStepControls(current, showStep);
 </script>
+
+<style scoped>
+button.workspace-login {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;
+  padding: 6px;
+}
+</style>

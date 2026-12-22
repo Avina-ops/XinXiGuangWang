@@ -13,7 +13,8 @@
         <RouterLink class="cta" to="/business.html">
           预约演示 ↗
         </RouterLink>
-        <button class="cta" @click="dialog.showModal()">
+        <button class="cta" :aria-expanded="showQuestions" aria-controls="consult-options"
+          @click="showQuestions = !showQuestions">
           咨询解决方案
         </button>
       </div>
@@ -27,10 +28,39 @@
           <li>转化路径</li>
         </ul>
         <div class="diagnosis-actions">
-          <button type="button" class="cta" @click="dialog.showModal()">
+          <button type="button" class="cta" :aria-expanded="showQuestions" aria-controls="consult-options"
+            @click="showQuestions = !showQuestions">
             开始诊断 ↗
           </button>
         </div>
+      </div>
+      <div v-show="showQuestions" id="consult-options" class="consult-options">
+        <h3 id="question">你希望解决什么问题？</h3>
+        <details>
+          <summary>获取更多客户</summary>
+          <p>从全域获客云开始，结合官网、AI 搜索优化与短视频获客。</p>
+        </details>
+        <details>
+          <summary>开拓海外市场</summary>
+          <p>建设多语种门户，配合海外搜索优化与展会跟进。</p>
+        </details>
+        <details>
+          <summary>降低营销成本</summary>
+          <p>通过可信内容工场复用素材，结合经营分析追踪渠道投入。</p>
+        </details>
+        <details>
+          <summary>建设企业智能体</summary>
+          <p>整理企业知识，编排工作流，再按业务场景评估效果。</p>
+        </details>
+        <details>
+          <summary>运营商业务</summary>
+          <p>将模型调用按场景封装，接入计费和对账系统。</p>
+        </details>
+        <details>
+          <summary>政企传播</summary>
+          <p>建立权威知识库，接入内容溯源与审签流程。</p>
+        </details>
+        <button @click="showQuestions = false">收起问答 ↑</button>
       </div>
     </div>
     <footer>
@@ -42,34 +72,74 @@
       </div>
       <dl>
         <dt>关于新熙</dt>
-        <dd>企业介绍</dd>
-        <dd>企业文化</dd>
-        <dd>全球布局</dd>
-        <dd>联系我们</dd>
+        <dd>
+          <RouterLink to="/about.html#company">企业介绍</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/about.html#culture">企业文化</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/about.html#global">全球布局</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/about.html#contact">联系我们</RouterLink>
+        </dd>
       </dl>
       <dl>
-        <dt>GEO 营销</dt>
+        <dt>
+          <RouterLink to="/solutions.html#scenarios">GEO 营销</RouterLink>
+        </dt>
       </dl>
       <dl>
         <dt>产品中心</dt>
-        <dd>全域获客云</dd>
-        <dd>可信内容工场</dd>
-        <dd>数智经营云</dd>
-        <dd>Agentic OS</dd>
+        <dd>
+          <RouterLink to="/products.html#acquisition">全域获客云</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/products.html#studio">可信内容工场</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/products.html#revenue">数智经营云</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/products.html#platform">Agentic OS</RouterLink>
+        </dd>
       </dl>
       <dl>
         <dt>解决方案</dt>
-        <dd>制造业出海</dd>
-        <dd>运营商 AI 经营</dd>
-        <dd>政企可信传播</dd>
-        <dd>行业与场景方案</dd>
+        <dd>
+          <RouterLink to="/solutions.html#strategy">制造业出海</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/solutions.html#operator">运营商 AI 经营</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/solutions.html#public">政企可信传播</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/solutions.html#industries">行业解决方案</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/solutions.html#scenarios">场景解决方案</RouterLink>
+        </dd>
       </dl>
       <dl>
         <dt>资源中心</dt>
-        <dd>公司新闻</dd>
-        <dd>行业洞察</dd>
-        <dd>白皮书</dd>
-        <dd>产品更新</dd>
+        <dd>
+          <RouterLink to="/resources.html#news">公司新闻</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/resources.html#insights">行业洞察</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/resources.html#papers">白皮书</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/resources.html#updates">产品更新</RouterLink>
+        </dd>
+        <dd>
+          <RouterLink to="/resources.html#help">帮助中心</RouterLink>
+        </dd>
       </dl>
       <address>
         <span>广东新熙科技有限公司</span>
@@ -78,34 +148,7 @@
       </address>
     </footer>
   </section>
-  <dialog ref="dialog" aria-labelledby="question">
-    <form method="dialog"><button aria-label="关闭">×</button></form>
-    <h3 id="question">你希望解决什么问题？</h3>
-    <details>
-      <summary>获取更多客户</summary>
-      <p>从全域获客云开始，结合官网、AI 搜索优化与短视频获客。</p>
-    </details>
-    <details>
-      <summary>开拓海外市场</summary>
-      <p>建设多语种门户，配合海外搜索优化与展会跟进。</p>
-    </details>
-    <details>
-      <summary>降低营销成本</summary>
-      <p>通过可信内容工场复用素材，结合经营分析追踪渠道投入。</p>
-    </details>
-    <details>
-      <summary>建设企业智能体</summary>
-      <p>整理企业知识，编排工作流，再按业务场景评估效果。</p>
-    </details>
-    <details>
-      <summary>运营商业务</summary>
-      <p>将模型调用按场景封装，接入计费和对账系统。</p>
-    </details>
-    <details>
-      <summary>政企传播</summary>
-      <p>建立权威知识库，接入内容溯源与审签流程。</p>
-    </details>
-  </dialog>
+
 </template>
 
 <script setup>
@@ -113,7 +156,7 @@ import { ref, watch } from "vue";
 import { useMedia } from "../../../hooks/usePlayback";
 
 const logoUrl = import.meta.env.BASE_URL + "logo.png";
-const dialog = ref(null);
+const showQuestions = ref(false);
 const hint = "输入企业官网，开启 AI 营销诊断。";
 const placeholder = ref(hint);
 const reduced = useMedia("(prefers-reduced-motion: reduce)");

@@ -5,7 +5,7 @@
         <div class="step">01 / 03</div>
         <h2 id="pain-title">增长的难题，<wbr>从来不止一个</h2>
         <div class="caption" lang="en">38 PAIN POINTS, ONE PLATFORM</div>
-        <p>从获客到经营，我们梳理出 38 项高频痛点与 7 项深层难题，并逐一给出对应的产品与解决路径。</p>
+        <p>从品牌在 AI 搜索中的可见度，到销售团队的询盘转化，按业务场景探索 45 项增长需求与对应方案。</p>
       </header>
       <div class="pain-grid">
         <article v-for="item in painPoints" :key="item.num">
@@ -112,16 +112,19 @@ const vReveal = {
     radial-gradient(ellipse 60% 12% at 100% 96%, #1853a5, transparent 80%),
     linear-gradient(150deg, #050d1c, #091b40);
 }
+
 header {
   text-align: center;
   margin-bottom: clamp(18px, 3vh, 38px);
 }
+
 h2 {
   margin: 0;
   font-size: clamp(26px, 3vw, 50px);
   line-height: 1.35;
   text-shadow: 0 3px 8px #051636;
 }
+
 .caption {
   margin: 8px auto 14px;
   font: 800 clamp(14px, 2vw, 38px)/1.4 Arial, sans-serif;
@@ -129,6 +132,7 @@ h2 {
   color: #122747;
   -webkit-text-stroke: 1px #95d5ff;
 }
+
 .caption::after {
   content: "";
   display: block;
@@ -137,22 +141,27 @@ h2 {
   margin: 8px auto;
   background: linear-gradient(90deg, transparent, #90d8ff, transparent);
 }
+
 header p {
   max-width: 26em;
   margin: 10px auto 0;
   color: #d5e5fc;
 }
-article, .actions {
+
+article,
+.actions {
   border: 1px solid #89bbff38;
   border-radius: 14px;
   padding: clamp(16px, 1.4vw, 26px);
 }
+
 article {
   display: flex;
   flex-direction: column;
   background: linear-gradient(120deg, #123568, #0c2146);
   box-shadow: inset 0 1px #74caff4a;
 }
+
 article :is(h3, h4) {
   display: flex;
   justify-content: space-between;
@@ -162,22 +171,30 @@ article :is(h3, h4) {
   font-size: clamp(17px, 1.25vw, 22px);
   line-height: 1.35;
 }
+
 article span {
   font: bold 1.85em/1 Arial, sans-serif;
   color: #86baff80;
 }
+
 article p {
   margin: 10px 0 12px;
   font-size: 15px;
   color: #bfd4f2;
 }
+
 .answer {
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px dashed #a5cdff42;
   font-size: 14px;
 }
-.answer::before { content: "→ "; color: #69caff; }
+
+.answer::before {
+  content: "→ ";
+  color: #69caff;
+}
+
 .actions {
   display: flex;
   align-items: center;
@@ -188,8 +205,17 @@ article p {
   font-size: 14px;
   color: #c6dcfc;
 }
-.actions div { flex: 1; }
-.actions strong { display: block; color: white; font-size: 19px; }
+
+.actions div {
+  flex: 1;
+}
+
+.actions strong {
+  display: block;
+  color: white;
+  font-size: 19px;
+}
+
 .btn {
   min-height: 44px;
   justify-content: center;
@@ -198,48 +224,116 @@ article p {
   font-size: 14px;
 }
 
-.btn:hover { filter: brightness(1.18); }
+.btn:hover {
+  filter: brightness(1.18);
+}
+
 .step {
   color: #94d9ff;
   font: 700 13px/1.5 Arial, sans-serif;
   letter-spacing: .18em;
   margin-bottom: 6px;
 }
+
 .themes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
-.themes strong { color: #a6ddff; }
-.themes p { margin: 5px 0 0; font-size: 14px; color: #c5d6ef; }
+
+.themes strong {
+  color: #a6ddff;
+}
+
+.themes p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #c5d6ef;
+}
+
 .group {
   border-left: 4px solid;
   padding-left: 12px;
   margin: clamp(14px, 2.6vh, 30px) 0 12px;
   line-height: 1.3;
 }
+
 @media (max-width: 900px) {
-  .themes { grid-template-columns: 1fr; gap: 12px; }
+  .themes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
+
 @media (min-width: 1001px) and (max-height: 850px) {
-  header { margin-bottom: 14px; }
-  .themes p { font-size: 13px; line-height: 1.5; }
-  .group { margin: 14px 0 8px; font-size: 17px; }
-  h2 { font-size: 32px; }
-  .caption { font-size: 20px; }
-  header p { max-width: none; font-size: 14px; }
-  article { padding: 13px 16px; }
-  article p { margin: 6px 0; font-size: 14px; }
-  .answer { padding-top: 6px; }
-  .actions { margin-top: 12px; padding-block: 10px; }
+  header {
+    margin-bottom: 14px;
+  }
+
+  .themes p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .group {
+    margin: 14px 0 8px;
+    font-size: 17px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .caption {
+    font-size: 20px;
+  }
+
+  header p {
+    max-width: none;
+    font-size: 14px;
+  }
+
+  article {
+    padding: 13px 16px;
+  }
+
+  article p {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+
+  .answer {
+    padding-top: 6px;
+  }
+
+  .actions {
+    margin-top: 12px;
+    padding-block: 10px;
+  }
 }
+
 @media (max-width: 1000px) {
-  .actions { flex-wrap: wrap; }
-  .actions div { flex-basis: 100%; }
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions div {
+    flex-basis: 100%;
+  }
 }
+
 @media (max-width: 600px) {
-  .actions .btn { width: 100%; }
-  .caption { color: #9bd6ff; -webkit-text-stroke: 0; }
-  h2 { text-wrap: balance; }
+  .actions .btn {
+    width: 100%;
+  }
+
+  .caption {
+    color: #9bd6ff;
+    -webkit-text-stroke: 0;
+  }
+
+  h2 {
+    text-wrap: balance;
+  }
 }
 </style>

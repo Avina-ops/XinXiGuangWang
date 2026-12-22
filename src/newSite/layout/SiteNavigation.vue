@@ -7,6 +7,7 @@
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="open = false">
         <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{ item.label }}</RouterLink>
         <RouterLink class="mobile-contact" to="/contact.html">联系我们 / 预约演示</RouterLink>
+        <button type="button" class="workspace-login" disabled>登录工作台</button>
       </nav>
       <div class="nav-actions">
         <RouterLink class="nav-cta" to="/contact.html#book">预约演示
@@ -27,7 +28,6 @@
 <script setup>
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-
 
 const open = ref(false);
 const scrolled = ref(false);
@@ -52,3 +52,15 @@ const links = [
   { label: "新闻动态", to: "/news.html" },
 ];
 </script>
+
+<style scoped>
+button.workspace-login {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;
+  padding: 6px;
+}
+</style>

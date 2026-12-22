@@ -36,7 +36,7 @@ const router = createRouter({
     )
       return false;
     if (saved) return saved;
-    if (/^#[a-z]+$/.test(to.hash)) return { el: to.hash };
+    if (/^#[a-z]+$/.test(to.hash)) return { el: to.hash, top: ["#engineering", "#finops", "#compare"].includes(to.hash) ? 94 : 0 };
     return { top: 0 };
   },
 });

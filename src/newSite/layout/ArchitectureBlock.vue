@@ -13,7 +13,7 @@
           <div class="arch-layer-name"><span class="arch-layer-id">{{ layer.id }}</span><span
               class="arch-layer-title">{{ layer.title }}</span></div>
           <div class="arch-layer-items"><span v-for="item in layer.items" :key="item" class="arch-item">{{ item
-              }}</span>
+          }}</span>
           </div>
         </div>
       </div>
@@ -71,12 +71,12 @@ const layers = [
   {
     id: "LAYER 05",
     title: "数据与智能底座层",
-    items: ["CDP 客户数据平台", "向量数据库", "数据飞轮", "模型中枢 CID-CORE", "知识图谱", "BI 报表"],
+    items: ["CDP 客户数据平台", "向量数据库", "评测数据回流", "模型中枢 CID-CORE", "知识图谱", "BI 报表"],
   },
   {
     id: "LAYER 04",
     title: "智能体协同编排层",
-    items: ["Agentic Orchestration", "MCP / A2A 连接总线", "Skills 中心", "上下文工程", "人机边界 HITL"],
+    items: ["Agentic Orchestration", "MCP / A2A 连接总线", "Skills 中心", "上下文工程", "人机协同审核（HITL）"],
   },
   {
     id: "LAYER 03",
@@ -98,7 +98,7 @@ const layers = [
 const mechanisms = [
   {
     title: "上下文工程 Context Engineering",
-    desc: "让智能体精准理解业务语义与用户意图，动态构建上下文，告别反复调教 Prompt 的低效循环。",
+    desc: "根据用户意图与业务规则动态组织上下文，为智能体提供与当前任务相关的知识和指令。",
     icon: [
       "M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z",
       "M19 11a7 7 0 0 1-14 0M12 18v3",
@@ -106,7 +106,7 @@ const mechanisms = [
   },
   {
     title: "AI Foundry 能力流水线",
-    desc: "能力生产标准化流水线，将业务经验沉淀为可复用的 Skills 与数字资产，实现能力的规模化生产与复用。",
+    desc: "将业务规则与操作流程封装为智能体技能（Skills），支持跨场景编排与复用。",
     icon: [
       "M18 8h1a4 4 0 0 1 0 8h-1",
       "M6 8H5a4 4 0 0 0 0 8h1",
@@ -133,7 +133,7 @@ const mechanisms = [
   },
   {
     title: "可观测性治理与评估",
-    desc: "基于 OTel 的全链路可观测 + 数据飞轮与黄金评测集，持续监控并优化智能体表现。",
+    desc: "通过 OpenTelemetry 追踪智能体调用链路，结合基准测试集评估不同版本的响应质量。",
     icon: ["M3 12h4l3-9 4 18 3-9h4"],
   },
   {
