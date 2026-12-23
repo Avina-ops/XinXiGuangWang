@@ -37,7 +37,7 @@ function format(value, unit = '%') {
 </script>
 
 <template>
-  <div class="practice-list" tabindex="0" role="region" aria-label="行业应用示例列表">
+  <div role="region" aria-label="行业应用示例列表">
     <article v-for="item in examples" :key="item.industry" class="reveal">
       <div class="who">
         <h3>{{ item.title }}</h3>
@@ -63,30 +63,6 @@ function format(value, unit = '%') {
 </template>
 
 <style scoped>
-.practice-list {
-  max-height: calc(100svh - var(--header-height, 72px) - 300px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-right: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: #b6c8e2 transparent;
-}
-
-.practice-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.practice-list::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #b6c8e2;
-}
-
-.practice-list:focus-visible {
-  outline: 2px solid #165dda;
-  outline-offset: 6px;
-  border-radius: 6px;
-}
-
 article {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 2.2fr) minmax(0, 1.25fr);
@@ -227,12 +203,6 @@ dl {
 }
 
 @media (max-width: 900px) {
-  .practice-list {
-    max-height: none;
-    overflow: visible;
-    padding-right: 0;
-  }
-
   article {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
