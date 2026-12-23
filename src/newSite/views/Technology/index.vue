@@ -1,6 +1,6 @@
 <template>
-  <PageBanner class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构"
-    intro="以六层分布式架构连接企业数据、模型与业务应用，将权限控制、运行监测与成本管理贯穿智能体执行全过程。">
+  <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构 Agentic OS 企业智能体平台"
+    intro="Agentic OS 连接企业数据、模型与业务系统。以一次产品资料核验为例，查看智能体能访问哪些资料、结果由谁确认、调用费用如何核算。">
     <template #backdrop>
       <svg class="tech-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -27,13 +27,13 @@
     <img class="tech-orbit" src="./orbit.svg" width="680" height="500" alt="智能中枢连接数据、模型和应用，统一管理权限、监测和成本" />
   </PageBanner>
 
-  <ArchitectureBlock tag="SIX LAYER ARCHITECTURE" title="六层分布式" hl="参考架构"
-    desc="从统一接入到基础设施，六层架构逐层解耦，配合贯穿全局的治理体系，支撑 71 项标准化能力组件稳定运行。"
-    note="多纵治理体系贯穿全局：安全合规 · 可观测性 · 质量管理 · 成本控制 · DevOps · 数据治理" mech-tag="CORE ENGINEERING" mech-title="六大核心"
-    mech-hl="工程机制" mech-desc="从上下文构建、工具调用到权限审计与运行评估，六项工程机制贯穿智能体执行任务的全过程。" />
+  <ArchitectureBlock tag="SIX-LAYER REFERENCE ARCHITECTURE" title="六层分布式" hl="参考架构"
+    desc="从统一接入到基础设施，六层架构各自承担明确职责。业务系统、智能体与底层资源通过标准接口协作。" mech-tag="CORE ENGINEERING" mech-title="六大核心" mech-hl="工程机制"
+    mech-desc="从上下文构建、工具调用到权限审计与运行评估，六项工程机制贯穿智能体执行任务的全过程。" />
 
   <!-- 稳定可靠的技术底座 -->
   <section class="section section-dark grid-bg-dark">
+    <div class="tech-horizon" aria-hidden="true"></div>
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">TECHNICAL STRENGTH</div>
@@ -55,8 +55,8 @@
   </section>
 
   <PageClosing>
-    <PageContact title="技术驱动，增长可靠" desc="了解我们如何用生产级智能体工程，为您的业务构建稳定可靠的增长基础设施。" primary-text="预约技术交流"
-      primary-to="/contact.html#book" secondary-text="查看产品矩阵" secondary-to="/products.html" />
+    <PageContact title="技术驱动，增长可靠" desc="了解我们如何用生产级智能体工程——与技术团队讨论接口集成、权限审计和运行成本，为您的业务构建稳定可靠的增长基础设施。"
+      primary-text="预约技术交流" primary-to="/contact.html#book" secondary-text="查看产品矩阵" secondary-to="/products.html" />
   </PageClosing>
 </template>
 
@@ -65,11 +65,12 @@ import PageBanner from "../../layout/PageBanner.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 import ArchitectureBlock from "../../layout/ArchitectureBlock.vue";
+import "./horizon.css";
 
 const numbers = [
   { value: "36", unit: "项", label: "标准化能力组件" },
   { value: "7+", label: "AI 引擎协议覆盖" },
-  { value: "3", unit: "层", label: "分布式参考架构" },
+  { value: "6", unit: "层", label: "分布式参考架构" },
   { value: "10", unit: "个", label: "核心功能子系统" },
 ];
 

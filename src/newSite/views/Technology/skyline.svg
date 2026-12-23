@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#adf0ff"/>
+      <stop offset=".45" stop-color="#3893dd" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2364ad" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face">
+      <stop stop-color="#0b1c39"/>
+      <stop offset=".78" stop-color="#163a62"/>
+      <stop offset=".8" stop-color="#578fc2"/>
+      <stop offset="1" stop-color="#224772"/>
+    </linearGradient>
+    <pattern id="windows" width="7" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 1h4m-2 4h2" stroke="#91dfff" opacity=".4"/>
+    </pattern>
+    <g id="tower">
+      <rect width="32" height="100" fill="url(#face)"/>
+      <rect width="24" height="100" fill="url(#windows)"/>
+      <path d="M0 0h32" stroke="#a7deff"/>
+    </g>
+    <g id="block">
+      <use href="#tower" transform="translate(0 50) scale(.8 .5)"/>
+      <use href="#tower" transform="translate(27 28) scale(.56 .72)"/>
+      <use href="#tower" transform="translate(52 0) scale(.74 1)"/>
+      <use href="#tower" transform="translate(76 46) scale(1.2 .54)"/>
+      <use href="#tower" transform="translate(119 19) scale(.52 .81)"/>
+      <use href="#tower" transform="translate(137 60) scale(1 .4)"/>
+      <path d="M61 0v-14m68 33V8" stroke="#70b8ff"/>
+    </g>
+  </defs>
+  <ellipse cx="720" cy="120" rx="580" ry="120" fill="url(#sky)"/>
+  <g opacity=".4">
+    <use href="#block" transform="translate(470 70) scale(1 .5)"/>
+    <use href="#block" transform="translate(620 52) scale(.8 .68)"/>
+    <use href="#block" transform="translate(753 62) scale(1 .58)"/>
+    <use href="#block" transform="translate(920 83) scale(.8 .37)"/>
+  </g>
+  <g fill="none" stroke="#71c5ff" opacity=".55">
+    <path d="M275 120Q400 4 555 79T805 55Q919-10 1130 120M380 120Q525-30 675 120M780 119Q905-26 990 115"/>
+  </g>
+  <g fill="#95ebff">
+    <circle cx="407" cy="50" r="2.3"/><circle cx="495" cy="48" r="2"/>
+    <circle cx="907" cy="35" r="2"/><circle cx="1010" cy="59" r="2.5"/>
+  </g>
+  <use href="#block" transform="translate(310 95) scale(.93 .25)"/>
+  <use href="#block" transform="translate(456 22) scale(1.02 .98)"/>
+  <use href="#block" transform="translate(585 80) scale(.7 .4)"/>
+  <use href="#block" transform="translate(748 36) scale(.92 .84)"/>
+  <use href="#block" transform="translate(869 73) scale(.85 .47)"/>
+  <use href="#block" transform="translate(993 101) scale(.8 .19)"/>
+  <ellipse cx="720" cy="120" rx="460" ry="36" fill="url(#sky)"/>
+</svg>

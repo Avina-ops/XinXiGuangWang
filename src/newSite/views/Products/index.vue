@@ -1096,6 +1096,20 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   justify-content: center;
 }
 
+#cloud3 {
+  --trend-width: min(58%, 980px);
+  background:
+    url("./growth-trend.svg") right bottom / var(--trend-width) auto no-repeat,
+    radial-gradient(ellipse 42% 48% at 8% 0%, #dbe8ff, transparent),
+    linear-gradient(145deg, #fafbff, #f4f6ff);
+}
+
+@media (max-width: 760px) {
+  #cloud3 {
+    --trend-width: 100%
+  }
+}
+
 #catalog {
   position: absolute;
   top: 0

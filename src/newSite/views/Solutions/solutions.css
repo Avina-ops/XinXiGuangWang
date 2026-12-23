@@ -19,9 +19,79 @@
   background: radial-gradient(ellipse at 80% 20%, #154880, #041632 80%);
 }
 #solutions-hero {
-  background:
-    linear-gradient(90deg, #031631 3%, #041933ed 34%, #07245142 95%),
-    var(--photo) center/cover;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 74% 44%,
+    #18578f 0%,
+    #0a2a55 42%,
+    #041830 76%,
+    #03142d 100%
+  );
+}
+
+#solutions-hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-photo {
+  position: absolute;
+  right: clamp(96px, 11.5vw, 210px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(56vw, 780px);
+  height: min(90dvh, 790px);
+  opacity: 0.95;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 8%, #000 90%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 8%, #000 90%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-photo-img {
+  position: absolute;
+  inset: 0;
+  background: 78% center/cover no-repeat;
+  will-change: opacity, transform;
+  animation: hero-photo-drift 7s ease-out both;
+}
+
+.hero-fade-enter-active,
+.hero-fade-leave-active {
+  transition: opacity 0.9s ease;
+}
+
+.hero-fade-enter-from,
+.hero-fade-leave-to {
+  opacity: 0;
+}
+
+.hero-fade-leave-active {
+  animation: none;
+}
+
+@keyframes hero-photo-drift {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #04163280 0%, transparent 42%);
 }
 small {
   font: 700 14px/1.5 var(--font-en);
@@ -117,8 +187,7 @@ strong {
   font-size: clamp(18px, 1.4vw, 22px);
   margin-bottom: 10px;
 }
-button,
-select {
+button {
   font: inherit;
   cursor: pointer;
   border: 0;
@@ -140,7 +209,7 @@ select {
   padding: calc(var(--header-height) + 22px) 5% 24px;
   background:
     linear-gradient(#031939aa, #061d42dc),
-    url(/website/contact-horizon.webp) center/cover;
+    url(/website/contact-horizon.webp) center top/cover;
 }
 .consult p {
   max-width: none;
@@ -181,16 +250,6 @@ select {
   background: #ffffff24;
   border-color: #83dcff;
   color: #83dcff;
-}
-select {
-  padding: 12px;
-  border: 1px solid #ffffff80;
-  border-radius: 8px;
-}
-option,
-optgroup {
-  color: #10274b;
-  background: white;
 }
 #solution-contact :deep(.footer) {
   padding-block: clamp(18px, 3vh, 40px);
@@ -259,8 +318,8 @@ optgroup {
   .panel {
     padding-top: calc(var(--header-height) + 32px);
   }
-  #solutions-hero {
-    background-position: 65% center;
+  .hero-photo {
+    display: none;
   }
 }
 @media (max-width: 640px) {
@@ -294,7 +353,6 @@ optgroup {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-  .consult select,
   .consult .btn {
     grid-column: span 2;
   }
@@ -611,8 +669,12 @@ optgroup {
   margin-top: 10px;
 }
 #operator .paper {
-  background: #031b39;
-  border-color: #76cfff55;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #fff3;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
   color: #e0f4ff;
   font-variant-numeric: tabular-nums;
 }
@@ -627,11 +689,16 @@ optgroup {
   border: 1px solid #8ecfff77;
 }
 #public .paper {
-  border-radius: 4px;
-  background: #f5f9ff;
-  border-color: #dae6f7;
-  border-top: 3px solid var(--accent);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #d9e4f4;
+  border-radius: 0;
   box-shadow: none;
+  padding-inline: 0;
+}
+
+#public .industry-story .actions {
+  border-top-color: #d9e4f4;
 }
 #public .paper strong {
   font-family: "Songti SC", SimSun, serif;

@@ -1,0 +1,40 @@
+.tech-horizon {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: auto 0 0;
+  height: clamp(120px, 24dvh, 320px);
+  background:
+    url("./floor.svg") center bottom / 100% 100% no-repeat,
+    radial-gradient(ellipse 64% 75% at 50% 78%, #1855ac66, transparent);
+}
+
+.tech-horizon.skyline {
+  height: min(16dvh, 13vw);
+}
+
+.tech-horizon.skyline::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 29%;
+  background: url("./skyline.svg") center bottom / 100% 100% no-repeat;
+  opacity: 0.78;
+}
+
+@media (max-height: 840px), (max-width: 1000px) {
+  .tech-horizon {
+    opacity: 0.6;
+  }
+  .tech-horizon.skyline {
+    height: 10dvh;
+  }
+}
+
+@media (max-width: 700px) {
+  .tech-horizon {
+    inset-inline: -45%;
+  }
+  .tech-horizon.skyline {
+    height: 64px;
+  }
+}
