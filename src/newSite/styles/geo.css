@@ -18,7 +18,7 @@
   margin: 32px auto 0;
 }
 
-/* ===== AVI 品牌可见度指数 ===== */
+/* ===== 品牌可见度 ===== */
 .hl-avi {
   background: linear-gradient(100deg, #4b93f8 0%, #2fd4f2 48%, #4b93f8 100%);
   -webkit-background-clip: text;

@@ -17,7 +17,7 @@ const router = createRouter({
     {
       path: "/geo.html",
       component: () => import("../views/Geo/index.vue"),
-      meta: { screens: true, embedFooter: true, "title":"新熙 GEO｜生成式引擎优化与品牌可见度监测","description":"了解新熙全栈 GEO 智擎如何通过品牌提及监测、引用溯源与 AVI 指数分析 AI 搜索表现，了解评估方法与服务流程。"},
+      meta: { screens: true, embedFooter: true, "title":"新熙 GEO｜生成式引擎优化与品牌可见度监测","description":"了解新熙全栈 GEO 智擎如何通过提及率、引用来源和推荐排名分析品牌在 AI 搜索中的表现，以及具体的评估方法与服务流程。"},
     },
     {
       path: "/solutions.html",

@@ -4,6 +4,7 @@
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
+          <BrandEmblem class="hero-emblem" />
           <h1 class="geo-wordmark">新熙 <strong>GEO</strong></h1>
           <div class="hero-kicker" lang="en">Agentic MarTech</div>
           <p class="geo-promise"><span>让世界看见你</span><span>让增长可衡量</span></p>
@@ -120,7 +121,7 @@
         <h2>让品牌在 AI 搜索中<br><span class="geo-h2-line">被看见、被推荐、被选择</span></h2>
         <p>全栈 GEO 智擎把品牌提及、引用来源和推荐顺位放在同一份分析中，帮助团队判断下一步该优化哪些内容。</p>
         <div class="metrics">
-          <RouterLink to="/geo.html#avi">AVI 六维评估 <span>↗</span></RouterLink>
+          <RouterLink to="/geo.html#avi">品牌可见度评估 <span>↗</span></RouterLink>
           <RouterLink to="/geo.html#monitor">三层监测架构 <span>↗</span></RouterLink>
         </div>
         <div class="geo-actions">
@@ -258,6 +259,7 @@
 </template>
 
 <script setup>
+import BrandEmblem from "../../../views/Home/Hero/BrandEmblem.vue";
 import PainPoints from "./PainPoints.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
 import ProductGrid from "../../layout/ProductGrid.vue";
@@ -347,6 +349,21 @@ section[id] .hero-stats-inner {
   margin-block: auto;
 }
 
+/* 与原版首屏标题上方的品牌徽标保持一致 */
+.hero-emblem {
+  display: block;
+  width: clamp(72px, 7vw, 112px);
+  height: auto;
+  aspect-ratio: 144 / 132;
+  margin-bottom: clamp(8px, 1.4vh, 18px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.hero-emblem :deep(.emblem-glint) {
+  transform: translateX(-48px);
+}
+
 @media (min-width:1001px) {
   .hero-layout {
     grid-template-columns: minmax(0, 2fr) minmax(255px, 1fr);
@@ -386,6 +403,11 @@ section[id] .hero-stats-inner {
 @media (min-width:1001px) and (max-height:960px) {
   .hero {
     padding-top: calc(var(--header-height) + 14px)
+  }
+
+  .hero-emblem {
+    width: clamp(60px, 6vw, 88px);
+    margin-bottom: 8px
   }
 
   .hero .hero-btns {
@@ -1011,14 +1033,31 @@ section[id] .hero-stats-inner {
 }
 
 @media (min-width: 1001px) and (max-height: 960px) {
-  #products .cloud-band { padding-block: 1.6dvh }
-  #products :deep(.product-list) { row-gap: 12px }
-  #products :deep(.product-list li) { padding-block: 8px }
+  #products .cloud-band {
+    padding-block: 1.6dvh
+  }
+
+  #products :deep(.product-list) {
+    row-gap: 12px
+  }
+
+  #products :deep(.product-list li) {
+    padding-block: 8px
+  }
 }
+
 @media (min-width: 1001px) and (max-height: 820px) {
-  #sku :deep(.plan-links) { margin-top: 12px }
-  #products .sec-desc { max-width: 52em }
-  #products :deep(.product-list li) { padding: 6px 10px }
+  #sku :deep(.plan-links) {
+    margin-top: 12px
+  }
+
+  #products .sec-desc {
+    max-width: 52em
+  }
+
+  #products :deep(.product-list li) {
+    padding: 6px 10px
+  }
 }
 
 /* 末屏：CTA 与页脚合并占满同一屏 */

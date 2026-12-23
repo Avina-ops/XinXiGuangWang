@@ -70,7 +70,7 @@ export const clouds = [
         name: "全栈 GEO 智擎",
         en: "Full-Stack GEO Engine",
         summary: "追踪海内外 14+ 主流 AI 引擎的品牌提及率、引用来源与推荐顺位。",
-        detail: "通过 L1-L4 分级探针追踪海内外 14+ 主流 AI 引擎的品牌推荐表现，结合 AVI 指数对比竞品，识别品牌内容与信源缺口。",
+        detail: "通过 L1-L4 分级探针追踪海内外 14+ 主流 AI 引擎的品牌推荐表现，对比品牌与竞品的提及率和推荐排名，识别品牌内容与信源缺口。",
         tags: ["GEO 优化", "14+ 引擎", "探针监测"],
         to: "/geo.html",
       },

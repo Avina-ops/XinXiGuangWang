@@ -22,7 +22,10 @@
       <div class="catalog-heading reveal">
         <div>
           <div class="sec-tag">PRODUCT PORTFOLIO</div>
-          <h2 :id="cloud.id + '-title'">{{ cloud.label }}</h2>
+          <h2 :id="cloud.id + '-title'">
+            <span>{{ cloud.label.split(" · ")[1] }}</span>
+            <span class="suite-badge">{{ cloud.label.split(" · ")[0] }}</span>
+          </h2>
         </div>
         <div class="cloud-caption">{{ cloud.en }} · {{ cloud.products.length }} 款产品</div>
       </div>
@@ -519,6 +522,32 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   align-items: center;
 }
 
+.catalog-heading h2 {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  width: fit-content;
+  margin: 0;
+}
+
+.suite-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-top: .2em;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--cloud-color) 35%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--cloud-color) 9%, transparent);
+  color: var(--cloud-color);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
 .cloud-screen .cloud-intro {
   margin-bottom: clamp(16px, 2.5vh, 30px)
 }
@@ -567,9 +596,10 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 
 @media(min-width: 1001px) {
 
-  /* 第二屏：上三下四，卡片更小巧 */
+  /* 第二屏：上四下三（第二行居中），七张卡片等宽等高 */
   #cloud1 .catalog-grid {
     grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     gap: clamp(12px, 1vw, 18px)
   }
 
@@ -578,7 +608,7 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
     padding: clamp(12px, 1.5dvh, 18px) clamp(12px, 1.1vw, 16px)
   }
 
-  #cloud1 :deep(.product-card:first-child) {
+  #cloud1 :deep(.product-card:nth-child(5)) {
     grid-column: 2 / span 2
   }
 

@@ -1,6 +1,7 @@
 <script setup>
 import { Document, Link, DataAnalysis } from '@element-plus/icons-vue'
-import { chapters, comparison, metrics, services, layers, industries, faq } from './content'
+import { chapters, comparison, metrics, services, layers, industries } from './content'
+import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
 
@@ -9,7 +10,6 @@ const cards = { monitor: layers, avi: metrics }
 const aliases = { avi: 'engines', report: 'scenarios' }
 // 三层示意图：图标与逐层落点
 const layerIcons = [Document, Link, DataAnalysis]
-const layerSteps = ['信源可信', '信源可回溯', '描述可对比']
 const pad = index => String(index + 1).padStart(2, '0')
 // 首屏底部：已覆盖的 AI 引擎
 const engines = [
@@ -26,7 +26,7 @@ const engines = [
   <section v-for="part in chapters" :id="part.id" :key="part.id" class="geo-page" :class="{
     'geo-hero': part.id === 'geo-hero',
     'section-dark': part.id === 'monitor',
-    'section-light': ['search-shift', 'geo-flow', 'diagnosis'].includes(part.id)
+    'section-light': ['search-shift', 'geo-flow'].includes(part.id)
   }">
     <span v-if="part.id === 'avi'" id="capabilities" class="alias" aria-hidden="true"></span>
     <span v-if="aliases[part.id]" :id="aliases[part.id]" class="alias" aria-hidden="true"></span>
@@ -62,22 +62,12 @@ const engines = [
             </div>
           </dl>
         </div>
-        <div class="ai-engines reveal">
-          <span class="ai-engines-label">覆盖主流 AI 引擎</span>
-          <ul>
-            <li v-for="engine in engines" :key="engine.name">
-              <img :src="engine.icon" :alt="engine.name" loading="lazy" />{{ engine.name }}
-            </li>
-          </ul>
-        </div>
       </template>
       <template v-else>
         <header v-if="part.id !== 'monitor'" class="sec-head">
           <div class="sec-tag">{{ part.tag }}</div>
           <h2 class="sec-title">{{ part.title }}</h2>
-          <p class="sec-desc">{{ part.desc }}<template v-if="part.emphasis">{{ part.emphasis }}{{
-            part.ending }}</template>
-          </p>
+          <p class="sec-desc">{{ part.desc }}</p>
         </header>
 
         <div v-if="part.id === 'monitor'" class="monitor">
@@ -85,12 +75,7 @@ const engines = [
             <div class="sec-tag monitor-tag">{{ part.tag }}</div>
             <h2 class="monitor-title">{{ part.title }}</h2>
             <p class="monitor-desc">{{ part.desc }}</p>
-            <ol class="monitor-steps">
-              <li v-for="([name], i) in layers" :key="name">
-                <component :is="layerIcons[i]" />
-                <span><strong>{{ name }}</strong><small>{{ layerSteps[i] }}</small></span>
-              </li>
-            </ol>
+            <RouterLink class="tech-link" to="/technology.html">了解技术架构 <span aria-hidden="true">→</span></RouterLink>
           </div>
           <ol class="monitor-cards">
             <li v-for="([name, en, desc, fields], i) in layers" :key="name" class="reveal">
@@ -100,11 +85,9 @@ const engines = [
                     <span class="monitor-num">{{ pad(i) }}</span>
                     <small>{{ en }}</small>
                   </div>
-                  <h3>
-                    <span class="monitor-icon">
+                  <h3><span class="monitor-icon">
                       <component :is="layerIcons[i]" />
-                    </span>{{ name }}
-                  </h3>
+                    </span>{{ name }}</h3>
                   <p>{{ desc }}</p>
                 </div>
                 <div class="monitor-tags">
@@ -146,6 +129,8 @@ const engines = [
           </div>
         </template>
 
+        <CustomerPractice v-else-if="part.id === 'practice'" />
+
         <div v-else-if="part.id === 'geo-flow'" class="rows">
           <article class="reveal" v-for="[stage, en, action, output] in services" :key="en">
             <div><small>{{ en }}</small>
@@ -163,35 +148,64 @@ const engines = [
             <p class="output">{{ indicators }}</p>
           </article>
         </div>
-
-        <template v-else-if="part.id === 'diagnosis'">
-          <div class="dimensions">
-            <article class="reveal" v-for="[q, a] in faq" :key="q">
-              <h3>{{ q }}</h3>
-              <p>{{ a }}</p>
-            </article>
-          </div>
-          <div class="actions reveal">
-            <RouterLink class="btn btn-primary btn-lg cta-swap" :to="audit">
-              <span class="cta-label">
-                <span class="cta-idle">申请 GEO 诊断 →</span>
-                <span class="cta-hover" aria-hidden="true">联系我们</span>
-              </span>
-            </RouterLink>
-          </div>
-        </template>
       </template>
+    </div>
+    <div v-if="part.id === 'geo-hero'" class="ai-engines reveal">
+      <span class="ai-engines-label">覆盖主流 AI 引擎</span>
+      <ul>
+        <li v-for="engine in engines" :key="engine.name">
+          <img :src="engine.icon" :alt="engine.name" loading="lazy" />{{ engine.name }}
+        </li>
+      </ul>
     </div>
   </section>
   <section id="geo-closing" class="geo-page geo-closing">
     <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="从“被看见”，到“被信任”"
-      desc="GEO 不是一次性优化，而是 7×24 监测、月度迭代、季度复盘的持续战略。立即预约免费 GEO 诊断，获取品牌 AVI 可见度指数与专属优化建议。" primary-text="免费 GEO 诊断"
+      desc="GEO 不是一次性优化，而是 7×24 监测、月度迭代、季度复盘的持续战略。立即预约免费 GEO 诊断，获取品牌 AI 搜索表现分析与专属优化建议。" primary-text="免费 GEO 诊断"
       primary-to="/contact.html?topic=geo#book" secondary-text="查看全栈 GEO 智擎" secondary-to="/products.html#cloud1" />
     <SiteFooter />
   </section>
 </template>
 
 <style scoped>
+.tech-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  color: #91e1ff;
+}
+
+.tech-link:hover {
+  color: white
+}
+
+#practice {
+  background: #f5f8fd
+}
+
+#practice .container {
+  width: 96%;
+  max-width: none;
+  margin-inline: auto
+}
+
+#practice .sec-head {
+  margin-bottom: clamp(16px, 2.6dvh, 32px)
+}
+
+#practice .sec-desc {
+  margin-bottom: 0
+}
+
+@media(min-width:1001px) and (max-height:900px) {
+  #practice {
+    padding-block: calc(var(--header-height) + 12px) 12px
+  }
+}
+
 .geo-page {
   min-height: 100svh;
   display: grid;
@@ -206,6 +220,19 @@ const engines = [
 
 .geo-page:not(.geo-hero) {
   --screen-width: min(90%, 2200px);
+}
+
+/* 首屏：内容垂直居中，AI 引擎条贴住首屏底部 */
+.geo-hero {
+  display: flex;
+  flex-direction: column;
+  align-content: normal;
+}
+
+.geo-hero>.container {
+  flex: 1;
+  display: grid;
+  align-content: center;
 }
 
 .pair {
@@ -241,27 +268,29 @@ dd {
   margin: 6px 0 0;
 }
 
-/* 首屏底部：覆盖的主流 AI 引擎 */
+/* 首屏底部：覆盖的主流 AI 引擎，整行铺满 */
 .ai-engines {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px clamp(16px, 2vw, 30px);
-  margin-top: clamp(24px, 4vh, 44px);
-  padding-top: clamp(16px, 2.4vh, 26px);
+  gap: 12px clamp(16px, 2vw, 32px);
+  margin-top: clamp(16px, 2.4vh, 28px);
+  padding: clamp(14px, 2vh, 22px) 5% clamp(18px, 3vh, 30px);
   border-top: 1px solid #ffffff1f;
 }
 
 .ai-engines-label {
   color: #9fc0e8;
-  font-size: 14px;
+  font-size: clamp(14px, 1vw, 16px);
   white-space: nowrap;
 }
 
 .ai-engines ul {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: clamp(10px, 1vw, 18px);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -269,14 +298,17 @@ dd {
 
 .ai-engines li {
   display: flex;
+  flex: 1 1 0;
   align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
+  justify-content: center;
+  gap: clamp(8px, .8vw, 12px);
+  min-width: 0;
+  padding: clamp(10px, 1.4vh, 16px) clamp(10px, 1.2vw, 20px);
   border: 1px solid #ffffff26;
   border-radius: 999px;
   background: #ffffff0d;
   color: #dbe8f8;
-  font-size: 14px;
+  font-size: clamp(14px, 1vw, 17px);
   line-height: 1.4;
   transition: border-color .2s ease, background .2s ease;
 }
@@ -287,10 +319,10 @@ dd {
 }
 
 .ai-engines img {
-  width: 18px;
-  height: 18px;
+  width: clamp(22px, 1.9vw, 34px);
+  height: clamp(22px, 1.9vw, 34px);
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 small {
@@ -420,54 +452,6 @@ small {
   color: #a9c2e3;
 }
 
-.monitor-steps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin: clamp(20px, 3vh, 34px) 0 0;
-  padding: clamp(14px, 2vh, 22px) 0 0;
-  border-top: 1px solid #ffffff1f;
-  box-shadow: 0 -1px 14px #2f6fd629;
-  list-style: none;
-}
-
-.monitor-steps li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #6fa8f0;
-  font-size: 18px;
-}
-
-.monitor-steps li>svg {
-  filter: drop-shadow(0 0 7px #4f8cff99);
-}
-
-.monitor-steps li:not(:last-child)::after {
-  content: '→';
-  margin-left: 2px;
-  color: #3d6da8;
-  font-size: 14px;
-}
-
-.monitor-steps strong {
-  display: block;
-  color: #e4eeff;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-#monitor .monitor-steps small {
-  display: block;
-  margin: 0;
-  color: #7d97bd;
-  font-size: 12px;
-  letter-spacing: 0;
-  line-height: 1.4;
-}
-
 .monitor-cards {
   position: relative;
   display: grid;
@@ -537,7 +521,7 @@ small {
   align-items: center;
   padding: clamp(16px, 2.3vh, 28px) clamp(18px, 1.9vw, 32px);
   /* 左侧留出图标位，图标挂在标题行左侧 */
-  padding-left: calc(clamp(18px, 1.9vw, 32px) + clamp(36px, 2.8vw, 46px) + 14px);
+  padding-left: calc(clamp(18px, 1.9vw, 32px) + clamp(34px, 2.6vw, 44px) + 14px);
   border: 1px solid transparent;
   border-radius: 14px;
   background:
@@ -618,16 +602,11 @@ small {
   margin-right: 14px;
   display: grid;
   place-items: center;
-  width: clamp(36px, 2.8vw, 46px);
+  width: clamp(34px, 2.6vw, 44px);
   aspect-ratio: 1;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background:
-    linear-gradient(#0a1e3c, #0a1e3c) padding-box,
-    linear-gradient(150deg, #a6ccff, #2a5fa8 55%, #5b9bff) border-box;
   color: #a9c6ff;
-  font-size: clamp(16px, 1.25vw, 20px);
-  box-shadow: 0 0 20px #2f74de59, inset 0 0 16px #2f74de3d;
+  font-size: clamp(24px, 2vw, 34px);
+  filter: drop-shadow(0 0 10px #4f8cff80);
 }
 
 .monitor-tags {
@@ -745,6 +724,10 @@ small {
     display: none;
   }
 
+  .ai-engines li {
+    flex: 1 1 30%;
+  }
+
   .geo-page {
     padding-block: calc(var(--header-height) + 24px) 40px;
   }
@@ -827,10 +810,6 @@ small {
   .comparison thead span {
     display: block;
     font-size: 12px
-  }
-
-  .monitor-steps {
-    display: none;
   }
 
   .monitor-tags {
