@@ -91,6 +91,7 @@
 </template>
 
 <script setup>
+import "../../styles/roadmap.css";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
