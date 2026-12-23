@@ -37,27 +37,22 @@ function format(value, unit = '%') {
 </script>
 
 <template>
-  <div class="practice-grid">
+  <div class="practice-list" tabindex="0" role="region" aria-label="行业应用示例列表">
     <article v-for="item in examples" :key="item.industry" class="reveal">
-      <h3>{{ item.title }}</h3>
-      <p>{{ item.action }}</p>
+      <div class="who">
+        <h3>{{ item.title }}</h3>
+        <small>{{ item.industry }}</small>
+      </div>
+      <p class="action">{{ item.action }}</p>
       <dl>
         <div class="metric metric-primary">
           <dt>{{ item.highlight.label }}</dt>
-          <dd>{{ format(item.highlight.before, item.highlight.unit) }} → <strong>{{ format(item.highlight.after,
-            item.highlight.unit) }}</strong></dd>
-          <dd v-if="item.highlight.unit === '%'" class="track" aria-hidden="true">
-            <span :style="{ width: item.highlight.after + '%' }"></span>
-            <i :style="{ left: item.highlight.before + '%' }"></i>
-          </dd>
+          <dd>{{ format(item.highlight.before, item.highlight.unit) }} <i aria-hidden="true">→</i> <strong>{{
+            format(item.highlight.after, item.highlight.unit) }}</strong></dd>
         </div>
         <div v-for="[name, before, after, unit] in item.metrics" :key="name" class="metric">
           <dt>{{ name }}</dt>
-          <dd>{{ format(before, unit) }} → <strong>{{ format(after, unit) }}</strong></dd>
-          <dd v-if="!unit || unit === '分'" class="track" aria-hidden="true">
-            <span :style="{ width: after + '%' }"></span>
-            <i :style="{ left: before + '%' }"></i>
-          </dd>
+          <dd>{{ format(before, unit) }} <i aria-hidden="true">→</i> <strong>{{ format(after, unit) }}</strong></dd>
         </div>
       </dl>
     </article>
@@ -68,181 +63,196 @@ function format(value, unit = '%') {
 </template>
 
 <style scoped>
-.practice-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 2dvh, 26px);
+.practice-list {
+  max-height: calc(100svh - var(--header-height, 72px) - 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #b6c8e2 transparent;
+}
+
+.practice-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.practice-list::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #b6c8e2;
+}
+
+.practice-list:focus-visible {
+  outline: 2px solid #165dda;
+  outline-offset: 6px;
+  border-radius: 6px;
 }
 
 article {
-  background: white;
-  border: 1px solid #dce6f5;
-  border-radius: 18px;
-  padding: clamp(18px, 2.5dvh, 32px) clamp(16px, 1.4vw, 32px);
-  display: flex;
-  flex-direction: column;
-}
-
-.metric {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 2.2fr) minmax(0, 1.25fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 8px
+  gap: var(--column-gap);
+  border-top: 1px solid #ccd9ec;
+  padding-block: clamp(16px, 2.6vh, 30px);
 }
 
 h3 {
-  margin: 0 0 10px;
-  font-size: clamp(18px, 1.28vw, 23px);
-  line-height: 1.45
+  margin: 0;
+  font-size: clamp(18px, 1.45vw, 24px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #0d2445;
 }
 
-p {
-  color: #4d627e;
-  font-size: clamp(14px, 1vw, 17px);
-  margin: 0 0 12px;
-  line-height: 1.6
+.who small {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8f0fb;
+  color: #44628a;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.action {
+  margin: 0;
+  color: #48607d;
+  font-size: clamp(14px, 1.02vw, 16px);
+  line-height: 1.75;
 }
 
 dl {
   display: grid;
-  gap: 10px;
-  margin: auto 0 0
+  gap: 5px;
+  margin: 0;
 }
 
 .metric {
-  flex-wrap: wrap;
-  font-size: 14px;
-  color: #455e7e;
-  line-height: 1.4;
-  row-gap: 5px;
-  min-height: 29px
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(13px, .95vw, 15px);
+  line-height: 1.55;
+  color: #4c6684;
+}
+
+.metric dt {
+  white-space: nowrap;
+}
+
+.metric dd {
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #4c6684;
+}
+
+.metric i {
+  font-style: normal;
+  color: #8ea6c2;
+}
+
+.metric strong {
+  color: #145ad1;
+  font-weight: 700;
 }
 
 .metric-primary {
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e6eef9;
-  margin-bottom: 2px
+  padding-bottom: 6px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid #dfe8f5;
 }
 
 .metric-primary dt {
+  color: #0d2f5e;
   font-weight: 700;
-  color: #17345f
 }
 
-.metric-primary dd:not(.track) {
-  font: 700 clamp(18px, 1.4vw, 24px)/1.3 Arial, sans-serif;
+.metric-primary dd {
+  font-size: clamp(18px, 1.4vw, 23px);
+  font-weight: 700;
+  line-height: 1.35;
   color: #165dda;
-  white-space: nowrap
 }
 
-dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums
+.metric-primary i {
+  color: #6f8fb6;
 }
 
-strong {
-  color: #145ad1
-}
-
-.track {
-  position: relative;
-  width: 100%;
-  height: 5px;
-  border-radius: 4px;
-  background: #edf2fa
-}
-
-.track span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #225fe5, #12bcd9);
-  border-radius: inherit
-}
-
-.track i {
-  position: absolute;
-  top: -2px;
-  width: 2px;
-  height: 9px;
-  background: #173e80
+.metric-primary strong {
+  color: #165dda;
 }
 
 .more {
   text-align: center;
-  margin-top: clamp(16px, 2.6dvh, 32px)
+  margin-top: clamp(16px, 2.6dvh, 32px);
 }
 
 .more a {
-  gap: 14px
+  gap: 14px;
 }
 
 @media (min-width: 1001px) and (max-height: 900px) {
   article {
-    padding: 14px 20px
-  }
-
-  h3 {
-    margin-bottom: 6px
-  }
-
-  p {
-    margin-bottom: 8px
-  }
-
-  dl {
-    gap: 5px
+    padding-block: 12px;
   }
 
   .metric {
-    min-height: 25px;
-    row-gap: 3px;
-    font-size: 13px
+    gap: 8px;
+  }
+
+  dl {
+    gap: 2px;
   }
 
   .metric-primary {
-    padding-bottom: 6px
+    padding-bottom: 3px;
+    margin-bottom: 0;
   }
 
-  .metric-primary dd:not(.track) {
-    font-size: 18px
-  }
-
-  .track {
-    height: 4px
-  }
-}
-
-@media (min-width: 1001px) and (max-height: 820px) {
-  article {
-    padding: 10px 16px
-  }
-
-  .practice-grid {
-    gap: 12px
+  .metric-primary dd {
+    font-size: 18px;
   }
 
   .more {
-    margin-top: 12px
+    margin-top: 12px;
   }
 
   .more a {
-    padding-block: 9px
+    padding-block: 9px;
   }
 }
 
-@media (max-width: 1199px) {
-  .practice-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-  }
-}
-
-@media (max-width: 639px) {
-  .practice-grid {
-    grid-template-columns: 1fr
+@media (max-width: 900px) {
+  .practice-list {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
   }
 
-  .metric-primary dd:not(.track) {
-    font-size: 18px
+  article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 20px;
+  }
+
+  .action {
+    font-size: 15px;
+  }
+
+  dl {
+    gap: 6px;
+  }
+
+  .metric {
+    font-size: 14px;
+  }
+
+  .metric-primary dd {
+    font-size: 19px;
   }
 }
 </style>

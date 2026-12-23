@@ -16,28 +16,28 @@
       <div class="hero-actions">
         <!-- <p class="hero-signature" lang="en">BE SEEN. BE ATTRIBUTED</p> -->
         <div class="hero-btns reveal">
-          <RouterLink class="btn btn-primary btn-lg" to="/contact.html#book">预约产品演示
+          <RouterLink class="btn btn-primary btn-lg" to="/contact.html?topic=geo#book">申请免费 GEO 诊断
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </RouterLink>
-          <a class="btn btn-outline-light btn-lg" href="#products">探索产品矩阵</a>
+          <RouterLink class="btn btn-outline-light btn-lg" to="/solutions.html">了解行业解决方案</RouterLink>
         </div>
       </div>
     </div>
     <div class="hero-stats">
       <div class="hero-stats-inner">
         <div class="hero-stat">
-          <div class="hero-stat-num"><span>100</span>%</div>
-          <div class="hero-stat-label">38 项原生 + 7 项二阶痛点全覆盖</div>
+          <div class="hero-stat-num"><span>14</span>+</div>
+          <div class="hero-stat-label">主流 AI 引擎</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num"><span>12</span> + <span>3</span></div>
-          <div class="hero-stat-label">标准产品矩阵 + 战略行业套件</div>
+          <div class="hero-stat-num"><span>60</span>+</div>
+          <div class="hero-stat-label">语种</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num"><span>71</span> 项</div>
-          <div class="hero-stat-label">标准化原子能力与人机边界</div>
+          <div class="hero-stat-num"><span>12</span> 款</div>
+          <div class="hero-stat-label">标准产品</div>
         </div>
         <!-- <div class="hero-stat">
           <div class="hero-stat-num"><span>18</span> 个月</div>
@@ -60,7 +60,7 @@
           <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row reveal"
             :class="{ open: openIndex === i }">
             <button type="button" class="capability-row-head" :aria-expanded="openIndex === i"
-              @click="toggleCapability(i)">
+              @pointerenter="$event.pointerType === 'mouse' && (openIndex = i)" @click="toggleCapability(i)">
               <span class="row-title">{{ item.name }}<small lang="en">{{ item.en }}</small></span>
               <span class="row-desc">{{ item.desc }}{{ item.detail }}</span>
               <span class="row-toggle" aria-hidden="true">{{ openIndex === i ? "−" : "+" }}</span>
@@ -123,8 +123,7 @@
         </div>
         <div class="geo-actions">
           <RouterLink class="btn btn-primary" to="/geo.html">深入了解 GEO 营销</RouterLink>
-          <RouterLink class="btn btn-outline-light diagnosis" to="/contact.html?topic=geo#book">
-            <span>申请 GEO 诊断</span><span aria-hidden="true">联系我们</span>
+          <RouterLink class="btn btn-outline-light" to="/contact.html?topic=geo#book">申请免费 GEO 诊断
           </RouterLink>
         </div>
       </div>
@@ -193,7 +192,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">INDUSTRY SOLUTIONS</div>
         <h2 class="sec-title">行业解决方案</h2>
-        <p class="sec-desc">针对高价值垂直场景深度定制，提供 AI 服务运营、海外市场拓展和可信传播三类行业解决方案。</p>
+        <p class="sec-desc">围绕制造业出海、运营商 AI 业务运营与成本治理、政企可信传播，将 AI 能力融入行业日常工作。</p>
       </div>
       <IndustrySuites />
     </div>
@@ -205,42 +204,63 @@
   <!-- 新闻动态与行业洞察 -->
   <section class="section section-light" id="news">
     <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <div class="sec-tag">News &amp; Insights</div>
-          <h2 class="sec-title">新闻动态与行业洞察</h2>
-          <p class="sec-desc">了解新熙科技的产品动态、行业观察与客户实践。</p>
-        </div>
+      <div class="sec-head center reveal">
+        <div class="sec-tag">News &amp; Insights</div>
+        <h2 class="sec-title">新闻动态与行业洞察</h2>
+        <p class="sec-desc">了解新熙科技的产品动态、行业观察与客户实践。</p>
+      </div>
+      <div id="news-list" class="news-index">
+        <RouterLink class="news-row reveal" to="/news.html#post1">
+          <span class="news-meta">
+            <span class="news-date">2026.11.25</span>
+            <span class="news-cat" lang="en">AGENTIC MARTECH</span>
+          </span>
+          <span class="news-main">
+            <span class="news-title">新熙科技发布《面向全球与本土的 AI 全域增长平台完整解决方案》</span>
+            <span class="news-excerpt">以 1 个 Agentic OS 底座 + 3 大核心业务云 + 12 款标准产品，构建生产级智能体工程体系。</span>
+          </span>
+          <span class="news-arrow" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </RouterLink>
+        <RouterLink class="news-row reveal reveal-delay-1" to="/news.html#post2">
+          <span class="news-meta">
+            <span class="news-date">2026.10.18</span>
+            <span class="news-cat" lang="en">GLOBAL GROWTH</span>
+          </span>
+          <span class="news-main">
+            <span class="news-title">全栈 GEO 智擎升级：覆盖海内外 14+ 主流 AI 引擎</span>
+            <span class="news-excerpt">助力中国品牌在 AI 搜索时代被看见，实现从内容资产到全球曝光的全链路优化。</span>
+          </span>
+          <span class="news-arrow" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </RouterLink>
+        <RouterLink class="news-row reveal reveal-delay-2" to="/news.html#post3">
+          <span class="news-meta">
+            <span class="news-date">2026.09.12</span>
+            <span class="news-cat" lang="en">INDUSTRY SUITE</span>
+          </span>
+          <span class="news-main">
+            <span class="news-title">三大战略行业套件发布，深耕出海、运营商与政企场景</span>
+            <span class="news-excerpt">将平台能力转化为行业专属的确定性增长引擎，让垂直场景落地更快、更深。</span>
+          </span>
+          <span class="news-arrow" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </RouterLink>
+      </div>
+      <div class="news-more reveal">
         <RouterLink class="link-arrow" to="/news.html">查看全部动态
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
-        </RouterLink>
-      </div>
-      <div id="news-list" class="news-list">
-        <RouterLink class="news-card reveal" to="/news.html#post1">
-          <div class="news-cover"><span>AGENTIC MARTECH</span></div>
-          <div class="news-body">
-            <div class="news-date">2026.11.25</div>
-            <h3 class="news-title">新熙科技发布《面向全球与本土的 AI 全域增长平台完整解决方案》</h3>
-            <p class="news-excerpt">以 1 个 Agentic OS 底座 + 3 大核心业务云 + 12 款标准产品，构建生产级智能体工程体系。</p>
-          </div>
-        </RouterLink>
-        <RouterLink class="news-card reveal reveal-delay-1" to="/news.html#post2">
-          <div class="news-cover news-cover-b"><span>GLOBAL GROWTH</span></div>
-          <div class="news-body">
-            <div class="news-date">2026.10.18</div>
-            <h3 class="news-title">全栈 GEO 智擎升级：覆盖海内外 14+ 主流 AI 引擎</h3>
-            <p class="news-excerpt">助力中国品牌在 AI 搜索时代被看见，实现从内容资产到全球曝光的全链路优化。</p>
-          </div>
-        </RouterLink>
-        <RouterLink class="news-card reveal reveal-delay-2" to="/news.html#post3">
-          <div class="news-cover news-cover-c"><span>INDUSTRY SUITE</span></div>
-          <div class="news-body">
-            <div class="news-date">2026.09.12</div>
-            <h3 class="news-title">三大战略行业套件发布，深耕出海、运营商与政企场景</h3>
-            <p class="news-excerpt">将平台能力转化为行业专属的确定性增长引擎，让垂直场景落地更快、更深。</p>
-          </div>
         </RouterLink>
       </div>
     </div>
@@ -249,7 +269,7 @@
   <!-- H11 预约咨询与页脚合并为同一屏 -->
   <PageClosing>
     <PageContact eyebrow="GET IN TOUCH" title="让增长，在全球与本土同时发生" desc="告诉我们目标市场与业务需求，围绕您关心的产品和场景安排演示。"
-      primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请 GEO 诊断" secondary-hover-text="联系我们"
+      primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请免费 GEO 诊断"
       secondary-to="/contact.html?topic=geo#book" />
   </PageClosing>
 </template>
@@ -633,13 +653,6 @@ section[id] .hero-stats-inner {
     --intro-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
-  #news .sec-head {
-    flex-direction: row-reverse;
-  }
-
-  #news .sec-head>div {
-    text-align: right;
-  }
 }
 
 @media (min-width: 1001px) and (max-width: 1340px) {
@@ -772,25 +785,6 @@ section[id] .hero-stats-inner {
 
 .metrics a:hover {
   color: #83d8ff
-}
-
-.diagnosis {
-  display: grid;
-  place-items: center
-}
-
-.diagnosis span {
-  grid-area: 1/1;
-  transition: opacity .26s
-}
-
-.diagnosis span+span,
-.diagnosis:is(:hover, :focus-visible) span:first-child {
-  opacity: 0
-}
-
-.diagnosis:is(:hover, :focus-visible) span+span {
-  opacity: 1
 }
 
 .geo-flow {
@@ -956,31 +950,162 @@ section[id] .hero-stats-inner {
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .diagnosis span {
-    transition: none
-  }
-
   .geo-flow-path-flow {
     animation: none
   }
 }
 
-#news .news-list,
-
-#sku :deep(.versions) {
-  gap: var(--home-gap);
-}
-
-#news .news-cover {
-  min-height: clamp(150px, 23dvh, 310px);
-}
-
-#news .news-body {
-  padding: var(--home-inset);
-}
-
 #news .sec-head {
-  margin-bottom: 10px;
+  display: block;
+  margin-bottom: clamp(20px, 3dvh, 36px);
+}
+
+#news .news-index {
+  border-top: 1px solid #dbe5f2;
+}
+
+#news .news-row {
+  display: grid;
+  grid-template-columns: clamp(150px, 13vw, 200px) minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 24px);
+  padding: clamp(18px, 2.6dvh, 30px) clamp(8px, .8vw, 14px);
+  border-bottom: 1px solid #dbe5f2;
+  color: inherit;
+  text-decoration: none;
+  transition: background .2s;
+}
+
+#news .news-row:hover {
+  background: #f5f9ff;
+}
+
+#news .news-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+#news .news-date {
+  color: #2c63b8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+#news .news-cat {
+  color: #6f88ab;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+
+#news .news-main {
+  display: block;
+  min-width: 0;
+}
+
+#news .news-title {
+  display: block;
+  margin: 0;
+  color: #17345f;
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 700;
+  line-height: 1.45;
+  transition: color .2s;
+}
+
+#news .news-row:hover .news-title {
+  color: var(--primary);
+}
+
+#news .news-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 6px 0 0;
+  color: #5a7091;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.7;
+}
+
+#news .news-row:hover .news-excerpt {
+  -webkit-line-clamp: 2;
+}
+
+#news .news-arrow {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 26px;
+  height: 26px;
+  color: var(--primary);
+  transition: transform .2s;
+}
+
+#news .news-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+#news .news-row:hover .news-arrow {
+  transform: translateX(4px);
+}
+
+.news-more {
+  margin-top: clamp(18px, 2.6dvh, 30px);
+  text-align: center;
+}
+
+.news-more .link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.news-more .link-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.news-more .link-arrow:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  #news .news-row {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    row-gap: 8px;
+  }
+
+  #news .news-meta {
+    grid-column: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #news .news-main {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  #news .news-arrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #news .news-excerpt {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 820px) {
+  #news .news-row {
+    padding-block: 14px;
+  }
 }
 
 
@@ -990,8 +1115,8 @@ section[id] .hero-stats-inner {
     gap: clamp(16px, 3dvh, 38px) var(--home-gap);
   }
 
-  #news .news-body {
-    padding-block: clamp(24px, 4dvh, 52px);
+  #sku :deep(.versions) {
+    gap: var(--home-gap);
   }
 }
 

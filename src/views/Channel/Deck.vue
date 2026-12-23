@@ -30,7 +30,9 @@
             </ul>
             <template v-if="page.products || localPage(to)">
               <button class="experience" :aria-expanded="expanded[page.id] === title"
-                :aria-controls="page.id + '-detail-' + n" @click="toggle(page.id, title, $event)">
+                :aria-controls="page.id + '-detail-' + n"
+                @pointerenter="$event.pointerType === 'mouse' && (expanded[page.id] !== title && toggle(page.id, title, $event))"
+                @click="toggle(page.id, title, $event)">
                 {{ expanded[page.id] === title ? "收起 ↑" : page.products ? "体验流程 ↓" : "展开详情 ↓" }}
               </button>
               <div v-if="expanded[page.id] === title" :id="page.id + '-detail-' + n" class="inline-detail"
@@ -91,6 +93,7 @@ async function toggle(id, title, event) {
   const button = event.currentTarget;
   triggers.set(id, button);
   expanded[id] = title;
+  if (event.type === "pointerenter") return;
   await nextTick();
   button.nextElementSibling?.scrollIntoView({ block: "nearest" });
 }

@@ -31,7 +31,7 @@ async function exitExample() {
   closing.value.scrollIntoView({ block: 'start', behavior: 'instant' })
   trigger.value.focus({ preventScroll: true })
 }
-import { Document, Link, DataAnalysis, View, List } from '@element-plus/icons-vue'
+import { Document, Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
 import { chapters, comparison, metrics, services, layers, industries } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
@@ -77,8 +77,7 @@ const engines = [
             <h1 class="geo-hero-title">{{ part.title }}</h1>
             <p class="geo-hero-sub">{{ part.desc }}</p>
             <div class="actions">
-              <RouterLink class="btn btn-primary btn-lg audit-btn" :to="audit">
-                <span>获取品牌诊断报告 →</span><span aria-hidden="true">联系我们</span>
+              <RouterLink class="btn btn-primary btn-lg" :to="audit">申请免费 GEO 诊断 →
               </RouterLink>
               <div class="report-tags">
                 <span>品牌可见度分析</span>
@@ -107,7 +106,23 @@ const engines = [
       <template v-else>
         <header v-if="part.id !== 'monitor'" class="sec-head center">
           <div class="sec-tag">{{ part.tag }}</div>
-          <h2 class="sec-title">{{ part.title }}</h2>
+          <h2 class="sec-title">{{ part.title }}<template v-if="part.highlight"><span class="brand-highlight">{{
+            part.highlight }}</span>？</template>
+          </h2>
+          <div v-if="part.id === 'why-geo'" class="geo-strengths">
+            <span>
+              <Monitor aria-hidden="true" />多平台监测
+            </span>
+            <span>
+              <Histogram aria-hidden="true" />竞品对比
+            </span>
+            <span>
+              <Connection aria-hidden="true" />信源溯源
+            </span>
+            <span>
+              <TrendCharts aria-hidden="true" />持续优化
+            </span>
+          </div>
           <p class="sec-desc">{{ part.desc }}</p>
         </header>
 
@@ -215,9 +230,8 @@ const engines = [
   </section>
   <section id="geo-closing" ref="closing" class="geo-page geo-closing">
     <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="您的品牌，在 AI 搜索中表现如何？"
-      desc="申请免费 GEO 诊断，了解品牌在主流 AI 搜索平台上的表现，发现影响品牌曝光与推荐的关键因素。我们将提供 24 小时的监测、月度迭代、季度复盘的持续战略，获取品牌 AI 搜索表现分析与专属优化建议。"
-      primary-text=" GEO 诊断" :primary-to="audit" primary-hover-text="联系我们" secondary-text="查看全栈 GEO 智擎"
-      secondary-to="/products.html#cloud1">
+      desc="申请免费 GEO 诊断，了解您的品牌在主流 AI 搜索平台上的表现，发现影响品牌曝光与推荐的关键因素，获取针对性的优化建议。" primary-text="申请免费 GEO 诊断"
+      :primary-to="audit" secondary-text="查看全栈 GEO 智擎" secondary-to="/products.html#cloud1">
       <template #actions>
         <button ref="trigger" type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
           :aria-expanded="expanded" @click="showExample">
@@ -230,33 +244,14 @@ const engines = [
 </template>
 
 <style scoped>
-.audit-btn.btn {
-  display: inline-grid;
-  place-items: center
-}
-
-.audit-btn span {
-  grid-area: 1 / 1;
-  transition: opacity .18s
-}
-
-.audit-btn span:last-child {
-  opacity: 0
-}
-
-@media (hover: hover) {
-  .audit-btn:hover span:first-child {
-    opacity: 0
-  }
-
-  .audit-btn:hover span:last-child {
-    opacity: 1
-  }
-}
-
 #report-example {
   background: #f1f6ff;
   outline: none
+}
+
+.brand-highlight {
+  color: #2165da;
+  white-space: nowrap
 }
 
 #why-geo {
@@ -264,14 +259,81 @@ const engines = [
 }
 
 #why-geo .container {
-  max-width: 1380px;
+  width: min(92%, 1680px);
+  max-width: none;
+}
+
+#why-geo .sec-head,
+#why-geo .sec-desc {
+  max-width: none;
+  width: 100%
+}
+
+.geo-strengths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: clamp(14px, 2.4dvh, 28px) auto;
+  color: #165cc9;
+  font-size: clamp(18px, 1.55vw, 26px);
+  font-weight: 600;
+  text-align: center;
+}
+
+.geo-strengths span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1vw, 18px);
+  min-height: clamp(56px, 8dvh, 88px);
+}
+
+.geo-strengths svg {
+  width: 1.55em;
+  height: 1.55em;
+  flex: none
+}
+
+.geo-strengths span+span {
+  border-left: 1px solid #bfd4f3
+}
+
+@media (max-width: 760px) {
+  .geo-strengths {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 12px
+  }
+
+  .geo-strengths span {
+    min-height: 44px;
+    font-size: 16px;
+    gap: 6px
+  }
+
+  .geo-strengths span:nth-child(3) {
+    border-left: 0
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 800px) {
+  .geo-strengths {
+    margin-block: 12px
+  }
+
+  #why-geo .benefits h3 {
+    margin-block: 10px;
+    padding-bottom: 10px
+  }
+}
+
+#why-geo .sec-head {
+  margin-bottom: 0
 }
 
 .benefits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(22px, 3vw, 52px);
-  margin-top: clamp(30px, 6dvh, 76px);
+  margin-top: clamp(32px, calc(12dvh - 48px), 88px);
   color: #10294e;
 }
 
@@ -342,13 +404,19 @@ const engines = [
 }
 
 #practice {
-  background: #f5f8fd
+  background: #f5f8fd;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 #practice .container {
-  width: 96%;
+  width: min(88%, 1280px);
   max-width: none;
   margin-inline: auto
+}
+
+#geo-flow {
+  grid-template-columns: minmax(0, 1fr);
+  --screen-width: min(94%, 1480px);
 }
 
 #practice .sec-head {
@@ -524,6 +592,46 @@ small {
   margin: 0 0 14px;
   font-size: clamp(16px, 1vw, 18px);
   font-weight: 600;
+}
+
+#avi {
+  position: relative;
+  isolation: isolate;
+  background: #f8fbff;
+}
+
+#avi::before,
+#avi::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: url("./visibility-glow.svg") top right / contain no-repeat;
+}
+
+#avi::before {
+  inset: 0 0 auto auto;
+  width: min(52%, 900px);
+  aspect-ratio: 12 / 7;
+}
+
+#avi::after {
+  inset: auto auto 0 0;
+  width: min(39%, 680px);
+  aspect-ratio: 12 / 7;
+  transform: rotate(180deg);
+  opacity: .55;
+}
+
+@media (max-width: 760px) {
+  #avi::before {
+    width: 86%;
+    opacity: .72
+  }
+
+  #avi::after {
+    width: 72%
+  }
 }
 
 #avi .sec-head {
@@ -859,7 +967,8 @@ small {
 
 @media (min-width: 1001px) {
   #report {
-    --screen-width: min(94%, 2200px);
+    --screen-width: min(88%, 1280px);
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

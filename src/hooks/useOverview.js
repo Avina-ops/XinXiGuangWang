@@ -7,8 +7,9 @@ export const useOverview = (props) => {
   const reduced = typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const expand = async () => {
+  const expand = async (event) => {
     const section = trigger.value?.closest("section");
+    if (opened.value || section?.classList.contains("overview-leaving")) return;
     if (!reduced) {
       section?.classList.add("overview-leaving");
       await wait(280);
@@ -16,6 +17,7 @@ export const useOverview = (props) => {
     }
     opened.value = true;
     await nextTick();
+    if (event?.type === "pointerenter") return;
     section?.scrollIntoView({ behavior: "instant" });
     details.value?.focus({ preventScroll: true });
   };

@@ -9,7 +9,7 @@
       <p>覆盖增长的全流程</p>
       <div class="cloud-list" role="group" aria-label="选择业务云">
         <button v-for="item in clouds" :key="item.id" :data-cloud="item.id" :aria-pressed="index === item.id"
-          @click="select(item.id)">
+          @pointerenter="$event.pointerType === 'mouse' && (select(item.id))" @click="select(item.id)">
           {{ item.name }}
         </button>
       </div>
@@ -33,7 +33,8 @@
           <path d="M0 0 Q450 200 900 0" fill="none" stroke="url(#cloud-line)" vector-effect="non-scaling-stroke" />
         </svg>
         <button v-for="(item, i) in cloud.products" :key="item.name" :data-cloud="index" :style="position(i)"
-          :aria-pressed="product === item" @click="choose(i)">
+          :aria-pressed="product === item" @pointerenter="$event.pointerType === 'mouse' && (choose(i))"
+          @click="choose(i)">
           <ProductIcon :name="item.name" />
           <span>{{ item.name }}</span>
         </button>

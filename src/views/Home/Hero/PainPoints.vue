@@ -1,11 +1,12 @@
 <template>
-  <section id="pain-points" class="pain-points" :data-expanded="opened ? true : null" @keydown.esc="opened && collapse()">
+  <section id="pain-points" class="pain-points" :data-expanded="opened ? true : null"
+    @keydown.esc="opened && collapse()">
     <div v-show="!opened" class="pp-wrap">
       <div class="pp-head section-intro">
         <h2>
-          增长的难题，
-          <br />
-          从来不止一个
+          您的企业，也在面临这些增长难题吗？
+          <!-- <br />
+          从来不止一个 -->
         </h2>
         <div class="label">38 PAIN POINTS, ONE PLATFORM</div>
         <p>
@@ -33,7 +34,8 @@
           不同发展阶段，不同业务需求，灵活的产品组合与企业级服务，帮助企业找到适合自己的 AI 增长路径。
         </div>
         <div class="pp-btns">
-          <button type="button" ref="trigger" class="pp-btn pp-btn-primary" @click="expand">查看完整痛点与覆盖矩阵 ↗</button>
+          <button type="button" ref="trigger" class="pp-btn pp-btn-primary"
+            @pointerenter="$event.pointerType === 'mouse' && expand($event)" @click="expand">查看完整痛点与覆盖矩阵 ↗</button>
           <RouterLink class="pp-btn pp-btn-ghost" to="/business.html">预约产品演示</RouterLink>
         </div>
       </div>
@@ -82,8 +84,9 @@ const details = ref(null);
 const reduced = typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const expand = async () => {
+const expand = async (event) => {
   const section = trigger.value?.closest("section");
+  if (opened.value || section?.classList.contains("overview-leaving")) return;
   if (!reduced) {
     section?.classList.add("overview-leaving");
     await wait(280);
@@ -91,6 +94,7 @@ const expand = async () => {
   }
   opened.value = true;
   await nextTick();
+  if (event?.type === "pointerenter") return;
   details.value?.focus({ preventScroll: true });
   details.value?.scrollIntoView({ behavior: "instant", block: "start" });
 };

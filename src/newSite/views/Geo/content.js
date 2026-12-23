@@ -2,14 +2,21 @@ export const chapters = [
   {
     "id": "geo-hero",
     "tag": "GEO MARKETING",
-    "title": "AI 如何介绍您的品牌？",
-    "desc": "当客户向 AI 咨询产品、比较品牌、寻找供应商时，您的品牌是否被提及？竞争对手为什么被优先推荐？新熙 GEO 帮助您了解品牌在 AI 搜索中的真实表现，发现潜在增长机会。"
+    "title": "当客户向 AI 寻找供应商时，您的品牌会被推荐吗？",
+    "desc": "AI 如何介绍您的品牌？为什么竞争对手更容易被推荐？新熙 GEO 帮助您了解品牌在 AI 搜索中的真实表现，发现潜在增长机会。"
   },
   {
     "id": "search-shift",
     "tag": "SEO & GEO",
     "title": "SEO 与 GEO 的五项区别",
     "desc": "SEO 关注网页在搜索结果中的展示与访问，GEO 关注品牌在 AI 回答中的提及、引用与推荐。"
+  },
+  {
+    "id": "why-geo",
+    "tag": "WHY XINXI GEO",
+    "title": "为什么选择",
+    "highlight": "新熙 GEO",
+    "desc": "我们用同一组客户问题对比品牌与竞品，核对 AI 回答引用的资料，再按优先级给出优化建议。"
   },
   {
     "id": "avi",
@@ -19,34 +26,28 @@ export const chapters = [
     "caption": "品牌在 AI 搜索中的六项指标"
   },
   {
-    "id": "practice",
-    "tag": "CUSTOMER PRACTICE",
-    "title": "客户实践 · 品牌可见度提升",
-    "desc": "以下四组行业场景和优化前后数值仅作演示，不代表真实客户业绩或效果承诺。"
-  },
-  {
-    "id": "geo-flow",
-    "tag": "GEO SERVICES",
-    "title": "从品牌诊断到持续监测，全链路服务",
-    "desc": "四个服务阶段分别明确优化目标、内容依据、发布渠道与复测结果，让品牌在 AI 搜索中的曝光持续可衡量、可优化。"
-  },
-  {
-    "id": "monitor",
-    "tag": "MONITORING ARCHITECTURE",
-    "title": "三层监测架构，深入分析 AI 推荐背后的信息来源",
-    "desc": "从信源、引用到最终回答，逐层核对 AI 如何描述品牌，以及这些描述是否有据可查。"
-  },
-  {
     "id": "report",
     "tag": "GEO BY INDUSTRY",
     "title": "不同行业的 GEO 优化重点",
     "desc": "从客户选购时关注的信息出发，确定品牌需要核对的内容和持续跟踪的指标。"
   },
   {
-    "id": "why-geo",
-    "tag": "WHY XINXI GEO",
-    "title": "为什么选择新熙 GEO？",
-    "desc": "我们用同一组客户问题对比品牌与竞品，核对 AI 回答引用的资料，再按优先级给出优化建议。"
+    "id": "practice",
+    "tag": "INDUSTRY EXAMPLES",
+    "title": "行业应用示例 · 品牌可见度提升",
+    "desc": "以下四组行业场景和优化前后数值仅作演示，不代表真实客户业绩或效果承诺。"
+  },
+  {
+    "id": "geo-flow",
+    "tag": "GEO SERVICES",
+    "title": "从品牌诊断到持续监测，提供全流程 GEO 服务",
+    "desc": "四个服务阶段分别明确优化目标、内容依据、发布渠道与复测结果，让品牌在 AI 搜索中的曝光持续可衡量、可优化。"
+  },
+  {
+    "id": "monitor",
+    "tag": "MONITORING ARCHITECTURE",
+    "title": "三层监测架构，追踪 AI 推荐的信息来源",
+    "desc": "从信源、引用到最终回答，逐层核对 AI 如何描述品牌，以及这些描述是否有据可查。"
   }
 ];
 

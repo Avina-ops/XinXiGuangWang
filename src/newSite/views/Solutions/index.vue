@@ -48,6 +48,11 @@ function restartPreviewTimer() {
     preview.value = scenes[(index + 1) % scenes.length]
   }, 3000)
 }
+function showQuestion(i) {
+  selected.value[i] = 1;
+  question.value = true;
+}
+
 function selectPreview(scene) {
   preview.value = scene
   restartPreviewTimer()
@@ -69,7 +74,8 @@ onUnmounted(() => {
 
 <template>
   <nav class="progress-sol" aria-label="本页目录" :class="{ open: menu }">
-    <button :aria-expanded="menu" @click="menu = !menu">本页目录</button>
+    <button :aria-expanded="menu" @pointerenter="$event.pointerType === 'mouse' && (menu = true)"
+      @click="menu = !menu">本页目录</button>
     <RouterLink v-for="([id, name], i) in pages" :key="id" :to="'#' + id"
       :aria-current="current === i ? 'location' : undefined" @click="menu = false">
       <span>{{ name }}</span> 0{{ i + 1 }}
@@ -85,7 +91,7 @@ onUnmounted(() => {
     <div class="wrap">
       <small class="sec-tag">SOLUTIONS</small>
       <h1 class="page-banner-title">行业解决方案</h1>
-      <p class="page-banner-desc">从制造企业开拓海外市场，到运营商管理 AI 成本、政企机构解读政策，新熙科技将三大业务云融入行业日常工作。</p>
+      <p class="page-banner-desc">新熙科技以三大业务云为基础，帮助制造企业开拓海外市场、运营商管控 AI 成本、政企机构开展可信传播。</p>
       <RouterLink v-for="(s, i) in scenes" :key="s.id" :to="'#' + s.id" class="entry"
         :class="{ chosen: preview.id === s.id }" @mouseenter="selectPreview(s)" @focus="selectPreview(s)">
         <small>0{{ i + 1 }}</small>{{ s.name }} <span>{{ s.material }}</span> ↘
@@ -99,12 +105,12 @@ onUnmounted(() => {
     <div class="wrap">
       <div class="industry-heading">
         <small class="sec-tag">{{ s.tag }}</small>
-        <h2>{{ s.title }}<em>{{ s.id === 'global' ? ' · ' : '' }}{{ s.focus }}</em></h2>
+        <h2>{{ s.title }}<em>{{ s.focus }}</em></h2>
       </div>
       <div class="industry-board">
         <div class="industry-menu" role="group" :aria-label="s.name + '业务环节'">
           <button v-for="(phase, j) in s.steps" :key="phase.name" :aria-pressed="selected[i] === j"
-            @click="selected[i] = j">
+            @pointerenter="$event.pointerType === 'mouse' && (selected[i] = j)" @click="selected[i] = j">
             <component :is="phaseIcons[s.id][j]" aria-hidden="true" />{{ phase.name }}
           </button>
         </div>
@@ -123,10 +129,12 @@ onUnmounted(() => {
             <div class="paper">
               <header>
                 {{ s.id === 'operator' ? '模拟业务数据 · 06 月账期 · AI-0618' : '虚构示例文件' }}
-                <button v-if="s.id === 'operator'" @click="selected[i] = selected[i] === 1 ? 3 : 1">
+                <button v-if="s.id === 'operator'" @pointerenter="$event.pointerType === 'mouse' && (selected[i] = 1)"
+                  @click="selected[i] = selected[i] === 1 ? 3 : 1">
                   {{ selected[i] === 1 ? '返回 BSS 对账' : '追溯本笔费用' }} →
                 </button>
-                <button v-else @click="question = selected[i] !== 1 || !question; selected[i] = 1">
+                <button v-else @pointerenter="$event.pointerType === 'mouse' && (showQuestion(i))"
+                  @click="question = selected[i] !== 1 || !question; selected[i] = 1">
                   {{ selected[i] === 1 && question ? '查看企业申报指南' : '查看公众问答' }} →
                 </button>
               </header>
@@ -159,7 +167,7 @@ onUnmounted(() => {
       <div class="industry-board">
         <div class="industry-menu" role="group" aria-label="选择行业">
           <button v-for="(item, j) in sectors" :key="item[0]" :aria-pressed="item[0] === sector[0]"
-            @click="sector = item">
+            @pointerenter="$event.pointerType === 'mouse' && (sector = item)" @click="sector = item">
             <component :is="industryIcons[j]" aria-hidden="true" />{{ item[1] }}
           </button>
         </div>
@@ -195,7 +203,7 @@ onUnmounted(() => {
   <section id="solution-contact" class="panel night">
     <div class="consult">
       <small class="sec-tag">SOLUTION CONSULTATION</small>
-      <h2>您的行业，我们懂</h2>
+      <h2>为您的行业，定制合适的解决方案</h2>
       <p>告诉我们您的业务流程和最想改善的环节，一起找到合适的产品与实施方式。</p>
       <div class="actions">
         <RouterLink class="btn btn-primary cta-swap" to="/contact.html?topic=solutions#book">
@@ -207,7 +215,8 @@ onUnmounted(() => {
         <RouterLink class="btn btn-ghost" to="/cases.html">查看客户案例 →</RouterLink>
       </div>
     </div>
-    <button class="footer-toggle" :aria-expanded="expanded" @click="expanded = !expanded">
+    <button class="footer-toggle" :aria-expanded="expanded"
+      @pointerenter="$event.pointerType === 'mouse' && (expanded = true)" @click="expanded = !expanded">
       {{ expanded ? '收起网站导航 −' : '展开网站导航 +' }}
     </button>
     <SiteFooter :class="{ compact: !expanded }" />

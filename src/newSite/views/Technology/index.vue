@@ -1,6 +1,6 @@
 <template>
-  <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构 Agentic OS 企业智能体平台"
-    intro="Agentic OS 连接企业数据、模型与业务系统。以一次产品资料核验为例，查看智能体能访问哪些资料、结果由谁确认、调用费用如何核算。">
+  <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="Agentic OS 企业智能体平台"
+    intro="Agentic OS 连接企业数据、模型与业务系统。企业可以统一管理智能体的访问权限，监测运行状态，核算模型调用费用。">
     <template #backdrop>
       <svg class="tech-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -55,8 +55,8 @@
   </section>
 
   <PageClosing>
-    <PageContact title="技术驱动，增长可靠" desc="了解我们如何用生产级智能体工程——与技术团队讨论接口集成、权限审计和运行成本，为您的业务构建稳定可靠的增长基础设施。"
-      primary-text="预约技术交流" primary-to="/contact.html#book" secondary-text="查看产品矩阵" secondary-to="/products.html" />
+    <PageContact title="以可靠的技术，支撑企业持续增长" desc="与我们的技术团队深入交流，了解系统集成、权限管理、运行监测与成本控制，探讨适合您企业的技术实施方案。" primary-text="预约技术交流"
+      primary-to="/contact.html#book" secondary-text="查看产品矩阵" secondary-to="/products.html" />
   </PageClosing>
 </template>
 
@@ -76,7 +76,7 @@ const numbers = [
 
 const strengths = [
   { title: "安全稳定", text: "混合云部署、云防火墙、多地互备、服务治理、全方位监控，为业务保驾护航。" },
-  { title: "极致体验", text: "BGP 网络、CDN 加速、单页面技术，让用户无论身处全球何处都获得流畅体验。" },
+  { title: "高效访问", text: "BGP 网络、CDN 加速、单页面技术，让用户无论身处全球何处都获得流畅体验。" },
   { title: "智能高效", text: "大数据与人工智能技术，提供 BI 报表、智能客服、精准会员营销等能力。" },
   { title: "弹性伸缩", text: "容器化技术与自研智能编排系统，自动部署、秒级扩缩容，从容应对流量高峰。" },
 ];

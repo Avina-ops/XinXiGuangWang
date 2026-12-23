@@ -14,6 +14,7 @@
           预约演示 ↗
         </RouterLink>
         <button class="cta" :aria-expanded="showQuestions" aria-controls="consult-options"
+          @pointerenter="$event.pointerType === 'mouse' && (showQuestions = true)"
           @click="showQuestions = !showQuestions">
           咨询解决方案
         </button>
@@ -29,6 +30,7 @@
         </ul>
         <div class="diagnosis-actions">
           <button type="button" class="cta" :aria-expanded="showQuestions" aria-controls="consult-options"
+            @pointerenter="$event.pointerType === 'mouse' && (showQuestions = true)"
             @click="showQuestions = !showQuestions">
             开始诊断 ↗
           </button>
@@ -36,27 +38,27 @@
       </div>
       <div v-show="showQuestions" id="consult-options" class="consult-options">
         <h3 id="question">你希望解决什么问题？</h3>
-        <details>
+        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
           <summary>获取更多客户</summary>
           <p>从全域获客云开始，结合官网、AI 搜索优化与短视频获客。</p>
         </details>
-        <details>
+        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
           <summary>开拓海外市场</summary>
           <p>建设多语种门户，配合海外搜索优化与展会跟进。</p>
         </details>
-        <details>
+        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
           <summary>降低营销成本</summary>
           <p>通过可信内容工场复用素材，结合经营分析追踪渠道投入。</p>
         </details>
-        <details>
+        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
           <summary>建设企业智能体</summary>
           <p>整理企业知识，编排工作流，再按业务场景评估效果。</p>
         </details>
-        <details>
+        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
           <summary>运营商业务</summary>
           <p>将模型调用按场景封装，接入计费和对账系统。</p>
         </details>
-        <details>
+        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
           <summary>政企传播</summary>
           <p>建立权威知识库，接入内容溯源与审签流程。</p>
         </details>

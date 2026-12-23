@@ -12,7 +12,9 @@
         面向不同行业的业务特点与增长需求，将 AI
         智能体、AI 营销与企业经营能力相结合，为企业提供从技术应用到业务落地的解决方案。
       </p>
-      <button type="button" class="overview-toggle" ref="trigger" @click="expand" aria-controls="industry-details">
+      <button type="button" class="overview-toggle" ref="trigger"
+        @pointerenter="$event.pointerType === 'mouse' && expand($event)" @click="expand"
+        aria-controls="industry-details">
         展开详情
       </button>
     </div>
@@ -44,7 +46,8 @@
           ‹
         </button>
         <button v-for="(item, i) in sectors" :key="item.id" :data-index="i" :aria-label="item.title"
-          :aria-current="index === i ? true : null" @click="select(i)"></button>
+          :aria-current="index === i ? true : null" @pointerenter="$event.pointerType === 'mouse' && (select(i))"
+          @click="select(i)"></button>
         <button id="industry-toggle" :hidden="!enabled" :aria-label="auto ? '暂停轮播' : '继续轮播'" @click="auto = !auto">
           {{ auto ? "Ⅱ" : "▶" }}
         </button>

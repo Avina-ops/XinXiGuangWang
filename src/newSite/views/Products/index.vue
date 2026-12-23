@@ -1,6 +1,6 @@
 <template>
   <PageBanner id="products-hero" class="products-banner" label="PRODUCT CENTER" title="产品中心"
-    intro="按业务需求了解 12 款标准产品，比较订阅服务与私有化部署方式。">
+    intro="根据您的业务需求，了解三大业务云旗下的 12 款标准产品，选择适合企业的服务版本与部署方式。">
     <template #backdrop>
       <div class="products-scene" aria-hidden="true">
         <div class="scene-grid"></div>
@@ -84,8 +84,8 @@
         <span class="decor-grid"></span>
       </div>
     </template>
-    <nav id="clouds" class="cloud-nav" aria-label="三大核心业务云">
-      <h2>三大核心业务云 · <span>全链路覆盖</span></h2>
+    <nav id="clouds" class="cloud-nav" aria-label="三大业务云">
+      <h2>三大业务云，<span>覆盖企业营销与经营全流程</span></h2>
       <RouterLink v-for="(cloud, i) in clouds" :key="cloud.id" :to="'#' + cloud.id">
         <span class="number">0{{ i + 1 }}</span>
         {{ cloud.label.split(" · ")[1] }}
@@ -98,10 +98,10 @@
   </PageBanner>
 
   <section v-for="(cloud, i) in clouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
-    :class="i === 1 ? 'section-white' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
+    :class="i === 1 ? 'section-dark' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
     :aria-labelledby="cloud.id + '-title'">
     <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
-    <div class="container">
+    <div class="container" v-center-catalog="i === 0">
       <div class="catalog-heading reveal">
         <div>
           <div class="sec-tag">PRODUCT PORTFOLIO</div>
@@ -169,7 +169,7 @@
       </div>
       <div class="reveal plan-actions">
         <RouterLink class="btn btn-outline" to="/solutions.html">查看行业解决方案 →</RouterLink>
-        <RouterLink class="btn btn-primary" to="/contact.html">获取专属方案报价
+        <RouterLink class="btn btn-primary" to="/contact.html">获取方案报价
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -181,7 +181,7 @@
   <!-- 底部 CTA 与页脚合并为同一屏 -->
   <section id="product-demo" class="products-closing">
     <PageContact eyebrow="GET IN TOUCH" class="products-cta" title="找到适合您的产品组合"
-      desc="预约产品演示，我们的顾问团队将根据您的业务场景，推荐最匹配的产品与方案组合。" primary-text="免费预约演示" secondary-text="获取方案报价" />
+      desc="预约产品演示，我们将根据您的业务需求，为您推荐合适的产品组合与部署方案。" primary-text="预约产品演示" secondary-text="获取方案报价" />
     <SiteFooter />
   </section>
 </template>
@@ -202,6 +202,23 @@ const planIcons = {
   enterprise: OfficeBuilding,
 };
 const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
+
+// 以收起时的内容高度计算上方留白，展开详情只占用下方空间。
+const vCenterCatalog = {
+  mounted(el, { value }) {
+    if (!value) return;
+    const observer = new ResizeObserver(() => {
+      if (!el.querySelector('[aria-expanded="true"]')) {
+        el.style.setProperty("--catalog-height", el.offsetHeight + "px");
+      }
+    });
+    observer.observe(el);
+    el.catalogObserver = observer;
+  },
+  unmounted(el) {
+    el.catalogObserver?.disconnect();
+  },
+};
 </script>
 
 <style scoped>
@@ -646,7 +663,7 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   box-shadow: 0 0 10px 2px var(--node-color), 0 0 26px 8px var(--node-glow);
 }
 
-/* 三颗云节点分别对应三大核心业务云的主色 */
+/* 三颗云节点分别对应三大业务云的主色 */
 .orbit-node-1 {
   transform: rotate(0deg);
   --node-color: #6ea0ff;
@@ -1096,6 +1113,82 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   justify-content: center;
 }
 
+#cloud1 {
+  --corner-art: url("./reach.svg");
+  background:
+    radial-gradient(ellipse 40% 52% at 0 0, #dfebff, transparent),
+    radial-gradient(ellipse 36% 54% at 100% 100%, #dceeff, transparent),
+    #f6f9ff;
+}
+
+#cloud2 {
+  --corner-art: url("./circuit.svg");
+  background:
+    radial-gradient(ellipse 55% 55% at 92% 16%, #234a8c85, transparent 72%),
+    radial-gradient(ellipse 48% 48% at 8% 84%, #1a438a80, transparent 72%),
+    linear-gradient(#72b8ff09 1px, transparent 1px) center / 44px 44px,
+    linear-gradient(90deg, #72b8ff09 1px, transparent 1px) center / 44px 44px,
+    linear-gradient(205deg, #050a1a, #091532 46%, #050c1f);
+}
+
+#cloud2 .suite-badge {
+  --cloud-color: #67e8f9;
+}
+
+#cloud2 .cloud-intro,
+#cloud2 :deep(.row-desc) {
+  color: #ccddf5;
+}
+
+#cloud2 .cloud-caption,
+#cloud2 :deep(.row-title small) {
+  color: #9eb9df;
+}
+
+#cloud2 :deep(.row-title) {
+  color: #fff;
+}
+
+#cloud2 :deep(.accordion-list),
+#cloud2 :deep(.accordion-row) {
+  border-color: #81baff38;
+}
+
+#cloud2 :deep(.accordion-row-head:hover) {
+  background: #498fee1a;
+}
+
+#cloud2 :deep(.detail-tags span) {
+  background: #2783d333;
+  color: #a4eaff;
+}
+
+#cloud2 :deep(.accordion-row:not(.open) .row-toggle) {
+  color: #67e8f9;
+}
+
+:is(#cloud1, #cloud2)::before,
+:is(#cloud1, #cloud2)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(38%, 680px);
+  aspect-ratio: 5 / 3;
+  background: var(--corner-art) center / contain no-repeat;
+}
+
+:is(#cloud1, #cloud2)::before {
+  top: 0;
+  right: 0;
+}
+
+:is(#cloud1, #cloud2)::after {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);
+}
+
 #cloud3 {
   --trend-width: min(58%, 980px);
   background:
@@ -1105,6 +1198,13 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 }
 
 @media (max-width: 760px) {
+
+  :is(#cloud1, #cloud2)::before,
+  :is(#cloud1, #cloud2)::after {
+    width: 65%;
+    opacity: .65;
+  }
+
   #cloud3 {
     --trend-width: 100%
   }
@@ -1276,6 +1376,14 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
     min-height: 100vh;
     min-height: 100dvh;
     padding-block: calc(var(--header-height) + 2dvh) 2dvh;
+  }
+
+  #cloud1:has([aria-expanded="true"]) {
+    justify-content: flex-start;
+  }
+
+  #cloud1>.container:has([aria-expanded="true"]) {
+    margin-top: max(0px, (96dvh - var(--header-height) - var(--catalog-height)) / 2);
   }
 }
 

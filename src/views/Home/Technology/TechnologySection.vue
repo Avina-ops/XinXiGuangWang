@@ -11,7 +11,8 @@
       <p>
         以统一技术底座连接企业知识、模型能力、业务工具与管理机制，让智能体从单点辅助走向流程协同。
       </p>
-      <button type="button" class="overview-toggle" ref="trigger" @click="expand"
+      <button type="button" class="overview-toggle" ref="trigger"
+        @pointerenter="$event.pointerType === 'mouse' && expand($event)" @click="expand"
         aria-controls="os-details os-capabilities">
         展开详情
       </button>
@@ -20,7 +21,8 @@
       <div class="os-stack" role="group" aria-label="技术架构">
         <small class="gravity">AGENTIC OS</small>
         <button v-for="(item, i) in layers" :key="item.title" type="button" :aria-pressed="active === i"
-          aria-controls="os-explanation" @click="active = i">
+          aria-controls="os-explanation" @pointerenter="$event.pointerType === 'mouse' && (active = i)"
+          @click="active = i">
           <template v-if="item.labels">
             <span v-for="label in item.labels" :key="label">
               {{ label }}

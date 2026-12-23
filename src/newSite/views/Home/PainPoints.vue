@@ -5,24 +5,27 @@
       <div class="layout">
         <div class="intro reveal">
           <div class="sec-tag">GROWTH CHALLENGES</div>
-          <h2 id="challenge-title">增长的难题，<br />从来不止一个</h2>
+          <h2 id="challenge-title">您的企业，也在面临这些增长难题吗？</h2>
           <p class="intro-desc">从获客转化到客户留存，企业增长面临多重挑战。基于真实业务场景，提供从诊断到落地的解决方案，助力企业持续增长。</p>
         </div>
 
         <div class="panel">
           <div class="groups reveal" role="group" aria-label="难题分组">
             <button v-for="(section, i) in sections" :key="section.label" :aria-pressed="active === i"
-              @click="active = i">
+              @pointerenter="$event.pointerType === 'mouse' && (active = i)" @click="active = i">
               {{ section.label }} <sup>{{ section.items.length }}</sup>
             </button>
           </div>
 
           <ul class="challenge-list reveal" :style="{ '--accent': current.accent }">
-            <li v-for="item in items" :key="item.num" :class="{ open: expanded === item.num }">
+            <li v-for="item in items" :key="item.num"
+              :class="{ open: expanded === item.num, 'question-only': !item.pain }">
               <button type="button" class="row-head" :aria-expanded="expanded === item.num"
-                :aria-controls="'answer-' + item.num" @click="expanded = expanded === item.num ? null : item.num">
+                :aria-controls="'answer-' + item.num"
+                @pointerenter="$event.pointerType === 'mouse' && (expanded = item.num)"
+                @click="expanded = expanded === item.num ? null : item.num">
                 <span class="row-title">{{ item.title }}</span>
-                <span class="row-desc">{{ item.pain }}</span>
+                <span v-if="item.pain" class="row-desc">{{ item.pain }}</span>
                 <span class="row-toggle" aria-hidden="true">{{ expanded === item.num ? '−' : '+' }}</span>
               </button>
               <div v-show="expanded === item.num" :id="'answer-' + item.num" class="answer">
@@ -39,7 +42,7 @@
           <component :is="MagicStick" />{{ links[active][0] }}
         </RouterLink>
         <RouterLink class="btn btn-lg cta-secondary" to="/contact.html#book">
-          <component :is="Calendar" />预约演示
+          <component :is="Calendar" />预约产品演示
         </RouterLink>
       </div>
     </div>
@@ -59,6 +62,16 @@ const examples = [
 ];
 
 const sections = [
+  {
+    label: "客户痛点", accent: "#4f9dff",
+    items: [
+      { num: "ai", title: "客户向 AI 寻找供应商时，为什么总是推荐竞争对手？", product: "全栈 GEO 智擎", solution: "对比同一问题下的品牌提及与引用来源，找出官网需要补充的产品信息。" },
+      { num: "site", title: "官网已经建好了，为什么迟迟没有有效询盘？", product: "智站通", solution: "在产品页展示选型参数、常见问题和询价入口，让买家看完资料就能提交需求。" },
+      { num: "language", title: "海外市场想拓展，多语言内容却跟不上？", product: "可信内容工场", solution: "基于审核过的产品资料制作多语言介绍，方便团队统一核对规格和卖点。" },
+      { num: "channel", title: "每天都在做推广，却不知道哪些投入真正带来了客户？", product: "增长闭环云", solution: "关联询盘来源与成交记录，按渠道对比有效询盘和成交情况。" },
+      { num: "sales", title: "销售线索越来越多，为什么成交机会仍在流失？", product: "增长闭环云", solution: "汇总各渠道线索，分配跟进负责人，提醒销售及时处理逾期商机。" },
+    ],
+  },
   { label: "高频难题", accent: "#4f9dff", items: painPoints, feature: [2, examples[0]] },
   {
     label: "建站与获客", accent: "#35c6c0",
@@ -71,6 +84,7 @@ const sections = [
 ];
 
 const links = [
+  ["查看行业解决方案", "/solutions.html"],
   ["了解 GEO 评估指标", "/geo.html#avi"],
   ["查看获客产品", "/products.html#cloud1"],
   ["查看经营产品", "/products.html#cloud3"],
@@ -81,14 +95,16 @@ const current = computed(() => sections[active.value]);
 const expanded = ref(null);
 watch(active, () => { expanded.value = null; });
 const items = computed(() => {
-  const { items, feature: [index, [question, solution]] } = current.value;
+  const { items, feature } = current.value;
+  if (!feature) return items;
+  const [index, [question, solution]] = feature;
   return items.map((item, i) => i === index ? { ...item, question, solution } : item);
 });
 
 const route = useRoute();
-const hashes = ["#challenges", "#pain-growth", "#pain-management"];
+const hashes = { "#challenges": 0, "#pain-growth": 2, "#pain-management": 3 };
 watch(() => route.hash, hash => {
-  const i = hashes.indexOf(hash);
+  const i = hashes[hash];
   if (i >= 0) active.value = i;
 }, { immediate: true });
 </script>
@@ -215,6 +231,14 @@ button:hover {
 
 .row-head:hover {
   background: #ffffff0a
+}
+
+.question-only .row-head {
+  grid-template-columns: minmax(0, 1fr) 28px;
+}
+
+.question-only .answer {
+  padding-left: 4px;
 }
 
 .row-title {
@@ -353,7 +377,8 @@ button:hover {
 
   .groups {
     gap: 8px;
-    flex-wrap: wrap
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .row-head {

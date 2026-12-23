@@ -25,8 +25,8 @@ export const scenes = [
     ]
   },
   {
-    id: 'operator', name: '运营商 AI 业务运营与成本治理解决方案', image: 'business', material: '一笔模型调用账单',
-    tag: 'TELECOM TOKEN FINOPS', title: '运营商 AI 业务运营', focus: '与成本治理解决方案',
+    id: 'operator', name: '运营商 AI 业务管理与成本治理解决方案', image: 'business', material: '一笔模型调用账单',
+    tag: 'TELECOM TOKEN FINOPS', title: '运营商 AI 业务管理', focus: '与成本治理解决方案',
     consult: '咨询运营商方案', more: '查看技术架构', link: '/technology.html#technology',
     steps: [
       ['渠道服务', '渠道人员查阅服务目录与订购记录。', '服务目录', '智能客服\n适用场景  售后问答', '订购记录', '服务  文本问答\n状态  已开通'],

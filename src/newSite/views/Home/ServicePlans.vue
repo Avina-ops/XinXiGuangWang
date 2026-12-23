@@ -37,6 +37,7 @@
           </div>
 
           <button class="mobile-toggle" :aria-expanded="opened === plan.id"
+            @pointerenter="$event.pointerType === 'mouse' && (opened = plan.id)"
             @click="opened = opened === plan.id ? '' : plan.id">
             {{ opened === plan.id ? '收起详情　−' : '查看详情　＋' }}
           </button>

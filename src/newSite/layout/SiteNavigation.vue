@@ -6,11 +6,11 @@
       </RouterLink>
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="open = false">
         <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{ item.label }}</RouterLink>
-        <RouterLink class="mobile-contact" :to="contactTo">{{ isGeo ? "申请 GEO 诊断" : "联系我们 / 预约演示" }}</RouterLink>
+        <RouterLink class="mobile-contact" :to="contactTo">{{ isGeo ? "申请免费 GEO 诊断" : "联系我们 / 预约演示" }}</RouterLink>
         <button type="button" class="workspace-login" disabled>GEO 工作台</button>
       </nav>
       <div class="nav-actions">
-        <RouterLink class="nav-cta" :to="contactTo">{{ isGeo ? '申请 GEO 诊断' : '预约演示' }}
+        <RouterLink class="nav-cta" :to="contactTo">{{ isGeo ? '申请免费 GEO 诊断' : '预约演示' }}
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -46,10 +46,10 @@ watch(() => route.fullPath, () => { open.value = false; });
 const links = [
   { label: "首页", to: "/index.html" },
   { label: "GEO营销", to: "/geo.html" },
-  { label: "产品中心", to: "/products.html" },
   { label: "解决方案", to: "/solutions.html" },
-  { label: "技术架构", to: "/technology.html" },
+  { label: "产品中心", to: "/products.html" },
   { label: "客户案例", to: "/cases.html" },
+  { label: "技术架构", to: "/technology.html" },
   { label: "关于我们", to: "/about.html" },
   { label: "新闻动态", to: "/news.html" },
 ];

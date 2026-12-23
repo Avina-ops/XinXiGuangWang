@@ -51,7 +51,7 @@
           </div>
           <button v-for="(agent, i) in agents" :key="agent.name" type="button" class="agent"
             :style="{ left: agent.x, top: agent.y }" :aria-pressed="i === active" aria-controls="agent-example"
-            @click="select(i)">
+            @pointerenter="$event.pointerType === 'mouse' && (select(i))" @click="select(i)">
             <span class="symbol">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">

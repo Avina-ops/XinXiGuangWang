@@ -11,14 +11,15 @@
   <div v-else-if="accordion" class="product-accordion" :class="{ 'is-single': accordionColumns.length === 1 }">
     <div v-for="(column, ci) in accordionColumns" :key="ci" class="accordion-list">
       <article v-for="product in column" :key="product.code" class="accordion-row reveal"
-        :class="{ open: openCode === product.code }">
-        <button type="button" class="accordion-row-head" :aria-expanded="openCode === product.code"
-          @click="toggle(product.code)">
+        :class="{ open: openCodes[ci] === product.code }">
+        <button type="button" class="accordion-row-head" :aria-expanded="openCodes[ci] === product.code"
+          @pointerenter="$event.pointerType === 'mouse' && (openCodes[ci] = product.code)"
+          @click="toggle(ci, product.code)">
           <span class="row-title">{{ product.name }}<small lang="en">{{ product.en }}</small></span>
           <span class="row-desc">{{ product.detail }}</span>
-          <span class="row-toggle" aria-hidden="true">{{ openCode === product.code ? "−" : "+" }}</span>
+          <span class="row-toggle" aria-hidden="true">{{ openCodes[ci] === product.code ? "−" : "+" }}</span>
         </button>
-        <div v-show="openCode === product.code" class="accordion-row-detail">
+        <div v-show="openCodes[ci] === product.code" class="accordion-row-detail">
           <div class="detail-tags">
             <span v-for="tag in product.tags" :key="tag">{{ tag }}</span>
           </div>
@@ -64,15 +65,15 @@ const props = defineProps({
   accordion: Boolean,
 });
 
-const openCode = ref("");
+const openCodes = ref([]);
 const accordionColumns = computed(() => {
   const items = props.products;
   if (items.length <= 4) return [items];
   const mid = Math.ceil(items.length / 2);
   return [items.slice(0, mid), items.slice(mid)];
 });
-function toggle(code) {
-  openCode.value = openCode.value === code ? "" : code;
+function toggle(ci, code) {
+  openCodes.value[ci] = openCodes.value[ci] === code ? "" : code;
 }
 
 // 卡片图标按产品编号后缀（SITE / CARD / LEAD…）取，不再显示 01、M01 等编号

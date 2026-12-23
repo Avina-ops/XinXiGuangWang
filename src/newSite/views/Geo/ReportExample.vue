@@ -57,7 +57,7 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
         </ol>
       </article>
     </div>
-    <RouterLink class="btn btn-primary" :to="audit">申请我的品牌诊断 →</RouterLink>
+    <RouterLink class="btn btn-primary" :to="audit">申请免费 GEO 诊断 →</RouterLink>
   </div>
 </template>
 

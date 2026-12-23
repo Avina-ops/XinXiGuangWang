@@ -10,7 +10,8 @@
 }
 
 .tech-horizon.skyline {
-  height: min(16dvh, 13vw);
+  height: min(39dvh, 29vw);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 45%) 32%, #000 68%);
 }
 
 .tech-horizon.skyline::before {
@@ -26,7 +27,7 @@
     opacity: 0.6;
   }
   .tech-horizon.skyline {
-    height: 10dvh;
+    height: min(33dvh, 30vw);
   }
 }
 
@@ -35,6 +36,6 @@
     inset-inline: -45%;
   }
   .tech-horizon.skyline {
-    height: 64px;
+    height: clamp(146px, 42vw, 220px);
   }
 }

@@ -37,30 +37,21 @@
 
 .hero-photo {
   position: absolute;
-  right: clamp(96px, 11.5vw, 210px);
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(56vw, 780px);
-  height: min(90dvh, 790px);
-  opacity: 0.95;
+  inset: 0 0 0 auto;
+  width: min(72vw, 1020px);
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, #000 8%, #000 90%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, #000 8%, #000 90%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent 10%, #000 46%);
+  mask-image: linear-gradient(to right, transparent 10%, #000 46%);
 }
 
 .hero-photo-img {
   position: absolute;
   inset: 0;
-  background: 78% center/cover no-repeat;
+  background: right center/cover no-repeat;
+  transform-origin: right center;
   will-change: opacity, transform;
-  animation: hero-photo-drift 7s ease-out both;
+  animation: hero-photo-drift 4s ease-out both;
 }
 
 .hero-fade-enter-active,
@@ -79,11 +70,11 @@
 
 @keyframes hero-photo-drift {
   from {
-    transform: scale(1.02);
+    transform: scale(1.005);
   }
 
   to {
-    transform: scale(1.07);
+    transform: scale(1.035);
   }
 }
 

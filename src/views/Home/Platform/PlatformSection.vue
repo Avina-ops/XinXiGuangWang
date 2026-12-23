@@ -18,7 +18,8 @@
         <br />
         打通企业增长的每一个关键环节，让 AI 成为增长的内生引擎。
       </p>
-      <button type="button" class="overview-toggle" ref="trigger" @click="expand"
+      <button type="button" class="overview-toggle" ref="trigger"
+        @pointerenter="$event.pointerType === 'mouse' && expand($event)" @click="expand"
         aria-controls="platform-stats overview-cards">
         展开详情
       </button>

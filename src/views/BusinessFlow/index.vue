@@ -24,7 +24,8 @@
     </div>
     <nav class="pipeline" aria-label="业务流程步骤">
       <button v-for="(item, i) in steps" :key="item.label" :class="{ lit: i <= current }"
-        :aria-current="i === current ? 'step' : null" @click="showStep(i)">
+        :aria-current="i === current ? 'step' : null" @pointerenter="$event.pointerType === 'mouse' && (showStep(i))"
+        @click="showStep(i)">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path :d="item.icon" />
         </svg>

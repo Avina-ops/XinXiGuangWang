@@ -13,7 +13,8 @@
       <p>
         不同发展阶段，不同业务需求，灵活的产品组合与企业级服务，帮助企业找到适合自己的 AI 增长路径。
       </p>
-      <button type="button" class="overview-toggle" ref="trigger" @click="expand"
+      <button type="button" class="overview-toggle" ref="trigger"
+        @pointerenter="$event.pointerType === 'mouse' && expand($event)" @click="expand"
         aria-controls="service-details service-note">
         展开详情
       </button>
@@ -36,6 +37,7 @@
           </li>
         </ul>
         <button :aria-expanded="item.code === 'GROWTH' ? undefined : selected === item.code"
+          @pointerenter="$event.pointerType === 'mouse' && (item.code !== 'GROWTH' && (selected = item.code))"
           @click="item.code === 'GROWTH' ? $router.push('/business.html') : toggle(item.code)">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path :d="item.icon" />

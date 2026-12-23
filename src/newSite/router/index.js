@@ -57,13 +57,15 @@ const router = createRouter({
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return saved;
-    if (!to.hash) return { top: 0 };
+    const costLink = to.path === "/technology.html" && to.query.governance === "cost";
+    const anchor = to.hash || (costLink ? "#governance" : "");
+    if (!anchor) return { top: 0 };
     if (to.path === "/contact.html" && to.hash === "#book") {
       return { el: "#book", behavior: "instant" };
     }
     const fullScreen = to.meta.screens && window.matchMedia("(min-width: 1001px)").matches;
     const headerHeight = document.querySelector(".navbar")?.offsetHeight ?? 0;
-    return { el: to.hash, top: fullScreen ? 0 : headerHeight };
+    return { el: anchor, top: fullScreen ? 0 : headerHeight };
   },
 });
 

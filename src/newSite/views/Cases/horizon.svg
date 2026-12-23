@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#53eaff"/>
+      <stop offset=".17" stop-color="#1079ff" stop-opacity=".88"/>
+      <stop offset=".55" stop-color="#174ef8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#1639ce" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sea" cx=".8" cy="0" r=".72">
+      <stop stop-color="#3089ff"/>
+      <stop offset=".38" stop-color="#0e3d9b"/>
+      <stop offset="1" stop-color="#06122c"/>
+    </radialGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#245aff" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#358eff"/>
+      <stop offset=".78" stop-color="#d8ffff"/>
+      <stop offset="1" stop-color="#31bfff"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="white"/>
+      <stop offset=".12" stop-color="#deffff"/>
+      <stop offset=".34" stop-color="#5eeaff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#1caeff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="313" height="227" patternUnits="userSpaceOnUse">
+      <path d="M22 48h1m76 85h1m138-32h1M174 17h1M50 210h1m168-29h1m49 29h1" stroke="#badfff" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="dots" width="8" height="7" patternUnits="userSpaceOnUse" patternTransform="skewX(-28) rotate(-9)">
+      <circle cx="2" cy="2" r="1.1" fill="#8edcff"/>
+    </pattern>
+    <path id="edge" d="M0 930Q650 345 1500 404"/>
+    <g id="hub">
+      <circle r="31" fill="url(#light)"/>
+      <circle r="10" stroke="#baffff" stroke-opacity=".65"/>
+      <circle r="4" fill="white"/>
+    </g>
+  </defs>
+  <path fill="url(#stars)" opacity=".36" d="M0 0h1440v800H0z"/>
+  <ellipse cx="1160" cy="410" rx="665" ry="425" fill="url(#sky)"/>
+  <g stroke="url(#rim)">
+    <use href="#edge" stroke-width="42" opacity=".07"/>
+    <use href="#edge" stroke-width="18" opacity=".14"/>
+    <use href="#edge" stroke-width="7" opacity=".45"/>
+    <path d="M0 930Q650 345 1500 404V950H0Z" fill="url(#sea)" stroke-width="2"/>
+  </g>
+  <path d="M0 930Q650 345 1500 404V950H0Z" fill="url(#dots)" opacity=".31"/>
+  <g stroke="#60caff" opacity=".29">
+    <path d="M60 902Q690 364 1500 414M110 910Q740 392 1500 441M180 928Q790 449 1500 490M280 940Q880 526 1500 572M400 966Q920 656 1500 698"/>
+    <path d="M1150 398Q740 510 604 810M1150 398Q920 520 870 810M1150 398Q1100 530 1190 810M1150 398Q1270 515 1500 681M1150 398Q830 424 300 810"/>
+  </g>
+  <g stroke="url(#rim)" stroke-width="1.6">
+    <path d="M388 752Q862 52 1301 575"/>
+    <path d="M702 637Q1058 18 1510 444"/>
+    <path d="M922 534Q1280 170 1500 470"/>
+    <path d="M496 810Q988 221 1442 741" stroke-dasharray="4 7"/>
+  </g>
+  <ellipse cx="1150" cy="398" rx="226" ry="62" fill="url(#light)"/>
+  <ellipse cx="1150" cy="398" rx="270" ry="5" fill="url(#light)"/>
+  <use href="#hub" x="702" y="637"/>
+  <use href="#hub" x="922" y="534"/>
+  <use href="#hub" x="1301" y="575"/>
+  <use href="#hub" x="388" y="752"/>
+  <circle cx="1072" cy="279" r="3" fill="#fff5cc"/>
+</svg>
