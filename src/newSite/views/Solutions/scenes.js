@@ -1,7 +1,7 @@
 export const scenes = [
   {
-    id: 'global', name: '出海制造与广交会', image: 'industry', material: '一份产品规格书',
-    tag: 'GLOBAL GO-TO-MARKET', title: '出海制造与广交会', focus: '海外市场拓展方案',
+    id: 'global', name: '制造业出海与全球市场拓展解决方案', image: 'industry', material: '一份产品规格书',
+    tag: 'GLOBAL GO-TO-MARKET', title: '制造业出海', focus: '与全球市场拓展解决方案',
     consult: '咨询出海方案', more: '查看 GEO 评估指标', link: '/geo.html#avi',
     steps: [
       {
@@ -25,8 +25,8 @@ export const scenes = [
     ]
   },
   {
-    id: 'operator', name: '运营商 Token FinOps', image: 'business', material: '一笔模型调用账单',
-    tag: 'TELECOM TOKEN FINOPS', title: '运营商 AI 成本管理', focus: '与渠道服务',
+    id: 'operator', name: '运营商 AI 业务运营与成本治理解决方案', image: 'business', material: '一笔模型调用账单',
+    tag: 'TELECOM TOKEN FINOPS', title: '运营商 AI 业务运营', focus: '与成本治理解决方案',
     consult: '咨询运营商方案', more: '查看技术架构', link: '/technology.html#technology',
     steps: [
       ['渠道服务', '渠道人员查阅服务目录与订购记录。', '服务目录', '智能客服\n适用场景  售后问答', '订购记录', '服务  文本问答\n状态  已开通'],
@@ -39,8 +39,8 @@ export const scenes = [
     }))
   },
   {
-    id: 'public', name: '政企可信传播', image: 'acquisition', material: '一份政策文件',
-    tag: 'TRUSTED COMMUNICATIONS', title: '政企可信传播', focus: '与品牌声誉治理',
+    id: 'public', name: '政企可信传播与品牌声誉管理解决方案', image: 'acquisition', material: '一份政策文件',
+    tag: 'TRUSTED COMMUNICATIONS', title: '政企可信传播', focus: '与品牌声誉管理解决方案',
     consult: '咨询政企传播方案', more: '了解技术架构', link: '/technology.html#technology',
     steps: [
       ['政策时效图谱', '核对发布时间、适用范围和修订条款。', '版本记录', '5 月 20 日发布\n适用于园区企业\n第二版修订申报期限'],

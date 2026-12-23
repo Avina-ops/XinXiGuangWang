@@ -4,7 +4,7 @@
     <div class="container">
       <div class="layout">
         <div class="intro reveal">
-          <div class="eyebrow">GROWTH CHALLENGES</div>
+          <div class="sec-tag">GROWTH CHALLENGES</div>
           <h2 id="challenge-title">增长的难题，<br />从来不止一个</h2>
           <p class="intro-desc">从获客转化到客户留存，企业增长面临多重挑战。基于真实业务场景，提供从诊断到落地的解决方案，助力企业持续增长。</p>
         </div>
@@ -17,19 +17,20 @@
             </button>
           </div>
 
-          <div class="chip-grid">
-            <article v-for="card in cards" :key="card.item.num" class="chip reveal"
-              :style="{ '--accent': current.accent }">
-              <div class="chip-head">
-                <span class="icon-box">
-                  <component :is="card.icon" />
-                </span>
-                <h3>{{ card.item.question || card.item.title }}</h3>
+          <ul class="challenge-list reveal" :style="{ '--accent': current.accent }">
+            <li v-for="item in items" :key="item.num" :class="{ open: expanded === item.num }">
+              <button type="button" class="row-head" :aria-expanded="expanded === item.num"
+                :aria-controls="'answer-' + item.num" @click="expanded = expanded === item.num ? null : item.num">
+                <span class="row-title">{{ item.title }}</span>
+                <span class="row-desc">{{ item.pain }}</span>
+                <span class="row-toggle" aria-hidden="true">{{ expanded === item.num ? '−' : '+' }}</span>
+              </button>
+              <div v-show="expanded === item.num" :id="'answer-' + item.num" class="answer">
+                <p v-if="item.question">{{ item.question }}</p>
+                <p><strong>{{ item.product }}</strong>{{ item.solution }}</p>
               </div>
-              <p class="pain">{{ card.item.pain }}</p>
-              <p class="solution"><span>{{ card.item.product }}</span>{{ card.item.solution }}</p>
-            </article>
-          </div>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -48,31 +49,8 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import {
-  Tools, VideoCamera, Search, TrendCharts, UserFilled, Calendar,
-  Monitor, Promotion, ShoppingCart, Picture, EditPen, Files,
-  Aim, DataAnalysis, Connection, Coin, MagicStick,
-} from "@element-plus/icons-vue";
+import { Calendar, MagicStick } from "@element-plus/icons-vue";
 import { painPoints, moreGroups } from "../../../views/Home/Hero/painPoints";
-
-const iconMap = {
-  "01": Tools,
-  "02": VideoCamera,
-  "03": Search,
-  "04": TrendCharts,
-  "05": UserFilled,
-  "06": Calendar,
-  "07": Monitor,
-  "08": Promotion,
-  "09": ShoppingCart,
-  "10": Picture,
-  "11": EditPen,
-  "12": Aim,
-  "13": DataAnalysis,
-  "14": Connection,
-  "15": Coin,
-  "16": Files,
-};
 
 const examples = [
   ["为什么 AI 介绍了同类产品，却没有提到我的品牌？", "核对典型提问与引用缺口，补充可验证的产品资料。"],
@@ -100,12 +78,12 @@ const links = [
 
 const active = ref(0);
 const current = computed(() => sections[active.value]);
-const cards = computed(() => current.value.items.map((item, i) => ({
-  item: i === current.value.feature[0]
-    ? { ...item, question: current.value.feature[1][0], solution: current.value.feature[1][1] }
-    : item,
-  icon: iconMap[item.num],
-})));
+const expanded = ref(null);
+watch(active, () => { expanded.value = null; });
+const items = computed(() => {
+  const { items, feature: [index, [question, solution]] } = current.value;
+  return items.map((item, i) => i === index ? { ...item, question, solution } : item);
+});
 
 const route = useRoute();
 const hashes = ["#challenges", "#pain-growth", "#pain-management"];
@@ -142,7 +120,7 @@ watch(() => route.hash, hash => {
 
 @media (min-width: 1001px) {
   .layout {
-    grid-template-columns: minmax(0, .56fr) minmax(0, 1.44fr)
+    grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
   }
 }
 
@@ -150,18 +128,6 @@ watch(() => route.hash, hash => {
   align-self: center
 }
 
-.eyebrow {
-  color: #8ea4c4;
-  font: 600 12px Arial;
-  letter-spacing: .18em
-}
-
-h2 {
-  font-size: clamp(30px, 3.1vw, 46px);
-  margin: 18px 0 22px;
-  font-weight: 600;
-  line-height: 1.32
-}
 
 .intro-desc {
   max-width: 26em;
@@ -219,91 +185,98 @@ button:hover {
   color: #fff
 }
 
-.chip-grid {
+.panel {
+  min-width: 0
+}
+
+.challenge-list {
+  --title-width: clamp(190px, 17vw, 240px);
+  --gap: clamp(12px, 1.2vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #ffffff30;
+}
+
+.challenge-list li {
+  border-bottom: 1px solid #ffffff30
+}
+
+.row-head {
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 1.8vw, 26px)
+  grid-template-columns: var(--title-width) minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: var(--gap);
+  padding: clamp(12px, 2.1dvh, 24px) 4px;
+  text-align: left;
+  transition: background .2s;
 }
 
-.chip {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: clamp(172px, 21vh, 200px);
-  padding: clamp(16px, 1.5vw, 22px);
-  border-radius: 15px;
-  background: linear-gradient(160deg, #f8fbff 0%, #eaf2fd 100%);
-  border: 1px solid #ffffff;
-  box-shadow: 0 12px 28px #01081c3d;
-  color: #152e57;
-  transition: transform .22s, box-shadow .22s
+.row-head:hover {
+  background: #ffffff0a
 }
 
-.chip:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 34px #01081c66
+.row-title {
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-.chip-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 10px
+.row-desc,
+.answer {
+  color: #b9cce6;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
-.icon-box {
+.row-desc {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.open .row-desc {
+  white-space: normal
+}
+
+.row-toggle {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  flex: none;
-  border-radius: 8px;
+  justify-self: end;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 13%, white);
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, white);
-  font-size: 16px
+  font-size: 20px;
+  line-height: 1;
 }
 
-#challenges .chip h3 {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding-top: 3px;
-  font-size: clamp(14px, 1.05vw, 16px);
-  font-weight: 700;
-  line-height: 1.45;
-  text-wrap: balance
+.open .row-toggle {
+  background: var(--accent);
+  color: #061331
 }
 
-#challenges .pain {
-  margin: 0;
-  color: #627697;
-  font-size: 12.5px;
-  line-height: 1.65;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden
+.answer {
+  padding: 0 4px 14px calc(4px + var(--title-width) + var(--gap));
+  color: #e2edff;
 }
 
-#challenges .solution {
-  margin: auto 0 0;
-  padding-top: 11px;
-  color: #35517d;
-  font-size: 11.5px;
-  line-height: 1.55;
-  border-top: 1px solid #dce6f5
+.answer p {
+  margin: 0
 }
 
-#challenges .solution span {
+.answer p+p {
+  margin-top: 6px
+}
+
+.answer strong {
   display: inline-block;
-  margin-right: 6px;
-  padding: 2px 6px;
+  margin-right: 8px;
+  padding: 1px 8px;
   border-radius: 5px;
-  color: color-mix(in srgb, var(--accent) 78%, #0a2a5c);
-  background: color-mix(in srgb, var(--accent) 13%, white);
-  font-size: 10.5px;
-  font-weight: 700
+  color: var(--accent);
+  background: #ffffff0d;
 }
 
 .foot {
@@ -349,12 +322,8 @@ button:hover {
     margin-bottom: 14px;
   }
 
-  .chip-head {
-    margin-bottom: 7px;
-  }
-
-  .solution {
-    padding-top: 8px;
+  .row-head {
+    padding-block: 10px
   }
 
   .foot {
@@ -373,12 +342,6 @@ button:hover {
   }
 }
 
-@media (max-width: 900px) {
-  .chip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-  }
-}
-
 @media (max-width: 760px) {
   .challenges .container {
     width: calc(100% - 40px)
@@ -393,16 +356,21 @@ button:hover {
     flex-wrap: wrap
   }
 
-  .chip {
-    min-height: 0
+  .row-head {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 6px 12px;
+  }
+
+  .row-toggle {
+    grid-area: 1 / 2 / 3 / 3
+  }
+
+  .answer {
+    padding-left: 4px
   }
 }
 
 @media (max-width: 520px) {
-  .chip-grid {
-    grid-template-columns: 1fr
-  }
-
   .foot .btn {
     width: 100%;
     justify-content: center

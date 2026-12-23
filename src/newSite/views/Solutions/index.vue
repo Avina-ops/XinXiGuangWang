@@ -37,19 +37,34 @@ const processIcons = {
 const catalog = new Map(clouds.flatMap(cloud => cloud.products.map(product =>
   [product.name, { ...product, cloud: cloud.id }])))
 const recommended = computed(() => sector.value[3].split('、').map(name => catalog.get(name)))
-const topic = ref('')
 const current = ref(0)
 const menu = ref(false)
 const expanded = ref(false)
+let previewTimer
+function restartPreviewTimer() {
+  clearInterval(previewTimer)
+  previewTimer = setInterval(() => {
+    const index = scenes.findIndex(s => s.id === preview.value.id)
+    preview.value = scenes[(index + 1) % scenes.length]
+  }, 3000)
+}
+function selectPreview(scene) {
+  preview.value = scene
+  restartPreviewTimer()
+}
 function updatePage() {
   current.value = pages.reduce((active, [id], i) =>
     document.getElementById(id)?.getBoundingClientRect().top <= innerHeight / 2 ? i : active, 0)
 }
 onMounted(() => {
   updatePage()
+  restartPreviewTimer()
   window.addEventListener('scroll', updatePage, { passive: true })
 })
-onUnmounted(() => window.removeEventListener('scroll', updatePage))
+onUnmounted(() => {
+  clearInterval(previewTimer)
+  window.removeEventListener('scroll', updatePage)
+})
 </script>
 
 <template>
@@ -60,13 +75,19 @@ onUnmounted(() => window.removeEventListener('scroll', updatePage))
       <span>{{ name }}</span> 0{{ i + 1 }}
     </RouterLink>
   </nav>
-  <section id="solutions-hero" class="panel night" :style="{ '--photo': 'url(/website/' + preview.image + '.webp)' }">
+  <section id="solutions-hero" class="panel night">
+    <div class="hero-photo" aria-hidden="true">
+      <Transition name="hero-fade">
+        <div :key="preview.id" class="hero-photo-img"
+          :style="{ backgroundImage: 'url(/website/' + preview.image + '.webp)' }"></div>
+      </Transition>
+    </div>
     <div class="wrap">
-      <small>SOLUTIONS</small>
-      <h1>行业解决方案</h1>
-      <p>从制造企业开拓海外市场，到运营商管理 AI 成本、政企机构解读政策，新熙科技将三大业务云融入行业日常工作。</p>
+      <small class="sec-tag">SOLUTIONS</small>
+      <h1 class="page-banner-title">行业解决方案</h1>
+      <p class="page-banner-desc">从制造企业开拓海外市场，到运营商管理 AI 成本、政企机构解读政策，新熙科技将三大业务云融入行业日常工作。</p>
       <RouterLink v-for="(s, i) in scenes" :key="s.id" :to="'#' + s.id" class="entry"
-        :class="{ chosen: preview.id === s.id }" @mouseenter="preview = s" @focus="preview = s">
+        :class="{ chosen: preview.id === s.id }" @mouseenter="selectPreview(s)" @focus="selectPreview(s)">
         <small>0{{ i + 1 }}</small>{{ s.name }} <span>{{ s.material }}</span> ↘
       </RouterLink>
       <RouterLink class="next" to="#industries">更多行业应用 ↓</RouterLink>
@@ -77,7 +98,7 @@ onUnmounted(() => window.removeEventListener('scroll', updatePage))
     :class="{ night: s.id === 'operator', example: s.id !== 'global' }">
     <div class="wrap">
       <div class="industry-heading">
-        <small>{{ s.tag }}</small>
+        <small class="sec-tag">{{ s.tag }}</small>
         <h2>{{ s.title }}<em>{{ s.id === 'global' ? ' · ' : '' }}{{ s.focus }}</em></h2>
       </div>
       <div class="industry-board">
@@ -112,7 +133,8 @@ onUnmounted(() => window.removeEventListener('scroll', updatePage))
               <div class="pair">
                 <article><strong>{{ records[i].source }}</strong>{{ records[i].detail }}</article>
                 <article v-if="s.id === 'public' && selected[i] === 1 && question">
-                  <strong>公众问答</strong>个人可以申报吗？<br>第三条规定，申报主体为园区企业。</article>
+                  <strong>公众问答</strong>个人可以申报吗？<br>第三条规定，申报主体为园区企业。
+                </article>
                 <article v-else><strong>{{ records[i].result }}</strong>{{ records[i].summary }}</article>
               </div>
             </div>
@@ -131,8 +153,8 @@ onUnmounted(() => window.removeEventListener('scroll', updatePage))
   <section id="industries" class="panel night">
     <div class="wrap">
       <div class="industry-heading">
-        <small>MORE INDUSTRIES</small>
-        <h2>更多行业，<em>更多增长场景</em></h2>
+        <small class="sec-tag">MORE INDUSTRIES</small>
+        <h2>深耕多元行业，探索更多增长可能</h2>
       </div>
       <div class="industry-board">
         <div class="industry-menu" role="group" aria-label="选择行业">
@@ -172,18 +194,11 @@ onUnmounted(() => window.removeEventListener('scroll', updatePage))
 
   <section id="solution-contact" class="panel night">
     <div class="consult">
-      <small>SOLUTION CONSULTATION</small>
+      <small class="sec-tag">SOLUTION CONSULTATION</small>
       <h2>您的行业，我们懂</h2>
       <p>告诉我们您的业务流程和最想改善的环节，一起找到合适的产品与实施方式。</p>
       <div class="actions">
-        <select v-model="topic" aria-label="咨询方向">
-          <option value="">选择咨询方向（可选）</option>
-          <option v-for="s in scenes" :key="s.id" :value="'solution=' + s.id">{{ s.name }}</option>
-          <optgroup label="其他行业">
-            <option v-for="[id, name] in sectors" :key="id" :value="'sector=' + id">{{ name }}</option>
-          </optgroup>
-        </select>
-        <RouterLink class="btn btn-primary cta-swap" :to="'/contact.html?' + (topic || 'topic=solutions') + '#book'">
+        <RouterLink class="btn btn-primary cta-swap" to="/contact.html?topic=solutions#book">
           <span class="cta-label">
             <span class="cta-idle">定制解决方案 →</span>
             <span class="cta-hover" aria-hidden="true">联系我们</span>

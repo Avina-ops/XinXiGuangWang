@@ -1,18 +1,17 @@
 <template>
   <!-- 首屏 -->
-  <section class="hero" id="hero">
+  <section class="hero night" id="hero">
+    <BrandEmblem class="hero-emblem" />
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
-          <BrandEmblem class="hero-emblem" />
           <h1 class="geo-wordmark">新熙 <strong>GEO</strong></h1>
           <div class="hero-kicker" lang="en">Agentic MarTech</div>
           <p class="geo-promise"><span>让世界看见你</span><span>让增长可衡量</span></p>
           <p class="geo-platform">面向全球与本土市场的 AI 全域增长平台</p>
         </div>
         <!-- <h2 class="hero-positioning">AI 驱动的营销科技公司</h2> -->
-        <p class="hero-sub">新熙科技以 AI 与智能体工程为核心，打造面向全球与本土的 AI 全域增长平台——1 个 Agentic OS 底座 + 3
-          大核心业务云 + 12 款标准产品 + 3 大战略行业套件，为企业智慧经营与全域增长全面赋能。</p>
+        <p class="hero-sub">以 AI 搜索营销、智能内容生产与数智化经营为核心，帮助企业拓展国内外市场，提升品牌影响力，将客户关注转化为可持续的业务增长。</p>
       </div>
       <div class="hero-actions">
         <!-- <p class="hero-signature" lang="en">BE SEEN. BE ATTRIBUTED</p> -->
@@ -53,7 +52,6 @@
       <div class="identity-intro reveal">
         <div class="sec-tag">WHO WE ARE</div>
         <h2>致力于成为一家在 AI 时代，为企业智慧经营与全域增长全面赋能的营销科技公司。</h2>
-        <span class="intro-rule" aria-hidden="true"></span>
         <p class="intro-sub">用 AI 连接营销与增长<br />让每一家企业，都拥有更智能的增长引擎</p>
       </div>
 
@@ -115,7 +113,7 @@
   <!-- 旗舰产品 GEO -->
   <section id="geo" class="section section-dark">
     <div class="container featured">
-      <div class="reveal">
+      <div class="featured-intro reveal">
         <div class="sec-tag">FEATURED PRODUCT / XINXI GEO</div>
         <h2>让品牌在 AI 搜索中<br><span class="geo-h2-line">被看见、被推荐、被选择</span></h2>
         <p>全栈 GEO 智擎把品牌提及、引用来源和推荐顺位放在同一份分析中，帮助团队判断下一步该优化哪些内容。</p>
@@ -347,9 +345,10 @@ section[id] .hero-stats-inner {
   margin-block: auto;
 }
 
-/* 与原版首屏标题上方的品牌徽标保持一致 */
 .hero-emblem {
   display: block;
+  align-self: center;
+  flex: none;
   width: clamp(72px, 7vw, 112px);
   height: auto;
   aspect-ratio: 144 / 132;
@@ -378,7 +377,7 @@ section[id] .hero-stats-inner {
   }
 
   .geo-brand .geo-promise {
-    font-size: min(6.5cqi, 5.2dvh, 48px);
+    font-size: min(5.6cqi, 4dvh, 36px);
   }
 
   .hero-layout .hero-content .hero-sub {
@@ -452,27 +451,7 @@ section[id] .hero-stats-inner {
   gap: var(--column-gap);
 }
 
-.identity-intro .sec-tag {
-  color: var(--cap-accent);
-  letter-spacing: .16em
-}
 
-.identity h2 {
-  font-size: clamp(28px, 2.9vw, 42px);
-  line-height: 1.5;
-  font-weight: 700;
-  margin: 16px 0 0;
-  text-wrap: pretty
-}
-
-.intro-rule {
-  display: block;
-  width: 46px;
-  height: 3px;
-  margin: 26px 0 20px;
-  border-radius: 2px;
-  background: var(--cap-accent)
-}
 
 .intro-sub {
   margin: 0;
@@ -643,9 +622,29 @@ section[id] .hero-stats-inner {
   text-decoration: underline
 }
 
+@media (min-width: 1001px) {
+
+  .identity-intro,
+  .featured-intro {
+    order: 1;
+  }
+
+  .featured {
+    --intro-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  #news .sec-head {
+    flex-direction: row-reverse;
+  }
+
+  #news .sec-head>div {
+    text-align: right;
+  }
+}
+
 @media (min-width: 1001px) and (max-width: 1340px) {
   .identity {
-    grid-template-columns: var(--intro-columns);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
   .capability-row-head,
@@ -665,9 +664,6 @@ section[id] .hero-stats-inner {
     gap: clamp(26px, 4vh, 44px)
   }
 
-  .intro-rule {
-    margin: 18px 0 14px
-  }
 }
 
 @media(max-width:900px) {
@@ -734,7 +730,7 @@ section[id] .hero-stats-inner {
 }
 
 #geo {
-  background: radial-gradient(ellipse at right center, #123766, transparent 70%), #07182f;
+  background: radial-gradient(ellipse at left center, #123766, transparent 70%), #07182f;
   color: white;
 }
 
@@ -987,9 +983,6 @@ section[id] .hero-stats-inner {
   margin-bottom: 10px;
 }
 
-#news .sec-title {
-  margin-bottom: 0;
-}
 
 @media (min-width: 1001px) {
 

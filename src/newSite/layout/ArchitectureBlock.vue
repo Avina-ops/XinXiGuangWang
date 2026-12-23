@@ -1,5 +1,6 @@
 <template>
   <section id="technology" class="section section-dark grid-bg-dark">
+    <div class="tech-horizon skyline" aria-hidden="true"></div>
     <div class="glow-orb" style="width:400px; height:400px; background:rgba(37,99,235,0.25); top:10%; right:-100px">
     </div>
     <div class="container">
@@ -21,22 +22,23 @@
     </div>
   </section>
   <section class="section section-dark grid-bg-dark">
-    <div class="container">
-      <div class="sec-head center reveal">
+    <div class="container mechanisms">
+      <div class="mechanism-intro reveal">
         <div v-if="mechTag" class="sec-tag cyan">{{ mechTag }}</div>
         <h2 class="sec-title">{{ mechTitle }}<span class="hl">{{ mechHl }}</span></h2>
         <p v-if="mechDesc" class="sec-desc">{{ mechDesc }}</p>
       </div>
-      <div class="mechanism-grid">
-        <div v-for="(item, i) in mechanisms" :key="item.title" class="mechanism-card reveal"
-          :class="i % 3 ? 'reveal-delay-' + (i % 3) : ''">
-          <div class="mechanism-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path v-for="d in item.icon" :key="d" :d="d" />
-            </svg></div>
-          <div class="mechanism-title">{{ item.title }}</div>
-          <p class="mechanism-desc">{{ item.desc }}</p>
-        </div>
-      </div>
+      <ul class="mechanism-list reveal">
+        <li v-for="(item, i) in mechanisms" :key="item.title">
+          <button type="button" :aria-expanded="expanded === i" :aria-controls="'mechanism-' + i"
+            @click="expanded = expanded === i ? null : i">
+            <span class="name">{{ item.title }}<small lang="en">{{ item.en }}</small></span>
+            <span class="summary">{{ item.summary }}</span>
+            <span class="toggle" aria-hidden="true">{{ expanded === i ? '−' : '+' }}</span>
+          </button>
+          <p v-show="expanded === i" :id="'mechanism-' + i">{{ item.desc }}</p>
+        </li>
+      </ul>
       <div v-if="more" class="reveal arch-more">
         <RouterLink class="btn btn-outline-light" to="/technology.html">深入了解技术架构
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -49,7 +51,10 @@
 </template>
 
 <script setup>
+import { ref } from "vue";
 import { layers, mechanisms } from "../data/architecture";
+
+const expanded = ref(null);
 
 defineProps({
   tag: {
@@ -119,28 +124,116 @@ defineProps({
   .arch-note {
     margin-top: 12px;
   }
+}
 
-  .mechanism-grid {
-    gap: 14px;
+.mechanisms {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 32px 6%;
+  align-items: center;
+}
+
+.mechanism-intro .sec-desc {
+  margin-inline: 0
+}
+
+.arch-more {
+  grid-column: 1 / -1
+}
+
+.mechanism-list {
+  --line: 1px solid #a0caff38;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--line);
+}
+
+.mechanism-list li {
+  border-bottom: var(--line)
+}
+
+.mechanism-list button {
+  display: grid;
+  grid-template-columns: 39% 1fr 28px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: clamp(12px, 2dvh, 24px) 4px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: white;
+  cursor: pointer;
+}
+
+.mechanism-list button:hover {
+  background: #80baff0c
+}
+
+.name {
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 700;
+  line-height: 1.4
+}
+
+.name small {
+  display: block;
+  margin-top: 4px;
+  color: #80dafa;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+.summary,
+.mechanism-list p {
+  color: #bfcee6;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.mechanism-list p {
+  margin: 0 44px 16px 4px
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #80dafa80;
+  color: #80dafa;
+  font-size: 21px;
+  line-height: 1;
+}
+
+[aria-expanded="true"] .toggle {
+  background: #80dafa;
+  color: #091933
+}
+
+@media (max-width: 1000px) {
+  .mechanisms {
+    grid-template-columns: minmax(0, 1fr)
+  }
+}
+
+@media (max-width: 700px) {
+  .mechanism-list button {
+    grid-template-columns: 1fr 28px;
+    gap: 6px 12px;
+    padding-block: 18px;
   }
 
-  .mechanism-grid .mechanism-card {
-    padding: 14px 16px;
+  .toggle {
+    grid-area: 1 / 2 / 3 / 3
   }
 
-  .mechanism-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .mechanism-title {
-    margin: 8px 0 4px;
-    font-size: 17px;
-  }
-
-  .mechanism-desc {
-    margin: 0;
-    line-height: 1.55;
+  .mechanism-list p {
+    margin-right: 4px
   }
 }
 </style>

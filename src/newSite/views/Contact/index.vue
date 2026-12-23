@@ -1,14 +1,16 @@
 <template>
-  <PageBanner v-if="isGeo" label="REQUEST A GEO AUDIT" title="申请 GEO 诊断"
-    intro="提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。" />
-  <PageBanner v-else label="CONTACT US" title="联系我们" intro="立即预约产品演示，获取专属您的数智化全域增长解决方案。我们的专家团队将在 24 小时内与您联系。" />
+  <PageBanner id="audit-intro" :label="isGeo ? 'REQUEST A GEO AUDIT' : 'BOOK A DEMO'"
+    :title="isGeo ? '申请 GEO 诊断' : '预约产品演示'"
+    :intro="isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
+    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isGeo ? '填写诊断申请' : '填写预约信息' }} ↓</RouterLink>
+  </PageBanner>
 
-  <section id="book" class="section section-white contact-section">
+  <section id="book" class="section section-white contact-section audit-book">
     <div class="container contact-grid split-layout">
       <!-- 预约表单 -->
       <form class="contact-card" @submit.prevent="submit">
         <div class="sec-tag">{{ isGeo ? "GEO AUDIT" : "BOOK A DEMO" }}</div>
-        <h2 class="sec-title">{{ isGeo ? "申请 GEO 诊断" : "预约产品演示" }}</h2>
+        <h2 class="sec-title">{{ isGeo ? "填写诊断申请" : "预约产品演示" }}</h2>
         <p class="contact-lead">{{ isGeo ? "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
         </p>
         <div class="form-grid">
@@ -38,7 +40,7 @@
             </select>
           </label>
           <label class="form-full">需求描述
-            <textarea :value="initialMessage" name="message" rows="4" maxlength="600"
+            <textarea :value="initialMessage" name="message" rows="2" maxlength="600"
               :placeholder="isGeo ? '请填写品牌名称、目标市场和客户常问的问题' : '请简要描述您的业务需求或场景'"></textarea>
           </label>
         </div>
@@ -66,13 +68,30 @@
           </div>
         </div>
         <div class="contact-why">
-          <h3>{{ isGeo ? "诊断前需要准备什么？" : "为什么预约演示？" }}</h3>
+          <h3>{{ isGeo ? "诊断前需要准备什么？" : "演示前需要准备什么？" }}</h3>
           <ol>
-            <li v-for="(text, i) in (isGeo ? materials : whys)" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
+            <li v-for="(text, i) in materials" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
           </ol>
+          <div class="audit-process">
+            <strong>{{ isGeo ? '诊断流程' : '预约流程' }}</strong>
+            <ol>
+              <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
+              }}</span>{{ step }}</li>
+            </ol>
+          </div>
         </div>
       </aside>
     </div>
+  </section>
+  <section id="audit-contact">
+    <div class="audit-help">
+      <div class="sec-tag">CONTACT US</div>
+      <h2>与顾问沟通</h2>
+      <p>提交表单后，顾问将与您联系，确认需求并安排后续服务。</p>
+      <p>服务时间 · {{contactInfo.find(item => item.label === '服务时间').value}}</p>
+      <RouterLink class="btn btn-primary" :to="bookLink">返回表单 ↑</RouterLink>
+    </div>
+    <SiteFooter />
   </section>
 </template>
 
@@ -81,6 +100,7 @@ import { ref } from "vue";
 import { useRoute } from "vue-router";
 import { plans } from "../../data/plans";
 import PageBanner from "../../layout/PageBanner.vue";
+import SiteFooter from "../../layout/SiteFooter.vue";
 
 const industries = ["制造业", "消费零售", "医疗健康", "教育培训", "本地生活", "商务服务", "政企 / 央国企", "其他"];
 const interests = [
@@ -106,17 +126,16 @@ const contactInfo = [
   { label: "服务时间", value: "周一至周五 9:00 - 18:00", icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M12 6v6l4 2"] },
 ];
 
-const materials = ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"];
-const whys = [
-  "一对一了解您的业务场景与增长痛点",
-  "现场演示最匹配的产品功能与操作流程",
-  "获取专属的解决方案与报价建议",
-  "无义务咨询，全程专业顾问跟进",
-];
-
 const industry = ref("");
 const route = useRoute();
 const isGeo = route.query.topic === "geo";
+const materials = isGeo
+  ? ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"]
+  : ["公司所属行业和主要业务", "希望了解的产品或方案", "演示中希望解决的具体问题"];
+const steps = isGeo
+  ? ["提交品牌信息", "分析 AI 搜索表现", "获取诊断报告", "顾问解读"]
+  : ["提交预约信息", "确认业务需求", "约定演示时间", "产品演示与答疑"];
+const bookLink = { path: route.path, query: route.query, hash: "#book" };
 const solution = new Map([
   ["global", "出海制造 GTM"],
   ["operator", "运营商生态"],
@@ -157,6 +176,202 @@ async function submit(event) {
 </script>
 
 <style scoped>
+#audit-intro,
+#book.audit-book,
+#audit-contact {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(var(--header-height) + 2dvh) 2dvh;
+}
+
+#audit-intro .btn,
+.audit-help .btn {
+  margin-top: 28px
+}
+
+#book.audit-book {
+  background: #f3f7ff
+}
+
+.audit-book .contact-grid {
+  align-items: stretch
+}
+
+.audit-book .contact-aside {
+  grid-template-rows: 1fr auto;
+  gap: 16px
+}
+
+.audit-book .contact-why {
+  grid-row: 1;
+  display: grid;
+  align-content: center;
+  padding: clamp(20px, 3vh, 36px);
+  background: linear-gradient(135deg, #0a2049, #174fab);
+}
+
+.audit-book .contact-why h3 {
+  font-size: clamp(20px, 1.6vw, 26px)
+}
+
+.audit-book .contact-why>ol {
+  gap: 0
+}
+
+.audit-book .contact-why>ol li {
+  font-size: 16px;
+  color: white;
+  padding-block: clamp(7px, 1.2vh, 14px);
+  border-top: 1px solid #ffffff30;
+}
+
+.audit-book .contact-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: clamp(20px, 3vh, 36px);
+  background: white;
+  color: #142b52;
+  box-shadow: 0 12px 36px #15366a0d;
+}
+
+.audit-book .contact-info h3 {
+  grid-column: 1/-1;
+  margin: 0
+}
+
+.audit-book .contact-row {
+  padding: 0;
+  gap: 10px
+}
+
+.audit-book .contact-ico {
+  background: #eff5ff;
+  color: #2563da
+}
+
+.audit-book .contact-row small {
+  color: #576e90
+}
+
+.audit-book .contact-row strong {
+  font-size: 13px
+}
+
+.audit-book .contact-submit {
+  width: fit-content;
+  padding: 13px 28px;
+  justify-content: center
+}
+
+#audit-contact {
+  padding: 0;
+  background: linear-gradient(155deg, #fff, #d7eaff)
+}
+
+.audit-help {
+  flex: 1 0 auto;
+  text-align: center;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: calc(var(--header-height) + 20px) 5% 22px
+}
+
+.audit-help p {
+  color: #405577;
+  line-height: 1.8
+}
+
+#audit-contact :deep(.footer) {
+  padding-block: 3dvh
+}
+
+#audit-contact :deep(.footer-bottom) {
+  margin-top: 16px;
+  padding-top: 12px
+}
+
+@media (min-width: 1001px) {
+  .audit-book .contact-card {
+    padding: clamp(18px, 2.4vh, 32px) 30px
+  }
+
+  .audit-book .form-grid {
+    gap: clamp(8px, 1.3vh, 16px) 18px
+  }
+
+  .audit-book .form-grid :is(input, select, textarea) {
+    margin-top: 4px;
+    padding: 8px 12px;
+    line-height: 1.4
+  }
+
+  .audit-book .contact-lead {
+    margin-bottom: 12px
+  }
+
+  .audit-book .contact-submit {
+    margin-top: 16px;
+    padding: 12px 28px
+  }
+
+  .audit-book .contact-note {
+    margin-top: 8px
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 760px) {
+  #book.audit-book {
+    padding-block: calc(var(--header-height) + 8px) 8px
+  }
+
+  #site-content #book.audit-book h2 {
+    font-size: 34px;
+    margin-block: 4px
+  }
+
+  .audit-book .form-grid {
+    row-gap: 6px
+  }
+
+  .audit-book .contact-card {
+    padding-block: 14px
+  }
+}
+
+.audit-process {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff30
+}
+
+.audit-process strong {
+  font-size: 18px
+}
+
+.audit-book .audit-process ol {
+  margin-top: 12px;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px
+}
+
+.audit-book .audit-process li {
+  gap: 6px;
+  color: #e2edff;
+  font-size: 14px
+}
+
+@media (max-width: 560px) {
+
+  .audit-book .contact-info,
+  .audit-book .audit-process ol {
+    grid-template-columns: 1fr
+  }
+}
+
 .contact-section {
   background: #fff;
 }

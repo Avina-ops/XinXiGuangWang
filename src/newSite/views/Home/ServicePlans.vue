@@ -1,9 +1,9 @@
 <template>
   <section id="sku" class="plans">
     <div class="plan-wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head center reveal">
         <div>
-          <small>SERVICE PLANS</small>
+          <small class="sec-tag">SERVICE PLANS</small>
           <h2>四种服务版本，按需选择</h2>
           <p>根据市场范围、团队规模与数据管理要求，选择适合企业的服务方式。</p>
         </div>
@@ -78,17 +78,6 @@ const opened = ref("");
   margin-bottom: clamp(28px, 4vh, 56px)
 }
 
-small {
-  color: #165dda;
-  letter-spacing: .16em;
-  font-weight: 600
-}
-
-h2 {
-  margin: 10px 0;
-  font-size: clamp(30px, 3vw, 50px);
-  line-height: 1.3
-}
 
 .sec-head p {
   margin: 0;

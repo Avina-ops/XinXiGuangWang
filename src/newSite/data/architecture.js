@@ -33,52 +33,39 @@ export const layers = [
 
 export const mechanisms = [
   {
-    title: "上下文工程 Context Engineering",
+    title: "上下文工程",
+    en: "Context Engineering",
+    summary: "为当前任务匹配知识与指令",
     desc: "根据用户意图与业务规则动态组织上下文，为智能体提供与当前任务相关的知识和指令。",
-    icon: [
-      "M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z",
-      "M19 11a7 7 0 0 1-14 0M12 18v3",
-    ],
   },
   {
-    title: "AI Foundry 能力流水线",
+    title: "能力流水线",
+    en: "AI Foundry",
+    summary: "把业务流程封装成可复用的技能",
     desc: "将业务规则与操作流程封装为智能体技能（Skills），支持跨场景编排与复用。",
-    icon: [
-      "M18 8h1a4 4 0 0 1 0 8h-1",
-      "M6 8H5a4 4 0 0 0 0 8h1",
-      "M8 8v8M12 6v12M16 8v8",
-    ],
   },
   {
     title: "权限、合规、安全与审计",
+    en: "Security & Audit",
+    summary: "控制数据访问，追溯操作责任",
     desc: "全生命周期治理体系，满足政企数据不出域、人责可追溯的安全红线，让 AI 应用安全可信。",
-    icon: [
-      "M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z",
-      "M8 10V7a4 4 0 0 1 8 0v3",
-    ],
   },
   {
-    title: "MCP / A2A 连接协议",
+    title: "连接协议",
+    en: "MCP / A2A",
+    summary: "连接外部工具与其他智能体",
     desc: "标准化连接总线，打通内外工具与智能体协作，构建开放、可扩展的 Agentic 生态体系。",
-    icon: [
-      "M6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
-      "M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
-      "M18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
-      "M8.5 10.5l7-3M8.5 13.5l7 3",
-    ],
   },
   {
     title: "可观测性治理与评估",
+    en: "Observability & Evaluation",
+    summary: "追踪调用链路，比较版本质量",
     desc: "通过 OpenTelemetry 追踪智能体调用链路，结合基准测试集评估不同版本的响应质量。",
-    icon: ["M3 12h4l3-9 4 18 3-9h4"],
   },
   {
-    title: "CID-CORE 智能运营中枢",
+    title: "智能运营中枢",
+    en: "CID-CORE",
+    summary: "统一调度模型与算力",
     desc: "一体化智能运营中台，统一模型调度与算力治理，让 AI 能力始终稳定、可控、高效。",
-    icon: [
-      "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
-      "M9 9h6v6H9z",
-      "M9 1v2M15 1v2M9 21v2M15 21v2M1 9h2M1 15h2M21 9h2M21 15h2",
-    ],
   },
 ];

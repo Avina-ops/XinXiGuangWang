@@ -2,7 +2,7 @@
   <section id="technology" ref="section" class="technology" aria-labelledby="os-title">
     <div class="tech-wrap">
       <div class="os-intro reveal">
-        <div class="eyebrow">AGENTIC OS</div>
+        <div class="sec-tag">AGENTIC OS</div>
         <h2 id="os-title">让 AI 智能体协同工作<br>让企业增长更高效</h2>
         <p>连接企业知识、业务系统与 AI 模型，让智能体分工处理获客、内容制作、销售跟进和效果分析。关键决策由团队审核。</p>
         <RouterLink to="/technology.html" class="os-link">
@@ -160,14 +160,6 @@ onUnmounted(() => {
   grid-template-columns: var(--intro-columns);
   gap: var(--column-gap);
   align-items: center;
-}
-
-.eyebrow {
-  color: #86e0ff
-}
-
-.os-intro h2 {
-  margin: 20px 0 24px
 }
 
 .os-intro p {

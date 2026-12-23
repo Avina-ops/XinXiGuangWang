@@ -3,7 +3,7 @@ export const chapters = [
     "id": "geo-hero",
     "tag": "GEO MARKETING",
     "title": "AI 如何介绍您的品牌？",
-    "desc": "全栈 GEO 智擎追踪品牌在 AI 搜索中的提及、引用与推荐顺位。对照品牌资料，识别产品描述中的偏差与遗漏，助力品牌从“被看见”，到被信任。"
+    "desc": "当客户向 AI 咨询产品、比较品牌、寻找供应商时，您的品牌是否被提及？竞争对手为什么被优先推荐？新熙 GEO 帮助您了解品牌在 AI 搜索中的真实表现，发现潜在增长机会。"
   },
   {
     "id": "search-shift",
@@ -33,7 +33,7 @@ export const chapters = [
   {
     "id": "monitor",
     "tag": "MONITORING ARCHITECTURE",
-    "title": "三层监测架构，透视 AI 的每一次推荐",
+    "title": "三层监测架构，深入分析 AI 推荐背后的信息来源",
     "desc": "从信源、引用到最终回答，逐层核对 AI 如何描述品牌，以及这些描述是否有据可查。"
   },
   {
@@ -41,6 +41,12 @@ export const chapters = [
     "tag": "GEO BY INDUSTRY",
     "title": "不同行业的 GEO 优化重点",
     "desc": "从客户选购时关注的信息出发，确定品牌需要核对的内容和持续跟踪的指标。"
+  },
+  {
+    "id": "why-geo",
+    "tag": "WHY XINXI GEO",
+    "title": "为什么选择新熙 GEO？",
+    "desc": "我们用同一组客户问题对比品牌与竞品，核对 AI 回答引用的资料，再按优先级给出优化建议。"
   }
 ];
 

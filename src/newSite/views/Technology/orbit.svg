@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 500">
+  <style>
+    @keyframes drift { to { transform: rotate(360deg) } }
+    @keyframes signal { to { stroke-dashoffset: -120 } }
+    @keyframes pulse { to { opacity: .55 } }
+    @keyframes hover { to { transform: translateY(-8px) } }
+    @media (prefers-reduced-motion: no-preference) {
+      .satellites { animation: drift 22s linear infinite }
+      .signal { animation: signal 2.8s linear infinite }
+      .return { animation-direction: reverse; animation-delay: -1.4s }
+      .light { animation: pulse 2.5s ease-in-out infinite alternate }
+      .stack { animation: hover 2.5s ease-in-out infinite alternate }
+    }
+  </style>
+  <defs>
+    <g id="spark">
+      <circle r="18" fill="url(#halo)"/>
+      <circle r="4" fill="white"/>
+      <path d="M-18 0H18M0-12V12" stroke="#bffaff"/>
+    </g>
+    <radialGradient id="halo">
+      <stop stop-color="#50eaff"/><stop offset=".55" stop-color="#217fff" stop-opacity=".58"/><stop offset="1" stop-color="#006aff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#2966ba"/><stop offset=".22" stop-color="#65dfff"/><stop offset=".5" stop-color="#edffff"/><stop offset=".8" stop-color="#68dcff"/><stop offset="1" stop-color="#2461ba"/>
+    </linearGradient>
+    <radialGradient id="face" cy=".42" r=".6">
+      <stop stop-color="#144cbb"/><stop offset=".58" stop-color="#2287ed"/><stop offset=".88" stop-color="#63d9ff"/><stop offset="1" stop-color="#edffff"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".38" cy=".34" r=".68">
+      <stop stop-color="#5197dc"/><stop offset=".55" stop-color="#22518e"/><stop offset=".83" stop-color="#70bbf1"/><stop offset="1" stop-color="#daffff"/>
+    </radialGradient>
+    <g id="pod">
+      <ellipse rx="62" ry="43" fill="url(#halo)"/>
+      <ellipse cy="6" rx="43" ry="26" fill="#153e75" stroke="#5696df"/>
+      <ellipse rx="43" ry="26" fill="url(#edge)"/>
+      <ellipse cy="-4" rx="42" ry="25" fill="#235791" stroke="#8dcfff"/>
+      <ellipse cy="-3" rx="35" ry="20" fill="url(#face)"/>
+      <circle cy="-16" r="32" fill="url(#glass)" stroke="#b6edff" stroke-width="1.5"/>
+      <path d="M-25-27Q-17-47 4-44Q-15-39-25-27" fill="white"/>
+      <ellipse cx="-18" cy="-36" rx="5" ry="3" fill="white" opacity=".7"/>
+    </g>
+  </defs>
+  <g transform="translate(340 260)">
+    <ellipse rx="300" ry="218" fill="url(#halo)" opacity=".5"/>
+    <g fill="none" stroke="#66baff">
+      <ellipse rx="332" ry="231" opacity=".1"/>
+      <ellipse rx="260" ry="180" opacity=".16"/>
+      <ellipse rx="280" ry="194" stroke="url(#edge)" stroke-width="1.5" opacity=".8"/>
+      <path d="M-280 0H280M-140-168 140 168M140-168-140 168" opacity=".53"/>
+      <path d="M0-240V240M-340-140 340 140M340-140-340 140" opacity=".15"/>
+      <ellipse rx="175" ry="121" opacity=".28"/>
+      <ellipse rx="156" ry="108" stroke-dasharray="2 13" stroke-width="4"/>
+      <ellipse rx="141" ry="97" stroke-width="2"/>
+    </g>
+    <g transform="scale(1 .69286)">
+      <g class="satellites">
+        <path d="M265-90A280 280 0 0 1 280 0M-265 90A280 280 0 0 1-280 0" fill="none" stroke="#9ff8ff" stroke-width="3"/>
+        <use xlink:href="#spark" x="280"/>
+        <use xlink:href="#spark" x="-280"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#c0ffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 114">
+      <path class="signal" pathLength="360" d="M120 0H280M-60-72-140-168M-60 72-140 168"/>
+      <path class="signal return" pathLength="360" d="M-120 0H-280M60-72 140-168M60 72 140 168"/>
+    </g>
+    <ellipse class="light" cy="10" rx="207" ry="148" fill="url(#halo)"/>
+    <ellipse rx="120" ry="85" fill="#268afa" stroke="#58cfff" stroke-width="3"/>
+    <ellipse cy="-9" rx="119" ry="84" fill="url(#edge)"/>
+    <ellipse cy="-18" rx="119" ry="84" fill="url(#face)" stroke="#adebff" stroke-width="2"/>
+    <ellipse cy="-18" rx="106" ry="73" fill="none" stroke="#eeffff" stroke-opacity=".65"/>
+    <ellipse class="light" cy="29" rx="68" ry="22" fill="url(#halo)"/>
+    <g class="stack">
+    <g fill="url(#edge)" stroke="#d4ffff" stroke-linejoin="round">
+      <path d="M-42-10 0 13 42-10V1L0 25-42 1Z"/>
+      <path d="M-42-28 0-5 42-28V-17L0 7-42-17Z"/>
+      <path d="M0-72 42-48 0-24-42-48Z"/>
+    </g>
+    <path d="M-42-48 0-24 42-48V-37L0-13-42-37Z" fill="#91e2ff"/>
+    <path d="M0-24 42-48V-37L0-13Z" fill="#418ddc"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-weight="600" font-size="22" fill="#effaff">
+    <text x="340" y="408">智能中枢</text>
+    <g transform="translate(200 92)">
+      <use xlink:href="#pod"/>
+      <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cy="-10" rx="14" ry="6"/><path d="M-14-10V10a14 6 0 0 0 28 0V-10M-14 0a14 6 0 0 0 28 0"/></g>
+      <text y="59">数据</text>
+    </g>
+    <g transform="translate(480 92)">
+      <use xlink:href="#pod"/>
+      <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0-18 16-9V9L0 18-16 9V-9ZM-16-9 0 0 16-9M0 0V18"/></g>
+      <text y="59">模型</text>
+    </g>
+    <g transform="translate(620 260)">
+      <use xlink:href="#pod"/>
+      <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="-18" y="-14" width="36" height="25" rx="3"/><path d="M-12 3h5l5-10 5 13 4-6h6M0 11v6m-8 0H8"/></g>
+      <text y="59">监测</text>
+    </g>
+    <g transform="translate(480 428)">
+      <use xlink:href="#pod"/>
+      <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-15-15h12v12h-12ZM3-15h12v12H3ZM-15 3h12v12h-12ZM3 3h12v12H3Z"/></g>
+      <text y="59">应用</text>
+    </g>
+    <g transform="translate(200 428)">
+      <use xlink:href="#pod"/>
+      <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="17"/><path d="M-7-9 0-1 7-9M0-1V10M-7 0H7M-7 5H7"/></g>
+      <text y="59">成本</text>
+    </g>
+    <g transform="translate(60 260)">
+      <use xlink:href="#pod"/>
+      <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0-18 15-12V0Q15 11 0 18Q-15 11-15 0V-12ZM-7-1l5 5 9-10"/></g>
+      <text y="59">权限</text>
+    </g>
+  </g>
+</svg>

@@ -5,7 +5,13 @@
       <h2 class="cta-title">{{ title }}</h2>
       <p class="cta-sub">{{ desc }}</p>
       <div class="cta-btns">
-        <RouterLink class="btn btn-lg" :to="primaryTo">{{ primaryText }} →</RouterLink>
+        <RouterLink class="btn btn-lg" :class="{ 'swap-label': primaryHoverText }" :to="primaryTo">
+          <template v-if="primaryHoverText">
+            <span>{{ primaryText }} →</span><span aria-hidden="true">{{ primaryHoverText }}</span>
+          </template>
+          <template v-else>{{ primaryText }} →</template>
+        </RouterLink>
+        <slot name="actions" />
         <RouterLink v-if="secondaryText" class="btn btn-outline-light btn-lg"
           :class="{ 'swap-label': secondaryHoverText }" :to="secondaryTo">
           <template v-if="secondaryHoverText">
@@ -31,6 +37,9 @@ defineProps({
   },
   primaryText: {
     type: String, default: "免费预约演示"
+  },
+  primaryHoverText: {
+    type: String, default: ""
   },
   primaryTo: {
     type: String, default: "/contact.html#book"

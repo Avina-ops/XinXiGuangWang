@@ -52,16 +52,28 @@ const router = createRouter({
     {
       path: "/contact.html",
       component: () => import("../views/Contact/index.vue"),
-      meta: { title: "联系我们 - 新熙科技", description: "新熙科技 · 联系我们｜AI 驱动的营销科技公司" },
+      meta: { screens: true, embedFooter: true, title: "联系我们 - 新熙科技", description: "新熙科技 · 联系我们｜AI 驱动的营销科技公司" },
     },
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return saved;
     if (!to.hash) return { top: 0 };
+    if (to.path === "/contact.html" && to.hash === "#book") {
+      return { el: "#book", behavior: "instant" };
+    }
     const fullScreen = to.meta.screens && window.matchMedia("(min-width: 1001px)").matches;
     const headerHeight = document.querySelector(".navbar")?.offsetHeight ?? 0;
     return { el: to.hash, top: fullScreen ? 0 : headerHeight };
   },
+});
+
+router.beforeEach(to => {
+  if (to.path === "/contact.html" && to.query.topic === "geo") {
+    Object.assign(to.meta, {
+      title: "申请 GEO 诊断 - 新熙科技",
+      description: "提交品牌和目标市场信息，申请品牌 AI 搜索可见度诊断。"
+    });
+  }
 });
 
 router.afterEach(({ meta }) => {

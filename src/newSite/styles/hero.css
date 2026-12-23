@@ -50,10 +50,10 @@
   margin: 0 0 6px;
 }
 .hero-kicker {
-  margin: 8px 0 clamp(20px, 3.4vh, 38px);
+  margin: 8px 0 clamp(14px, 2.2vh, 24px);
   color: #65bdff;
   font:
-    700 min(2.8vw, 50px)/1.12 "Segoe UI",
+    700 clamp(22px, 1.8vw, 30px)/1.12 "Segoe UI",
     "Helvetica Neue",
     Arial,
     sans-serif;
@@ -69,7 +69,7 @@
 }
 @media (max-width: 940px) {
   .hero-kicker {
-    font-size: min(5.8vw, 36px);
+    font-size: min(5.2vw, 26px);
   }
 }
 .hero-layout .hero-content .hero-sub {
@@ -150,7 +150,7 @@
 }
 .geo-wordmark {
   margin: 0;
-  font-size: clamp(48px, 14cqi, 82px);
+  font-size: clamp(42px, 11cqi, 64px);
   font-weight: 800;
   line-height: 1.14;
   letter-spacing: 0.03em;
@@ -167,7 +167,7 @@
   display: flex;
   justify-content: flex-start;
   gap: 0.6em;
-  font-size: 6.5cqi;
+  font-size: min(6.5cqi, 34px);
   font-weight: 600;
   line-height: 1.45;
   margin: 2cqi 0 1cqi;

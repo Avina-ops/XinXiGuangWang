@@ -20,8 +20,8 @@
           <defs>
             <linearGradient id="pb-arc-a" x1="0" y1="1" x2="1" y2="0">
               <stop offset="0" stop-color="#0d2f6b" stop-opacity="0" />
-              <stop offset=".32" stop-color="#59a8ff" stop-opacity=".55" />
-              <stop offset=".62" stop-color="#7cc4ff" stop-opacity=".3" />
+              <stop offset=".32" stop-color="#59a8ff" stop-opacity=".24" />
+              <stop offset=".62" stop-color="#7cc4ff" stop-opacity=".13" />
               <stop offset="1" stop-color="#0d2f6b" stop-opacity="0" />
             </linearGradient>
             <linearGradient id="pb-arc-b" x1="0" y1="1" x2="1" y2="0">
@@ -36,29 +36,29 @@
             </linearGradient>
             <linearGradient id="pb-arc-c" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#2a6fe0" stop-opacity="0" />
-              <stop offset=".16" stop-color="#59a8ff" stop-opacity=".48" />
-              <stop offset=".5" stop-color="#9fd8ff" stop-opacity=".78" />
-              <stop offset=".84" stop-color="#7cc4ff" stop-opacity=".42" />
+              <stop offset=".16" stop-color="#59a8ff" stop-opacity=".14" />
+              <stop offset=".5" stop-color="#9fd8ff" stop-opacity=".24" />
+              <stop offset=".84" stop-color="#7cc4ff" stop-opacity=".12" />
               <stop offset="1" stop-color="#0d2f6b" stop-opacity="0" />
             </linearGradient>
           </defs>
           <path d="M160 470 C 340 660 540 600 720 480 C 940 330 1140 240 1440 90" fill="none" stroke="url(#pb-arc-a)"
-            stroke-width="24" opacity=".22" />
+            stroke-width="24" opacity=".09" />
           <path d="M160 470 C 340 660 540 600 720 480 C 940 330 1140 240 1440 90" fill="none" stroke="url(#pb-arc-a)"
-            stroke-width="1.6" />
+            stroke-width="1.2" />
           <path class="arc-pulse" d="M160 470 C 340 660 540 600 720 480 C 940 330 1140 240 1440 90" fill="none"
-            stroke="url(#pb-pulse)" stroke-width="2.4" stroke-linecap="round" />
+            stroke="url(#pb-pulse)" stroke-width="2" stroke-linecap="round" opacity=".5" />
           <path d="M560 800 C 880 720 1160 600 1440 380" fill="none" stroke="url(#pb-arc-b)" stroke-width="1.2" />
           <path class="arc-pulse arc-pulse-2" d="M560 800 C 880 720 1160 600 1440 380" fill="none"
-            stroke="url(#pb-pulse)" stroke-width="1.6" stroke-linecap="round" />
+            stroke="url(#pb-pulse)" stroke-width="1.4" stroke-linecap="round" opacity=".45" />
           <!-- 从左下向右上扬起的主弧线（场景层整体镜像后的坐标） -->
           <path d="M973 660 C 820 630, 790 540, 720 445 C 650 350, 630 245, 500 232 C 380 220, 300 250, 180 252"
-            fill="none" stroke="url(#pb-arc-c)" stroke-width="26" stroke-linecap="round" opacity=".2" />
+            fill="none" stroke="url(#pb-arc-c)" stroke-width="26" stroke-linecap="round" opacity=".08" />
           <path d="M973 660 C 820 630, 790 540, 720 445 C 650 350, 630 245, 500 232 C 380 220, 300 250, 180 252"
-            fill="none" stroke="url(#pb-arc-c)" stroke-width="1.8" />
+            fill="none" stroke="url(#pb-arc-c)" stroke-width="1.2" />
           <path class="arc-pulse arc-pulse-3"
             d="M973 660 C 820 630, 790 540, 720 445 C 650 350, 630 245, 500 232 C 380 220, 300 250, 180 252" fill="none"
-            stroke="url(#pb-pulse)" stroke-width="2.2" stroke-linecap="round" />
+            stroke="url(#pb-pulse)" stroke-width="1.8" stroke-linecap="round" opacity=".32" />
         </svg>
         <div class="scene-particles">
           <i v-for="n in 10" :key="n" class="particle" :class="'p-' + n"></i>
@@ -66,6 +66,22 @@
         <div class="scene-ripples">
           <i></i><i></i>
         </div>
+      </div>
+      <div class="scene-decor" aria-hidden="true">
+        <svg class="decor-star star-1" viewBox="0 0 24 24">
+          <path
+            d="M12 1 C12.6 7.2 16.8 11.4 23 12 C16.8 12.6 12.6 16.8 12 23 C11.4 16.8 7.2 12.6 1 12 C7.2 11.4 11.4 7.2 12 1Z" />
+        </svg>
+        <svg class="decor-star star-2" viewBox="0 0 24 24">
+          <path
+            d="M12 1 C12.6 7.2 16.8 11.4 23 12 C16.8 12.6 12.6 16.8 12 23 C11.4 16.8 7.2 12.6 1 12 C7.2 11.4 11.4 7.2 12 1Z" />
+        </svg>
+        <svg class="decor-star star-3" viewBox="0 0 24 24">
+          <path
+            d="M12 1 C12.6 7.2 16.8 11.4 23 12 C16.8 12.6 12.6 16.8 12 23 C11.4 16.8 7.2 12.6 1 12 C7.2 11.4 11.4 7.2 12 1Z" />
+        </svg>
+        <span class="decor-ring"></span>
+        <span class="decor-grid"></span>
       </div>
     </template>
     <nav id="clouds" class="cloud-nav" aria-label="三大核心业务云">
@@ -568,7 +584,7 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 
 .scene-orbit {
   position: absolute;
-  right: -8%;
+  right: -1%;
   top: 50%;
   width: min(760px, 62vw);
   aspect-ratio: 1;
@@ -777,7 +793,7 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 
 .scene-ripples {
   position: absolute;
-  right: 8%;
+  right: 14%;
   top: 50%;
   width: 420px;
   height: 420px;
@@ -793,6 +809,77 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 
 .scene-ripples i:last-child {
   animation-delay: -4s;
+}
+
+/* 右侧轻量点缀：星点、细环与小网格（不随场景镜像） */
+.scene-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.decor-star {
+  position: absolute;
+  fill: #a8dcff;
+  filter: drop-shadow(0 0 6px #59a8ff66);
+}
+
+.star-1 {
+  right: 15%;
+  top: 16%;
+  width: 16px;
+  height: 16px;
+  opacity: .65;
+}
+
+.star-2 {
+  right: 5.5%;
+  top: 27%;
+  width: 10px;
+  height: 10px;
+  opacity: .45;
+}
+
+.star-3 {
+  right: 22%;
+  top: 77%;
+  width: 13px;
+  height: 13px;
+  opacity: .5;
+}
+
+.decor-ring {
+  position: absolute;
+  right: 7%;
+  top: 14%;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #83dcff55;
+  border-radius: 50%;
+}
+
+.decor-ring::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #83dcff99;
+}
+
+.decor-grid {
+  position: absolute;
+  right: 6%;
+  top: 72%;
+  width: 56px;
+  height: 56px;
+  background-image:
+    linear-gradient(to right, #83dcff50 1px, transparent 1px),
+    linear-gradient(to bottom, #83dcff50 1px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: .85;
+  mask-image: radial-gradient(circle, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 85%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1090,14 +1177,14 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   }
 
   .scene-orbit {
-    right: -26%;
+    right: -19%;
     top: 34%;
     width: 110vw;
     opacity: .7
   }
 
   .scene-ripples {
-    right: 10%;
+    right: 16%;
     top: 34%;
     width: 300px;
     height: 300px
@@ -1105,6 +1192,11 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 
   .scene-grid {
     opacity: .45
+  }
+
+  .decor-ring,
+  .decor-grid {
+    display: none
   }
 
   .cloud-nav {

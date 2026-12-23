@@ -1,11 +1,49 @@
 <script setup>
-import { Document, Link, DataAnalysis } from '@element-plus/icons-vue'
+import { ref, nextTick, onUnmounted } from 'vue'
+import ReportExample from './ReportExample.vue'
+const expanded = ref(false)
+const preview = ref(null)
+const trigger = ref(null)
+const closing = ref(null)
+let observer
+onUnmounted(() => observer?.disconnect())
+
+async function showExample() {
+  observer?.disconnect()
+  expanded.value = true
+  await nextTick()
+  preview.value.focus({ preventScroll: true })
+  preview.value.scrollIntoView({ block: 'start', behavior: 'instant' })
+  // 整屏贴边时仍可能算作相交，用可见面积判断是否已离开。
+  observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio === 0) {
+      observer.disconnect()
+      expanded.value = false
+    }
+  }, { threshold: 0.0001 })
+  observer.observe(preview.value)
+}
+
+async function exitExample() {
+  observer?.disconnect()
+  expanded.value = false
+  await nextTick()
+  closing.value.scrollIntoView({ block: 'start', behavior: 'instant' })
+  trigger.value.focus({ preventScroll: true })
+}
+import { Document, Link, DataAnalysis, View, List } from '@element-plus/icons-vue'
 import { chapters, comparison, metrics, services, layers, industries } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
 
 const audit = '/contact.html?topic=geo#book'
+const benefits = [
+  [View, '品牌可见度分析', '客户问哪些问题时，AI 会提到您？', '按平台和问题查看品牌出现的频率与推荐位置，找出尚未覆盖的选购场景。'],
+  [DataAnalysis, '竞品表现对比', '哪些需求下，竞品更常被推荐？', '对照同一问题下的推荐顺序和理由，了解竞品在哪些产品特点上更受关注。'],
+  [Link, '引用信源分析', 'AI 从哪里了解您的产品？', '沿回答中的引用链接核对官网与第三方资料，找出过时的参数和缺失的产品信息。'],
+  [List, '专属优化建议', '下一步，先改哪些内容？', '列出优先更新的页面、需要补充的资料和复测问题，方便团队执行并验证变化。']
+]
 const cards = { monitor: layers, avi: metrics }
 const aliases = { avi: 'engines', report: 'scenarios' }
 // 三层示意图：图标与逐层落点
@@ -39,12 +77,15 @@ const engines = [
             <h1 class="geo-hero-title">{{ part.title }}</h1>
             <p class="geo-hero-sub">{{ part.desc }}</p>
             <div class="actions">
-              <RouterLink class="btn btn-primary btn-lg cta-swap" :to="audit">
-                <span class="cta-label">
-                  <span class="cta-idle">申请 GEO 诊断 →</span>
-                  <span class="cta-hover" aria-hidden="true">联系我们</span>
-                </span>
+              <RouterLink class="btn btn-primary btn-lg audit-btn" :to="audit">
+                <span>获取品牌诊断报告 →</span><span aria-hidden="true">联系我们</span>
               </RouterLink>
+              <div class="report-tags">
+                <span>品牌可见度分析</span>
+                <span>竞品表现对比</span>
+                <span>引用信源分析</span>
+                <span>优化方向建议</span>
+              </div>
             </div>
           </div>
           <dl class="overview reveal">
@@ -64,7 +105,7 @@ const engines = [
         </div>
       </template>
       <template v-else>
-        <header v-if="part.id !== 'monitor'" class="sec-head">
+        <header v-if="part.id !== 'monitor'" class="sec-head center">
           <div class="sec-tag">{{ part.tag }}</div>
           <h2 class="sec-title">{{ part.title }}</h2>
           <p class="sec-desc">{{ part.desc }}</p>
@@ -96,6 +137,15 @@ const engines = [
               </article>
             </li>
           </ol>
+        </div>
+
+        <div v-else-if="part.id === 'why-geo'" class="benefits">
+          <article v-for="[icon, title, question, detail] in benefits" :key="title">
+            <component :is="icon" aria-hidden="true" />
+            <h3>{{ title }}</h3>
+            <h4>{{ question }}</h4>
+            <p>{{ detail }}</p>
+          </article>
         </div>
 
         <template v-else-if="part.id === 'search-shift'">
@@ -159,15 +209,124 @@ const engines = [
       </ul>
     </div>
   </section>
-  <section id="geo-closing" class="geo-page geo-closing">
-    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="从“被看见”，到“被信任”"
-      desc="GEO 不是一次性优化，而是 7×24 监测、月度迭代、季度复盘的持续战略。立即预约免费 GEO 诊断，获取品牌 AI 搜索表现分析与专属优化建议。" primary-text="免费 GEO 诊断"
-      primary-to="/contact.html?topic=geo#book" secondary-text="查看全栈 GEO 智擎" secondary-to="/products.html#cloud1" />
+  <section v-show="expanded" id="report-example" ref="preview" class="geo-page" tabindex="-1" aria-label="品牌诊断报告示例"
+    @keydown.esc="exitExample">
+    <ReportExample v-if="expanded" :audit="audit" />
+  </section>
+  <section id="geo-closing" ref="closing" class="geo-page geo-closing">
+    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="您的品牌，在 AI 搜索中表现如何？"
+      desc="申请免费 GEO 诊断，了解品牌在主流 AI 搜索平台上的表现，发现影响品牌曝光与推荐的关键因素。我们将提供 24 小时的监测、月度迭代、季度复盘的持续战略，获取品牌 AI 搜索表现分析与专属优化建议。"
+      primary-text=" GEO 诊断" :primary-to="audit" primary-hover-text="联系我们" secondary-text="查看全栈 GEO 智擎"
+      secondary-to="/products.html#cloud1">
+      <template #actions>
+        <button ref="trigger" type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
+          :aria-expanded="expanded" @click="showExample">
+          查看报告示例
+        </button>
+      </template>
+    </PageContact>
     <SiteFooter />
   </section>
 </template>
 
 <style scoped>
+.audit-btn.btn {
+  display: inline-grid;
+  place-items: center
+}
+
+.audit-btn span {
+  grid-area: 1 / 1;
+  transition: opacity .18s
+}
+
+.audit-btn span:last-child {
+  opacity: 0
+}
+
+@media (hover: hover) {
+  .audit-btn:hover span:first-child {
+    opacity: 0
+  }
+
+  .audit-btn:hover span:last-child {
+    opacity: 1
+  }
+}
+
+#report-example {
+  background: #f1f6ff;
+  outline: none
+}
+
+#why-geo {
+  background: linear-gradient(165deg, #fff 10%, #f0f6ff);
+}
+
+#why-geo .container {
+  max-width: 1380px;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 52px);
+  margin-top: clamp(30px, 6dvh, 76px);
+  color: #10294e;
+}
+
+.benefits svg {
+  width: 38px;
+  color: #2165da;
+}
+
+.benefits h3 {
+  margin: 18px 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #c6d9f2;
+  font-size: clamp(21px, 1.6vw, 26px);
+}
+
+.benefits h4 {
+  min-height: 3em;
+  font-size: clamp(17px, 1.2vw, 20px);
+  line-height: 1.5;
+}
+
+.benefits p {
+  margin-top: 10px;
+  color: #48607d;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .benefits h4 {
+    min-height: 0
+  }
+}
+
+@media (max-width: 600px) {
+  .benefits {
+    grid-template-columns: 1fr
+  }
+
+  .benefits svg {
+    float: left;
+    width: 26px;
+    margin-right: 10px
+  }
+
+  .benefits h3 {
+    margin-top: 0;
+    padding-bottom: 10px
+  }
+}
+
 .tech-link {
   display: inline-flex;
   align-items: center;
@@ -647,29 +806,29 @@ small {
   color: #195bc4;
 }
 
-.cta-label {
-  display: inline-grid;
-  place-items: center;
+.report-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
 }
 
-.cta-label>span {
-  grid-area: 1 / 1;
-  transition: opacity .18s ease, transform .18s ease;
+.report-tags span {
+  padding: 5px clamp(8px, .8vw, 14px);
+  border: 1px solid #c6e6ff38;
+  border-radius: 999px;
+  background: #b4d9ff17;
+  color: #e1efff;
+  font-size: clamp(13px, .95vw, 15px);
+  line-height: 1.5;
 }
 
-.cta-hover {
-  opacity: 0;
-  transform: translateY(4px);
-}
-
-.cta-swap:is(:hover, :focus-visible) .cta-idle {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-
-.cta-swap:is(:hover, :focus-visible) .cta-hover {
-  opacity: 1;
-  transform: none;
+@media (max-width: 600px) {
+  .report-tags {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    text-align: center;
+  }
 }
 
 .geo-page.geo-closing {
@@ -759,16 +918,16 @@ small {
   font-weight: 700
 }
 
-/* 比较维度列：行标签，用浅底深字与右侧两组数据拉开层级 */
+/* 比较维度列：深海军蓝底白字，作为行标签与右侧两组数据拉开层级 */
 .comparison thead th:first-child {
-  background: #e8eef7;
-  color: #122f56;
+  background: #122f56;
+  color: #fff;
   font-weight: 600
 }
 
-/* SEO 列：深海军蓝 */
+/* SEO 列：红色，与 GEO 品牌蓝形成对比 */
 .comparison thead th:nth-child(2) {
-  background: #122f56
+  background: #d92d20
 }
 
 /* GEO 列：品牌亮蓝 */

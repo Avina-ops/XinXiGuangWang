@@ -4,7 +4,7 @@
   <section v-for="(group, gi) in groups" :key="group.label" class="section"
     :class="gi === 0 ? 'section-white' : 'section-light'">
     <div class="container">
-      <div class="sec-head reveal">
+      <div class="sec-head center reveal">
         <div class="sec-tag">{{ group.label }}</div>
         <h2 class="sec-title">{{ group.title }}</h2>
       </div>
