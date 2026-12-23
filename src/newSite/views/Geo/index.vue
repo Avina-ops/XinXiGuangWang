@@ -11,6 +11,15 @@ const aliases = { avi: 'engines', report: 'scenarios' }
 const layerIcons = [Document, Link, DataAnalysis]
 const layerSteps = ['信源可信', '信源可回溯', '描述可对比']
 const pad = index => String(index + 1).padStart(2, '0')
+// 首屏底部：已覆盖的 AI 引擎
+const engines = [
+  { name: '豆包', icon: '/AiPlatformIcon/DouBao.png' },
+  { name: 'DeepSeek', icon: '/AiPlatformIcon/Deepseek.png' },
+  { name: '文心一言', icon: '/AiPlatformIcon/WenXINYiYan.png' },
+  { name: '混元', icon: '/AiPlatformIcon/TengXunYuanBao.png' },
+  { name: '通义千问', icon: '/AiPlatformIcon/TongYiQianWen.png' },
+  { name: 'ChatGPT', icon: '/AiPlatformIcon/ChatGPT.png' },
+]
 </script>
 
 <template>
@@ -53,6 +62,14 @@ const pad = index => String(index + 1).padStart(2, '0')
             </div>
           </dl>
         </div>
+        <div class="ai-engines reveal">
+          <span class="ai-engines-label">覆盖主流 AI 引擎</span>
+          <ul>
+            <li v-for="engine in engines" :key="engine.name">
+              <img :src="engine.icon" :alt="engine.name" loading="lazy" />{{ engine.name }}
+            </li>
+          </ul>
+        </div>
       </template>
       <template v-else>
         <header v-if="part.id !== 'monitor'" class="sec-head">
@@ -78,21 +95,20 @@ const pad = index => String(index + 1).padStart(2, '0')
           <ol class="monitor-cards">
             <li v-for="([name, en, desc, fields], i) in layers" :key="name" class="reveal">
               <article class="monitor-card">
-                <div>
+                <div class="monitor-card-main">
                   <div class="monitor-card-top">
                     <span class="monitor-num">{{ pad(i) }}</span>
                     <small>{{ en }}</small>
                   </div>
-                  <h3>{{ name }}</h3>
+                  <h3>
+                    <span class="monitor-icon">
+                      <component :is="layerIcons[i]" />
+                    </span>{{ name }}
+                  </h3>
                   <p>{{ desc }}</p>
                 </div>
-                <div class="monitor-card-side">
-                  <span class="monitor-icon">
-                    <component :is="layerIcons[i]" />
-                  </span>
-                  <div class="monitor-tags">
-                    <span v-for="field in fields.split('、')" :key="field">{{ field }}</span>
-                  </div>
+                <div class="monitor-tags">
+                  <span v-for="field in fields.split('、')" :key="field">{{ field }}</span>
                 </div>
               </article>
             </li>
@@ -225,6 +241,58 @@ dd {
   margin: 6px 0 0;
 }
 
+/* 首屏底部：覆盖的主流 AI 引擎 */
+.ai-engines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px clamp(16px, 2vw, 30px);
+  margin-top: clamp(24px, 4vh, 44px);
+  padding-top: clamp(16px, 2.4vh, 26px);
+  border-top: 1px solid #ffffff1f;
+}
+
+.ai-engines-label {
+  color: #9fc0e8;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.ai-engines ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-engines li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  background: #ffffff0d;
+  color: #dbe8f8;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.ai-engines li:hover {
+  border-color: #4f8cff80;
+  background: #4f8cff1f;
+}
+
+.ai-engines img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
 small {
   display: block;
   color: #2258ac;
@@ -278,28 +346,61 @@ small {
 /* 三层监测架构：左说明 + 右三层卡片 */
 #monitor {
   position: relative;
-  --screen-width: min(92%, 1340px);
+  overflow: hidden;
+  --screen-width: min(86%, 1240px);
+  /* 蓝到黑的斜向渐变：左侧偏蓝，右侧压暗，让卡片发光更突出 */
+  background:
+    radial-gradient(52% 48% at 86% 26%, #10397f4d, transparent 72%),
+    radial-gradient(58% 52% at 4% 76%, #0d2f6b3d, transparent 72%),
+    linear-gradient(115deg, #0a1a37 0%, #050c1c 46%, #000206 100%);
 }
 
-/* 卡片背后的大面积冷色光，让发光边框有依托 */
+/* 背景网格 */
 #monitor::before {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(46% 44% at 72% 48%, #1c56b738, transparent 72%),
-    radial-gradient(32% 30% at 10% 82%, #1a4f9e26, transparent 72%);
+  background-image:
+    linear-gradient(#9fc6ff0f 1px, transparent 1px),
+    linear-gradient(90deg, #9fc6ff0f 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(72% 72% at 52% 46%, #000 12%, transparent 78%);
   pointer-events: none;
+}
+
+/* 背景斜向极光光带，缓慢漂移 */
+#monitor::after {
+  content: '';
+  position: absolute;
+  inset: -12% -8%;
+  background:
+    linear-gradient(104deg, transparent 12%, #2f7bff3d 24%, transparent 37%),
+    linear-gradient(104deg, transparent 34%, #4f8cff2e 45%, transparent 57%),
+    linear-gradient(112deg, transparent 58%, #2f6fd626 69%, transparent 81%);
+  filter: blur(26px);
+  pointer-events: none;
+  animation: monitor-aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes monitor-aurora {
+  from {
+    translate: -1% 1%;
+  }
+
+  to {
+    translate: 1% -1%;
+  }
 }
 
 #monitor>.container {
   position: relative;
+  z-index: 1;
 }
 
 .monitor {
   display: grid;
-  grid-template-columns: minmax(0, .68fr) minmax(0, 1fr);
-  gap: clamp(28px, 4.5vw, 72px);
+  grid-template-columns: minmax(0, .78fr) minmax(0, .92fr);
+  gap: clamp(56px, 7vw, 132px);
   align-items: center;
 }
 
@@ -368,11 +469,26 @@ small {
 }
 
 .monitor-cards {
+  position: relative;
   display: grid;
-  gap: clamp(18px, 2.6vh, 30px);
+  --monitor-gap: clamp(20px, 2.8vh, 34px);
+  gap: var(--monitor-gap);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* 左侧竖向主干，串联三层 */
+.monitor-cards::before {
+  content: '';
+  position: absolute;
+  left: -44px;
+  top: 6%;
+  bottom: 6%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #6fa8ffe6 14%, #6fa8ffe6 86%, transparent);
+  box-shadow: 0 0 12px #4f8cffb3;
+  pointer-events: none;
 }
 
 .monitor-cards li {
@@ -397,26 +513,31 @@ small {
   }
 }
 
-/* 层与层之间的下行箭头 */
+/* 层与层之间的下行箭头，落在两层之间的间隙正中 */
 .monitor-cards li:not(:last-child)::after {
   content: '↓';
   position: absolute;
-  left: 9%;
-  bottom: 0;
-  translate: 0 50%;
-  color: #4f8cff;
-  font-size: 15px;
+  top: calc(100% + var(--monitor-gap)/2);
+  left: 50%;
+  translate: -50% -50%;
+  color: #eaf4ff;
+  font-size: 22px;
   line-height: 1;
-  text-shadow: 0 0 10px #4f8cffcc;
+  text-shadow:
+    0 0 6px #cfe6ff,
+    0 0 14px #6fa8ff,
+    0 0 26px #2f7bff;
 }
 
 .monitor-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(14px, 2vw, 30px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(14px, 1.6vw, 26px);
   align-items: center;
   padding: clamp(16px, 2.3vh, 28px) clamp(18px, 1.9vw, 32px);
+  /* 左侧留出图标位，图标挂在标题行左侧 */
+  padding-left: calc(clamp(18px, 1.9vw, 32px) + clamp(36px, 2.8vw, 46px) + 14px);
   border: 1px solid transparent;
   border-radius: 14px;
   background:
@@ -444,6 +565,19 @@ small {
   pointer-events: none;
 }
 
+/* 卡片左侧接入竖向主干的横向连线 */
+.monitor-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, #6fa8ff00, #a8ccff);
+  box-shadow: 0 0 10px #4f8cffcc;
+  pointer-events: none;
+}
+
 .monitor-card-top {
   display: flex;
   align-items: center;
@@ -464,6 +598,7 @@ small {
 }
 
 .monitor-card h3 {
+  position: relative;
   margin: 10px 0 8px;
   font-size: clamp(18px, 1.35vw, 23px);
 }
@@ -475,25 +610,23 @@ small {
   line-height: 1.6;
 }
 
-.monitor-card-side {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(12px, 1.4vw, 20px);
-}
-
 .monitor-icon {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  margin-right: 14px;
   display: grid;
   place-items: center;
-  width: clamp(46px, 3.6vw, 58px);
+  width: clamp(36px, 2.8vw, 46px);
   aspect-ratio: 1;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 10px;
   background:
     linear-gradient(#0a1e3c, #0a1e3c) padding-box,
     linear-gradient(150deg, #a6ccff, #2a5fa8 55%, #5b9bff) border-box;
   color: #a9c6ff;
-  font-size: clamp(20px, 1.6vw, 26px);
+  font-size: clamp(16px, 1.25vw, 20px);
   box-shadow: 0 0 20px #2f74de59, inset 0 0 16px #2f74de3d;
 }
 
@@ -507,12 +640,12 @@ small {
 }
 
 .monitor-tags span {
-  padding: 8px 6px;
+  padding: 8px 4px;
   border: 1px solid #33689f;
   border-radius: 6px;
   background: #0d2342;
   color: #c8dcf7;
-  font-size: 13px;
+  font-size: 12.5px;
   text-align: center;
   white-space: nowrap;
   box-shadow: inset 0 0 12px #2f6fd626;
@@ -607,8 +740,9 @@ small {
     gap: 28px;
   }
 
-  .monitor-cards li:not(:last-child)::after {
-    left: 50%;
+  .monitor-cards::before,
+  .monitor-card::after {
+    display: none;
   }
 
   .geo-page {
