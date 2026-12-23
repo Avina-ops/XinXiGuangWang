@@ -9,6 +9,16 @@ import { clouds } from '../../data/products'
 import SiteFooter from '../../layout/SiteFooter.vue'
 import { scenes, sectors } from './scenes'
 
+const phaseIcons = {
+  global: [Calendar, Location, ChatLineRound],
+  operator: [Service, Monitor, Tickets, CircleCheck],
+  public: [Calendar, EditPen, CircleCheck, ChatLineRound]
+}
+const fairIcons = [
+  [Tickets, EditPen, Monitor],
+  [ChatDotRound, Monitor, Postcard],
+  [Phone, Tickets, CircleCheck]
+]
 const pages = [['solutions-hero', '行业总览'], ...scenes.map(s => [s.id, s.name]), ['industries', '更多行业'], ['solution-contact', '方案咨询']]
 const preview = ref(scenes[0])
 const selected = ref([0, 3, 1])
@@ -63,54 +73,55 @@ onUnmounted(() => window.removeEventListener('scroll', updatePage))
     </div>
   </section>
 
-  <section v-for="(s, i) in scenes" :id="s.id" :key="s.id" class="panel" :class="{ night: i === 1 }">
-    <div class="wrap split">
-      <div>
+  <section v-for="(s, i) in scenes" :id="s.id" :key="s.id" class="panel"
+    :class="{ night: s.id === 'operator', example: s.id !== 'global' }">
+    <div class="wrap">
+      <div class="industry-heading">
         <small>{{ s.tag }}</small>
-        <h2>{{ s.title }}<br><em>{{ s.focus }}</em></h2>
-        <p>{{ s.intro }}</p>
-        <div class="actions">
-          <RouterLink class="btn btn-primary" :to="'/contact.html?solution=' + s.id + '#book'">{{ s.consult }} →
-          </RouterLink>
-          <RouterLink :to="s.link">{{ s.more }} ↗</RouterLink>
-        </div>
+        <h2>{{ s.title }}<em>{{ s.id === 'global' ? ' · ' : '' }}{{ s.focus }}</em></h2>
       </div>
-      <div v-if="s.id === 'global'" class="fair">
-        <div class="phases" role="group" aria-label="展会阶段">
-          <button v-for="([name], j) in s.steps" :key="name" :aria-pressed="selected[i] === j"
-            @click="selected[i] = j">{{ name }}</button>
-        </div>
-        <div class="sample" aria-live="polite">
-          <div class="caption">工业泵出海示例 · PX-80</div>
-          <div class="flow">
-            <div v-for="col in [2, 4]" :key="col">
-              <strong>{{ records[i][col] }}</strong>
-              <div v-for="line in records[i][col + 1].split('\n')" :key="line">{{ line }}</div>
-            </div>
-          </div>
-          <div class="tools-used"><b>相关能力</b>{{ records[i][1] }}</div>
-        </div>
-      </div>
-      <div v-else class="stage">
-        <div class="paper">
-          <header>{{ i === 2 ? '虚构示例文件' : '模拟业务数据 · 06 月账期 · AI-0618' }}</header>
-          <div class="pair" aria-live="polite">
-            <article><strong>{{ records[i][2] }}</strong>{{ records[i][3] }}</article>
-            <article v-if="i === 2 && selected[i] === 1 && question"><strong>公众问答</strong>个人可以申报吗？<br>第三条规定，申报主体为园区企业。
-            </article>
-            <article v-else><strong>{{ records[i][4] }}</strong>{{ records[i][5] }}</article>
-          </div>
-          <button v-if="i === 1" @click="selected[i] = selected[i] === 1 ? 3 : 1">{{ selected[i] === 1 ? '返回 BSS 对账' :
-            '追溯本笔费用' }}
-            →</button>
-          <button v-if="i === 2" @click="selected[i] = 1; question = !question">{{ question ? '查看企业申报指南' : '查看公众问答' }}
-            →</button>
-        </div>
-        <div class="options">
-          <button v-for="([name, desc], j) in s.steps" :key="name" :aria-pressed="selected[i] === j"
+      <div class="industry-board">
+        <div class="industry-menu" role="group" :aria-label="s.name + '业务环节'">
+          <button v-for="(phase, j) in s.steps" :key="phase.name" :aria-pressed="selected[i] === j"
             @click="selected[i] = j">
-            <b>{{ name }}</b>{{ desc }}
+            <component :is="phaseIcons[s.id][j]" aria-hidden="true" />{{ phase.name }}
           </button>
+        </div>
+        <div class="industry-story" aria-live="polite">
+          <h3>{{ records[i].title }}</h3>
+          <p>{{ records[i].copy }}</p>
+          <template v-if="s.id === 'global'">
+            <ol class="industry-flow" aria-label="业务流程">
+              <li v-for="(step, j) in records[i].flow" :key="step">
+                <component :is="fairIcons[selected[i]][j]" aria-hidden="true" />
+                {{ step }}
+              </li>
+            </ol>
+          </template>
+          <template v-else>
+            <div class="paper">
+              <header>
+                {{ s.id === 'operator' ? '模拟业务数据 · 06 月账期 · AI-0618' : '虚构示例文件' }}
+                <button v-if="s.id === 'operator'" @click="selected[i] = selected[i] === 1 ? 3 : 1">
+                  {{ selected[i] === 1 ? '返回 BSS 对账' : '追溯本笔费用' }} →
+                </button>
+                <button v-else @click="question = selected[i] !== 1 || !question; selected[i] = 1">
+                  {{ selected[i] === 1 && question ? '查看企业申报指南' : '查看公众问答' }} →
+                </button>
+              </header>
+              <div class="pair">
+                <article><strong>{{ records[i].source }}</strong>{{ records[i].detail }}</article>
+                <article v-if="s.id === 'public' && selected[i] === 1 && question">
+                  <strong>公众问答</strong>个人可以申报吗？<br>第三条规定，申报主体为园区企业。</article>
+                <article v-else><strong>{{ records[i].result }}</strong>{{ records[i].summary }}</article>
+              </div>
+            </div>
+          </template>
+          <div class="actions">
+            <RouterLink class="btn btn-primary" :to="'/contact.html?solution=' + s.id + '#book'">{{ s.consult }} →
+            </RouterLink>
+            <RouterLink class="btn" :to="s.link">{{ s.more }} ↗</RouterLink>
+          </div>
         </div>
       </div>
     </div>
@@ -172,10 +183,13 @@ onUnmounted(() => window.removeEventListener('scroll', updatePage))
             <option v-for="[id, name] in sectors" :key="id" :value="'sector=' + id">{{ name }}</option>
           </optgroup>
         </select>
-        <RouterLink class="btn btn-primary" :to="'/contact.html?' + (topic || 'topic=solutions') + '#book'">预约方案咨询 →
+        <RouterLink class="btn btn-primary cta-swap" :to="'/contact.html?' + (topic || 'topic=solutions') + '#book'">
+          <span class="cta-label">
+            <span class="cta-idle">定制解决方案 →</span>
+            <span class="cta-hover" aria-hidden="true">联系我们</span>
+          </span>
         </RouterLink>
-        <RouterLink to="/products.html">浏览产品中心 ↗</RouterLink>
-        <RouterLink to="#solutions-hero">返回顶部 ↑</RouterLink>
+        <RouterLink class="btn btn-ghost" to="/cases.html">查看客户案例 →</RouterLink>
       </div>
     </div>
     <button class="footer-toggle" :aria-expanded="expanded" @click="expanded = !expanded">

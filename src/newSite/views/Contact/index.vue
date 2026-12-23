@@ -117,7 +117,12 @@ const whys = [
 const industry = ref("");
 const route = useRoute();
 const isGeo = route.query.topic === "geo";
-const interest = ref(isGeo ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? "");
+const solution = new Map([
+  ["global", "出海制造 GTM"],
+  ["operator", "运营商生态"],
+  ["public", "政企可信传播"],
+]).get(route.query.solution);
+const interest = ref(isGeo ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? solution ?? "");
 const sector = new Map([["b2b", "B2B 企业"], ["export", "出海品牌"], ["local", "本地生活"], ["ecommerce", "跨境电商"], ["professional", "专业服务"], ["enterprise", "大型企业"]]).get(route.query.industry);
 const market = new Map([["domestic", "国内市场"], ["global", "海外市场"]]).get(route.query.market);
 const initialMessage = isGeo ? [sector, market].filter(Boolean).join(" / ") : "";

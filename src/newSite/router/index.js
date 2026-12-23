@@ -27,22 +27,22 @@ const router = createRouter({
     {
       path: "/technology.html",
       component: () => import("../views/Technology/index.vue"),
-      meta: { title: "技术架构 - 新熙科技", description: "新熙科技 · 技术架构｜AI 驱动的营销科技公司" },
+      meta: { screens: true, embedFooter: true, title: "技术架构 - 新熙科技", description: "新熙科技 · 技术架构｜AI 驱动的营销科技公司" },
     },
     {
       path: "/cases.html",
       component: () => import("../views/Cases/index.vue"),
-      meta: { title: "客户案例 - 新熙科技", description: "新熙科技 · 客户案例｜AI 驱动的营销科技公司" },
+      meta: { screens: true, embedFooter: true, title: "客户案例 - 新熙科技", description: "新熙科技 · 客户案例｜AI 驱动的营销科技公司" },
     },
     {
       path: "/about.html",
       component: () => import("../views/About/index.vue"),
-      meta: { title: "关于我们 - 新熙科技", description: "新熙科技 · 关于我们｜AI 驱动的营销科技公司" },
+      meta: { screens: true, embedFooter: true, title: "关于我们 - 新熙科技", description: "新熙科技 · 关于我们｜AI 驱动的营销科技公司" },
     },
     {
       path: "/news.html",
       component: () => import("../views/News/index.vue"),
-      meta: { title: "新闻动态 - 新熙科技", description: "新熙科技 · 新闻动态｜AI 驱动的营销科技公司" },
+      meta: { screens: true, embedFooter: true, title: "新闻动态 - 新熙科技", description: "新熙科技 · 新闻动态｜AI 驱动的营销科技公司" },
     },
     {
       // 预约演示表单已合并至「联系我们」页

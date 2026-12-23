@@ -1,5 +1,6 @@
 <template>
   <section class="page-banner channel-banner">
+    <slot name="backdrop" />
     <div class="container">
       <div class="page-banner-tag">{{ label }}</div>
       <h1 class="page-banner-title">{{ title }}</h1>

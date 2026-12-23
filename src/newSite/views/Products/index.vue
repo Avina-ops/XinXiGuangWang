@@ -1,6 +1,73 @@
 <template>
   <PageBanner id="products-hero" class="products-banner" label="PRODUCT CENTER" title="产品中心"
     intro="按业务需求了解 12 款标准产品，比较订阅服务与私有化部署方式。">
+    <template #backdrop>
+      <div class="products-scene" aria-hidden="true">
+        <div class="scene-grid"></div>
+        <div class="scene-beams"></div>
+        <div class="scene-orbit">
+          <span class="orbit-ring orbit-ring-1"></span>
+          <span class="orbit-ring orbit-ring-2"></span>
+          <span class="orbit-ring orbit-ring-3"></span>
+          <span class="orbit-spin">
+            <i class="orbit-node orbit-node-1"></i>
+            <i class="orbit-node orbit-node-2"></i>
+            <i class="orbit-node orbit-node-3"></i>
+          </span>
+          <span class="orbit-core"></span>
+        </div>
+        <svg class="scene-arc" viewBox="0 0 1440 800" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="pb-arc-a" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#0d2f6b" stop-opacity="0" />
+              <stop offset=".32" stop-color="#59a8ff" stop-opacity=".55" />
+              <stop offset=".62" stop-color="#7cc4ff" stop-opacity=".3" />
+              <stop offset="1" stop-color="#0d2f6b" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="pb-arc-b" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#2a6fe0" stop-opacity="0" />
+              <stop offset=".55" stop-color="#22d3ee" stop-opacity=".3" />
+              <stop offset="1" stop-color="#2a6fe0" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="pb-pulse" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#7cc4ff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#c8f1ff" stop-opacity=".95" />
+              <stop offset="1" stop-color="#7cc4ff" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="pb-arc-c" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2a6fe0" stop-opacity="0" />
+              <stop offset=".16" stop-color="#59a8ff" stop-opacity=".48" />
+              <stop offset=".5" stop-color="#9fd8ff" stop-opacity=".78" />
+              <stop offset=".84" stop-color="#7cc4ff" stop-opacity=".42" />
+              <stop offset="1" stop-color="#0d2f6b" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M160 470 C 340 660 540 600 720 480 C 940 330 1140 240 1440 90" fill="none" stroke="url(#pb-arc-a)"
+            stroke-width="24" opacity=".22" />
+          <path d="M160 470 C 340 660 540 600 720 480 C 940 330 1140 240 1440 90" fill="none" stroke="url(#pb-arc-a)"
+            stroke-width="1.6" />
+          <path class="arc-pulse" d="M160 470 C 340 660 540 600 720 480 C 940 330 1140 240 1440 90" fill="none"
+            stroke="url(#pb-pulse)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M560 800 C 880 720 1160 600 1440 380" fill="none" stroke="url(#pb-arc-b)" stroke-width="1.2" />
+          <path class="arc-pulse arc-pulse-2" d="M560 800 C 880 720 1160 600 1440 380" fill="none"
+            stroke="url(#pb-pulse)" stroke-width="1.6" stroke-linecap="round" />
+          <!-- 从左下向右上扬起的主弧线（场景层整体镜像后的坐标） -->
+          <path d="M973 660 C 820 630, 790 540, 720 445 C 650 350, 630 245, 500 232 C 380 220, 300 250, 180 252"
+            fill="none" stroke="url(#pb-arc-c)" stroke-width="26" stroke-linecap="round" opacity=".2" />
+          <path d="M973 660 C 820 630, 790 540, 720 445 C 650 350, 630 245, 500 232 C 380 220, 300 250, 180 252"
+            fill="none" stroke="url(#pb-arc-c)" stroke-width="1.8" />
+          <path class="arc-pulse arc-pulse-3"
+            d="M973 660 C 820 630, 790 540, 720 445 C 650 350, 630 245, 500 232 C 380 220, 300 250, 180 252" fill="none"
+            stroke="url(#pb-pulse)" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <div class="scene-particles">
+          <i v-for="n in 10" :key="n" class="particle" :class="'p-' + n"></i>
+        </div>
+        <div class="scene-ripples">
+          <i></i><i></i>
+        </div>
+      </div>
+    </template>
     <nav id="clouds" class="cloud-nav" aria-label="三大核心业务云">
       <h2>三大核心业务云 · <span>全链路覆盖</span></h2>
       <RouterLink v-for="(cloud, i) in clouds" :key="cloud.id" :to="'#' + cloud.id">
@@ -30,8 +97,7 @@
         <div class="cloud-caption">{{ cloud.en }} · {{ cloud.products.length }} 款产品</div>
       </div>
       <p class="cloud-intro reveal">{{ cloud.desc.replace(cloud.en + "。", "") }}</p>
-      <ProductGrid class="catalog-grid" :class="{ 'split-layout': cloud.products.length === 2 }"
-        :products="cloud.products" :accordion="i === 0" />
+      <ProductGrid class="catalog-grid" :products="cloud.products" accordion />
     </div>
   </section>
 
@@ -409,15 +475,418 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 }
 
 .products-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: calc(100vh - var(--header-height));
   min-height: calc(100dvh - var(--header-height));
   padding-block: clamp(32px, 6dvh, 72px);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  background:
+    radial-gradient(ellipse 42% 46% at 22% 46%, #174c9e5c, transparent 72%),
+    radial-gradient(ellipse 55% 45% at 92% 16%, #234a8c7a, transparent 72%),
+    radial-gradient(ellipse 48% 40% at 8% 84%, #1a438a80, transparent 72%),
+    radial-gradient(ellipse 42% 34% at 45% 56%, #1a4a9c4d, transparent 76%),
+    linear-gradient(205deg, #050a1a 0%, #091532 46%, #050c1f 100%);
+  color: #fff;
+}
+
+/* 远景星点与斜向薄光 */
+.products-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 1px at 12% 24%, #ffffff80, transparent),
+    radial-gradient(circle 1px at 28% 76%, #b8dcff70, transparent),
+    radial-gradient(circle 1.5px at 44% 18%, #ffffff60, transparent),
+    radial-gradient(circle 1px at 67% 82%, #b8dcff70, transparent),
+    radial-gradient(circle 1px at 82% 14%, #ffffff70, transparent),
+    radial-gradient(circle 1px at 93% 62%, #ffffff55, transparent),
+    radial-gradient(circle 1px at 8% 68%, #ffffff55, transparent),
+    radial-gradient(circle 1px at 56% 42%, #ffffff40, transparent),
+    radial-gradient(circle 1px at 36% 58%, #b8dcff50, transparent),
+    radial-gradient(circle 1px at 74% 30%, #ffffff45, transparent),
+    linear-gradient(62deg, #2e5fa84d 0%, transparent 26%);
+}
+
+.products-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #040918cc, transparent 34%),
+    linear-gradient(90deg, #050a1a66, transparent 24%, transparent 78%, #050a1a55);
+}
+
+/* 分层深空场景：透视网格 / 数据光束 / 三大业务云轨道 / 弧形光带 / 漂浮粒子 */
+.products-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: scaleX(-1);
+}
+
+.scene-grid {
+  position: absolute;
+  inset: -20% -30% -30%;
+  background-image:
+    linear-gradient(to right, #63b3ff1c 1px, transparent 1px),
+    linear-gradient(to bottom, #63b3ff1c 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(880px) rotateX(62deg) scale(1.45);
+  transform-origin: 68% 74%;
+  mask-image: radial-gradient(ellipse 88% 68% at 56% 62%, #000 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 68% at 56% 62%, #000 0%, transparent 80%);
+  opacity: .65;
+}
+
+.scene-beams {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(112deg, transparent 38%, #59a8ff16 47%, transparent 54%),
+    linear-gradient(112deg, transparent 60%, #22d3ee14 66%, transparent 73%),
+    radial-gradient(ellipse 34% 52% at 74% 48%, #2e7bff26, transparent 72%);
+}
+
+.scene-beams::after {
+  content: "";
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(112deg, transparent 46%, #9fd8ff14 50%, transparent 54%);
+  transform: translateX(-10%);
+}
+
+.scene-orbit {
+  position: absolute;
+  right: -8%;
+  top: 50%;
+  width: min(760px, 62vw);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.orbit-ring-1 {
+  inset: 0;
+  border: 1px solid #6cb8ff24;
+}
+
+.orbit-ring-2 {
+  inset: 11%;
+  border: 1px dashed #7cc4ff30;
+  border-top-color: #7cc4ff70;
+  border-right-color: #7cc4ff55;
+}
+
+.orbit-ring-3 {
+  inset: 23%;
+  border: 1px solid #22d3ee33;
+  box-shadow: inset 0 0 56px #2a6fe018, 0 0 40px #22d3ee0d;
+}
+
+.orbit-core {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #3b82f630, #1d4ed810 46%, transparent 72%);
+  filter: blur(18px);
+}
+
+.orbit-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.orbit-node {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.orbit-node::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--node-color);
+  box-shadow: 0 0 10px 2px var(--node-color), 0 0 26px 8px var(--node-glow);
+}
+
+/* 三颗云节点分别对应三大核心业务云的主色 */
+.orbit-node-1 {
+  transform: rotate(0deg);
+  --node-color: #6ea0ff;
+  --node-glow: #2563eb66;
+}
+
+.orbit-node-1::before {
+  top: 0;
+}
+
+.orbit-node-2 {
+  transform: rotate(122deg);
+  --node-color: #38dcf5;
+  --node-glow: #06b6d466;
+}
+
+.orbit-node-2::before {
+  top: 11%;
+  width: 6px;
+  height: 6px;
+}
+
+.orbit-node-3 {
+  transform: rotate(244deg);
+  --node-color: #9aa4ff;
+  --node-glow: #4f46e566;
+}
+
+.orbit-node-3::before {
+  top: 23%;
+  width: 5px;
+  height: 5px;
+}
+
+.scene-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.arc-pulse {
+  stroke-dasharray: 180 1800;
+  stroke-dashoffset: 1980;
+}
+
+.arc-pulse-2 {
+  stroke-dasharray: 120 1400;
+  stroke-dashoffset: 1520;
+}
+
+.arc-pulse-3 {
+  stroke-dasharray: 150 1900;
+  stroke-dashoffset: 2050;
+}
+
+.scene-particles .particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #cbeaff;
+  box-shadow: 0 0 8px 2px #59a8ff66;
+  opacity: .45;
+}
+
+.p-1 {
+  left: 9%;
+  top: 22%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -1.2s;
+}
+
+.p-2 {
+  left: 18%;
+  top: 68%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -3.4s;
+}
+
+.p-3 {
+  left: 31%;
+  top: 16%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -2.1s;
+}
+
+.p-4 {
+  left: 39%;
+  top: 82%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -4.6s;
+}
+
+.p-5 {
+  left: 52%;
+  top: 28%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -0.6s;
+}
+
+.p-6 {
+  left: 61%;
+  top: 74%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -5.2s;
+}
+
+.p-7 {
+  left: 72%;
+  top: 18%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -2.8s;
+}
+
+.p-8 {
+  left: 84%;
+  top: 70%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -3.9s;
+}
+
+.p-9 {
+  left: 91%;
+  top: 32%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -1.7s;
+}
+
+.p-10 {
+  left: 47%;
+  top: 56%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -4.1s;
+}
+
+.scene-ripples {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  width: 420px;
+  height: 420px;
+  transform: translate(50%, -50%);
+}
+
+.scene-ripples i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #59a8ff38;
+  border-radius: 50%;
+}
+
+.scene-ripples i:last-child {
+  animation-delay: -4s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-spin {
+    animation: pb-orbit 42s linear infinite;
+  }
+
+  .scene-beams::after {
+    animation: pb-beam 14s ease-in-out infinite alternate;
+  }
+
+  .arc-pulse {
+    animation: pb-arc-flow 7s linear infinite;
+  }
+
+  .arc-pulse-2 {
+    animation: pb-arc-flow-2 5.5s linear infinite;
+  }
+
+  .arc-pulse-3 {
+    animation: pb-arc-flow 6.5s linear infinite;
+  }
+
+  .scene-particles .particle {
+    animation: pb-float 7s ease-in-out infinite alternate;
+  }
+
+  .scene-ripples i {
+    animation: pb-ripple 8s ease-out infinite;
+  }
+
+  .orbit-core {
+    animation: pb-breathe 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pb-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pb-beam {
+  to {
+    transform: translateX(10%);
+  }
+}
+
+@keyframes pb-arc-flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pb-arc-flow-2 {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pb-float {
+  0% {
+    transform: translateY(8px);
+    opacity: .25;
+  }
+
+  100% {
+    transform: translateY(-14px);
+    opacity: .85;
+  }
+}
+
+@keyframes pb-ripple {
+  0% {
+    transform: scale(.55);
+    opacity: .5;
+  }
+
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes pb-breathe {
+  to {
+    opacity: .55;
+    transform: scale(1.08);
+  }
 }
 
 .products-banner :deep(.container) {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: var(--equal-columns);
   column-gap: var(--column-gap);
@@ -430,11 +899,47 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 }
 
 .products-banner :deep(.page-banner-tag) {
-  align-self: end
+  align-self: end;
+  color: #9fb5d4;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.products-banner :deep(.page-banner-title) {
+  color: #fff;
+  text-shadow: 0 6px 28px #00000040;
 }
 
 .products-banner :deep(.page-banner-desc) {
-  margin: 0 0 16px
+  margin: 0 0 16px;
+  color: #a9bcd8;
+}
+
+.products-banner :deep(.breadcrumb) {
+  position: relative;
+  padding-top: 20px;
+}
+
+.products-banner :deep(.breadcrumb)::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 132px;
+  height: 1px;
+  background: linear-gradient(90deg, #83dcffb0, #83dcff22);
+}
+
+.products-banner :deep(.breadcrumb)::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 64px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid #83dcff;
+  background: #0a1632;
 }
 
 .cloud-nav {
@@ -566,34 +1071,6 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   color: #526680
 }
 
-.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-card) {
-  padding: clamp(24px, 2.6vw, 46px)
-}
-
-.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-card-head) {
-  gap: 14px;
-  padding-bottom: 14px
-}
-
-.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-icon) {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  font-size: 23px
-}
-
-.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-name) {
-  font-size: clamp(21px, 1.7vw, 30px)
-}
-
-.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-desc) {
-  margin-top: 16px
-}
-
-.cloud-screen:not(#cloud1) .catalog-grid :deep(.product-tags) {
-  padding-top: 30px
-}
-
 @media(min-width:1001px) and (max-height:960px) {
   #cloud1 {
     padding-block: 20px
@@ -610,6 +1087,24 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 @media(max-width: 850px) {
   .products-banner :deep(.container) {
     display: block
+  }
+
+  .scene-orbit {
+    right: -26%;
+    top: 34%;
+    width: 110vw;
+    opacity: .7
+  }
+
+  .scene-ripples {
+    right: 10%;
+    top: 34%;
+    width: 300px;
+    height: 300px
+  }
+
+  .scene-grid {
+    opacity: .45
   }
 
   .cloud-nav {

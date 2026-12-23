@@ -23,12 +23,15 @@
     </div>
   </section>
 
-  <PageContact title="保持关注，与增长同行" desc="订阅我们的动态，第一时间获取 Agentic MarTech 的最新洞察与产品进展。" primary-text="联系我们"
-    primary-to="/contact.html" secondary-text="" />
+  <PageClosing>
+    <PageContact title="保持关注，与增长同行" desc="订阅我们的动态，第一时间获取 Agentic MarTech 的最新洞察与产品进展。" primary-text="联系我们"
+      primary-to="/contact.html" secondary-text="" />
+  </PageClosing>
 </template>
 
 <script setup>
 import PageBanner from "../../layout/PageBanner.vue";
+import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
 const groups = [

@@ -84,12 +84,15 @@
     </div>
   </section>
 
-  <PageContact title="与新熙科技一同成长" desc="无论是商务合作还是加入团队，我们都期待与您相遇。" primary-text="联系我们" primary-to="/contact.html"
-    secondary-text="加入我们" secondary-to="/contact.html?topic=career" />
+  <PageClosing>
+    <PageContact title="与新熙科技一同成长" desc="无论是商务合作还是加入团队，我们都期待与您相遇。" primary-text="联系我们" primary-to="/contact.html"
+      secondary-text="加入我们" secondary-to="/contact.html?topic=career" />
+  </PageClosing>
 </template>
 
 <script setup>
 import PageBanner from "../../layout/PageBanner.vue";
+import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
 const highlights = [
@@ -328,6 +331,24 @@ const milestones = [
   .strength-grid,
   .about-highlights-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 960px) {
+  .about-roadmap .rm-card {
+    padding: 8px 18px;
+  }
+
+  .about-roadmap .rm-desc {
+    line-height: 1.5;
+  }
+
+  .strength-card {
+    padding: 16px;
+  }
+
+  .strength-card h3 {
+    margin: 8px 0 4px;
   }
 }
 </style>

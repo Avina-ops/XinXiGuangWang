@@ -249,12 +249,11 @@
   </section>
 
   <!-- H11 预约咨询与页脚合并为同一屏 -->
-  <section id="contact" class="home-closing">
+  <PageClosing>
     <PageContact eyebrow="GET IN TOUCH" title="让增长，在全球与本土同时发生" desc="告诉我们目标市场与业务需求，围绕您关心的产品和场景安排演示。"
       primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请 GEO 诊断" secondary-hover-text="联系我们"
       secondary-to="/contact.html?topic=geo#book" />
-    <SiteFooter />
-  </section>
+  </PageClosing>
 </template>
 
 <script setup>
@@ -264,8 +263,8 @@ import IndustrySuites from "../../layout/IndustrySuites.vue";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
+import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
-import SiteFooter from "../../layout/SiteFooter.vue";
 import ServicePlans from "./ServicePlans.vue";
 import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
@@ -1061,113 +1060,6 @@ section[id] .hero-stats-inner {
 
   #products :deep(.product-list li) {
     padding: 6px 10px
-  }
-}
-
-/* 末屏：CTA 与页脚合并占满同一屏 */
-.home-closing,
-#contact.home-closing {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 0;
-}
-
-.home-closing :deep(.channel-contact) {
-  flex: 1 0 auto;
-  display: grid;
-  align-content: center;
-  min-height: 0;
-  padding: calc(var(--header-height) + clamp(18px, 3.4dvh, 44px)) 0 clamp(20px, 4dvh, 48px);
-}
-
-.home-closing :deep(.footer) {
-  padding-block: clamp(18px, 2.9dvh, 40px);
-}
-
-.home-closing :deep(.footer-bottom) {
-  margin-top: clamp(12px, 1.9dvh, 24px);
-  padding-top: clamp(10px, 1.4dvh, 16px);
-}
-
-@media (min-width: 1001px) {
-  #contact.home-closing {
-    min-height: 100dvh;
-  }
-}
-
-/* 较矮的桌面视口：收紧 CTA 与页脚，保证两部分始终落在同一屏内 */
-@media (min-width: 1001px) and (max-height: 820px) {
-  #contact.home-closing :deep(.channel-contact) {
-    padding: calc(var(--header-height) + 8px) 0 10px;
-  }
-
-  #contact.home-closing :deep(.cta-btns) {
-    margin-top: 16px;
-  }
-
-  #contact.home-closing :deep(.cta-btns .btn) {
-    padding: 11px 24px;
-  }
-
-  #contact.home-closing :deep(.footer) {
-    padding-block: 12px;
-  }
-
-  #contact.home-closing :deep(.footer-top) {
-    gap: 12px 20px;
-  }
-
-  #contact.home-closing :deep(.footer-brand img) {
-    height: 40px;
-  }
-
-  #contact.home-closing :deep(.footer-col-title) {
-    margin-bottom: 2px;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  #contact.home-closing :deep(.footer-col a),
-  #contact.home-closing :deep(.footer-brand-desc),
-  #contact.home-closing :deep(.footer-slogan) {
-    padding: 2px 0;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  #contact.home-closing :deep(.footer-bottom) {
-    margin-top: 8px;
-    padding-top: 8px;
-    font-size: 12px;
-  }
-}
-
-@media (min-width: 1001px) and (max-height: 620px) {
-  #contact.home-closing :deep(.channel-contact) {
-    padding: calc(var(--header-height) + 4px) 0 6px;
-  }
-
-  #contact.home-closing :deep(.cta-btns) {
-    margin-top: 12px;
-  }
-
-  #contact.home-closing :deep(.footer) {
-    padding-block: 8px;
-  }
-
-  #contact.home-closing :deep(.footer-col a),
-  #contact.home-closing :deep(.footer-brand-desc),
-  #contact.home-closing :deep(.footer-slogan) {
-    padding: 1px 0;
-    line-height: 1.45;
-  }
-
-  #contact.home-closing :deep(.footer-bottom) {
-    margin-top: 6px;
-    padding-top: 6px;
   }
 }
 </style>

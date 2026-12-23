@@ -13,7 +13,7 @@
           <div class="arch-layer-name"><span class="arch-layer-id">{{ layer.id }}</span><span
               class="arch-layer-title">{{ layer.title }}</span></div>
           <div class="arch-layer-items"><span v-for="item in layer.items" :key="item" class="arch-item">{{ item
-              }}</span>
+          }}</span>
           </div>
         </div>
       </div>
@@ -100,5 +100,47 @@ defineProps({
 .arch-more {
   margin-top: 50px;
   text-align: center;
+}
+
+@media (min-width: 1001px) and (max-height: 840px) {
+  #technology .arch-layer-name {
+    padding: 6px 10px;
+  }
+
+  #technology .arch-layer-items {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .arch-item {
+    padding: 3px 7px;
+  }
+
+  .arch-note {
+    margin-top: 12px;
+  }
+
+  .mechanism-grid {
+    gap: 14px;
+  }
+
+  .mechanism-grid .mechanism-card {
+    padding: 14px 16px;
+  }
+
+  .mechanism-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mechanism-title {
+    margin: 8px 0 4px;
+    font-size: 17px;
+  }
+
+  .mechanism-desc {
+    margin: 0;
+    line-height: 1.55;
+  }
 }
 </style>

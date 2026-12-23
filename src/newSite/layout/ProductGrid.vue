@@ -8,7 +8,7 @@
       <small>{{ (product.homeTags || product.tags).slice(0, 2).join(" · ") }}</small>
     </li>
   </ul>
-  <div v-else-if="accordion" class="product-accordion">
+  <div v-else-if="accordion" class="product-accordion" :class="{ 'is-single': accordionColumns.length === 1 }">
     <div v-for="(column, ci) in accordionColumns" :key="ci" class="accordion-list">
       <article v-for="product in column" :key="product.code" class="accordion-row reveal"
         :class="{ open: openCode === product.code }">
@@ -66,8 +66,10 @@ const props = defineProps({
 
 const openCode = ref("");
 const accordionColumns = computed(() => {
-  const mid = Math.ceil(props.products.length / 2);
-  return [props.products.slice(0, mid), props.products.slice(mid)];
+  const items = props.products;
+  if (items.length <= 4) return [items];
+  const mid = Math.ceil(items.length / 2);
+  return [items.slice(0, mid), items.slice(mid)];
 });
 function toggle(code) {
   openCode.value = openCode.value === code ? "" : code;
@@ -177,6 +179,10 @@ const iconOf = (product) =>
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 48px);
   align-items: start;
+}
+
+.product-accordion.is-single {
+  grid-template-columns: minmax(0, 860px);
 }
 
 .accordion-list {
