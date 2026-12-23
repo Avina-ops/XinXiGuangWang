@@ -10,11 +10,9 @@
           <p class="geo-promise"><span>让世界看见你</span><span>让增长可衡量</span></p>
           <p class="geo-platform">面向全球与本土市场的 AI 全域增长平台</p>
         </div>
-        <!-- <h2 class="hero-positioning">AI 驱动的营销科技公司</h2> -->
         <p class="hero-sub">以 AI 搜索营销、智能内容生产与数智化经营为核心，帮助企业拓展国内外市场，提升品牌影响力，将客户关注转化为可持续的业务增长。</p>
       </div>
       <div class="hero-actions">
-        <!-- <p class="hero-signature" lang="en">BE SEEN. BE ATTRIBUTED</p> -->
         <div class="hero-btns reveal">
           <RouterLink class="btn btn-primary btn-lg" to="/contact.html?topic=geo#book">申请免费 GEO 诊断
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -39,10 +37,6 @@
           <div class="hero-stat-num"><span>12</span> 款</div>
           <div class="hero-stat-label">标准产品</div>
         </div>
-        <!-- <div class="hero-stat">
-          <div class="hero-stat-num"><span>18</span> 个月</div>
-          <div class="hero-stat-label">5 人精锐四阶段务实落地路线</div>
-        </div> -->
       </div>
     </div>
   </section>

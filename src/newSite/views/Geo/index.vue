@@ -1,6 +1,6 @@
 <script setup>
-import { ref, nextTick, onUnmounted } from 'vue'
-import ReportExample from './ReportExample.vue'
+import { defineAsyncComponent, ref, nextTick, onUnmounted } from 'vue'
+const ReportExample = defineAsyncComponent(() => import('./ReportExample.vue'))
 const expanded = ref(false)
 const preview = ref(null)
 const trigger = ref(null)

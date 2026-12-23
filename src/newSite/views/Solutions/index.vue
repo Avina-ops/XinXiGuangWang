@@ -41,8 +41,11 @@ const current = ref(0)
 const menu = ref(false)
 const expanded = ref(false)
 let previewTimer
+let heroObserver
+let heroVisible = false
 function restartPreviewTimer() {
   clearInterval(previewTimer)
+  if (!heroVisible || document.hidden) return
   previewTimer = setInterval(() => {
     const index = scenes.findIndex(s => s.id === preview.value.id)
     preview.value = scenes[(index + 1) % scenes.length]
@@ -63,10 +66,17 @@ function updatePage() {
 }
 onMounted(() => {
   updatePage()
-  restartPreviewTimer()
+  heroObserver = new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting
+    restartPreviewTimer()
+  })
+  heroObserver.observe(document.getElementById('solutions-hero'))
+  document.addEventListener('visibilitychange', restartPreviewTimer)
   window.addEventListener('scroll', updatePage, { passive: true })
 })
 onUnmounted(() => {
+  heroObserver.disconnect()
+  document.removeEventListener('visibilitychange', restartPreviewTimer)
   clearInterval(previewTimer)
   window.removeEventListener('scroll', updatePage)
 })

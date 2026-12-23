@@ -3,7 +3,7 @@ import { appointments } from "./appointments.js";
 import { channels } from "./src/channels.js";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import { copyFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const homePages = ["products.html", "geo.html", "solutions.html", "technology.html", "cases.html", "about.html", "news.html", "contact.html", "demo.html"];
@@ -36,9 +36,31 @@ const staticEntries = {
       next();
     });
   },
-  writeBundle: ({ dir }) => {
-    for (const file of homePages) {
-      copyFileSync(join(dir, "home/index.html"), join(dir, "home", file));
+  writeBundle: ({ dir }, bundle) => {
+    const template = readFileSync(join(dir, "home/index.html"), "utf8");
+    // Start only the current route's downloads while Vue and the router initialize.
+    const routes = new Map();
+    for (const chunk of Object.values(bundle)) {
+      const view = chunk.facadeModuleId?.match(/\/newSite\/views\/(\w+)\/index\.vue$/)?.[1];
+      if (view) routes.set(view.toLowerCase(), chunk);
+    }
+    for (const file of ["index.html", ...homePages]) {
+      const page = file.replace(".html", "");
+      const route = routes.get(({ index: "home", demo: "contact" })[page] || page);
+      const hints = [];
+      if (page === "index") {
+        hints.push('<link rel="preload" as="image" href="/website/wave-mobile.webp" media="(max-width: 760px)">',
+          '<link rel="preload" as="image" href="/website/wave.webp" media="(width > 760px)">');
+      } else if (page === "cases" || page === "solutions") {
+        hints.push('<link rel="preload" as="image" href="/website/industry.webp">');
+      }
+      if (route) {
+        hints.push(`<link rel="modulepreload" crossorigin href="../${route.fileName}">`);
+        for (const css of route.viteMetadata.importedCss) {
+          hints.push(`<link rel="preload" as="style" crossorigin href="../${css}">`);
+        }
+      }
+      writeFileSync(join(dir, "home", file), template.replace("</head>", hints.join("\n    ") + "\n  </head>"));
     }
     for (const file of entries) {
       copyFileSync(join(dir, "original.html"), join(dir, file));
