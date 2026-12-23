@@ -64,11 +64,10 @@
             <button type="button" class="capability-row-head" :aria-expanded="openIndex === i"
               @click="toggleCapability(i)">
               <span class="row-title">{{ item.name }}<small lang="en">{{ item.en }}</small></span>
-              <span class="row-desc">{{ item.desc }}</span>
+              <span class="row-desc">{{ item.desc }}{{ item.detail }}</span>
               <span class="row-toggle" aria-hidden="true">{{ openIndex === i ? "−" : "+" }}</span>
             </button>
             <div v-show="openIndex === i" class="capability-row-detail">
-              <p>{{ item.detail }}</p>
               <div class="detail-tags">
                 <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
               </div>
@@ -534,9 +533,21 @@ section[id] .hero-stats-inner {
 }
 
 .row-desc {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #5a7091;
   font-size: clamp(15px, 1vw, 21px);
   line-height: 1.7
+}
+
+.capability-row.open .row-desc {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset
 }
 
 .row-toggle {
@@ -567,19 +578,12 @@ section[id] .hero-stats-inner {
   grid-column: 2 / 3
 }
 
-.capability-row-detail p {
-  margin: 0;
-  font-size: clamp(15px, 1.2vw, 16px);
-  color: #5a7091;
-  line-height: 1.8
-}
-
 .detail-tags {
   grid-column: 2 / 3;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 14px 0 20px
+  margin: 0 0 20px
 }
 
 .detail-tags span {

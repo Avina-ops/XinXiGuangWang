@@ -22,7 +22,7 @@ const router = createRouter({
     {
       path: "/solutions.html",
       component: () => import("../views/Solutions/index.vue"),
-      meta: { title: "解决方案 - 新熙科技", description: "新熙科技 · 解决方案｜AI 驱动的营销科技公司" },
+      meta: { screens: true, embedFooter: true, title: "新熙科技行业解决方案｜制造业出海、运营商与政企传播", description: "从海外搜索获客、模型调用计量到政策内容溯源，查看行业工作流程、产品组合与实施方式。" },
     },
     {
       path: "/technology.html",

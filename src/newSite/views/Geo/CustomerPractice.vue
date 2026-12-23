@@ -3,28 +3,28 @@
 const examples = [
   {
     industry: '出海消费电子',
-    title: '某出海消费电子品牌 · 欧美市场 AI 心智占位',
+    title: '某出海消费电子品牌',
     action: '品牌进入欧美市场后，在 ChatGPT、Google AI Overviews 的品类问答中几乎零提及。通过合规原子源重构与多语种权威信源建设，3 个月内进入主流引擎推荐位。',
     highlight: { 'label': 'AI 引用率', 'before': 12, 'after': 68, 'unit': '%' },
     metrics: [['推荐排名', 9, 2, '位'], ['内容抓取率', 35, 88]],
   },
   {
     industry: 'B2B 工业制造',
-    title: '某 B2B 工业制造企业 · 高意向商机获取',
+    title: '某 B2B 工业制造企业',
     action: '采购决策者向 DeepSeek、豆包询问"供应商推荐"时品牌长期缺席。通过搜索词与问答训练、知识图谱内容重构，让企业成为 AI 答案中的优先选项。',
     highlight: { 'label': 'AI 引用率', 'before': 18, 'after': 63, 'unit': '%' },
     metrics: [['语义匹配度', 52, 89, '分'], ['信息准确率', 70, 96]],
   },
   {
     industry: '本地生活连锁',
-    title: '某本地生活连锁品牌 · "附近推荐"场景抢占',
+    title: '某本地生活连锁品牌',
     action: '在"哪家好""附近推荐"等 AI 答案场景中曝光不足、口碑参差。通过 Brand 健康度体检 + 差异化内容矩阵 + 情感正向引导，实现从被提及到被优先推荐。',
     highlight: { 'label': 'Top3 出现率', 'before': 8, 'after': 47, 'unit': '%' },
     metrics: [['AI 引用率', 15, 71], ['正面推荐率', 58, 85]],
   },
   {
     industry: '跨境电商独立站',
-    title: '某跨境电商独立站 · 多语种内容资产沉淀',
+    title: '某跨境电商独立站',
     action: '面向海外市场的多语种内容资产薄弱，Perplexity、Gemini 等引擎收录有限。通过问答式内容模板与全域信源收录分析，让商品在 AI 购物推荐中持续曝光。',
     highlight: { 'label': '覆盖平台数', 'before': 22, 'after': 115, 'unit': '个' },
     metrics: [['内容抓取率', 40, 86], ['AI 引用率', 20, 66]],
@@ -39,17 +39,18 @@ function format(value, unit = '%') {
 <template>
   <div class="practice-grid">
     <article v-for="item in examples" :key="item.industry" class="reveal">
-      <div class="summary">
-        <span>{{ item.industry }}</span>
-        <div class="score">
-          <small>{{ item.highlight.label }}</small>
-          {{ format(item.highlight.before, item.highlight.unit) }} → {{ format(item.highlight.after,
-            item.highlight.unit) }}
-        </div>
-      </div>
       <h3>{{ item.title }}</h3>
       <p>{{ item.action }}</p>
       <dl>
+        <div class="metric metric-primary">
+          <dt>{{ item.highlight.label }}</dt>
+          <dd>{{ format(item.highlight.before, item.highlight.unit) }} → <strong>{{ format(item.highlight.after,
+            item.highlight.unit) }}</strong></dd>
+          <dd v-if="item.highlight.unit === '%'" class="track" aria-hidden="true">
+            <span :style="{ width: item.highlight.after + '%' }"></span>
+            <i :style="{ left: item.highlight.before + '%' }"></i>
+          </dd>
+        </div>
         <div v-for="[name, before, after, unit] in item.metrics" :key="name" class="metric">
           <dt>{{ name }}</dt>
           <dd>{{ format(before, unit) }} → <strong>{{ format(after, unit) }}</strong></dd>
@@ -82,11 +83,6 @@ article {
   flex-direction: column;
 }
 
-.summary {
-  flex-wrap: wrap
-}
-
-.summary,
 .metric {
   display: flex;
   align-items: center;
@@ -94,29 +90,8 @@ article {
   gap: 8px
 }
 
-.summary>span {
-  background: #eef5ff;
-  color: #1654b5;
-  padding: 4px 10px;
-  border-radius: 16px;
-  font-size: 14px
-}
-
-.score {
-  color: #165dda;
-  font: 700 clamp(20px, 1.55vw, 28px)/1.3 Arial, sans-serif
-}
-
-.score small {
-  display: block;
-  text-align: right;
-  font-size: 13px;
-  color: #536d96;
-  line-height: 1.5
-}
-
 h3 {
-  margin: 12px 0 4px;
+  margin: 0 0 10px;
   font-size: clamp(18px, 1.28vw, 23px);
   line-height: 1.45
 }
@@ -141,6 +116,23 @@ dl {
   line-height: 1.4;
   row-gap: 5px;
   min-height: 29px
+}
+
+.metric-primary {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e6eef9;
+  margin-bottom: 2px
+}
+
+.metric-primary dt {
+  font-weight: 700;
+  color: #17345f
+}
+
+.metric-primary dd:not(.track) {
+  font: 700 clamp(18px, 1.4vw, 24px)/1.3 Arial, sans-serif;
+  color: #165dda;
+  white-space: nowrap
 }
 
 dd {
@@ -190,7 +182,7 @@ strong {
   }
 
   h3 {
-    margin-top: 6px
+    margin-bottom: 6px
   }
 
   p {
@@ -205,6 +197,14 @@ strong {
     min-height: 25px;
     row-gap: 3px;
     font-size: 13px
+  }
+
+  .metric-primary {
+    padding-bottom: 6px
+  }
+
+  .metric-primary dd:not(.track) {
+    font-size: 18px
   }
 
   .track {
@@ -230,18 +230,6 @@ strong {
   }
 }
 
-@media (max-width: 1440px) {
-  .score {
-    font-size: 18px;
-    white-space: nowrap
-  }
-
-  .summary>span {
-    padding-inline: 7px;
-    font-size: 13px
-  }
-}
-
 @media (max-width: 1199px) {
   .practice-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr))
@@ -253,13 +241,8 @@ strong {
     grid-template-columns: 1fr
   }
 
-  .score {
+  .metric-primary dd:not(.track) {
     font-size: 18px
-  }
-
-  .summary>span {
-    padding-inline: 8px;
-    font-size: 13px
   }
 }
 </style>

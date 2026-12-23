@@ -8,6 +8,27 @@
       <small>{{ (product.homeTags || product.tags).slice(0, 2).join(" · ") }}</small>
     </li>
   </ul>
+  <div v-else-if="accordion" class="product-accordion">
+    <div v-for="(column, ci) in accordionColumns" :key="ci" class="accordion-list">
+      <article v-for="product in column" :key="product.code" class="accordion-row reveal"
+        :class="{ open: openCode === product.code }">
+        <button type="button" class="accordion-row-head" :aria-expanded="openCode === product.code"
+          @click="toggle(product.code)">
+          <span class="row-title">{{ product.name }}<small lang="en">{{ product.en }}</small></span>
+          <span class="row-desc">{{ product.detail }}</span>
+          <span class="row-toggle" aria-hidden="true">{{ openCode === product.code ? "−" : "+" }}</span>
+        </button>
+        <div v-show="openCode === product.code" class="accordion-row-detail">
+          <div class="detail-tags">
+            <span v-for="tag in product.tags" :key="tag">{{ tag }}</span>
+          </div>
+          <RouterLink v-if="product.to" class="btn btn-primary" :to="product.to">
+            进入 GEO 专题 <span aria-hidden="true">→</span>
+          </RouterLink>
+        </div>
+      </article>
+    </div>
+  </div>
   <div v-else class="product-grid product-group">
     <component v-for="product in products" :is="product.to ? RouterLink : 'article'" :key="product.code"
       :to="product.to" class="product-card reveal">
@@ -30,16 +51,27 @@
 </template>
 
 <script setup>
+import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import {
   Monitor, Postcard, Aim, VideoCamera, Grid, View,
   Cpu, EditPen, Picture, Film, TrendCharts, DataBoard,
 } from "@element-plus/icons-vue";
 
-defineProps({
+const props = defineProps({
   products: { type: Array, required: true },
   compact: Boolean,
+  accordion: Boolean,
 });
+
+const openCode = ref("");
+const accordionColumns = computed(() => {
+  const mid = Math.ceil(props.products.length / 2);
+  return [props.products.slice(0, mid), props.products.slice(mid)];
+});
+function toggle(code) {
+  openCode.value = openCode.value === code ? "" : code;
+}
 
 // 卡片图标按产品编号后缀（SITE / CARD / LEAD…）取，不再显示 01、M01 等编号
 const productIcons = {
@@ -135,6 +167,168 @@ const iconOf = (product) =>
 @media (prefers-reduced-motion: reduce) {
   .product-grid .product-card:hover {
     transform: none;
+  }
+}
+
+/* 两列可展开产品列表（与首页第二屏保持同一套交互与视觉） */
+.product-accordion {
+  --cap-accent: #2f7cf6;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+.accordion-list {
+  border-top: 1px solid #dbe5f2;
+}
+
+.accordion-row {
+  border-bottom: 1px solid #dbe5f2;
+}
+
+.accordion-row-head {
+  font: inherit;
+  color: inherit;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  width: 100%;
+  padding: clamp(14px, 1.5vw, 20px) 4px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.accordion-row-head:hover {
+  background: #f5f9ff;
+}
+
+.row-title {
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 700;
+  color: #17345f;
+  line-height: 1.4;
+}
+
+.row-title small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: #6f88ab;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.row-desc {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #5a7091;
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1.7;
+}
+
+.accordion-row.open .row-desc {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.row-toggle {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--cap-accent);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.accordion-row.open .row-toggle {
+  background: var(--cap-accent);
+  color: #fff;
+}
+
+.accordion-row-detail {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 28px;
+  gap: clamp(10px, 1vw, 16px);
+  padding: 0 4px clamp(18px, 1.8vw, 26px);
+}
+
+.accordion-row-detail> :not(.detail-tags) {
+  grid-column: 2 / 3;
+}
+
+.detail-tags {
+  grid-column: 2 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.detail-tags span {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #e7f1ff;
+  color: #2c63b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.accordion-row-detail .btn {
+  gap: 12px;
+  justify-self: start;
+}
+
+@media (max-width: 1000px) {
+  .product-accordion {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .accordion-list+.accordion-list {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 620px) {
+
+  .accordion-row-head,
+  .accordion-row-detail {
+    grid-template-columns: 1fr 28px;
+    row-gap: 8px;
+  }
+
+  .accordion-row-head .row-title {
+    grid-column: 1;
+  }
+
+  .accordion-row-head .row-desc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .accordion-row-head .row-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .accordion-row-detail> :not(.detail-tags),
+  .detail-tags {
+    grid-column: 1 / -1;
   }
 }
 

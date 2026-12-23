@@ -31,7 +31,7 @@
       </div>
       <p class="cloud-intro reveal">{{ cloud.desc.replace(cloud.en + "。", "") }}</p>
       <ProductGrid class="catalog-grid" :class="{ 'split-layout': cloud.products.length === 2 }"
-        :products="cloud.products" />
+        :products="cloud.products" :accordion="i === 0" />
     </div>
   </section>
 
@@ -594,88 +594,9 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
   padding-top: 30px
 }
 
-@media(min-width: 1001px) {
-
-  /* 第二屏：上四下三（第二行居中），七张卡片等宽等高 */
-  #cloud1 .catalog-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: clamp(12px, 1vw, 18px)
-  }
-
-  #cloud1 :deep(.product-card) {
-    grid-column: span 2;
-    padding: clamp(12px, 1.5dvh, 18px) clamp(12px, 1.1vw, 16px)
-  }
-
-  #cloud1 :deep(.product-card:nth-child(5)) {
-    grid-column: 2 / span 2
-  }
-
-  #cloud1 :deep(.product-card-head) {
-    gap: 9px;
-    padding-bottom: 8px
-  }
-
-  #cloud1 :deep(.product-icon) {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    font-size: 16px
-  }
-
-  #cloud1 :deep(.product-name) {
-    font-size: 16.5px;
-    line-height: 1.3
-  }
-
-  #cloud1 :deep(.product-en) {
-    margin-top: 1px;
-    font-size: 11.5px;
-    line-height: 1.35
-  }
-
-  #cloud1 :deep(.product-desc) {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.55
-  }
-
-  #cloud1 :deep(.product-tags) {
-    gap: 5px;
-    padding-top: 8px
-  }
-
-  #cloud1 :deep(.product-tag) {
-    padding: 2px 7px;
-    font-size: 11px
-  }
-
-  #cloud1 :deep(.link-arrow) {
-    padding-top: 6px;
-    font-size: 12.5px
-  }
-}
-
 @media(min-width:1001px) and (max-height:960px) {
   #cloud1 {
     padding-block: 20px
-  }
-
-
-
-  #cloud1 :deep(.product-icon) {
-    width: 28px;
-    height: 28px;
-    font-size: 15px
-  }
-
-  #cloud1 :deep(.product-name) {
-    font-size: 16px
-  }
-
-  #cloud1 :deep(.product-desc) {
-    font-size: 13.8px
   }
 }
 
@@ -683,38 +604,6 @@ const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
 (min-width:1001px) and (max-width:1200px) and (max-height:960px) {
   #cloud1 {
     padding-block: 14px
-  }
-
-
-
-  #cloud1 .catalog-grid {
-    gap: 12px
-  }
-
-  #cloud1 :deep(.product-card) {
-    padding: 11px 13px
-  }
-
-  #cloud1 :deep(.product-icon) {
-    width: 27px;
-    height: 27px;
-    font-size: 14px
-  }
-
-  #cloud1 :deep(.product-card-head) {
-    gap: 8px;
-    padding-bottom: 7px
-  }
-
-  #cloud1 :deep(.product-desc) {
-    margin-top: 6px;
-    line-height: 1.5;
-    font-size: 13.5px
-  }
-
-  #cloud1 :deep(.product-tags) {
-    gap: 4px;
-    padding-top: 7px
   }
 }
 
