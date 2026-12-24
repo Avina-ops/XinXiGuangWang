@@ -275,10 +275,61 @@ const engines = [
   margin-top: 4px;
 }
 
-.report-open {
+.geo-page button.btn {
+  appearance: none;
+  font-family: inherit;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+
+.geo-page button.btn-outline-light {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(255 255 255 / 60%);
+  color: white;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.actions>.btn.btn-lg {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.geo-page button.btn-outline-light:hover {
+  background: #ffffff26;
+  border-color: white;
+}
+
+.geo-page button.btn:focus-visible {
+  outline: 3px solid #57baff;
+  outline-offset: 4px;
+}
+
+.geo-page button.report-open {
+  background: white;
+  color: #195bc4;
+  border-color: #3974ce;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 11px 24px;
   display: flex;
   width: fit-content;
   margin: 20px auto;
+}
+
+.geo-page button.report-open:hover {
+  background: #195bc4;
+  color: white;
+}
+
+@media (max-width: 540px) {
+  .actions>.btn.btn-lg {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 15px;
+  }
 }
 
 #report-example {
