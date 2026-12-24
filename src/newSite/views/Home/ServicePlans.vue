@@ -23,7 +23,7 @@
               <span class="plan-target">{{ plan.target }}</span>
               <h3>{{ plan.name }}</h3>
             </div>
-            <p class="scenario">{{ plan.scenario }}</p>
+            <p class="scenario">{{ plan.subtitle }}</p>
           </div>
 
           <div class="plan-overlay" :class="{ open: opened === plan.id }">
@@ -38,7 +38,6 @@
           </div>
 
           <button class="mobile-toggle" :aria-expanded="opened === plan.id"
-            @pointerenter="$event.pointerType === 'mouse' && (opened = plan.id)"
             @click="opened = opened === plan.id ? '' : plan.id">
             {{ opened === plan.id ? '收起详情　−' : '查看详情　＋' }}
           </button>
@@ -47,7 +46,8 @@
 
       <div class="plan-links reveal">
         <RouterLink to="/products.html#sku">对比服务版本 <span aria-hidden="true">→</span></RouterLink>
-        <RouterLink v-if="selected" class="btn btn-primary consult" :to="'/contact.html?plan=' + selected + '#book'">
+        <RouterLink v-if="selected" class="btn btn-primary consult"
+          :to="'/contact.html?plan=' + selected + '&intent=quote#book'">
           <span>咨询所选版本</span><span aria-hidden="true">联系我们</span>
         </RouterLink>
       </div>
@@ -59,7 +59,7 @@
 import { ref } from "vue";
 import { plans } from "../../data/plans";
 
-const rows = [["products", "包含产品"], ["deployment", "部署方式"], ["price", "计费构成"]];
+const rows = [["scenario", "适用场景"], ["deployment", "部署与交付"]];
 const colors = ["#1462c2", "#174edf", "#087a88", "#4844ac"];
 const selected = ref("");
 const opened = ref("");
