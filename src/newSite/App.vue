@@ -1,8 +1,7 @@
 <template>
   <SiteNavigation />
   <main id="site-content" ref="main" :class="{ screens: $route.meta.screens }">
-    <RouterView
-      :key="route.path === '/contact.html' ? route.query.topic === 'geo' ? 'audit' : 'contact' : route.path" />
+    <RouterView :key="route.path === '/contact.html' ? route.query.topic || 'contact' : route.path" />
   </main>
   <SiteFooter v-if="!route.meta.embedFooter" />
 </template>

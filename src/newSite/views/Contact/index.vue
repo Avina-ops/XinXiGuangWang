@@ -1,10 +1,11 @@
 <template>
   <PageBanner id="audit-intro"
-    :label="isGeo ? 'REQUEST A GEO AUDIT' : isSolution ? 'INDUSTRY SOLUTIONS' : 'BOOK A DEMO'"
-    :title="isGeo ? '申请 GEO 诊断' : isSolution ? '咨询行业解决方案' : isQuote ? '咨询方案报价' : '预约产品演示'"
-    :intro="isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isSolution ? '告诉我们您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。' : isQuote ? '提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
-    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isGeo ? '填写诊断申请' : isSolution ? '填写咨询需求' : isQuote ?
-      '填写报价需求' : '填写预约信息' }} ↓
+    :label="isTech ? 'TECHNICAL CONSULTATION' : isGeo ? 'REQUEST A GEO AUDIT' : isSolution ? 'INDUSTRY SOLUTIONS' : 'BOOK A DEMO'"
+    :title="isTech ? '预约技术交流' : isGeo ? '申请 GEO 诊断' : isSolution ? '咨询行业解决方案' : isQuote ? '咨询方案报价' : '预约产品演示'"
+    :intro="isTech ? '结合企业现有系统、数据管理与部署要求，与技术团队共同梳理接入方式和实施路径。' : isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isSolution ? '告诉我们您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。' : isQuote ? '提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
+    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isTech ? '填写技术需求' : isGeo ? '填写诊断申请' : isSolution ?
+      '填写咨询需求' : isQuote ?
+        '填写报价需求' : '填写预约信息' }} ↓
     </RouterLink>
   </PageBanner>
 
@@ -12,10 +13,13 @@
     <div class="container contact-grid split-layout">
       <!-- 预约表单 -->
       <form class="contact-card" @submit.prevent="submit">
-        <div class="sec-tag">{{ isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY SOLUTIONS" : "BOOK A DEMO" }}</div>
-        <h2 class="sec-title">{{ isGeo ? "填写诊断申请" : isSolution ? "咨询行业解决方案" : isQuote ? "提交报价需求" : "预约产品演示" }}</h2>
+        <div class="sec-tag">{{ isTech ? "TECHNICAL CONSULTATION" : isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY
+          SOLUTIONS" : "BOOK A DEMO" }}</div>
+        <h2 class="sec-title">{{ isTech ? "预约技术交流" : isGeo ? "填写诊断申请" : isSolution ? "咨询行业解决方案" : isQuote ? "提交报价需求" :
+          "预约产品演示" }}</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="contact-lead">{{ isGeo ? "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
+        <p class="contact-lead">{{ isTech ? "请选择交流方向，并简要说明现有业务系统和希望解决的技术问题。" : isGeo ?
+          "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
         </p>
         <div class="form-grid">
           <label>您的姓名 <em>*</em>
@@ -37,7 +41,7 @@
               <option v-for="item in industries" :key="item">{{ item }}</option>
             </select>
           </label>
-          <label>关注的产品 / 方案
+          <label>{{ isTech ? "技术交流方向" : "关注的产品 / 方案" }}
             <select v-model="interest" name="interest">
               <option value="">请选择</option>
               <option v-for="item in interests" :key="item">{{ item }}</option>
@@ -45,7 +49,7 @@
           </label>
           <label class="form-full">需求描述
             <textarea :value="initialMessage" name="message" rows="2" maxlength="600"
-              :placeholder="isGeo ? '请填写品牌名称、目标市场和客户常问的问题' : '请简要描述您的业务需求或场景'"></textarea>
+              :placeholder="isTech ? '请简述现有系统、对接需求或部署条件' : isGeo ? '请填写品牌名称、目标市场和客户常问的问题' : '请简要描述您的业务需求或场景'"></textarea>
           </label>
         </div>
         <button class="btn btn-primary contact-submit" :disabled="status === 'sending'">
@@ -73,15 +77,15 @@
           </div>
         </div>
         <div class="contact-why">
-          <h3>{{ isGeo ? "诊断前需要准备什么？" : isSolution ? "咨询前需要准备什么？" : "演示前需要准备什么？" }}</h3>
+          <h3>{{ isTech ? "交流前需要准备什么？" : isGeo ? "诊断前需要准备什么？" : isSolution ? "咨询前需要准备什么？" : "演示前需要准备什么？" }}</h3>
           <ol>
             <li v-for="(text, i) in materials" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
           </ol>
           <div class="audit-process">
-            <strong>{{ isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程' }}</strong>
+            <strong>{{ isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程' }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-                  }}</span>{{ step }}</li>
+              }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -115,7 +119,10 @@ const solutionNames = new Map([
   ["operator", "通信运营商 AI 经营"],
   ["public", "政企可信传播"],
 ]);
-const interests = [
+const isTech = useRoute().query.topic === "technology";
+const interests = isTech ? [
+  "企业智能体建设", "企业知识库建设", "系统集成与接口对接", "私有化部署", "AI 成本与安全治理",
+] : [
   ...plans.map(plan => plan.name),
   "全域获客云",
   ...catalog.map(product => product.name),
@@ -145,11 +152,11 @@ const industry = ref(new Map([
 const isGeo = route.query.topic === "geo";
 const isSolution = route.query.topic === "solutions";
 const isQuote = route.query.intent === "quote";
-const materials = isGeo
+const materials = isTech ? ["现有业务系统与接入方式", "知识与数据管理要求", "部署环境及预期目标"] : isGeo
   ? ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"]
   : isSolution ? ["行业与主要业务", "当前流程与系统环境", "希望解决的问题与预期目标"]
     : ["公司所属行业和主要业务", "希望了解的产品或方案", "演示中希望解决的具体问题"];
-const steps = isGeo
+const steps = isTech ? ["提交技术需求", "确认系统环境", "约定交流时间", "讨论实施路径"] : isGeo
   ? ["提交品牌信息", "分析 AI 搜索表现", "获取诊断报告", "顾问解读"]
   : isSolution ? ["提交行业需求", "梳理业务流程", "沟通实施建议", "确认服务范围"]
     : isQuote ? ["提交业务需求", "确认业务范围", "沟通报价内容", "确定服务方案"]
@@ -170,6 +177,7 @@ async function submit(event) {
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form));
   const message = [
+    isTech && "预约技术交流",
     isGeo && "申请 GEO 诊断",
     isSolution && "咨询行业解决方案",
     data.industry && `所属行业：${data.industry}`,

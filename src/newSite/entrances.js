@@ -14,6 +14,9 @@ export function observeEntrances(root) {
   };
   reduced.addEventListener("change", cancel);
 
+  // 列表类元素统一从左侧逐行进入，其余内容从下向上淡入
+  const rowLike = "li, tr, .capability-row, .news-row, .accordion-row, .contact-card";
+
   // Wait until the entrance is visible during full-screen scroll snapping.
   const threshold = 0.12;
   const viewport = new IntersectionObserver(entries => {
@@ -27,13 +30,14 @@ export function observeEntrances(root) {
       const index = groups.get(parent) || 0;
       groups.set(parent, index + 1);
       const order = target.getAttribute("class")?.match(/reveal-delay-(\d+)/)?.[1] ?? index;
+      const row = target.matches(rowLike);
       // Independent translate preserves existing hover and layout transforms.
       const animation = target.animate([
-        { opacity: 0, translate: "0 18px" },
+        { opacity: 0, translate: row ? "-14px 0" : "0 16px" },
         { opacity: 1, translate: "0 0" },
       ], {
-        duration: 620,
-        delay: Math.min(order, 4) * 85,
+        duration: row ? 520 : 560,
+        delay: Math.min(order, 4) * (row ? 70 : 90),
         easing: "cubic-bezier(.32,.08,.22,1)",
         fill: "backwards",
       });
