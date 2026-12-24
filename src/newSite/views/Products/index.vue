@@ -40,7 +40,7 @@
     </ul>
   </section>
 
-  <section id="product-combinations" class="section combo-section">
+  <section id="product-combinations" class="section section-dark combo-section">
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">PRODUCT COMBINATIONS</div>
@@ -217,8 +217,15 @@ const vCenterCatalog = {
 }
 
 #product-combinations {
-  background: #f3f7fc;
+  background:
+    radial-gradient(ellipse at 85% 0%, #1c498a66, transparent 55%),
+    linear-gradient(145deg, #071127, #0b1d3c);
+  color: #f3f8ff;
 }
+
+#product-combinations .sec-title { color: #f3f8ff; }
+#product-combinations :is(.sec-tag, .hl) { color: #80dfff; }
+#product-combinations .sec-desc { color: #bdcee7; }
 
 .cloud-nav em {
   display: block;
@@ -278,7 +285,7 @@ const vCenterCatalog = {
   text-align: left;
   font-size: clamp(14px, 1vw, 16px);
   line-height: 1.6;
-  color: #425977;
+  color: #c7d7ee;
 }
 
 .combo-grid :is(td, th) {
@@ -291,11 +298,11 @@ const vCenterCatalog = {
 }
 
 .combo-grid tbody tr {
-  border-bottom: 1px solid #d2deee;
+  border-bottom: 1px solid #87baff38;
 }
 
 .combo-grid tbody th {
-  color: #102d56;
+  color: #f1f6ff;
   font-size: 1.1em;
 }
 
@@ -307,7 +314,11 @@ const vCenterCatalog = {
   width: 36%;
 }
 
-.combo-grid a,
+.combo-grid a {
+  color: #86deff;
+  font-weight: 600;
+}
+
 .sku-consult {
   color: #1456b5;
   font-weight: 600;
@@ -326,14 +337,15 @@ const vCenterCatalog = {
 }
 
 .combo-products a {
-  background: #e3eeff;
+  background: #397de638;
+  color: #c5e3ff;
   padding: 3px 9px;
   border-radius: 4px;
 }
 
 .suite-title {
   margin: 26px 0 12px;
-  color: #102d56;
+  color: #f1f6ff;
   font-size: 20px;
 }
 
@@ -345,8 +357,8 @@ const vCenterCatalog = {
 
 .suite-links a {
   padding: 16px;
-  background: white;
-  color: #4b6381;
+  background: #173563;
+  color: #c7d7ee;
   font-size: 14px;
   border-top: 2px solid #5185df;
 }
@@ -354,7 +366,7 @@ const vCenterCatalog = {
 .suite-links strong {
   display: block;
   margin-bottom: 6px;
-  color: #153e78;
+  color: #eff7ff;
   font-size: 16px;
 }
 

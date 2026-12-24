@@ -1,8 +1,11 @@
 <template>
-  <PageBanner class="about-hero" label="ABOUT US" title="关于新熙" intro="专注 AI 营销科技，帮助企业拓展市场、连接客户、提升经营效率。">
+  <PageBanner class="about-hero" label="ABOUT US" title="关于新熙科技"
+    intro="广东新熙科技有限公司是一家以人工智能驱动的营销科技公司，为企业提供数智化营销与经营服务，助力企业拓展全球与本土市场。">
     <template #backdrop>
       <div class="office-scenes" aria-hidden="true">
-        <img v-for="role in team" :key="role.image" :src="role.image" alt="" />
+        <img src="/website/global.webp" alt="" fetchpriority="high" />
+        <img src="/website/business.webp" alt="" />
+        <img src="/website/geo-skyline.jpg" alt="" />
       </div>
     </template>
   </PageBanner>
@@ -12,11 +15,11 @@
     <div class="container about-intro split-layout with-intro">
       <div>
         <div class="sec-tag reveal">WHO WE ARE</div>
-        <h2 class="sec-title reveal">一家专注 AI 的<span class="hl">营销科技公司</span></h2>
+        <h2 class="sec-title reveal">以营销科技，<span class="hl">驱动企业持续增长</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="about-text reveal">广东新熙科技有限公司为企业提供市场获客、内容生产与经营管理产品及服务。</p>
-        <p class="about-text reveal">我们将 AI 搜索优化、多语言内容与客户管理融入日常业务，帮助企业在本土与海外市场发现商机、跟进客户、评估营销成效。</p>
-        <p class="about-text reveal">我们重点关注制造业出海、通信运营商与政企传播三类业务场景。</p>
+        <p class="about-text reveal">新熙科技专注于人工智能与营销科技的融合创新，帮助企业从市场获客、内容运营到销售管理，建立相互衔接的业务流程。</p>
+        <p class="about-text reveal">以 Agentic OS 企业智能体平台为基础，我们构建了全域获客云、可信内容工场与数智经营云三大业务体系，让营销与销售团队共享企业知识、客户需求和商机进展。</p>
+        <p class="about-text reveal">面向全球与本土市场，我们结合不同地区的语言、渠道与采购习惯，帮助企业传递品牌价值、建立客户联系，并持续评估营销成效。</p>
         <RouterLink class="btn btn-primary reveal" to="/products.html">了解我们的产品 →</RouterLink>
       </div>
       <div class="about-highlights-grid">
@@ -32,7 +35,8 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">OUR TEAM</div>
-        <h2 id="team-title" class="sec-title">我们的<span class="hl">团队</span></h2>
+        <h2 id="team-title" class="sec-title">汇聚多元专业力量，<span class="hl">共创企业增长价值</span></h2>
+        <p class="sec-desc">技术研发、行业咨询与营销运营团队共同参与需求分析、方案实施与持续优化。</p>
       </div>
       <div class="team-grid">
         <article v-for="role in team" :key="role.title" class="reveal">
@@ -49,13 +53,14 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">MISSION &amp; VISION</div>
-        <h2 class="sec-title">使命 · 愿景 · <span class="hl">价值观</span></h2>
+        <h2 class="sec-title">我们的使命、愿景与<span class="hl">价值观</span></h2>
       </div>
       <div class="mv-grid">
         <article v-for="item in missions" :key="item.title" class="mv-card reveal">
           <div class="mv-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path v-for="d in item.icon" :key="d" :d="d" />
             </svg></div>
+          <small class="culture-label">{{ item.category }}</small>
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
         </article>
@@ -68,7 +73,8 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">OUR EXPERTISE</div>
-        <h2 class="sec-title">我们的<span class="hl">核心能力</span></h2>
+        <h2 class="sec-title">立足技术创新，<span class="hl">深耕全球与本土市场</span></h2>
+        <p class="sec-desc">将技术研发、行业经验与伙伴资源相结合，为企业不同发展阶段提供长期支持。</p>
       </div>
       <div class="strength-grid">
         <article v-for="item in strengths" :key="item.title" class="strength-card reveal">
@@ -83,8 +89,9 @@
   </section>
 
   <PageClosing>
-    <PageContact title="与新熙科技合作" desc="欢迎与我们交流业务需求，探讨适合您的 AI 营销方案。" primary-text="联系我们" primary-to="/contact.html"
-      secondary-text="查看 GEO 营销 →" secondary-to="/geo.html" />
+    <PageContact title="携手新熙，共创增长未来" desc="我们期待与企业客户、行业伙伴及专业人才携手，探索人工智能在营销与经营中的更多应用。" primary-text="商务合作"
+      primary-to="/contact.html?topic=partner#book" secondary-text="加入我们"
+      secondary-to="/contact.html?topic=career#book" />
   </PageClosing>
 </template>
 
@@ -96,73 +103,73 @@ import PageContact from "../../layout/PageContact.vue";
 const highlights = [
   { value: "1 个", label: "企业智能体平台" },
   { value: "3 大", label: "核心业务云" },
-  { value: "12 款", label: "标准产品" },
-  { value: "3 大", label: "行业解决方案" },
+  { value: "12 款", label: "标准化产品" },
+  { value: "60+", label: "建站支持语种" },
 ];
 
 const team = [
   {
-    title: "产品研发",
+    title: "技术研发与产品创新",
     image: "/website/team-dev.jpg",
     alt: "开发人员在工位上讨论代码",
-    description: "开发工程师负责 AI 应用开发与系统对接，根据用户反馈持续改进产品。",
+    description: "围绕企业知识管理、智能体协同与系统集成开展研发，根据一线使用反馈持续改进产品。",
   },
   {
-    title: "销售顾问",
+    title: "行业咨询与客户服务",
     image: "/website/team-sales.jpg",
     alt: "销售顾问在会议室倾听客户需求",
-    description: "销售顾问与客户梳理业务需求，协调研发和营销团队制定实施方案。",
+    description: "深入客户业务现场，梳理关键流程，明确项目目标与验收标准，协调各方推进实施。",
   },
   {
-    title: "内容营销",
+    title: "品牌传播与数字运营",
     image: "/website/team-content.jpg",
     alt: "内容团队讨论品牌素材与版面设计",
-    description: "内容营销人员围绕客户关心的问题策划选题、撰写内容，跟踪品牌在 AI 搜索中的表现。",
+    description: "结合品牌定位与目标市场，策划多语言内容，跟踪品牌在 AI 搜索与不同传播渠道中的表现。",
   },
 ];
 
 const missions = [
   {
-    title: "使命",
-    text: "以 AI 驱动的营销科技，为企业智慧经营与全域增长全面赋能。",
+    category: "使命", title: "科技赋能增长",
+    text: "让人工智能融入企业日常经营，帮助团队更好地理解客户、把握商机。",
     icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M12 6v6l4 2"],
   },
   {
-    title: "愿景",
-    text: "成为全球领先的 AI 驱动营销科技公司。",
+    category: "愿景", title: "赢得全球信赖",
+    text: "成为值得信赖的全球营销科技企业，与客户和合作伙伴共同成长。",
     icon: ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
   },
   {
-    title: "创新",
-    text: "以生产级智能体工程，持续推动营销科技的时代跃迁。",
+    category: "价值观", title: "创新进取",
+    text: "从真实业务需求出发，在实践中验证技术价值，持续改进产品与服务。",
     icon: ["M12 2 2 7l10 5 10-5-10-5z", "M2 12l10 5 10-5", "M2 17l10 5 10-5"],
   },
   {
-    title: "可信",
-    text: "安全合规、数据可信，做企业值得长期信赖的增长伙伴。",
+    category: "价值观", title: "诚信致远",
+    text: "尊重客户利益，明确服务边界，履行每一项交付承诺。",
     icon: ["M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"],
   },
 ];
 
 const strengths = [
   {
-    title: "AI 技术研发",
-    text: "连接企业数据、业务系统与 AI 模型，让智能体参与日常业务流程。",
+    title: "技术创新",
+    text: "将企业知识、模型与业务系统连接起来，让智能体承担重复任务，由业务人员审核关键结果。",
     icon: ["M12 2 2 7l10 5 10-5-10-5z", "M2 12l10 5 10-5", "M2 17l10 5 10-5"],
   },
   {
-    title: "营销产品体系",
-    text: "企业可按需组合获客、内容制作与客户管理工具。",
+    title: "行业深耕",
+    text: "深入了解客户的业务规则，将项目中验证过的方法转化为可复用的行业流程与工具。",
     icon: ["M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M9 9h6v6H9z"],
   },
   {
-    title: "全球市场服务",
-    text: "通过多语言建站、AI 搜索优化与询盘管理，帮助企业开拓海外市场。",
+    title: "全球视野",
+    text: "根据当地语言、搜索习惯与服务需求调整品牌内容，帮助企业进入新市场。",
     icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M2 12h20", "M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"],
   },
   {
-    title: "行业解决方案",
-    text: "围绕外贸询盘跟进、运营商费用核算与政企内容审核，提供相应的实施方案。",
+    title: "开放合作",
+    text: "携手技术伙伴、渠道伙伴与行业服务机构，探索产品协同、技术集成与联合服务。",
     icon: ["M5 21V4", "M5 5h11l-2 4 2 4H5"],
   },
 ];
@@ -312,6 +319,14 @@ const strengths = [
   margin-top: 6px;
   color: #60738f;
   font-size: 13px;
+}
+
+.culture-label {
+  display: block;
+  color: #2462c8;
+  font-size: 14px;
+  letter-spacing: .1em;
+  margin-top: 12px;
 }
 
 .mv-grid {

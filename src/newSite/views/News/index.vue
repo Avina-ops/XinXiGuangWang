@@ -1,8 +1,7 @@
 <template>
-  <PageBanner label="NEWS &amp; INSIGHTS" title="新闻动态" intro="了解新熙科技的最新动态、产品进展与行业洞察，把握 Agentic MarTech 时代的增长脉搏。" />
-
   <section class="section section-white news-overview">
     <div class="container">
+      <h1 class="sec-title news-title reveal">新闻动态与行业洞察</h1>
       <div class="news-columns">
         <div v-for="(group, gi) in groups" :key="group.label" class="news-column reveal"
           :class="gi ? 'reveal-delay-1' : ''">
@@ -33,7 +32,6 @@
 </template>
 
 <script setup>
-import PageBanner from "../../layout/PageBanner.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
@@ -99,6 +97,13 @@ const groups = [
 /* 沿用首页第三屏左侧能力列表的细线行样式 */
 .news-overview {
   --news-accent: #2f7cf6;
+}
+
+.news-overview .news-title {
+  margin: 0 0 clamp(24px, 4dvh, 48px);
+  text-align: center;
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.3;
 }
 
 .news-columns {
@@ -200,6 +205,10 @@ const groups = [
 }
 
 @media (max-width: 1000px) {
+  .news-overview {
+    padding-top: calc(var(--header-height) + 32px);
+  }
+
   .news-columns {
     grid-template-columns: 1fr;
     row-gap: 48px;

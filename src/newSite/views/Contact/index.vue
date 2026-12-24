@@ -1,11 +1,12 @@
 <template>
   <PageBanner id="audit-intro"
-    :label="isTech ? 'TECHNICAL CONSULTATION' : isGeo ? 'REQUEST A GEO AUDIT' : isSolution ? 'INDUSTRY SOLUTIONS' : 'BOOK A DEMO'"
-    :title="isTech ? '预约技术交流' : isGeo ? '申请 GEO 诊断' : isSolution ? '咨询行业解决方案' : isQuote ? '咨询方案报价' : '预约产品演示'"
-    :intro="isTech ? '结合企业现有系统、数据管理与部署要求，与技术团队共同梳理接入方式和实施路径。' : isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isSolution ? '告诉我们您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。' : isQuote ? '提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
-    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isTech ? '填写技术需求' : isGeo ? '填写诊断申请' : isSolution ?
-      '填写咨询需求' : isQuote ?
-        '填写报价需求' : '填写预约信息' }} ↓
+    :label="profile ? profile.tag : isTech ? 'TECHNICAL CONSULTATION' : isGeo ? 'REQUEST A GEO AUDIT' : isSolution ? 'INDUSTRY SOLUTIONS' : 'BOOK A DEMO'"
+    :title="profile ? profile.title : isTech ? '预约技术交流' : isGeo ? '申请 GEO 诊断' : isSolution ? '咨询行业解决方案' : isQuote ? '咨询方案报价' : '预约产品演示'"
+    :intro="profile ? profile.intro : isTech ? '结合企业现有系统、数据管理与部署要求，与技术团队共同梳理接入方式和实施路径。' : isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isSolution ? '告诉我们您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。' : isQuote ? '提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
+    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ profile ? profile.action : isTech ? '填写技术需求' : isGeo ?
+      '填写诊断申请' : isSolution ?
+        '填写咨询需求' : isQuote ?
+          '填写报价需求' : '填写预约信息' }} ↓
     </RouterLink>
   </PageBanner>
 
@@ -14,17 +15,18 @@
       <!-- 预约表单 -->
       <form class="contact-card reveal" @submit.prevent="submit">
         <div class="sec-tag">{{ formTag }}</div>
-        <h2 class="sec-title">{{ isTech ? "预约技术交流" : isGeo ? "填写诊断申请" : isSolution ? "咨询行业解决方案" : isQuote ? "提交报价需求" :
-          "预约产品演示" }}</h2>
+        <h2 class="sec-title">{{ profile ? profile.title : isTech ? "预约技术交流" : isGeo ? "填写诊断申请" : isSolution ?
+          "咨询行业解决方案" : isQuote ? "提交报价需求" :
+            "预约产品演示" }}</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="contact-lead">{{ isTech ? "请选择交流方向，并简要说明现有业务系统和希望解决的技术问题。" : isGeo ?
+        <p class="contact-lead">{{ profile ? profile.lead : isTech ? "请选择交流方向，并简要说明现有业务系统和希望解决的技术问题。" : isGeo ?
           "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
         </p>
         <div class="form-grid">
           <label>您的姓名 <em>*</em>
             <input name="name" required maxlength="50" autocomplete="name" placeholder="请输入姓名" />
           </label>
-          <label>公司名称 <em>*</em>
+          <label v-if="profile !== career">公司名称 <em>*</em>
             <input name="company" required maxlength="100" autocomplete="organization" placeholder="请输入公司名称" />
           </label>
           <label>联系电话 <em>*</em>
@@ -34,25 +36,26 @@
           <label>电子邮箱
             <input name="email" type="email" maxlength="100" autocomplete="email" placeholder="请输入邮箱" />
           </label>
-          <label>所属行业
+          <label v-if="profile !== career">所属行业
             <select v-model="industry" name="industry">
               <option value="">请选择行业</option>
               <option v-for="item in industries" :key="item">{{ item }}</option>
             </select>
           </label>
-          <label>{{ isTech ? "技术交流方向" : "关注的产品 / 方案" }}
+          <label>{{ profile ? profile.direction : isTech ? "技术交流方向" : "关注的产品 / 方案" }}
             <select v-model="interest" name="interest">
               <option value="">请选择</option>
               <option v-for="item in interests" :key="item">{{ item }}</option>
             </select>
           </label>
-          <label class="form-full">需求描述
-            <textarea :value="initialMessage" name="message" rows="2" maxlength="600"
-              :placeholder="isTech ? '请简述现有系统、对接需求或部署条件' : isGeo ? '请填写品牌名称、目标市场和客户常问的问题' : '请简要描述您的业务需求或场景'"></textarea>
+          <label class="form-full">{{ profile?.message || "需求描述" }}
+            <textarea :value="initialMessage" name="message" rows="2" :maxlength="profile ? 300 : 600"
+              :placeholder="profile ? profile.placeholder : isTech ? '请简述现有系统、对接需求或部署条件' : isGeo ? '请填写品牌名称、目标市场和客户常问的问题' : '请简要描述您的业务需求或场景'"></textarea>
           </label>
         </div>
         <button class="btn btn-primary contact-submit" :disabled="status === 'sending'">
-          {{ status === "sending" ? "正在提交…" : isGeo ? "提交诊断申请 →" : isSolution ? "提交咨询 →" : "提交预约 →" }}
+          {{ status === "sending" ? "正在提交…" : profile ? profile.submit + " →" : isGeo ? "提交诊断申请 →" : isSolution ? "提交咨询
+          →" : "提交预约 →" }}
         </button>
         <p class="contact-note">提交即表示您同意我们按照隐私政策处理您的信息，我们将仅在业务范围内使用您的联系方式。</p>
         <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
@@ -75,15 +78,17 @@
           </div>
         </div>
         <div class="contact-why reveal">
-          <h3>{{ isTech ? "交流前需要准备什么？" : isGeo ? "诊断前需要准备什么？" : isSolution ? "咨询前需要准备什么？" : "演示前需要准备什么？" }}</h3>
+          <h3>{{ profile ? profile.preparation : isTech ? "交流前需要准备什么？" : isGeo ? "诊断前需要准备什么？" : isSolution ?
+            "咨询前需要准备什么？" : "演示前需要准备什么？" }}</h3>
           <ol>
             <li v-for="(text, i) in materials" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
           </ol>
           <div class="audit-process">
-            <strong>{{ isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程' }}</strong>
+            <strong>{{ profile ? profile.process : isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程'
+              }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-                  }}</span>{{ step }}</li>
+              }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -105,6 +110,7 @@
 
 <script setup>
 import { ref } from "vue";
+import { partner, career } from "./contactTopics";
 import { useRoute } from "vue-router";
 import { catalog, combinations } from "../../data/combinations";
 import { plans } from "../../data/plans";
@@ -117,8 +123,10 @@ const solutionNames = new Map([
   ["operator", "通信运营商 AI 经营"],
   ["public", "政企可信传播"],
 ]);
-const isTech = useRoute().query.topic === "technology";
-const interests = isTech ? [
+const route = useRoute();
+const profile = [partner, career].find(item => item.topic === route.query.topic);
+const isTech = route.query.topic === "technology";
+const interests = profile ? profile.options : isTech ? [
   "企业智能体建设", "企业知识库建设", "系统集成与接口对接", "私有化部署", "AI 成本与安全治理",
 ] : [
   ...plans.map(plan => plan.name),
@@ -142,7 +150,7 @@ const contactInfo = [
   { label: "服务时间", value: "周一至周五 9:00 - 18:00", icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M12 6v6l4 2"] },
 ];
 
-const route = useRoute();
+
 const industry = ref(new Map([
   ["manufacturing", "制造业"], ["retail", "消费零售"], ["healthcare", "医疗健康"],
   ["education", "教育培训"], ["local", "本地生活"], ["business", "商务服务"]
@@ -151,13 +159,13 @@ const isGeo = route.query.topic === "geo";
 const isSolution = route.query.topic === "solutions";
 const isQuote = route.query.intent === "quote";
 // 长文案放在脚本里，避免模板行过长被折行截断
-const formTag = isTech ? "TECHNICAL CONSULTATION" : isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY SOLUTIONS" : "BOOK A DEMO";
-const sentText = isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : isSolution ? "已收到您的咨询，顾问将与您联系。" : "已收到您的预约申请，顾问将在 24 小时内与您联系。";
-const materials = isTech ? ["现有业务系统与接入方式", "知识与数据管理要求", "部署环境及预期目标"] : isGeo
+const formTag = profile ? profile.tag : isTech ? "TECHNICAL CONSULTATION" : isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY SOLUTIONS" : "BOOK A DEMO";
+const sentText = profile ? profile.sent : isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : isSolution ? "已收到您的咨询，顾问将与您联系。" : "已收到您的预约申请，顾问将在 24 小时内与您联系。";
+const materials = profile ? profile.materials : isTech ? ["现有业务系统与接入方式", "知识与数据管理要求", "部署环境及预期目标"] : isGeo
   ? ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"]
   : isSolution ? ["行业与主要业务", "当前流程与系统环境", "希望解决的问题与预期目标"]
     : ["公司所属行业和主要业务", "希望了解的产品或方案", "演示中希望解决的具体问题"];
-const steps = isTech ? ["提交技术需求", "确认系统环境", "约定交流时间", "讨论实施路径"] : isGeo
+const steps = profile ? profile.steps : isTech ? ["提交技术需求", "确认系统环境", "约定交流时间", "讨论实施路径"] : isGeo
   ? ["提交品牌信息", "分析 AI 搜索表现", "获取诊断报告", "顾问解读"]
   : isSolution ? ["提交行业需求", "梳理业务流程", "沟通实施建议", "确认服务范围"]
     : isQuote ? ["提交业务需求", "确认业务范围", "沟通报价内容", "确定服务方案"]
@@ -178,19 +186,21 @@ async function submit(event) {
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form));
   const message = [
+    profile && data.company && "公司名称：" + data.company,
+    profile && data.email && "电子邮箱：" + data.email,
     isTech && "预约技术交流",
     isGeo && "申请 GEO 诊断",
     isSolution && "咨询行业解决方案",
     data.industry && `所属行业：${data.industry}`,
-    data.interest && `关注产品：${data.interest}`,
-    data.message && `需求描述：${data.message}`,
+    data.interest && (profile?.direction || "关注产品") + "：" + data.interest,
+    data.message && (profile?.message || "需求描述") + "：" + data.message,
   ].filter(Boolean).join("\n");
   status.value = "sending";
   try {
     const response = await fetch("/home/api/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: data.name, phone: data.phone, topic: "consult", message }),
+      body: JSON.stringify({ name: data.name, phone: data.phone, topic: profile?.topic || "consult", message }),
     });
     if (response.status !== 201) throw new Error();
     form.reset();

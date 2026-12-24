@@ -756,7 +756,6 @@ small {
 #monitor {
   position: relative;
   overflow: hidden;
-  --screen-width: min(86%, 1240px);
   /* 蓝到黑的斜向渐变：左侧偏蓝，右侧压暗，让卡片发光更突出 */
   background:
     radial-gradient(52% 48% at 86% 26%, #10397f4d, transparent 72%),
@@ -808,8 +807,8 @@ small {
 
 .monitor {
   display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, .92fr);
-  gap: clamp(56px, 7vw, 132px);
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+  gap: clamp(64px, 8vw, 180px);
   align-items: center;
 }
 
