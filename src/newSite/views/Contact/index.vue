@@ -13,8 +13,7 @@
     <div class="container contact-grid split-layout">
       <!-- 预约表单 -->
       <form class="contact-card" @submit.prevent="submit">
-        <div class="sec-tag">{{ isTech ? "TECHNICAL CONSULTATION" : isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY
-          SOLUTIONS" : "BOOK A DEMO" }}</div>
+        <div class="sec-tag">{{ formTag }}</div>
         <h2 class="sec-title">{{ isTech ? "预约技术交流" : isGeo ? "填写诊断申请" : isSolution ? "咨询行业解决方案" : isQuote ? "提交报价需求" :
           "预约产品演示" }}</h2>
         <div class="heading-rule" aria-hidden="true"></div>
@@ -84,7 +83,7 @@
             <strong>{{ isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程' }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-              }}</span>{{ step }}</li>
+                  }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -151,6 +150,9 @@ const industry = ref(new Map([
 const isGeo = route.query.topic === "geo";
 const isSolution = route.query.topic === "solutions";
 const isQuote = route.query.intent === "quote";
+// 长文案放在脚本里，避免模板行过长被折行截断
+const formTag = isTech ? "TECHNICAL CONSULTATION" : isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY SOLUTIONS" : "BOOK A DEMO";
+const sentText = isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : isSolution ? "已收到您的咨询，顾问将与您联系。" : "已收到您的预约申请，顾问将在 24 小时内与您联系。";
 const materials = isTech ? ["现有业务系统与接入方式", "知识与数据管理要求", "部署环境及预期目标"] : isGeo
   ? ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"]
   : isSolution ? ["行业与主要业务", "当前流程与系统环境", "希望解决的问题与预期目标"]
