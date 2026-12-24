@@ -54,8 +54,7 @@
           </label>
         </div>
         <button class="btn btn-primary contact-submit" :disabled="status === 'sending'">
-          {{ status === "sending" ? "正在提交…" : profile ? profile.submit + " →" : isGeo ? "提交诊断申请 →" : isSolution ? "提交咨询
-          →" : "提交预约 →" }}
+          {{ status === "sending" ? "正在提交…" : submitLabel }}
         </button>
         <p class="contact-note">提交即表示您同意我们按照隐私政策处理您的信息，我们将仅在业务范围内使用您的联系方式。</p>
         <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
@@ -157,6 +156,7 @@ const industry = ref(new Map([
 ]).get(route.query.sector) ?? "");
 const isGeo = route.query.topic === "geo";
 const isSolution = route.query.topic === "solutions";
+const submitLabel = (profile?.submit ?? (isGeo ? "提交诊断申请" : isSolution ? "提交咨询" : "提交预约")) + " →";
 const isQuote = route.query.intent === "quote";
 // 长文案放在脚本里，避免模板行过长被折行截断
 const formTag = profile ? profile.tag : isTech ? "TECHNICAL CONSULTATION" : isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY SOLUTIONS" : "BOOK A DEMO";
