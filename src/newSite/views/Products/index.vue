@@ -239,7 +239,7 @@ const vCenterCatalog = {
 .trust {
   width: 100%;
   margin: auto 0 0;
-  padding: clamp(11px, 1.7dvh, 16px) max(5%, calc((100% - 1080px) / 2));
+  padding: clamp(11px, 1.7dvh, 16px) clamp(20px, 3.6vw, 72px);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   list-style: none;
