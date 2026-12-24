@@ -124,11 +124,43 @@ a:not(.btn) {
   margin: 12px auto 0;
   text-wrap: balance;
 }
-.export-tools {
-  color: #275da4;
-  font-size: 14px;
-  line-height: 1.7;
-  margin-top: 12px;
+.phase-facts {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 5px 14px;
+  margin: 14px 0 0;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.6;
+}
+.phase-facts dt {
+  font-weight: 600;
+  color: #1757aa;
+}
+.night .phase-facts dt {
+  color: #84dcff;
+}
+.phase-facts dd {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .phase-facts {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .phase-facts dd + dt {
+    margin-top: 6px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 820px) {
+  .panel[id$="-flow"] .industry-flow {
+    margin-block: 14px;
+  }
+  .panel[id$="-flow"] .industry-menu button {
+    padding-block: 9px;
+  }
+  .panel[id$="-flow"] .industry-story {
+    padding-block: 16px;
+  }
 }
 #global-flow .industry-flow {
   margin: clamp(16px, 2.6vh, 32px) 0;
@@ -899,5 +931,20 @@ button {
   }
   .overview-grid dl > div {
     padding: 1em 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  #global-flow .industry-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #operator-flow .industry-menu button:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
+  #global-flow .industry-menu button {
+    gap: 5px;
+    font-size: 14px;
   }
 }

@@ -788,7 +788,7 @@ section[id] .hero-stats-inner {
   grid-template-columns: 20% 1fr;
   align-items: start;
   gap: 28px;
-  padding: clamp(20px, 3.6dvh, 46px) 0;
+  padding: clamp(14px, 2.4dvh, 30px) 0;
 }
 
 .cloud-band+.cloud-band {
@@ -798,7 +798,7 @@ section[id] .hero-stats-inner {
 .cloud-value {
   margin: 0 0 8px;
   color: #506681;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -810,13 +810,13 @@ section[id] .hero-stats-inner {
 
 .cloud-heading h3 {
   margin: 0 0 6px;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(21px, 1.8vw, 26px);
   line-height: 1.4;
 }
 
 .cloud-heading a {
   color: #165dda;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .cloud-heading a:hover {
@@ -1288,6 +1288,22 @@ section[id] .hero-stats-inner {
   #news .news-row {
     padding-block: 14px;
   }
+}
+
+#products .sec-head {
+  margin-bottom: clamp(14px, 2.2dvh, 28px);
+}
+
+#products :deep(.product-list) {
+  font-size: clamp(16px, 1.15vw, 17px);
+}
+
+#products :deep(.product-list li) {
+  padding: 11px 14px;
+}
+
+#products :deep(.product-list small) {
+  font-size: 13px;
 }
 
 @media (min-width: 1001px) {

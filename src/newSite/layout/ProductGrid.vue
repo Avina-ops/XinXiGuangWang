@@ -10,27 +10,32 @@
   </ul>
   <div v-else-if="accordion" class="product-accordion" :class="{ 'is-single': accordionColumns.length === 1 }">
     <div v-for="(column, ci) in accordionColumns" :key="ci" class="accordion-list">
-      <article v-for="product in column" :key="product.code" class="accordion-row reveal"
-        :class="{ open: openCode === product.code }">
+      <article v-for="product in column" :key="product.code" :id="'product-' + product.icon"
+        class="accordion-row reveal" :class="{ open: openCode === product.code }" @pointerenter="expand(product.code)"
+        @pointerleave="collapse(product.code)">
         <button type="button" class="accordion-row-head" :aria-expanded="openCode === product.code"
-          @pointerenter="$event.pointerType === 'mouse' && (openCode = product.code)" @click="toggle(product.code)">
-          <span class="row-title">{{ product.name }}<small lang="en">{{ product.en }}</small></span>
+          @click="onHeadClick($event, product.code)" :aria-controls="'details-' + product.icon">
+          <span class="row-title">{{ product.name }}<small>{{ product.position }}</small></span>
           <span class="row-desc">{{ product.detail }}</span>
           <span class="row-toggle" aria-hidden="true">{{ openCode === product.code ? "−" : "+" }}</span>
         </button>
-        <div v-show="openCode === product.code" class="accordion-row-detail">
+        <div v-show="openCode === product.code" :id="'details-' + product.icon" class="accordion-row-detail">
           <dl v-if="product.scenarios" class="product-facts">
+            <dt>核心能力</dt>
+            <dd>{{ product.abilities }}</dd>
             <dt>适用场景</dt>
             <dd>{{ product.scenarios }}</dd>
-            <dt>主要输出</dt>
+            <dt>业务价值</dt>
+            <dd>{{ product.value }}</dd>
+            <dt>交付成果</dt>
             <dd>{{ product.outputs }}</dd>
           </dl>
-          <div class="detail-tags">
-            <span v-for="tag in product.tags" :key="tag">{{ tag }}</span>
+          <div class="detail-actions">
+            <RouterLink class="btn btn-primary"
+              :to="{ path: '/contact.html', query: { intent: 'demo', interest: product.name }, hash: '#book' }">预约产品演示
+            </RouterLink>
+            <RouterLink v-if="product.to" :to="product.to">进入 GEO 专题 →</RouterLink>
           </div>
-          <RouterLink v-if="product.to" class="btn btn-primary" :to="product.to">
-            进入 GEO 专题 <span aria-hidden="true">→</span>
-          </RouterLink>
         </div>
       </article>
     </div>
@@ -57,8 +62,8 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
-import { RouterLink } from "vue-router";
+import { computed, ref, watch } from "vue";
+import { RouterLink, useRoute } from "vue-router";
 import {
   Monitor, Postcard, Aim, VideoCamera, Grid, View,
   Cpu, EditPen, Picture, Film, TrendCharts, DataBoard,
@@ -68,18 +73,35 @@ const props = defineProps({
   products: { type: Array, required: true },
   compact: Boolean,
   accordion: Boolean,
+  selection: Object,
 });
 
 const openCode = ref("");
+// 指针进入展开、移出收起；键盘（点击 detail 为 0）仍可切换
+function expand(code) {
+  openCode.value = code;
+}
+function collapse(code) {
+  if (openCode.value === code) openCode.value = "";
+}
+function onHeadClick(event, code) {
+  if (event.detail === 0) openCode.value = openCode.value === code ? "" : code;
+}
+const route = useRoute();
+if (props.accordion) {
+  watch(() => props.selection, selection => {
+    openCode.value = props.products.find(p => p.icon === selection?.id)?.code ?? "";
+  });
+  watch(() => route.hash, hash => {
+    openCode.value = props.products.find(p => hash === "#product-" + p.icon)?.code ?? "";
+  }, { immediate: true });
+}
 const accordionColumns = computed(() => {
   const items = props.products;
   if (items.length <= 4) return [items];
   const mid = Math.ceil(items.length / 2);
   return [items.slice(0, mid), items.slice(mid)];
 });
-function toggle(code) {
-  openCode.value = openCode.value === code ? "" : code;
-}
 
 // 卡片图标按产品编号后缀（SITE / CARD / LEAD…）取，不再显示 01、M01 等编号
 const productIcons = {
@@ -280,7 +302,7 @@ const iconOf = (product) =>
   padding: 0 4px clamp(18px, 1.8vw, 26px);
 }
 
-.accordion-row-detail> :not(.detail-tags) {
+.accordion-row-detail>* {
   grid-column: 2 / 3;
 }
 
@@ -303,30 +325,16 @@ const iconOf = (product) =>
   margin: 0;
 }
 
-.product-facts+.detail-tags {
-  margin-bottom: 0;
-}
-
-.detail-tags {
-  grid-column: 2 / 3;
+.detail-actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 18px;
+  gap: 16px;
+  font-size: 14px;
 }
 
-.detail-tags span {
-  padding: 5px 11px;
-  border-radius: 20px;
-  background: #e7f1ff;
-  color: #2c63b8;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.accordion-row-detail .btn {
-  gap: 12px;
-  justify-self: start;
+.accordion-row {
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 @media (max-width: 1000px) {
@@ -362,8 +370,7 @@ const iconOf = (product) =>
     grid-row: 1;
   }
 
-  .accordion-row-detail> :not(.detail-tags),
-  .detail-tags {
+  .accordion-row-detail>* {
     grid-column: 1 / -1;
   }
 }

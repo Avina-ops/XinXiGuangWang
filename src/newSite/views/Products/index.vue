@@ -1,14 +1,14 @@
 <template>
-  <PageBanner id="products-hero" class="products-banner" label="PRODUCT CENTER" title="三大业务云，构建企业 AI 增长体系"
-    intro="新熙科技以12款标准产品，覆盖品牌建设、智能获客、内容生产、客户运营与经营分析，为企业提供灵活组合的 AI 产品与服务。">
+  <PageBanner id="products-hero" class="products-banner" label="PRODUCT CENTER" title="以 AI 贯通营销全流程，释放企业增长潜力"
+    intro="三大业务云、12 款标准化产品，覆盖市场拓展、内容生产、客户转化与经营分析。企业可按当前需求独立使用，也可跨业务组合应用。">
     <template #backdrop>
       <div class="product-spotlight" aria-hidden="true"></div>
     </template>
     <nav id="clouds" class="cloud-nav" aria-label="三大业务云">
-      <h2>三大业务云，<span>覆盖企业营销与经营全流程</span></h2>
+      <h2>探索产品体系</h2>
       <RouterLink v-for="(cloud, i) in clouds" :key="cloud.id" :to="'#' + cloud.id">
         <span class="number">0{{ i + 1 }}</span>
-        {{ cloud.label.split(" · ")[1] }}
+        <span>{{ cloud.label.split(" · ")[1] }}<em>{{ cloud.promise }}</em></span>
         <small><b>{{ cloud.products.length }}</b> 款产品</small>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -21,41 +21,65 @@
     :class="i === 1 ? 'section-dark' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
     :aria-labelledby="cloud.id + '-title'">
     <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
-    <div class="container" v-center-catalog="i === 0">
+    <div class="container" v-center-catalog>
       <div class="catalog-heading reveal">
         <div>
           <div class="sec-tag">PRODUCT PORTFOLIO</div>
           <h2 :id="cloud.id + '-title'">
             <span>{{ cloud.label.split(" · ")[1] }}</span>
-            <span class="suite-badge">{{ cloud.label.split(" · ")[0] }}</span>
           </h2>
         </div>
         <div class="cloud-caption">{{ cloud.en }} · {{ cloud.products.length }} 款产品</div>
       </div>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="cloud-intro reveal">{{ cloud.desc.replace(cloud.en + "。", "") }}</p>
-      <ProductGrid class="catalog-grid" :products="cloud.products" accordion />
+      <p class="cloud-intro reveal">{{ cloud.desc }}</p>
+      <ProductGrid class="catalog-grid" :products="cloud.products" accordion :selection="selection" />
     </div>
+    <ul v-if="cloud.id === 'cloud2'" class="trust" aria-label="可信内容工场能力">
+      <li v-for="item in ['企业知识驱动', '品牌规范统一', '内容审核可控', '数字资产沉淀']" :key="item">{{ item }}</li>
+    </ul>
   </section>
 
   <section id="product-combinations" class="section combo-section">
     <div class="container">
       <div class="sec-head center">
         <div class="sec-tag">PRODUCT COMBINATIONS</div>
-        <h2 class="sec-title">按业务需求选择<span class="hl">产品组合</span></h2>
+        <h2 class="sec-title">围绕业务目标，<span class="hl">灵活组合产品能力</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">从当前目标出发，查看常用产品搭配。</p>
+        <p class="sec-desc">按业务场景选择产品组合，点击产品名称查看具体能力与交付成果。</p>
       </div>
-      <div class="combo-grid">
-        <div v-for="(column, ci) in comboColumns" :key="ci" class="combo-list">
-          <article v-for="combo in column" :key="combo.title" class="combo-card">
-            <h3>{{ combo.title }}</h3>
-            <p>{{ combo.desc }}</p>
-            <div class="combo-products">
-              <RouterLink v-for="name in combo.products" :key="name" :to="productLink(name)">{{ name }}</RouterLink>
-            </div>
-          </article>
-        </div>
+      <table class="combo-grid">
+        <thead>
+          <tr>
+            <th>业务场景</th>
+            <th>推荐产品组合</th>
+            <th>业务价值</th>
+            <th>方案咨询</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="combo in combinations" :key="combo.title">
+            <th scope="row">{{ combo.title }}</th>
+            <td>
+              <div class="combo-products">
+                <RouterLink v-for="p in combo.products" :key="p.icon" :to="'#product-' + p.icon"
+                  @click.exact="selection = { id: p.icon }">{{ p.name }}</RouterLink>
+              </div>
+            </td>
+            <td>{{ combo.desc }}</td>
+            <td>
+              <RouterLink
+                :to="{ path: '/contact.html', query: { intent: 'quote', interest: combo.title + '组合' }, hash: '#book' }">
+                咨询产品组合 →</RouterLink>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 class="suite-title">行业增强套件</h3>
+      <div class="suite-links">
+        <RouterLink v-for="[id, name, text] in suites" :key="id" :to="'/solutions.html#' + id">
+          <strong>{{ name }} ↗</strong>{{ text }}
+        </RouterLink>
       </div>
     </div>
   </section>
@@ -65,9 +89,9 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">Service Plans</div>
-        <h2 class="sec-title">服务版本<span class="hl">与部署方式</span></h2>
+        <h2 class="sec-title">选择适合企业发展阶段的<span class="hl">服务版本</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">从轻量订阅到私有化部署，四种服务版本分别面向小微企业、成长型企业、出海品牌与政企机构。</p>
+        <p class="sec-desc">对比四种版本的适用对象、核心产品、交付方式与计费构成。</p>
       </div>
       <div class="sku-grid">
         <article v-for="(plan, i) in plans" :key="plan.id" class="sku-card reveal"
@@ -87,9 +111,9 @@
               <p class="sku-audience">{{ plan.audience }}</p>
             </div>
             <div class="sku-group">
-              <div class="sku-label">包含产品与套件</div>
+              <div class="sku-label">核心产品与服务</div>
               <ul class="sku-list">
-                <li v-for="item in splitProducts(plan.products)" :key="item">
+                <li v-for="item in plan.products" :key="item">
                   <svg class="sku-check" viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M3 8.4 6.4 11.8 13 4.6" />
                   </svg>
@@ -100,7 +124,7 @@
             <p class="sku-scenario">{{ plan.scenario }}</p>
             <div class="sku-meta">
               <div class="sku-meta-row">
-                <span>部署方式</span>
+                <span>部署与交付</span>
                 <strong>{{ plan.deployment }}</strong>
               </div>
               <div class="sku-meta-row">
@@ -114,7 +138,7 @@
       </div>
       <div class="reveal plan-actions">
         <RouterLink class="btn btn-outline" to="/solutions.html">查看行业解决方案 →</RouterLink>
-        <RouterLink class="btn btn-primary" :to="planLink('growth', 'quote')">获取方案报价
+        <RouterLink class="btn btn-primary" to="/contact.html?intent=quote#book">获取方案报价
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -125,59 +149,62 @@
 
   <!-- 底部 CTA 与页脚合并为同一屏 -->
   <section id="product-demo" class="products-closing">
-    <PageContact eyebrow="GET IN TOUCH" class="products-cta" title="找到适合您的产品组合"
-      desc="预约产品演示，了解产品功能与适用方式；也可提交业务需求，咨询产品组合和部署报价。" primary-text="预约产品演示" primary-to="/contact.html?intent=demo#book"
-      secondary-text="获取方案报价" secondary-to="/contact.html?intent=quote#book" />
+    <PageContact eyebrow="GET IN TOUCH" class="products-cta" title="找到适合企业的增长方案"
+      desc="根据您的行业特点、业务目标与部署需求，新熙科技将为您提供产品演示、选型建议与服务方案。" primary-text="预约产品演示"
+      primary-to="/contact.html?intent=demo#book" secondary-text="获取方案报价"
+      secondary-to="/contact.html?intent=quote#book" />
     <SiteFooter />
   </section>
 </template>
 
 <script setup>
 import { Promotion, TrendCharts, Ship, OfficeBuilding } from "@element-plus/icons-vue";
+import { ref } from "vue";
 import { plans } from "../../data/plans";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageContact from "../../layout/PageContact.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 import { clouds } from "../../data/products";
+const selection = ref(null);
 const planIcons = {
   starter: Promotion,
   growth: TrendCharts,
   global: Ship,
   enterprise: OfficeBuilding,
 };
-const splitProducts = text => text.split(/\s+\+\s+|、/).filter(Boolean);
-const combinations = [
-  { title: "AI 搜索曝光", desc: "改善品牌在 AI 搜索中的信息呈现。", products: ["全栈 GEO 智擎", "智站通", "智文工场"] },
-  { title: "海外市场拓展", desc: "建设海外产品入口，承接采购需求。", products: ["智站通", "全栈 GEO 智擎", "鹰眼拓客", "增长闭环云"] },
-  { title: "图文视频生产", desc: "按品牌规范协同制作多渠道内容。", products: ["智文工场", "智图工场", "智视工场"] },
-  { title: "短视频营销", desc: "制作视频、安排发布并查看渠道表现。", products: ["智视工场", "智播矩阵", "矩阵通"] },
-  { title: "销售拓客跟进", desc: "发现潜客，归集线索并记录销售进度。", products: ["商机引擎", "鹰眼拓客", "智名片", "增长闭环云"] },
-  { title: "经营数据分析", desc: "查看渠道、客户与销售转化情况。", products: ["增长闭环云", "经营驾驶舱 BI"] },
+import { combinations } from "../../data/combinations";
+const suites = [
+  ["global", "全球出海与展会营销套件", "展前推广、多语言资料、现场获客与展后跟进"],
+  ["operator", "运营商 AI 经营管理套件", "AI 用量管理、成本分析与业务结算"],
+  ["public", "政企可信传播套件", "权威知识管理、内容审核与品牌声誉监测"],
 ];
-const comboColumns = [combinations.slice(0, 3), combinations.slice(3)];
-const productLink = name => {
-  const cloud = clouds.find(item => item.products.some(product => product.name === name));
-  return cloud ? `/products.html#${cloud.id}` : "/products.html#catalog";
-};
-const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: planId, intent } });
+const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: planId, intent }, hash: "#book" });
 
-// 以收起时的内容高度计算上方留白，展开详情只占用下方空间。
+// 以收起状态的内容高度计算上方留白：展开详情只在下方展开，居中位置保持不变。
 const vCenterCatalog = {
-  mounted(el, { value }) {
-    if (!value) return;
-    const observer = new ResizeObserver(() => {
-      if (!el.querySelector('[aria-expanded="true"]')) {
-        el.style.setProperty("--catalog-height", el.offsetHeight + "px");
-      }
-    });
+  mounted(el) {
+    const section = el.closest(".cloud-screen");
+    const measure = () => {
+      if (el.querySelector('[aria-expanded="true"]')) return;
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 64;
+      const bar = section.querySelector(":scope > .trust");
+      const free = window.innerHeight - el.offsetHeight - (bar?.offsetHeight ?? 0);
+      // 以导航下沿为最小留白，其余空间上下均分
+      section.style.setProperty("--cloud-pad-top", Math.max(header + 12, free / 2) + "px");
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(el);
-    el.catalogObserver = observer;
+    window.addEventListener("resize", measure);
+    el.centerCatalog = { observer, measure };
+    measure();
   },
   unmounted(el) {
-    el.catalogObserver?.disconnect();
+    el.centerCatalog?.observer.disconnect();
+    window.removeEventListener("resize", el.centerCatalog?.measure);
   },
 };
+
 </script>
 
 <style scoped>
@@ -193,92 +220,196 @@ const vCenterCatalog = {
   background: #f3f7fc;
 }
 
-.combo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 56px);
-  align-items: start;
-  margin-top: clamp(24px, 3.5dvh, 40px);
-}
-
-.combo-list {
-  border-top: 1px solid #dbe5f2;
-}
-
-.combo-card {
-  display: grid;
-  grid-template-columns: clamp(130px, 9vw, 160px) minmax(0, 1fr);
-  align-items: start;
-  column-gap: clamp(12px, 1vw, 20px);
-  row-gap: 10px;
-  padding: clamp(16px, 1.9vw, 24px) 4px;
-  border-bottom: 1px solid #dbe5f2;
-}
-
-.combo-card h3 {
-  grid-column: 1;
-  margin: 0;
-  font-size: clamp(16px, 1.3vw, 19px);
-  color: #18375e;
+.cloud-nav em {
+  display: block;
+  margin-top: 5px;
   line-height: 1.45;
+  font-family: inherit;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  color: #c3dcff;
 }
 
-.combo-card p {
-  grid-column: 2;
-  margin: 0;
-  color: #5b6e88;
-  font-size: 14px;
+/* 可信内容工场底部四项能力：整条贴屏底，只留顶部一条分割线 */
+#cloud2 {
+  padding-bottom: 0;
+}
+
+.trust {
+  width: 100%;
+  margin: auto 0 0;
+  padding: clamp(11px, 1.7dvh, 16px) max(5%, calc((100% - 1080px) / 2));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  text-align: center;
+  border-top: 1px solid #ffffff1a;
+  background: #ffffff08;
+}
+
+.trust li {
+  padding-inline: clamp(8px, 1vw, 16px);
+  color: #d8ecff;
+  font-size: clamp(14px, 1.05vw, 16px);
+  letter-spacing: .04em;
+  text-shadow: 0 0 16px #46b6ff66;
+}
+
+.trust li::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #7ee7ff;
+  box-shadow: 0 0 10px #4fb9ff, 0 0 22px #2f8bff80;
+  vertical-align: middle;
+}
+
+.trust li+li {
+  border-left: 1px solid #86bdff2e;
+}
+
+.combo-grid {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: clamp(14px, 1vw, 16px);
   line-height: 1.6;
+  color: #425977;
+}
+
+.combo-grid :is(td, th) {
+  padding: clamp(10px, 1.55vh, 19px) 14px;
+}
+
+.combo-grid thead {
+  background: #16396b;
+  color: white;
+}
+
+.combo-grid tbody tr {
+  border-bottom: 1px solid #d2deee;
+}
+
+.combo-grid tbody th {
+  color: #102d56;
+  font-size: 1.1em;
+}
+
+.combo-grid :is(th, a) {
+  white-space: nowrap;
+}
+
+.combo-grid td:nth-child(2) {
+  width: 36%;
+}
+
+.combo-grid a,
+.sku-consult {
+  color: #1456b5;
+  font-weight: 600;
+}
+
+.combo-grid a:hover,
+.suite-links a:hover strong,
+.sku-consult:hover {
+  text-decoration: underline;
 }
 
 .combo-products {
-  grid-column: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .combo-products a {
-  padding: 5px 9px;
-  border-radius: 18px;
-  background: #eaf2ff;
-  color: #2459a5;
-  font-size: 12px;
+  background: #e3eeff;
+  padding: 3px 9px;
+  border-radius: 4px;
 }
 
-.combo-products a:hover {
-  background: #d8e8ff;
+.suite-title {
+  margin: 26px 0 12px;
+  color: #102d56;
+  font-size: 20px;
+}
+
+.suite-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.suite-links a {
+  padding: 16px;
+  background: white;
+  color: #4b6381;
+  font-size: 14px;
+  border-top: 2px solid #5185df;
+}
+
+.suite-links strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #153e78;
+  font-size: 16px;
 }
 
 .sku-consult {
   display: block;
   margin-top: 14px;
-  color: #2465bf;
   font-size: 14px;
-  font-weight: 600;
 }
 
-@media (max-width: 900px) {
-  .combo-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .combo-list+.combo-list {
-    border-top: 0;
-  }
+#sku .is-featured .sku-consult {
+  color: white;
 }
 
-@media (max-width: 600px) {
-  .combo-card {
-    grid-template-columns: 1fr;
-    row-gap: 8px;
+@media(max-width: 900px) {
+  .trust {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
   }
 
-  .combo-card h3,
-  .combo-card p,
-  .combo-products {
-    grid-column: 1;
+  .trust li {
+    font-size: 14px;
+  }
+
+  .trust li:nth-child(odd) {
+    border-left: none;
+  }
+
+  .suite-links {
+    grid-template-columns: 1fr;
+  }
+
+  .combo-grid,
+  .combo-grid tbody,
+  .combo-grid tr,
+  .combo-grid :is(th, td) {
+    display: block;
+  }
+
+  .combo-grid thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+
+  .combo-grid tr {
+    padding: 12px 0;
+  }
+
+  .combo-grid :is(td, th) {
+    padding: 5px 0;
+  }
+
+  .combo-grid td:nth-child(2) {
+    width: auto;
   }
 }
 
@@ -749,13 +880,21 @@ const vCenterCatalog = {
   }
 }
 
+section.cloud-screen[id] {
+  justify-content: flex-start;
+  overflow-anchor: none;
+}
+
+section.cloud-screen[id]>.container {
+  margin-block: 0;
+}
+
 .cloud-screen {
   min-height: calc(100vh - var(--header-height));
   min-height: calc(100dvh - var(--header-height));
   padding-block: clamp(32px, 5dvh, 72px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
 #cloud1 {
@@ -776,9 +915,7 @@ const vCenterCatalog = {
     linear-gradient(205deg, #050a1a, #091532 46%, #050c1f);
 }
 
-#cloud2 .suite-badge {
-  --cloud-color: #67e8f9;
-}
+
 
 #cloud2 .cloud-intro,
 #cloud2 :deep(.product-facts),
@@ -814,8 +951,7 @@ const vCenterCatalog = {
   color: #67e8f9;
 }
 
-:is(#cloud1, #cloud2)::before,
-:is(#cloud1, #cloud2)::after {
+:is(#cloud1, #cloud2)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -823,17 +959,8 @@ const vCenterCatalog = {
   width: min(38%, 680px);
   aspect-ratio: 5 / 3;
   background: var(--corner-art) center / contain no-repeat;
-}
-
-:is(#cloud1, #cloud2)::before {
   top: 0;
   right: 0;
-}
-
-:is(#cloud1, #cloud2)::after {
-  bottom: 0;
-  left: 0;
-  transform: rotate(180deg);
 }
 
 #cloud3 {
@@ -846,8 +973,7 @@ const vCenterCatalog = {
 
 @media (max-width: 760px) {
 
-  :is(#cloud1, #cloud2)::before,
-  :is(#cloud1, #cloud2)::after {
+  :is(#cloud1, #cloud2)::before {
     width: 65%;
     opacity: .65;
   }
@@ -884,22 +1010,7 @@ const vCenterCatalog = {
   margin: 0;
 }
 
-.suite-badge {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  margin-top: .2em;
-  padding: 3px 8px;
-  border: 1px solid color-mix(in srgb, var(--cloud-color) 35%, transparent);
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--cloud-color) 9%, transparent);
-  color: var(--cloud-color);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  line-height: 1.35;
-  white-space: nowrap;
-}
+
 
 .cloud-screen .cloud-intro {
   margin-top: 0;
@@ -995,21 +1106,19 @@ const vCenterCatalog = {
 
 @media (min-width: 1001px) {
 
+  section.cloud-screen[id] {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-block: var(--cloud-pad-top, calc(var(--header-height) + clamp(32px, 6dvh, 76px))) 32px;
+  }
+
   #products-hero,
-  section.cloud-screen[id],
   #sku.sku-section {
     min-height: 100vh;
     min-height: 100dvh;
     padding-block: calc(var(--header-height) + 2dvh) 2dvh;
   }
 
-  #cloud1:has([aria-expanded="true"]) {
-    justify-content: flex-start;
-  }
-
-  #cloud1>.container:has([aria-expanded="true"]) {
-    margin-top: max(0px, (96dvh - var(--header-height) - var(--catalog-height)) / 2);
-  }
 }
 
 @media (max-width: 1000px) {

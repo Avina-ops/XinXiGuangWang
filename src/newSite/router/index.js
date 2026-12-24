@@ -65,6 +65,15 @@ const router = createRouter({
     }
     const fullScreen = to.meta.screens && window.matchMedia("(min-width: 1001px)").matches;
     const headerHeight = document.querySelector(".navbar")?.offsetHeight ?? 0;
+    if (to.path === "/products.html" && /^#product-\d+$/.test(anchor)) {
+      const row = document.querySelector(anchor);
+      if (row) {
+        const section = row.closest("section");
+        const fits = section && row.getBoundingClientRect().bottom - section.getBoundingClientRect().top <= window.innerHeight;
+        if (fullScreen && fits) return { el: section, behavior: "instant" };
+        return { el: row, top: headerHeight + 16, behavior: "instant" };
+      }
+    }
     return { el: anchor, top: fullScreen ? 0 : headerHeight };
   },
 });

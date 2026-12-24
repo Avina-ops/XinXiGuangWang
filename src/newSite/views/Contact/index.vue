@@ -1,8 +1,10 @@
 <template>
-  <PageBanner id="audit-intro" :label="isGeo ? 'REQUEST A GEO AUDIT' : 'BOOK A DEMO'"
-    :title="isGeo ? '申请 GEO 诊断' : isQuote ? '咨询方案报价' : '预约产品演示'"
-    :intro="isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isQuote ? '提交您关注的版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
-    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isGeo ? '填写诊断申请' : isQuote ? '填写报价需求' : '填写预约信息' }} ↓
+  <PageBanner id="audit-intro"
+    :label="isGeo ? 'REQUEST A GEO AUDIT' : isSolution ? 'INDUSTRY SOLUTIONS' : 'BOOK A DEMO'"
+    :title="isGeo ? '申请 GEO 诊断' : isSolution ? '咨询行业解决方案' : isQuote ? '咨询方案报价' : '预约产品演示'"
+    :intro="isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isSolution ? '告诉我们您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。' : isQuote ? '提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
+    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isGeo ? '填写诊断申请' : isSolution ? '填写咨询需求' : isQuote ?
+      '填写报价需求' : '填写预约信息' }} ↓
     </RouterLink>
   </PageBanner>
 
@@ -10,8 +12,8 @@
     <div class="container contact-grid split-layout">
       <!-- 预约表单 -->
       <form class="contact-card" @submit.prevent="submit">
-        <div class="sec-tag">{{ isGeo ? "GEO AUDIT" : "BOOK A DEMO" }}</div>
-        <h2 class="sec-title">{{ isGeo ? "填写诊断申请" : isQuote ? "提交报价需求" : "预约产品演示" }}</h2>
+        <div class="sec-tag">{{ isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY SOLUTIONS" : "BOOK A DEMO" }}</div>
+        <h2 class="sec-title">{{ isGeo ? "填写诊断申请" : isSolution ? "咨询行业解决方案" : isQuote ? "提交报价需求" : "预约产品演示" }}</h2>
         <div class="heading-rule" aria-hidden="true"></div>
         <p class="contact-lead">{{ isGeo ? "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
         </p>
@@ -47,11 +49,12 @@
           </label>
         </div>
         <button class="btn btn-primary contact-submit" :disabled="status === 'sending'">
-          {{ status === "sending" ? "正在提交…" : isGeo ? "提交诊断申请 →" : "提交预约 →" }}
+          {{ status === "sending" ? "正在提交…" : isGeo ? "提交诊断申请 →" : isSolution ? "提交咨询 →" : "提交预约 →" }}
         </button>
         <p class="contact-note">提交即表示您同意我们按照隐私政策处理您的信息，我们将仅在业务范围内使用您的联系方式。</p>
         <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
-          {{ status === "sent" ? isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : "已收到您的预约申请，顾问将在 24 小时内与您联系。" : "提交失败，请检查信息后重试。" }}
+          {{ status === "sent" ? isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : isSolution ? "已收到您的咨询，顾问将与您联系。" : "已收到您的预约申请，顾问将在 24
+          小时内与您联系。" : "提交失败，请检查信息后重试。" }}
         </p>
       </form>
 
@@ -70,15 +73,15 @@
           </div>
         </div>
         <div class="contact-why">
-          <h3>{{ isGeo ? "诊断前需要准备什么？" : "演示前需要准备什么？" }}</h3>
+          <h3>{{ isGeo ? "诊断前需要准备什么？" : isSolution ? "咨询前需要准备什么？" : "演示前需要准备什么？" }}</h3>
           <ol>
             <li v-for="(text, i) in materials" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
           </ol>
           <div class="audit-process">
-            <strong>{{ isGeo ? '诊断流程' : '预约流程' }}</strong>
+            <strong>{{ isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程' }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-              }}</span>{{ step }}</li>
+                  }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -101,20 +104,25 @@
 <script setup>
 import { ref } from "vue";
 import { useRoute } from "vue-router";
+import { catalog, combinations } from "../../data/combinations";
 import { plans } from "../../data/plans";
 import PageBanner from "../../layout/PageBanner.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 
 const industries = ["制造业", "消费零售", "医疗健康", "教育培训", "本地生活", "商务服务", "政企 / 央国企", "其他"];
+const solutionNames = new Map([
+  ["global", "中国制造全球出海"],
+  ["operator", "通信运营商 AI 经营"],
+  ["public", "政企可信传播"],
+]);
 const interests = [
   ...plans.map(plan => plan.name),
   "全域获客云",
-  "全栈 GEO 智擎",
+  ...catalog.map(product => product.name),
+  ...combinations.map(combo => combo.title + "组合"),
   "可信内容工场",
   "数智经营云",
-  "制造业出海市场拓展",
-  "运营商生态",
-  "政企可信传播",
+  ...solutionNames.values(),
   "其他",
 ];
 
@@ -135,21 +143,21 @@ const industry = ref(new Map([
   ["education", "教育培训"], ["local", "本地生活"], ["business", "商务服务"]
 ]).get(route.query.sector) ?? "");
 const isGeo = route.query.topic === "geo";
+const isSolution = route.query.topic === "solutions";
 const isQuote = route.query.intent === "quote";
 const materials = isGeo
   ? ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"]
-  : ["公司所属行业和主要业务", "希望了解的产品或方案", "演示中希望解决的具体问题"];
+  : isSolution ? ["行业与主要业务", "当前流程与系统环境", "希望解决的问题与预期目标"]
+    : ["公司所属行业和主要业务", "希望了解的产品或方案", "演示中希望解决的具体问题"];
 const steps = isGeo
   ? ["提交品牌信息", "分析 AI 搜索表现", "获取诊断报告", "顾问解读"]
-  : isQuote ? ["提交版本需求", "确认业务范围", "沟通报价内容", "确定服务方案"]
-    : ["提交预约信息", "确认业务需求", "约定演示时间", "产品演示与答疑"];
+  : isSolution ? ["提交行业需求", "梳理业务流程", "沟通实施建议", "确认服务范围"]
+    : isQuote ? ["提交业务需求", "确认业务范围", "沟通报价内容", "确定服务方案"]
+      : ["提交预约信息", "确认业务需求", "约定演示时间", "产品演示与答疑"];
 const bookLink = { path: route.path, query: route.query, hash: "#book" };
-const solution = new Map([
-  ["global", "出海制造 GTM"],
-  ["operator", "运营商生态"],
-  ["public", "政企可信传播"],
-]).get(route.query.solution);
-const interest = ref(isGeo ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? solution ?? "");
+const solution = solutionNames.get(route.query.solution);
+const requested = interests.includes(route.query.interest) ? route.query.interest : "";
+const interest = ref(isGeo ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? solution ?? requested);
 const sector = new Map([["b2b", "B2B 企业"], ["export", "出海品牌"], ["local", "本地生活"], ["ecommerce", "跨境电商"], ["professional", "专业服务"], ["enterprise", "大型企业"]]).get(route.query.industry);
 const market = new Map([["domestic", "国内市场"], ["global", "海外市场"]]).get(route.query.market);
 const project = route.query.project;
@@ -163,6 +171,7 @@ async function submit(event) {
   const data = Object.fromEntries(new FormData(form));
   const message = [
     isGeo && "申请 GEO 诊断",
+    isSolution && "咨询行业解决方案",
     data.industry && `所属行业：${data.industry}`,
     data.interest && `关注产品：${data.interest}`,
     data.message && `需求描述：${data.message}`,

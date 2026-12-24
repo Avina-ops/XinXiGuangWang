@@ -1,11 +1,11 @@
 <template>
   <PageBanner class="cases-banner" label="CUSTOMER CASES" title="客户案例"
-    intro="以技术创新驱动业务增长，以行业实践创造客户价值。从客户真实需求出发，依托 AI 全域增长平台，将技术能力落地于企业经营场景，助力客户提效降本，探索更多增长可能。">
+    intro="从海外展会的商机跟进，到多模型费用核算与政务内容审核，了解不同团队如何将 AI 应用于日常业务。">
     <template #backdrop>
       <img class="case-scene" src="/website/industry.webp" alt="" fetchpriority="high" />
     </template>
     <template #headline><span>与客户同行，让增长看得见</span></template>
-    <RouterLink class="browse" to="#applications">查看全部客户案例 ↓</RouterLink>
+    <RouterLink class="browse" to="#applications">探索客户案例 ↓</RouterLink>
   </PageBanner>
 
   <section id="applications" class="section section-white directory" aria-label="客户案例库">
@@ -13,7 +13,7 @@
       <header class="directory-head">
         <h2>客户案例</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p>按行业查找相似项目，了解客户遇到的难题、实施过程和交付内容。</p>
+        <p>按行业浏览项目，了解客户的业务需求与实施方式。</p>
       </header>
       <div ref="filterBar" class="filters" role="group" aria-label="按行业筛选">
         <button v-for="filter in filters" :key="filter.name" type="button" :aria-pressed="industry === filter.name"
@@ -23,18 +23,15 @@
       </div>
       <p class="notice" aria-live="polite">共 {{ visibleCases.length }} 个案例</p>
       <div class="cards">
-        <button v-for="item in visibleCases" :key="item.client" type="button" class="card"
-          :style="{ '--accent': item.color }" aria-haspopup="dialog" @click="openCase(item)">
+        <article v-for="item in visibleCases" :key="item.title" class="card" :style="{ '--accent': item.color }">
           <span class="mark" aria-hidden="true">
             <component :is="item.icon" />
           </span>
-          <strong>{{ item.client }}</strong>
-          <span class="project-title">{{ item.title }}</span>
-          <span class="summary">{{ item.summary }}</span>
-          <span class="tags"><span>{{ item.industry }}</span><span>{{ item.service }}</span>
-            <Right aria-hidden="true" />
-          </span>
-        </button>
+          <div class="tags"><span>{{ item.industry }}</span><span>{{ item.service }}</span></div>
+          <h3 class="project-title">{{ item.title }}</h3>
+          <span class="client">{{ item.client }}</span>
+          <p class="summary">{{ item.summary }}</p>
+        </article>
       </div>
     </div>
   </section>
@@ -49,8 +46,9 @@
     </div>
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag cyan">CUSTOMER VALUE</div>
-        <h2 class="sec-title">为什么选择<span class="hl">新熙科技？</span></h2>
+        <div class="sec-tag cyan">PROJECT DELIVERY</div>
+        <h2 class="sec-title">从需求到交付，<span class="hl">保障项目持续落地</span></h2>
+        <p class="delivery-intro">围绕企业实际业务流程，明确每个阶段的实施任务、交付内容与验收标准。</p>
       </div>
       <div class="reasons reveal">
         <div v-for="item in reasons" :key="item.title">
@@ -63,46 +61,17 @@
   </section>
 
   <PageClosing>
-    <PageContact title="下一个增长故事，从您开始" desc="告诉我们您想改善的业务环节，一起梳理现有流程，确定适合先试用的产品。" primary-text="预约专属咨询"
-      primary-to="/contact.html#book" secondary-text="查看行业解决方案" secondary-to="/solutions.html" />
+    <PageContact title="探索适合您的行业实践" desc="结合您的业务现状与发展目标，了解同类项目的实施经验、产品应用与服务方式。" primary-text="咨询同类项目"
+      :primary-to="consultLink" secondary-text="查看行业解决方案" :secondary-to="solutionLink" />
   </PageClosing>
 
-  <Teleport to="body">
-    <dialog class="case-modal" ref="dialog" aria-labelledby="case-title" @click.self="dialog.close()"
-      @close="selected = null">
-      <div v-if="selected" class="detail">
-        <button class="dismiss" type="button" aria-label="关闭案例" autofocus @click="dialog.close()">
-          <Close />
-        </button>
-        <strong>{{ selected.industry }} · {{ selected.client }}</strong>
-        <h2 id="case-title">{{ selected.title }}</h2>
-        <h3>客户背景</h3>
-        <p>{{ selected.background }}</p>
-        <h3>业务挑战</h3>
-        <p>{{ selected.problem }}</p>
-        <h3>项目实施</h3>
-        <p>{{ selected.solution }}</p>
-        <h3>核心交付示例</h3>
-        <p>{{ selected.delivery }}</p>
-        <h3>预期价值</h3>
-        <p>{{ selected.value }}</p>
-        <h3>相关产品与能力</h3>
-        <p>{{ selected.features }}</p>
-        <div class="case-actions">
-          <RouterLink class="btn btn-primary" :to="destinations.contact" @click="dialog.close()">咨询同类项目 →</RouterLink>
-          <RouterLink :to="destinations.solution" @click="dialog.close()">查看相关解决方案 →</RouterLink>
-        </div>
-      </div>
-    </dialog>
-  </Teleport>
 </template>
 
 <script setup>
-import { computed, nextTick, ref, shallowRef } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import {
-  Right, Close,
-  Link, Cpu, Platform, Lock, TrendCharts, Service,
+  Search, Document, CircleCheck, SetUp, Reading, Service,
 } from "@element-plus/icons-vue";
 import { cases, filters } from "./cases";
 import CaseRibbons from "./CaseRibbons.vue";
@@ -111,7 +80,21 @@ import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
 const route = useRoute();
-const industry = ref(filters.find(f => f.solution && f.solution === route.query.solution)?.name ?? filters[0].name);
+const industry = ref(filters[0].name);
+watch(() => route.query, query => {
+  industry.value = filters.find(f => (f.solution && f.solution === query.solution)
+    || (f.sector && f.sector === query.sector))?.name ?? filters[0].name;
+}, { immediate: true });
+const activeFilter = computed(() => filters.find(f => f.name === industry.value));
+const consultLink = computed(() => {
+  const { solution, sector } = activeFilter.value;
+  return { path: "/contact.html", query: { topic: "solutions", solution, sector }, hash: "#book" };
+});
+const solutionLink = computed(() => {
+  const { solution, sector } = activeFilter.value;
+  if (solution) return "/solutions.html#" + solution;
+  return sector ? "/solutions.html?sector=" + sector + "#industries" : "/solutions.html";
+});
 const directory = ref(null);
 const filterBar = ref(null);
 function selectIndustry(name) {
@@ -128,29 +111,13 @@ function selectIndustry(name) {
 }
 const visibleCases = computed(() => industry.value === filters[0].name
   ? cases : cases.filter(item => item.industry === industry.value));
-const selected = shallowRef(null);
-const destinations = computed(() => {
-  const { solution, sector } = filters.find(f => f.name === selected.value.industry);
-  return {
-    solution: solution ? '/solutions.html#' + solution : '/solutions.html?sector=' + sector + '#industries',
-    contact: { path: '/contact.html', query: { solution, sector, project: selected.value.title }, hash: '#book' },
-  };
-});
-const dialog = ref(null);
-async function openCase(item) {
-  selected.value = item;
-  await nextTick();
-  dialog.value.showModal();
-  dialog.value.scrollTop = 0;
-}
-
 const reasons = [
-  { icon: Link, title: "从询盘到销售跟进", text: "销售接手询盘时，能看到客户从哪里来、问过什么产品，以及上一次沟通的内容。" },
-  { icon: Cpu, title: "AI 用量与成本核算", text: "多个项目共用模型时，可按应用查用量，按项目核对费用，找出预算变化的原因。" },
-  { icon: Platform, title: "多语言产品展示", text: "外贸团队用一份规格书准备多语言产品页，逐项核对型号、参数和计量单位。" },
-  { icon: Lock, title: "内容审核与追溯", text: "资费或政策有调整时，编辑可以查到稿件引用的版本、修改意见和审核记录。" },
-  { icon: TrendCharts, title: "渠道效果对比", text: "把官网和展会的询盘、报价与成交记录放在一起，判断哪些渠道带来了有效商机。" },
-  { icon: Service, title: "试点与验收", text: "以询盘分配为例，先选一个区域试用，再和销售逐项确认分配规则、超时提醒和跟进记录。" },
+  { icon: Search, title: "需求诊断", text: "梳理现有业务流程与系统环境，明确优先解决的问题和项目范围。" },
+  { icon: Document, title: "方案规划", text: "结合业务目标确定产品组合、实施计划、双方分工与验收标准。" },
+  { icon: CircleCheck, title: "试点验证", text: "选取代表性业务场景开展小范围试用，依据一线反馈调整流程与规则。" },
+  { icon: SetUp, title: "部署实施", text: "完成系统配置、数据对接与权限设置，逐项检查关键业务流程。" },
+  { icon: Reading, title: "培训与验收", text: "按岗位开展操作培训，依据约定标准核验功能与交付材料。" },
+  { icon: Service, title: "持续运营", text: "跟踪使用情况与业务反馈，定期复盘运行效果，提出后续优化建议。" },
 ];
 </script>
 
@@ -276,23 +243,17 @@ const reasons = [
 }
 
 .project-title {
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 6px;
+  color: #122d51;
+  margin: 0;
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
-.case-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-top: 22px;
-}
-
-.case-actions a:last-child {
-  color: #145ed7;
-  font-weight: 600;
+.delivery-intro {
+  color: #c4d3ea;
+  margin: 16px auto 0;
+  line-height: 1.7;
 }
 
 @media (max-width: 1000px) {
@@ -426,42 +387,35 @@ svg {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 24px 20px 18px;
+  align-items: flex-start;
+  padding: 22px;
   background: white;
   border: 1px solid #dae4f0;
   border-radius: 14px;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-
-.card:hover {
-  border-color: #92bcff;
-  box-shadow: 0 12px 28px #153b7214;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card:hover {
-    transform: translateY(-4px);
-  }
 }
 
 .mark {
+  position: absolute;
+  top: 16px;
+  right: 16px;
   display: grid;
   place-items: center;
-  width: 68px;
-  height: 68px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 9%, white);
-  font-size: 34px;
+  font-size: 19px;
 }
 
-.card strong {
-  margin: 12px 0 8px;
-  font-size: 20px;
+.client {
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: #506580;
 }
 
 .summary {
+  margin: 0;
   flex: 1;
   font-size: 15px;
   line-height: 1.7;
@@ -474,8 +428,9 @@ svg {
   display: flex;
   align-items: center;
   gap: 6px;
-  width: 100%;
-  margin-top: 18px;
+  flex-wrap: wrap;
+  padding-right: 38px;
+  margin-bottom: 16px;
 }
 
 .tags span {
@@ -486,10 +441,7 @@ svg {
   border-radius: 5px;
 }
 
-.tags svg {
-  margin-left: auto;
-  color: #1463de;
-}
+
 
 .reasons-section {
   --screen-width: min(93%, 1480px);
@@ -583,75 +535,13 @@ svg {
   text-wrap: balance;
 }
 
-:global(html:has(dialog[open].case-modal)) {
-  overflow: hidden;
-}
-
-dialog {
-  margin: auto;
-  padding: 0;
-  border: none;
-  border-radius: 18px;
-  width: min(640px, 92vw);
-  max-height: 85dvh;
-  overscroll-behavior: contain;
-  color: #17345e;
-}
-
-dialog::backdrop {
-  background: #061a3b99;
-}
-
-.detail {
-  padding: clamp(22px, 4vw, 40px);
-}
-
-.dismiss {
-  float: right;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #eff5ff;
-}
-
-.detail strong {
-  color: #145ed7;
-  font-size: 14px;
-}
-
-.detail h2 {
-  margin-top: 14px;
-  font-size: clamp(21px, 3vw, 26px);
-}
-
-.detail h3 {
-  font-size: 16px;
-  margin: 18px 0 4px;
-}
-
-.detail p {
-  color: #47617e;
-  line-height: 1.75;
-  font-size: 15px;
-}
-
 @media (min-width: 1001px) and (max-height: 820px) {
   .card {
     padding: 14px;
   }
 
-  .mark {
-    width: 48px;
-    height: 48px;
-    font-size: 26px;
-  }
-
-  .tags,
-  .card strong {
-    margin-top: 8px;
+  .tags {
+    margin-bottom: 12px;
   }
 
   .notice {
@@ -672,10 +562,7 @@ dialog::backdrop {
     gap: 6px;
   }
 
-  .project-title,
-  .summary {
-    grid-column: 2;
-  }
+
 
   .filters {
     grid-template-columns: repeat(4, 1fr);
@@ -693,33 +580,11 @@ dialog::backdrop {
   }
 
   .card {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 6px 14px;
     padding: 18px;
-    text-align: left;
-  }
-
-  .mark {
-    grid-row: 1 / 3;
-    align-self: start;
-    width: 48px;
-    height: 48px;
-    font-size: 26px;
-  }
-
-  .card strong {
-    margin: 0;
-    font-size: 17px;
   }
 
   .summary {
     font-size: 14px;
-  }
-
-  .tags {
-    grid-column: 2;
-    margin-top: 4px;
   }
 
   .reasons {
