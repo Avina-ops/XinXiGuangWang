@@ -832,10 +832,11 @@ small {
 .monitor-cards {
   position: relative;
   display: grid;
-  --monitor-gap: clamp(20px, 2.8vh, 34px);
+  --monitor-gap: clamp(26px, 3.6vh, 42px);
+  --timeline-gap: clamp(26px, 2.6vw, 40px);
   gap: var(--monitor-gap);
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 var(--timeline-gap);
   list-style: none;
 }
 
@@ -843,12 +844,12 @@ small {
 .monitor-cards::before {
   content: '';
   position: absolute;
-  left: -44px;
-  top: 6%;
-  bottom: 6%;
+  left: 3px;
+  top: 10px;
+  bottom: 10px;
   width: 1px;
-  background: linear-gradient(180deg, transparent, #6fa8ffe6 14%, #6fa8ffe6 86%, transparent);
-  box-shadow: 0 0 12px #4f8cffb3;
+  background: linear-gradient(180deg, transparent, #6fa8ffe6 10%, #6fa8ffe6 90%, transparent);
+  box-shadow: 0 0 10px #4f8cff99;
   pointer-events: none;
 }
 
@@ -856,155 +857,90 @@ small {
   position: relative;
 }
 
-/* 每层卡片外圈的蓝色光晕，缓慢呼吸 */
+/* 主干上每层的发光节点 */
 .monitor-cards li::before {
   content: '';
   position: absolute;
-  inset: 4% -1%;
-  border-radius: 24px;
-  background: radial-gradient(58% 68% at 50% 50%, #3d8dff73, transparent 72%);
-  filter: blur(20px);
-  pointer-events: none;
-  animation: monitor-halo 7s ease-in-out infinite;
-}
-
-@keyframes monitor-halo {
-  50% {
-    opacity: .38;
-  }
-}
-
-/* 层与层之间的下行箭头，落在两层之间的间隙正中 */
-.monitor-cards li:not(:last-child)::after {
-  content: '↓';
-  position: absolute;
-  top: calc(100% + var(--monitor-gap)/2);
-  left: 50%;
-  translate: -50% -50%;
-  color: #eaf4ff;
-  font-size: 22px;
-  line-height: 1;
-  text-shadow:
-    0 0 6px #cfe6ff,
-    0 0 14px #6fa8ff,
-    0 0 26px #2f7bff;
+  top: 9px;
+  left: calc(-1 * var(--timeline-gap) + 3px);
+  translate: -50% 0;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #7cc4ff;
+  box-shadow:
+    0 0 8px #4fa9ff,
+    0 0 18px #2f7bff99;
 }
 
 .monitor-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(14px, 1.6vw, 26px);
-  align-items: center;
-  padding: clamp(16px, 2.3vh, 28px) clamp(18px, 1.9vw, 32px);
-  /* 左侧留出图标位，图标挂在标题行左侧 */
-  padding-left: calc(clamp(18px, 1.9vw, 32px) + clamp(34px, 2.6vw, 44px) + 14px);
-  border: 1px solid transparent;
-  border-radius: 14px;
-  background:
-    linear-gradient(100deg, #0c1f3f 0%, #11315e 55%, #14396b 100%) padding-box,
-    linear-gradient(135deg, #a8ccff 0%, #2a5fa8 34%, #16386b 64%, #74aeff 100%) border-box;
-  box-shadow:
-    0 0 26px #2f7bff59,
-    0 0 62px #1f4fb83d,
-    0 0 1px #a8caff80,
-    0 14px 34px #04122b80,
-    inset 0 1px 0 #b3d2ff45,
-    inset 0 0 28px #1b4f9e33;
-}
-
-/* 卡片顶边的发光扫线 */
-.monitor-card::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #a8ccff, transparent);
-  box-shadow: 0 0 14px #6fa8ff;
-  pointer-events: none;
-}
-
-/* 卡片左侧接入竖向主干的横向连线 */
-.monitor-card::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  width: 30px;
-  height: 1px;
-  background: linear-gradient(90deg, #6fa8ff00, #a8ccff);
-  box-shadow: 0 0 10px #4f8cffcc;
-  pointer-events: none;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(16px, 1.8vw, 32px);
+  align-items: start;
 }
 
 .monitor-card-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .monitor-num {
-  color: #8fb8ff;
-  font: 700 clamp(20px, 1.6vw, 26px)/1 ui-monospace, Menlo, monospace;
-  text-shadow: 0 0 14px #4f8dffb3;
+  color: #7fb6ff;
+  font: 600 clamp(13px, .95vw, 15px)/1 ui-monospace, Menlo, monospace;
+  letter-spacing: .08em;
+  text-shadow: 0 0 12px #4f8dff8c;
 }
 
 #monitor .monitor-card-top small {
   margin: 0;
-  color: #6ea8ff;
-  font-size: 12px;
-  letter-spacing: .1em;
+  color: #6f9fd8;
+  font-size: 10.5px;
+  letter-spacing: .14em;
 }
 
 .monitor-card h3 {
   position: relative;
-  margin: 10px 0 8px;
-  font-size: clamp(18px, 1.35vw, 23px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 7px 0 8px;
+  font-size: clamp(17px, 1.3vw, 21px);
 }
 
 .monitor-card p {
   margin: 0;
   color: #a6bfe0;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.6;
 }
 
 .monitor-icon {
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  translate: 0 -50%;
-  margin-right: 14px;
   display: grid;
   place-items: center;
-  width: clamp(34px, 2.6vw, 44px);
-  aspect-ratio: 1;
-  color: #a9c6ff;
-  font-size: clamp(24px, 2vw, 34px);
-  filter: drop-shadow(0 0 10px #4f8cff80);
+  flex: none;
+  color: #8fc4ff;
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1;
+  filter: drop-shadow(0 0 7px #4f8cff66);
 }
 
 .monitor-tags {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  padding-left: clamp(12px, 1.4vw, 20px);
-  border-left: 1px solid #3a72bd;
-  box-shadow: -1px 0 10px #2f6fd63d;
+  align-content: start;
 }
 
 .monitor-tags span {
-  padding: 8px 4px;
-  border: 1px solid #33689f;
-  border-radius: 6px;
-  background: #0d2342;
-  color: #c8dcf7;
-  font-size: 12.5px;
-  text-align: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff0f;
+  color: #b9d2ec;
+  font-size: 12px;
   white-space: nowrap;
-  box-shadow: inset 0 0 12px #2f6fd626;
 }
 
 /* 列表屏（品牌可见度、行业优化重点、行业应用、全流程服务）共用一套略小于原服务列表的字号 */
@@ -1169,8 +1105,12 @@ small {
     gap: 28px;
   }
 
+  .monitor-cards {
+    padding-left: 0;
+  }
+
   .monitor-cards::before,
-  .monitor-card::after {
+  .monitor-cards li::before {
     display: none;
   }
 
@@ -1262,12 +1202,8 @@ small {
     font-size: 12px;
   }
 
-  .monitor-tags {
-    padding-left: 10px;
-  }
-
   .monitor-tags span {
-    font-size: 12px;
+    font-size: 11.5px;
   }
 }
 </style>
