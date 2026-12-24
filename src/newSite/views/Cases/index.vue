@@ -10,12 +10,12 @@
 
   <section id="applications" class="section section-white directory" aria-label="客户案例库">
     <div ref="directory" class="container">
-      <header class="directory-head">
+      <header class="directory-head reveal">
         <h2>客户案例</h2>
         <div class="heading-rule" aria-hidden="true"></div>
         <p>按行业浏览项目，了解客户的业务需求与实施方式。</p>
       </header>
-      <div ref="filterBar" class="filters" role="group" aria-label="按行业筛选">
+      <div ref="filterBar" class="filters reveal" role="group" aria-label="按行业筛选">
         <button v-for="filter in filters" :key="filter.name" type="button" :aria-pressed="industry === filter.name"
           @click="selectIndustry(filter.name)">
           <component :is="filter.icon" aria-hidden="true" />{{ filter.name }}
@@ -23,7 +23,7 @@
       </div>
       <p class="notice" aria-live="polite">共 {{ visibleCases.length }} 个案例</p>
       <div class="cards">
-        <article v-for="item in visibleCases" :key="item.title" class="card" :style="{ '--accent': item.color }">
+        <article v-for="item in visibleCases" :key="item.title" class="card reveal" :style="{ '--accent': item.color }">
           <span class="mark" aria-hidden="true">
             <component :is="item.icon" />
           </span>

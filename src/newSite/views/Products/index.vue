@@ -42,13 +42,13 @@
 
   <section id="product-combinations" class="section combo-section">
     <div class="container">
-      <div class="sec-head center">
+      <div class="sec-head center reveal">
         <div class="sec-tag">PRODUCT COMBINATIONS</div>
         <h2 class="sec-title">围绕业务目标，<span class="hl">灵活组合产品能力</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">按业务场景选择产品组合，点击产品名称查看具体能力与交付成果。</p>
       </div>
-      <table class="combo-grid">
+      <table class="combo-grid reveal">
         <thead>
           <tr>
             <th>业务场景</th>

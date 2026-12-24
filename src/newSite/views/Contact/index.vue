@@ -12,7 +12,7 @@
   <section id="book" class="section section-white contact-section audit-book">
     <div class="container contact-grid split-layout">
       <!-- 预约表单 -->
-      <form class="contact-card" @submit.prevent="submit">
+      <form class="contact-card reveal" @submit.prevent="submit">
         <div class="sec-tag">{{ formTag }}</div>
         <h2 class="sec-title">{{ isTech ? "预约技术交流" : isGeo ? "填写诊断申请" : isSolution ? "咨询行业解决方案" : isQuote ? "提交报价需求" :
           "预约产品演示" }}</h2>
@@ -62,7 +62,7 @@
 
       <!-- 联系信息 + 预约价值 -->
       <aside class="contact-aside">
-        <div class="contact-info">
+        <div class="contact-info reveal">
           <h3>联系信息</h3>
           <div v-for="item in contactInfo" :key="item.label" class="contact-row">
             <span class="contact-ico"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -74,7 +74,7 @@
             </div>
           </div>
         </div>
-        <div class="contact-why">
+        <div class="contact-why reveal">
           <h3>{{ isTech ? "交流前需要准备什么？" : isGeo ? "诊断前需要准备什么？" : isSolution ? "咨询前需要准备什么？" : "演示前需要准备什么？" }}</h3>
           <ol>
             <li v-for="(text, i) in materials" :key="text"><span>0{{ i + 1 }}</span>{{ text }}</li>
@@ -91,7 +91,7 @@
     </div>
   </section>
   <section id="audit-contact">
-    <div class="audit-help">
+    <div class="audit-help reveal">
       <div class="sec-tag">CONTACT US</div>
       <h2>与顾问沟通</h2>
       <div class="heading-rule" aria-hidden="true"></div>

@@ -103,11 +103,11 @@ onUnmounted(() => {
       </Transition>
     </div>
     <div class="wrap">
-      <small class="sec-tag">INDUSTRY SOLUTIONS</small>
-      <h1 class="page-banner-title">立足行业需求，构建数智化增长方案</h1>
+      <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
+      <h1 class="page-banner-title reveal">立足行业需求，构建数智化增长方案</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc">从拓展市场、提升运营效率到加强信息治理，新熙科技结合不同行业的业务流程与管理需求，将 AI 应用融入企业日常经营，提供从方案规划到落地实施的服务。</p>
-      <RouterLink v-for="(s, i) in scenes" :key="s.id" :to="'#' + s.id" class="entry"
+      <p class="page-banner-desc reveal">从拓展市场、提升运营效率到加强信息治理，新熙科技结合不同行业的业务流程与管理需求，将 AI 应用融入企业日常经营，提供从方案规划到落地实施的服务。</p>
+      <RouterLink v-for="(s, i) in scenes" :key="s.id" :to="'#' + s.id" class="entry reveal"
         :class="{ chosen: preview.id === s.id }" @mouseenter="selectPreview(s)" @focus="selectPreview(s)">
         <small>0{{ i + 1 }}</small>
         <div>{{ s.name }}<div class="entry-value">{{ s.value }}</div>
@@ -120,20 +120,20 @@ onUnmounted(() => {
   <template v-for="(s, i) in scenes" :key="s.id">
     <section :id="s.id" class="panel overview" :class="{ night: s.id === 'operator' }">
       <div class="wrap">
-        <div class="industry-heading">
+        <div class="industry-heading reveal">
           <small class="sec-tag">{{ s.tag }}</small>
           <h2>{{ s.title }}<em>{{ s.focus }}</em></h2>
           <div class="heading-rule" aria-hidden="true"></div>
           <p class="overview-copy">{{ s.overview }}</p>
         </div>
         <div class="overview-grid">
-          <div class="pain-list">
+          <div class="pain-list reveal">
             <h3>行业挑战</h3>
             <ul>
               <li v-for="pain in s.pains" :key="pain">{{ pain }}</li>
             </ul>
           </div>
-          <div class="capabilities">
+          <div class="capabilities reveal">
             <h3>核心解决能力</h3>
             <dl>
               <div v-for="[name, detail] in s.capabilities" :key="name">
@@ -148,13 +148,13 @@ onUnmounted(() => {
     </section>
     <section :id="s.id + '-flow'" class="panel" :class="{ night: s.id === 'operator', example: s.id !== 'global' }">
       <div class="wrap">
-        <div class="industry-heading">
+        <div class="industry-heading reveal">
           <small class="sec-tag">BUSINESS WORKFLOW</small>
           <h2>{{ s.flowTitle }}</h2>
           <div class="heading-rule" aria-hidden="true"></div>
           <p :class="s.id === 'global' ? 'export-intro' : 'solution-intro'">{{ s.intro }}</p>
         </div>
-        <div class="industry-board">
+        <div class="industry-board reveal">
           <div class="industry-menu" role="group" :aria-label="s.name + '业务环节'">
             <button v-for="(phase, j) in s.steps" :key="phase.name" :aria-pressed="selected[i] === j"
               @pointerenter="$event.pointerType === 'mouse' && (selected[i] = j)" @click="selected[i] = j">
@@ -191,11 +191,11 @@ onUnmounted(() => {
 
   <section id="industries" class="panel night">
     <div class="wrap">
-      <div class="industry-heading">
+      <div class="industry-heading reveal">
         <small class="sec-tag">MORE INDUSTRIES</small>
         <h2>面向多元行业，提供针对性的业务解决方案</h2>
       </div>
-      <div class="industry-board">
+      <div class="industry-board reveal">
         <div class="industry-menu" role="group" aria-label="选择行业">
           <button v-for="(item, j) in sectors" :key="item.id" :aria-pressed="item.id === sector.id"
             @pointerenter="$event.pointerType === 'mouse' && (sector = item)" @click="sector = item">
@@ -233,7 +233,7 @@ onUnmounted(() => {
               查看相关产品</RouterLink>
           </div>
         </div>
-        <aside class="industry-products">
+        <aside class="industry-products reveal">
           <h4>推荐产品组合</h4>
           <RouterLink v-for="product in recommended" :key="product.code"
             :to="'/products.html?sector=' + sector.id + '#product-' + product.icon">
@@ -247,7 +247,7 @@ onUnmounted(() => {
   </section>
 
   <section id="solution-contact" class="panel night">
-    <div class="consult">
+    <div class="consult reveal">
       <small class="sec-tag">SOLUTION CONSULTATION</small>
       <h2>为您的行业，定制数智化解决方案</h2>
       <div class="heading-rule" aria-hidden="true"></div>

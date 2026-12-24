@@ -15,7 +15,7 @@ export function observeEntrances(root) {
   reduced.addEventListener("change", cancel);
 
   // 列表类元素统一从左侧逐行进入，其余内容从下向上淡入
-  const rowLike = "li, tr, .capability-row, .news-row, .accordion-row, .contact-card";
+  const rowLike = "li, tr, .capability-row, .news-row, .accordion-row, .contact-card, .contact-row";
 
   // Wait until the entrance is visible during full-screen scroll snapping.
   const threshold = 0.12;

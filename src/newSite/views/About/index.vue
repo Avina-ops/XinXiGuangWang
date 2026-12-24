@@ -11,16 +11,16 @@
   <section class="section section-white">
     <div class="container about-intro split-layout with-intro">
       <div>
-        <div class="sec-tag">WHO WE ARE</div>
-        <h2 class="sec-title">一家专注 AI 的<span class="hl">营销科技公司</span></h2>
+        <div class="sec-tag reveal">WHO WE ARE</div>
+        <h2 class="sec-title reveal">一家专注 AI 的<span class="hl">营销科技公司</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="about-text">广东新熙科技有限公司为企业提供市场获客、内容生产与经营管理产品及服务。</p>
-        <p class="about-text">我们将 AI 搜索优化、多语言内容与客户管理融入日常业务，帮助企业在本土与海外市场发现商机、跟进客户、评估营销成效。</p>
-        <p class="about-text">我们重点关注制造业出海、通信运营商与政企传播三类业务场景。</p>
-        <RouterLink class="btn btn-primary" to="/products.html">了解我们的产品 →</RouterLink>
+        <p class="about-text reveal">广东新熙科技有限公司为企业提供市场获客、内容生产与经营管理产品及服务。</p>
+        <p class="about-text reveal">我们将 AI 搜索优化、多语言内容与客户管理融入日常业务，帮助企业在本土与海外市场发现商机、跟进客户、评估营销成效。</p>
+        <p class="about-text reveal">我们重点关注制造业出海、通信运营商与政企传播三类业务场景。</p>
+        <RouterLink class="btn btn-primary reveal" to="/products.html">了解我们的产品 →</RouterLink>
       </div>
       <div class="about-highlights-grid">
-        <article v-for="item in highlights" :key="item.label" class="about-hl-card">
+        <article v-for="item in highlights" :key="item.label" class="about-hl-card reveal">
           <strong>{{ item.value }}</strong>
           <span>{{ item.label }}</span>
         </article>
@@ -30,12 +30,12 @@
 
   <section class="section section-white" aria-labelledby="team-title">
     <div class="container">
-      <div class="sec-head center">
+      <div class="sec-head center reveal">
         <div class="sec-tag">OUR TEAM</div>
         <h2 id="team-title" class="sec-title">我们的<span class="hl">团队</span></h2>
       </div>
       <div class="team-grid">
-        <article v-for="role in team" :key="role.title">
+        <article v-for="role in team" :key="role.title" class="reveal">
           <img :src="role.image" :alt="role.alt" width="720" height="480" loading="lazy" decoding="async" />
           <h3>{{ role.title }}</h3>
           <p>{{ role.description }}</p>

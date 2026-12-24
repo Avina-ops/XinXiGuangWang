@@ -108,7 +108,7 @@ const engines = [
         </div>
       </template>
       <template v-else>
-        <header v-if="part.id !== 'monitor'" class="sec-head center">
+        <header v-if="part.id !== 'monitor'" class="sec-head center reveal">
           <div class="sec-tag">{{ part.tag }}</div>
           <h2 class="sec-title">{{ part.title }}<template v-if="part.highlight"><span class="brand-highlight">{{
             part.highlight }}</span>？</template>
