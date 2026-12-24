@@ -3,6 +3,7 @@
     <div class="container">
       <div v-if="eyebrow" class="cta-en" lang="en">{{ eyebrow }}</div>
       <h2 class="cta-title">{{ title }}</h2>
+      <div class="heading-rule" aria-hidden="true"></div>
       <p class="cta-sub">{{ desc }}</p>
       <div class="cta-btns">
         <RouterLink class="btn btn-lg" :class="{ 'swap-label': primaryHoverText }" :to="primaryTo">

@@ -110,6 +110,7 @@ onUnmounted(() => {
     <div class="wrap">
       <small class="sec-tag">INDUSTRY SOLUTIONS</small>
       <h1 class="page-banner-title">深入行业场景，释放 AI 增长价值</h1>
+      <div class="heading-rule" aria-hidden="true"></div>
       <p class="page-banner-desc">新熙科技依托三大业务云，将 AI 搜索优化、智能内容生产与经营分析融入企业日常工作，帮助团队拓展市场、管控成本、统一对外信息。</p>
       <RouterLink v-for="(s, i) in scenes" :key="s.id" :to="'#' + s.id" class="entry"
         :class="{ chosen: preview.id === s.id }" @mouseenter="selectPreview(s)" @focus="selectPreview(s)">
@@ -127,6 +128,7 @@ onUnmounted(() => {
         <div class="industry-heading">
           <small class="sec-tag">{{ s.tag }}</small>
           <h2>{{ s.title }}<em>{{ s.focus }}</em></h2>
+          <div class="heading-rule" aria-hidden="true"></div>
           <p class="overview-copy">{{ s.overview }}</p>
         </div>
         <div class="overview-grid">
@@ -154,6 +156,7 @@ onUnmounted(() => {
         <div class="industry-heading">
           <small class="sec-tag">BUSINESS WORKFLOW</small>
           <h2>{{ s.flowTitle }}</h2>
+          <div class="heading-rule" aria-hidden="true"></div>
           <p v-if="s.intro" class="solution-intro">{{ s.intro }}</p>
           <p v-else class="export-intro">让海外买家找到合适的产品，让销售团队跟进每一条询盘。</p>
         </div>
@@ -249,6 +252,7 @@ onUnmounted(() => {
     <div class="consult">
       <small class="sec-tag">SOLUTION CONSULTATION</small>
       <h2>为您的行业，定制合适的解决方案</h2>
+      <div class="heading-rule" aria-hidden="true"></div>
       <p>告诉我们您的业务流程和最想改善的环节，一起找到合适的产品与实施方式。</p>
       <div class="actions">
         <RouterLink class="btn btn-primary cta-swap" to="/contact.html?topic=solutions#book">

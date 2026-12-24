@@ -13,6 +13,7 @@
       <div>
         <div class="sec-tag">WHO WE ARE</div>
         <h2 class="sec-title">一家专注 AI 的<span class="hl">营销科技公司</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="about-text">广东新熙科技有限公司为企业提供市场获客、内容生产与经营管理产品及服务。</p>
         <p class="about-text">我们将 AI 搜索优化、多语言内容与客户管理融入日常业务，帮助企业在本土与海外市场发现商机、跟进客户、评估营销成效。</p>
         <p class="about-text">我们重点关注制造业出海、通信运营商与政企传播三类业务场景。</p>
@@ -170,10 +171,12 @@ const strengths = [
 <style scoped>
 .office-scenes {
   position: absolute;
-  inset: 0 0 0 30%;
+  inset: var(--header-height) 0 0 35%;
   z-index: -1;
   pointer-events: none;
-  mask-image: linear-gradient(to right, transparent, #000 62%);
+  mask-image: linear-gradient(to right, transparent, #000 62%),
+    linear-gradient(to bottom, transparent, #000 12%);
+  mask-composite: intersect;
   opacity: .85;
 }
 
@@ -190,12 +193,26 @@ const strengths = [
   animation: office-fade 18s ease-in-out infinite;
 }
 
-.office-scenes img:nth-child(2) { animation-delay: 3s; }
-.office-scenes img:nth-child(3) { animation-delay: 9s; }
+.office-scenes img:nth-child(2) {
+  animation-delay: 3s;
+}
+
+.office-scenes img:nth-child(3) {
+  animation-delay: 9s;
+}
 
 @keyframes office-fade {
-  0%, 50%, 100% { opacity: 0; }
-  8.333%, 41.667% { opacity: 1; }
+
+  0%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+
+  8.333%,
+  41.667% {
+    opacity: 1;
+  }
 }
 
 .about-hero :deep(.page-banner-desc) {
@@ -205,8 +222,8 @@ const strengths = [
 
 @media (max-width: 760px) {
   .office-scenes {
-    inset: 0;
-    mask-image: linear-gradient(to bottom, #000, #0003 42%, transparent 85%);
+    inset: var(--header-height) 0 0;
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #0003 42%, transparent 85%);
   }
 
   .about-hero :deep(.page-banner-desc) {
@@ -215,7 +232,9 @@ const strengths = [
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .office-scenes img:not(:first-child) { animation: none; }
+  .office-scenes img:not(:first-child) {
+    animation: none;
+  }
 }
 
 .team-grid {

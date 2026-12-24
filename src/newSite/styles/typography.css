@@ -85,12 +85,12 @@
     .about-text,
     .monitor-desc,
     .cloud-intro,
-    .featured h2 + p,
-    .os-intro h2 + p,
-    .sec-head h2 + p,
+    .featured h2 + .heading-rule + p,
+    .os-intro h2 + .heading-rule + p,
+    .sec-head h2 + .heading-rule + p,
     .page-banner-desc,
     .geo-hero-sub,
-    .consult h2 + p,
+    .consult h2 + .heading-rule + p,
     .hero-content .hero-sub
   ) {
   color: var(--intro-ink);
@@ -103,8 +103,17 @@
 }
 
 #site-content section :is(h1, h2) + p,
-#site-content section .cloud-intro {
+#site-content section .cloud-intro,
+#site-content section .heading-rule + p {
   margin-top: 0;
+}
+
+#site-content section :is(h1, h2, p, .catalog-heading):has(+ .heading-rule) {
+  margin-bottom: 0;
+}
+
+#site-content section :is(.industry-heading, .consult) .heading-rule {
+  margin-inline: auto;
 }
 
 #site-content .center :is(.sec-desc, .cta-sub, h2 + p) {

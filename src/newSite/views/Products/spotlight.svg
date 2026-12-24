@@ -17,20 +17,20 @@
     </filter>
     <mask id="mist">
       <ellipse cx="745" cy="530" rx="525" ry="139" fill="url(#pool)"/>
-      <ellipse rx="680" ry="170" transform="translate(465 285) rotate(39)" fill="url(#pool)"/>
+      <ellipse rx="680" ry="170" transform="translate(506 268) rotate(36)" fill="url(#pool)"/>
     </mask>
     <linearGradient id="floor" x2="0" y2="1">
       <stop stop-color="#0a1731" stop-opacity=".25"/>
       <stop offset="1" stop-color="#020613"/>
     </linearGradient>
   </defs>
-  <g fill="url(#ray)">
+  <g fill="url(#ray)" transform="translate(26 0) rotate(-3 130 0)">
     <ellipse rx="1050" ry="290" transform="translate(408 278) rotate(39)" opacity=".42"/>
     <ellipse rx="1010" ry="151" transform="translate(238 92) rotate(39)" opacity=".56"/>
     <ellipse rx="638" ry="60" transform="translate(110 0) rotate(43)" opacity=".48"/>
     <ellipse rx="716" ry="46" transform="translate(172 0) rotate(35)" opacity=".25"/>
-    <ellipse rx="390" ry="152" transform="translate(702 549) rotate(9)" opacity=".37"/>
   </g>
+  <ellipse fill="url(#ray)" rx="390" ry="152" transform="translate(772 549) rotate(9)" opacity=".37"/>
   <g mask="url(#mist)" opacity=".52">
     <path d="M0 0H1440V646H0Z" filter="url(#haze)"/>
   </g>

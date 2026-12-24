@@ -7,7 +7,10 @@
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="open = false">
         <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{ item.label }}</RouterLink>
         <RouterLink class="mobile-contact" :to="contactTo">{{ isGeo ? "申请免费 GEO 诊断" : "联系我们 / 预约演示" }}</RouterLink>
-        <button type="button" class="workspace-login" disabled>GEO 工作台</button>
+        <button type="button" class="workspace-login" disabled>
+          <Compass class="workspace-icon" aria-hidden="true" />
+          <span>GEO 工作台</span>
+        </button>
       </nav>
       <div class="nav-actions">
         <RouterLink class="nav-cta" :to="contactTo">{{ isGeo ? '申请免费 GEO 诊断' : '预约演示' }}
@@ -28,6 +31,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
+import { Compass } from "@element-plus/icons-vue";
 
 const open = ref(false);
 const scrolled = ref(false);
@@ -57,12 +61,40 @@ const links = [
 
 <style scoped>
 button.workspace-login {
-  background: transparent;
-  color: inherit;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #20deff66;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #2462f04d, #20caed33);
+  color: #e6faff;
   font: inherit;
+  font-weight: 600;
   white-space: nowrap;
   cursor: default;
-  padding: 6px;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 4px 14px #0a4fa826;
+}
+
+button.workspace-login:hover,
+button.workspace-login:focus-visible {
+  background: linear-gradient(120deg, #2462f066, #20caed4d);
+  border-color: #20deffaa;
+  color: #e6faff;
+  text-shadow: none;
+}
+
+.workspace-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #20deff;
+  filter: drop-shadow(0 0 6px #20deff66);
+}
+
+@media (max-width: 1120px) {
+  .nav-menu.open button.workspace-login {
+    margin-top: 8px;
+  }
 }
 </style>

@@ -3,4 +3,5 @@ dist/
 .vite/
 *.local
 .workbuddy/tmp/
+.workbuddy/edge-cdp-profile*/
 .screenshots/

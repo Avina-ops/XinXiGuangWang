@@ -5,6 +5,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">AI GOVERNANCE</div>
         <h2 class="sec-title">智能体<span class="hl">治理体系</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">统一管理数据访问、运行质量、模型成本与版本发布。</p>
       </div>
       <div class="timeline reveal" role="group" aria-label="选择治理维度">

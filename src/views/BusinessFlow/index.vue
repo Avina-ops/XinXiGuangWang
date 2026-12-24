@@ -5,7 +5,10 @@
     </RouterLink>
     <nav aria-label="官网导航">
       <RouterLink v-for="page in channels" :key="page.id" :to="'/' + page.id + '.html'">{{ page.title }}</RouterLink>
-      <button type="button" class="workspace-login" disabled>GEO 工作台</button>
+      <button type="button" class="workspace-login" disabled>
+        <Compass class="workspace-icon" aria-hidden="true" />
+        <span>GEO 工作台</span>
+      </button>
     </nav>
     <button class="book" @click="booking.open()">立即预约</button>
   </header>
@@ -51,6 +54,7 @@ import { channels } from "../../channels";
 import Appointment from "./Appointment.vue";
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { Compass } from "@element-plus/icons-vue";
 import { useStepControls } from "../../hooks/useStepControls";
 import StepPreview from "./StepPreview.vue";
 import "./shared.css";
@@ -145,12 +149,34 @@ useStepControls(current, showStep);
 
 <style scoped>
 button.workspace-login {
-  background: transparent;
-  color: inherit;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #20deff66;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #2462f04d, #20caed33);
+  color: #e6faff;
   font: inherit;
+  font-weight: 600;
   white-space: nowrap;
   cursor: default;
-  padding: 6px;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 4px 14px #0a4fa826;
+}
+
+button.workspace-login:hover,
+button.workspace-login:focus-visible {
+  background: linear-gradient(120deg, #2462f066, #20caed4d);
+  border-color: #20deffaa;
+  color: #e6faff;
+  text-shadow: none;
+}
+
+.workspace-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #20deff;
+  filter: drop-shadow(0 0 6px #20deff66);
 }
 </style>

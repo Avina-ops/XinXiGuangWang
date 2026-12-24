@@ -12,6 +12,7 @@
     <div ref="directory" class="container">
       <header class="directory-head">
         <h2>客户案例</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p>按行业查找相似项目，了解客户遇到的难题、实施过程和交付内容。</p>
       </header>
       <div ref="filterBar" class="filters" role="group" aria-label="按行业筛选">
@@ -259,11 +260,8 @@ const reasons = [
 }
 
 .directory-head {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
+  display: block;
   margin: 16px 0 20px;
-  flex-wrap: wrap;
 }
 
 .directory-head h2 {

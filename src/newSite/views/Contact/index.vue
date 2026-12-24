@@ -12,6 +12,7 @@
       <form class="contact-card" @submit.prevent="submit">
         <div class="sec-tag">{{ isGeo ? "GEO AUDIT" : "BOOK A DEMO" }}</div>
         <h2 class="sec-title">{{ isGeo ? "填写诊断申请" : isQuote ? "提交报价需求" : "预约产品演示" }}</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="contact-lead">{{ isGeo ? "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
         </p>
         <div class="form-grid">
@@ -77,7 +78,7 @@
             <strong>{{ isGeo ? '诊断流程' : '预约流程' }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-                  }}</span>{{ step }}</li>
+              }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -88,6 +89,7 @@
     <div class="audit-help">
       <div class="sec-tag">CONTACT US</div>
       <h2>与顾问沟通</h2>
+      <div class="heading-rule" aria-hidden="true"></div>
       <p>提交表单后，顾问将与您联系，确认需求并安排后续服务。</p>
       <p>服务时间 · {{contactInfo.find(item => item.label === '服务时间').value}}</p>
       <RouterLink class="btn btn-primary" :to="bookLink">返回表单 ↑</RouterLink>

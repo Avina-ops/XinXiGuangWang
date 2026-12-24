@@ -11,6 +11,7 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
       <div>
         <div class="sec-tag">GEO REPORT · 模拟数据</div>
         <h2>品牌诊断报告示例</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
       </div>
     </header>
     <p>示例品牌 · 家用净水器 ｜ 20 个选购问题 × 4 个 AI 平台，共 80 条回答。以下数据仅用于展示报告形式。</p>

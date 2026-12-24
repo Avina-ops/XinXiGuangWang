@@ -5,6 +5,7 @@
         <div>
           <small class="sec-tag">SERVICE PLANS</small>
           <h2>四种服务版本，按需选择</h2>
+          <div class="heading-rule" aria-hidden="true"></div>
           <p>根据市场范围、团队规模与数据管理要求，选择适合企业的服务方式。</p>
         </div>
       </div>

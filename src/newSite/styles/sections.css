@@ -66,6 +66,24 @@ section {
 .positioning-statement {
   text-align: center;
 }
+
+/* 原版官网沿用：主标题与简介之间的一条细分隔线。 */
+.heading-rule {
+  width: min(100%, 760px);
+  height: 1px;
+  margin: clamp(14px, 1.8vw, 22px) 0;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+  pointer-events: none;
+}
+.center .heading-rule {
+  margin-inline: auto;
+}
+:is(h1, h2, p, .catalog-heading):has(+ .heading-rule) {
+  margin-bottom: 0;
+}
+.heading-rule + p {
+  margin-top: 0;
+}
 .sec-tag,
 .page-banner-tag,
 .geo-kicker,

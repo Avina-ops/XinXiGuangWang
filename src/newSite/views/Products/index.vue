@@ -32,6 +32,7 @@
         </div>
         <div class="cloud-caption">{{ cloud.en }} · {{ cloud.products.length }} 款产品</div>
       </div>
+      <div class="heading-rule" aria-hidden="true"></div>
       <p class="cloud-intro reveal">{{ cloud.desc.replace(cloud.en + "。", "") }}</p>
       <ProductGrid class="catalog-grid" :products="cloud.products" accordion />
     </div>
@@ -42,6 +43,7 @@
       <div class="sec-head center">
         <div class="sec-tag">PRODUCT COMBINATIONS</div>
         <h2 class="sec-title">按业务需求选择<span class="hl">产品组合</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">从当前目标出发，查看常用产品搭配。</p>
       </div>
       <div class="combo-grid">
@@ -64,6 +66,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">Service Plans</div>
         <h2 class="sec-title">服务版本<span class="hl">与部署方式</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">从轻量订阅到私有化部署，四种服务版本分别面向小微企业、成长型企业、出海品牌与政企机构。</p>
       </div>
       <div class="sku-grid">
@@ -576,6 +579,9 @@ const vCenterCatalog = {
   pointer-events: none;
   z-index: -1;
   background: url("./spotlight.svg") center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to bottom,
+      transparent calc(var(--header-height) + 6px),
+      #000 calc(var(--header-height) + clamp(60px, 10vh, 110px)));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -896,6 +902,7 @@ const vCenterCatalog = {
 }
 
 .cloud-screen .cloud-intro {
+  margin-top: 0;
   margin-bottom: clamp(16px, 2.5vh, 30px);
 }
 

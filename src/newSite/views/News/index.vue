@@ -1,24 +1,27 @@
 <template>
   <PageBanner label="NEWS &amp; INSIGHTS" title="新闻动态" intro="了解新熙科技的最新动态、产品进展与行业洞察，把握 Agentic MarTech 时代的增长脉搏。" />
 
-  <section v-for="(group, gi) in groups" :key="group.label" class="section"
-    :class="gi === 0 ? 'section-white' : 'section-light'">
+  <section class="section section-white news-overview">
     <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">{{ group.label }}</div>
-        <h2 class="sec-title">{{ group.title }}</h2>
-      </div>
-      <div class="news-list">
-        <article v-for="(post, i) in group.posts" :id="'post' + (gi * 3 + i + 1)" :key="post.title"
-          class="news-card reveal" :class="i ? 'reveal-delay-' + i : ''">
-          <div class="news-cover"><span>{{ post.type }}</span></div>
-          <div class="news-body">
-            <div class="news-date">{{ post.date }}</div>
-            <h3 class="news-title">{{ post.title }}</h3>
-            <p class="news-excerpt">{{ post.text }}</p>
-            <RouterLink class="link-arrow" :to="post.to">查看相关专题 →</RouterLink>
+      <div class="news-columns">
+        <div v-for="(group, gi) in groups" :key="group.label" class="news-column reveal"
+          :class="gi ? 'reveal-delay-1' : ''">
+          <div class="news-column-head">
+            <div class="sec-tag">{{ group.label }}</div>
+            <h2 class="sec-title">{{ group.title }}</h2>
           </div>
-        </article>
+          <div class="news-rows">
+            <article v-for="(post, i) in group.posts" :id="'post' + (gi * 3 + i + 1)" :key="post.title"
+              class="news-row">
+              <span class="news-row-main">
+                <span class="news-row-title">{{ post.title }}</span>
+                <small class="news-row-meta">{{ post.date }} · {{ post.type }}</small>
+                <span class="news-row-desc">{{ post.text }}</span>
+              </span>
+              <span class="news-row-go" aria-hidden="true">→</span>
+            </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -93,33 +96,113 @@ const groups = [
 </script>
 
 <style scoped>
-.news-card {
-  display: flex;
-  flex-direction: column;
-  cursor: default;
+/* 沿用首页第三屏左侧能力列表的细线行样式 */
+.news-overview {
+  --news-accent: #2f7cf6;
 }
 
-.news-card .news-title {
-  margin: 8px 0;
-  font-size: 17px;
-  line-height: 1.55;
+.news-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(36px, 4vw, 72px);
+  row-gap: 40px;
+  align-items: start;
 }
 
-.news-card .link-arrow {
-  display: inline-block;
-  margin-top: 14px;
+.news-column-head {
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.news-column-head .sec-title {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+.news-rows {
+  border-top: 1px solid #dbe5f2;
+}
+
+.news-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  width: 100%;
+  padding: clamp(16px, 1.7vw, 24px) 4px;
+  border-bottom: 1px solid #dbe5f2;
+  color: inherit;
+  transition: background .2s;
+}
+
+.news-row:hover,
+.news-row:target {
+  background: #f5f9ff;
+}
+
+.news-row-main {
+  min-width: 0;
+}
+
+.news-row-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #17345f;
+  font-size: clamp(15px, 1.2vw, 19px);
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color .2s;
+}
+
+.news-row:hover .news-row-title {
+  color: var(--primary);
+}
+
+.news-row-meta {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: #6f88ab;
+  font-weight: 600;
+}
+
+.news-row-desc {
+  display: block;
+  min-width: 0;
+  margin-top: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #5a7091;
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.7;
+}
+
+.news-row-go {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--news-accent);
   font-size: 13px;
+  line-height: 1;
+  transition: background .2s, color .2s, transform .2s;
 }
 
-.news-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
+.news-row:hover .news-row-go {
+  background: var(--news-accent);
+  color: #fff;
+  transform: translateX(2px);
 }
 
-.news-excerpt {
-  margin: 0;
-  line-height: 1.8;
+@media (max-width: 1000px) {
+  .news-columns {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+  }
 }
 </style>

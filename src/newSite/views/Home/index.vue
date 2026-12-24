@@ -7,6 +7,7 @@
           <h1 class="geo-wordmark">新熙 <strong>GEO</strong></h1>
           <div class="hero-kicker" lang="en">Agentic MarTech</div>
           <p class="geo-promise"><span>让世界看见你 让增长可衡量</span></p>
+          <div class="heading-rule" aria-hidden="true"></div>
           <p class="geo-platform">面向全球与本土市场的 AI 全域增长平台，以 AI 搜索营销、智能内容生产与数智化经营，<br>帮助企业提升品牌曝光、获取更多有效询盘，让每一次营销投入和商机进展都有迹可循
             AI 全域增长平台</p>
         </div>
@@ -48,6 +49,7 @@
       <div class="identity-intro reveal">
         <div class="sec-tag">WHO WE ARE</div>
         <h2>致力于成为一家在 AI 时代，为企业智慧经营与全域增长全面赋能的营销科技公司。</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="intro-sub">从品牌曝光、内容生产到客户转化，让 AI 融入企业营销与经营的每一个关键环节</p>
       </div>
 
@@ -81,6 +83,7 @@
       <div class="featured-intro reveal">
         <div class="sec-tag">FEATURED PRODUCT / XINXI GEO</div>
         <h2>让品牌在 AI 搜索中<br><span class="geo-h2-line">被看见、被推荐、被选择</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p>新熙全栈 GEO 智擎监测品牌在主流 AI 搜索平台中的提及、引用与推荐表现，结合竞品分析、内容优化与持续复测，帮助企业提升品牌可见度。</p>
         <div class="metrics">
           <RouterLink to="/geo.html#avi">品牌可见度评估 <span>↗</span></RouterLink>
@@ -157,6 +160,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">PRODUCT PORTFOLIO</div>
         <h2 class="sec-title">三大业务云，12 款标准产品</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">覆盖企业获客、内容生产与销售管理，支持单独使用或灵活组合，满足不同阶段的业务需求。</p>
       </div>
       <div class="cloud-directory">
@@ -186,22 +190,13 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">INDUSTRY SOLUTIONS</div>
         <h2 class="sec-title">多元行业，一体化 AI 增长方案</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">面向不同行业与业务场景，从生产制造到消费零售，从本地服务到全球市场，新熙科技结合不同行业的业务特点，提供灵活、可落地的 AI 解决方案。</p>
       </div>
       <div class="solutions-frame">
         <div class="frame-lines" aria-hidden="true">
-          <span class="frame-rail frame-rail--top"></span>
-          <span class="frame-rail frame-rail--bottom"></span>
-          <span class="frame-stem frame-stem--1"></span>
-          <span class="frame-stem frame-stem--2"></span>
-          <span class="frame-cap frame-cap--tl"></span>
-          <span class="frame-cap frame-cap--tr"></span>
-          <span class="frame-cap frame-cap--bl"></span>
-          <span class="frame-cap frame-cap--br"></span>
-          <span class="frame-node frame-node--1"></span>
-          <span class="frame-node frame-node--2"></span>
-          <span class="frame-node frame-node--3"></span>
-          <span class="frame-node frame-node--4"></span>
+          <span class="frame-divider frame-divider--1"></span>
+          <span class="frame-divider frame-divider--2"></span>
         </div>
         <IndustrySuites />
       </div>
@@ -220,6 +215,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">News &amp; Insights</div>
         <h2 class="sec-title">新闻动态与行业洞察</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">了解新熙科技的产品动态、行业观察与客户实践。</p>
       </div>
       <div id="news-list" class="news-index">
@@ -349,13 +345,13 @@ const geoSteps = [
   border-color: #ffffff60;
 }
 
-/* H06 行业方案：沿用站内 1px 网格、金色短线与青蓝光线做四周点缀 */
+/* H06 行业方案：沿用站内 1px 网格与四角金色短线点缀；三栏之间只用两条竖直光梭分隔，
+   光梭造型取自原版官网「让智能技术真正走进产业与经营」展开态，但保持竖直、不做倾斜 */
 #solutions {
   --frame-gap: clamp(24px, 2.2vw, 54px);
   --frame-pad-t: clamp(16px, 2.2dvh, 32px);
   --frame-pad-b: clamp(22px, 3dvh, 40px);
-  --frame-rail-top: calc(var(--frame-pad-t) * -0.5);
-  --frame-rail-bottom: calc(var(--copy-size, 16px) * 3.1 + 1px);
+  --divider-width: clamp(10px, 0.9vw, 16px);
 }
 
 #solutions::before {
@@ -413,108 +409,26 @@ const geoSteps = [
   left: 0;
   right: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
 }
 
-#solutions .frame-rail {
+#solutions .frame-divider {
   position: absolute;
-  height: 1px;
-  background: linear-gradient(90deg, #5ddaff66, #9beaffcc 50%, #5ddaff66);
-  box-shadow: 0 0 12px #5ddaff40;
+  top: -5%;
+  bottom: -5%;
+  width: var(--divider-width);
+  margin-left: calc(var(--divider-width) * -0.5);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: linear-gradient(180deg, #2b8cff00, #176aff 36%, #def3ff 50%, #176aff 64%, #2b8cff00);
+  filter: drop-shadow(0 0 5px #207aff) drop-shadow(0 0 18px #176affaa);
 }
 
-#solutions .frame-rail--top {
-  top: var(--frame-rail-top);
-  left: -1.5%;
-  right: -1.5%;
-}
-
-#solutions .frame-rail--bottom {
-  bottom: var(--frame-rail-bottom);
-  left: 1.5%;
-  right: 4.5%;
-}
-
-#solutions .frame-stem {
-  position: absolute;
-  top: var(--frame-rail-top);
-  width: 1px;
-  background: linear-gradient(180deg, #9beaffcc, #5ddaff80 70%, #5ddaff33);
-  box-shadow: 0 0 10px #5ddaff30;
-}
-
-#solutions .frame-stem--1 {
+#solutions .frame-divider--1 {
   left: calc(33.3333% - var(--frame-gap) / 6);
-  bottom: calc(var(--frame-pad-b) * -0.55);
 }
 
-#solutions .frame-stem--2 {
+#solutions .frame-divider--2 {
   left: calc(66.6667% + var(--frame-gap) / 6);
-  bottom: calc(var(--frame-pad-b) * -0.9);
-}
-
-#solutions .frame-cap {
-  position: absolute;
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--brand-gold);
-  opacity: .75;
-}
-
-#solutions .frame-cap--tl,
-#solutions .frame-cap--tr {
-  top: calc(var(--frame-rail-top) - 1px);
-}
-
-#solutions .frame-cap--tl {
-  left: -1.5%;
-}
-
-#solutions .frame-cap--tr {
-  right: -1.5%;
-}
-
-#solutions .frame-cap--bl,
-#solutions .frame-cap--br {
-  bottom: calc(var(--frame-rail-bottom) - 1px);
-}
-
-#solutions .frame-cap--bl {
-  left: 1.5%;
-}
-
-#solutions .frame-cap--br {
-  right: 4.5%;
-}
-
-#solutions .frame-node {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #dff6ff;
-  box-shadow: 0 0 8px #5ddaffcc;
-}
-
-#solutions .frame-node--1,
-#solutions .frame-node--2 {
-  top: calc(var(--frame-rail-top) - 2px);
-}
-
-#solutions .frame-node--3,
-#solutions .frame-node--4 {
-  bottom: calc(var(--frame-rail-bottom) - 2px);
-}
-
-#solutions .frame-node--1,
-#solutions .frame-node--3 {
-  left: calc(33.3333% - var(--frame-gap) / 6 - 2px);
-}
-
-#solutions .frame-node--2,
-#solutions .frame-node--4 {
-  left: calc(66.6667% + var(--frame-gap) / 6 - 2px);
 }
 
 @media (max-width: 1000px) {
@@ -550,6 +464,52 @@ section[id] .hero-stats-inner {
 
 #hero {
   padding-top: var(--header-height);
+}
+
+/* 首屏左侧点缀：沿用客户案例页首屏的星点与柔光，减轻深色区域过暗 */
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: var(--header-height) 34% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14% 27%, #fff 1px, #59acff66 2px, transparent 6px),
+    radial-gradient(circle at 51% 17%, #c6efff 1px, #428eff55 2px, transparent 5px),
+    radial-gradient(circle at 6% 68%, #cffaff 1px, #448aff66 2px, transparent 7px),
+    radial-gradient(circle at 37% 79%, #fff 1px, #77caff55 2px, transparent 5px),
+    radial-gradient(circle at 73% 66%, #c3eeff 1px, #559aff66 2px, transparent 6px),
+    radial-gradient(circle at 23% 37%, #ceeaff .8px, transparent 1.3px) 0 0 / 137px 157px,
+    radial-gradient(circle at 71% 62%, #82bdff .7px, transparent 1.2px) 0 0 / 193px 113px,
+    radial-gradient(ellipse at 24% 44%, #1d4d9e59, transparent 62%);
+  -webkit-mask-image: linear-gradient(90deg, #000, #000b 58%, transparent);
+  mask-image: linear-gradient(90deg, #000, #000b 58%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #hero::after {
+    animation: hero-twinkle 5.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-twinkle {
+  from {
+    opacity: .42;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: .9;
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 1000px) {
+  #hero::after {
+    inset: var(--header-height) 0 32% 0;
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 32% 42%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 80% at 32% 42%, #000 35%, transparent 100%);
+  }
 }
 
 #hero>.hero-layout {

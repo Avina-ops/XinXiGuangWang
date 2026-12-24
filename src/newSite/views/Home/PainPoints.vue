@@ -6,6 +6,7 @@
         <div class="intro reveal">
           <div class="sec-tag">GROWTH CHALLENGES</div>
           <h2 id="challenge-title">您的企业，也在面临这些增长难题吗？</h2>
+          <div class="heading-rule" aria-hidden="true"></div>
           <p class="intro-desc">从品牌曝光、客户获取到销售转化与经营管理，找到影响企业增长的关键问题，了解新熙科技如何帮助您解决。</p>
         </div>
 

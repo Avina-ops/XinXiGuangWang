@@ -4,6 +4,7 @@
       <div class="sec-head center reveal">
         <div v-if="tag" class="sec-tag cyan">{{ tag }}</div>
         <h2 class="sec-title">{{ title }}<span class="hl">{{ hl }}</span></h2>
+        <div v-if="desc" class="heading-rule" aria-hidden="true"></div>
         <p v-if="desc" class="sec-desc">{{ desc }}</p>
       </div>
       <div class="layer-view reveal">
@@ -39,6 +40,7 @@
       <div class="mechanism-intro reveal">
         <div v-if="mechTag" class="sec-tag cyan">{{ mechTag }}</div>
         <h2 class="sec-title">{{ mechTitle }}<span class="hl">{{ mechHl }}</span></h2>
+        <div v-if="mechDesc" class="heading-rule" aria-hidden="true"></div>
         <p v-if="mechDesc" class="sec-desc">{{ mechDesc }}</p>
         <svg class="core-orbit" viewBox="0 0 420 248" fill="none" aria-hidden="true">
           <defs>

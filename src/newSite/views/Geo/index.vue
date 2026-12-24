@@ -75,6 +75,7 @@ const engines = [
           <div class="geo-hero-content">
             <div class="geo-kicker">{{ part.tag }}</div>
             <h1 class="geo-hero-title">{{ part.title }}</h1>
+            <div class="heading-rule" aria-hidden="true"></div>
             <p class="geo-hero-sub">{{ part.desc }}</p>
             <div class="actions">
               <RouterLink class="btn btn-primary btn-lg" :to="audit">申请免费 GEO 诊断 →
@@ -123,6 +124,7 @@ const engines = [
               <TrendCharts aria-hidden="true" />持续优化
             </span>
           </div>
+          <div class="heading-rule" aria-hidden="true"></div>
           <p class="sec-desc">{{ part.desc }}</p>
         </header>
 
@@ -130,6 +132,7 @@ const engines = [
           <div class="monitor-intro reveal">
             <div class="sec-tag monitor-tag">{{ part.tag }}</div>
             <h2 class="monitor-title">{{ part.title }}</h2>
+            <div class="heading-rule" aria-hidden="true"></div>
             <p class="monitor-desc">{{ part.desc }}</p>
             <RouterLink class="tech-link" to="/technology.html">了解技术架构 <span aria-hidden="true">→</span></RouterLink>
           </div>

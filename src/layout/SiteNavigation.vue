@@ -18,7 +18,10 @@
           </li>
         </ul>
       </div>
-      <button type="button" class="workspace-login" disabled>GEO 工作台</button>
+      <button type="button" class="workspace-login" disabled>
+        <Compass class="workspace-icon" aria-hidden="true" />
+        <span>GEO 工作台</span>
+      </button>
     </nav>
     <div class="nav-actions">
       <RouterLink class="cta" to="/business.html">预约演示</RouterLink>
@@ -56,6 +59,7 @@
 
 <script setup>
 import { ref, onUnmounted } from "vue";
+import { Compass } from "@element-plus/icons-vue";
 import { channels } from "../channels";
 import { useEvent } from "../hooks/useEvent";
 
@@ -93,12 +97,34 @@ useEvent(document, "keydown", (event) => {
 
 <style scoped>
 button.workspace-login {
-  background: transparent;
-  color: inherit;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #20deff66;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #2462f04d, #20caed33);
+  color: #e6faff;
   font: inherit;
+  font-weight: 600;
   white-space: nowrap;
   cursor: default;
-  padding: 6px;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 4px 14px #0a4fa826;
+}
+
+button.workspace-login:hover,
+button.workspace-login:focus-visible {
+  background: linear-gradient(120deg, #2462f066, #20caed4d);
+  border-color: #20deffaa;
+  color: #e6faff;
+  text-shadow: none;
+}
+
+.workspace-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #20deff;
+  filter: drop-shadow(0 0 6px #20deff66);
 }
 </style>
