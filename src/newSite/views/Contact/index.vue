@@ -57,8 +57,7 @@
         </button>
         <p class="contact-note">提交即表示您同意我们按照隐私政策处理您的信息，我们将仅在业务范围内使用您的联系方式。</p>
         <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
-          {{ status === "sent" ? isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : isSolution ? "已收到您的咨询，顾问将与您联系。" : "已收到您的预约申请，顾问将在 24
-          小时内与您联系。" : "提交失败，请检查信息后重试。" }}
+          {{ status === "sent" ? sentText : "提交失败，请检查信息后重试。" }}
         </p>
       </form>
 
@@ -85,7 +84,7 @@
             <strong>{{ isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程' }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-                  }}</span>{{ step }}</li>
+              }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>

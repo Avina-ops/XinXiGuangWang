@@ -33,12 +33,12 @@ export function observeEntrances(root) {
       const row = target.matches(rowLike);
       // Independent translate preserves existing hover and layout transforms.
       const animation = target.animate([
-        { opacity: 0, translate: row ? "-14px 0" : "0 16px" },
+        { opacity: 0, translate: row ? "-18px 0" : "0 22px" },
         { opacity: 1, translate: "0 0" },
       ], {
-        duration: row ? 520 : 560,
-        delay: Math.min(order, 4) * (row ? 70 : 90),
-        easing: "cubic-bezier(.32,.08,.22,1)",
+        duration: row ? 720 : 800,
+        delay: Math.min(order, 4) * (row ? 90 : 100),
+        easing: "cubic-bezier(.22,.61,.36,1)",
         fill: "backwards",
       });
       active.add(animation);
