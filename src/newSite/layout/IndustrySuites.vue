@@ -30,7 +30,7 @@ const suites = [
     id: "global",
     order: 0,
     en: "GLOBAL GO-TO-MARKET",
-    name: "制造业出海与全球市场拓展解决方案",
+    name: "制造业出海与全球市场拓展",
     audience: "出口制造企业、专精特新工厂、广交会及海外展会参展商。",
     action: "查看制造业出海方案",
     to: "/solutions.html#global",
@@ -40,7 +40,7 @@ const suites = [
     id: "operator",
     order: 1,
     en: "TELECOM TOKEN FINOPS",
-    name: "运营商 AI 业务运营与成本治理解决方案",
+    name: "运营商 AI 业务管理与成本治理",
     audience: "三大运营商集团、省级及地市级产品部门、政企 DICT 部门及渠道网格团队。",
     action: "查看运营商方案",
     to: "/solutions.html#operator",
@@ -50,7 +50,7 @@ const suites = [
     id: "public",
     order: 2,
     en: "TRUSTED COMMUNICATIONS",
-    name: "政企可信传播与品牌声誉管理解决方案",
+    name: "政企可信传播与品牌声誉管理",
     audience: "政企宣传部门、融媒体中心、央国企品牌宣传部门及党群工作部门。",
     action: "查看政企传播方案",
     to: "/solutions.html#public",
@@ -75,8 +75,8 @@ const suites = [
   position: relative;
   min-width: 0;
 
-  color: #0a203c;
-  background: white;
+  color: #f0f6ff;
+  background: transparent;
 }
 
 .scene {
@@ -121,12 +121,12 @@ p {
 .audience {
   display: flex;
   gap: .6em;
-  color: #233e60;
+  color: #b5c7e2;
 }
 
 .audience svg {
   flex: none;
-  color: #165dda;
+  color: #5ddaff;
   margin-top: .24em
 }
 
@@ -144,8 +144,8 @@ a {
   justify-content: space-between;
   margin-top: .4em;
   padding: 1em 0 .4em;
-  border-top: 1px solid #d5e0ef;
-  color: #165dda;
+  border-top: 1px solid #ffffff2e;
+  color: #5ddaff;
   font-weight: 600;
   font-size: var(--copy-size, 16px);
 }

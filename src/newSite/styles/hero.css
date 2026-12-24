@@ -3,7 +3,6 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  --hero-wave: url("/website/wave.webp");
   background: #021536;
   padding: 72px 0 0;
 }
@@ -105,28 +104,22 @@
   color: #54bfff;
 }
 
-/* 首页波浪图与品牌环 */
 .hero::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: var(--header-height) 0 0;
   z-index: -1;
   background:
-    linear-gradient(#031735dc, transparent 140px),
-    linear-gradient(0deg, #020b21a3, transparent 42%),
-    radial-gradient(ellipse at 100% 12%, #020d286b, transparent 50%),
-    radial-gradient(ellipse, #010c27a6, #020d2826 80%),
-    var(--hero-wave) center / cover;
-  filter: brightness(0.9);
+    linear-gradient(90deg, #020b1c88 32%, transparent 68%),
+    url("/website/geo-skyline.jpg") right bottom / cover no-repeat;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (max-width: 1000px) {
   .hero::before {
-    animation: wave-drift 24s ease-in-out infinite alternate;
-  }
-}
-@keyframes wave-drift {
-  to {
-    transform: scale(1.1) translate(-2%, 1%);
+    background:
+      linear-gradient(#010b1a 0%, #010b1acc 40%, transparent 78%) right bottom /
+        100% 460px no-repeat,
+      url("/website/geo-skyline.jpg") right bottom / auto 460px no-repeat
+        #010b1a;
   }
 }
 .hero-layout {
@@ -190,10 +183,5 @@
   .hero-layout .btn-lg {
     padding: 12px 14px;
     font-size: 14px;
-  }
-}
-@media (max-width: 760px) {
-  .hero {
-    --hero-wave: url("/website/wave-mobile.webp");
   }
 }

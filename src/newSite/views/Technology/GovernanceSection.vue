@@ -3,9 +3,9 @@
     <div class="tech-horizon skyline" aria-hidden="true"></div>
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag cyan">CROSS-LAYER GOVERNANCE</div>
-        <h2 class="sec-title">贯穿智能体全生命周期的<span class="hl">治理体系</span></h2>
-        <p class="sec-desc">从业务接入到基础设施，六项治理措施覆盖数据访问、智能体运行和服务发布全过程。</p>
+        <div class="sec-tag cyan">AI GOVERNANCE</div>
+        <h2 class="sec-title">智能体<span class="hl">治理体系</span></h2>
+        <p class="sec-desc">统一管理数据访问、运行质量、模型成本与版本发布。</p>
       </div>
       <div class="timeline reveal" role="group" aria-label="选择治理维度">
         <button v-for="(item, index) in dimensions" :key="item.key" type="button" :style="{ '--column': index + 1 }"
@@ -32,27 +32,27 @@ import { Lock, DataLine, CircleCheck, Wallet, Refresh, Coin } from "@element-plu
 const dimensions = [
   {
     key: "security", title: "安全合规", icon: Lock, subtitle: "权限控制 · 合规审计",
-    summary: "按角色限定资料访问和工具调用范围，记录关键操作与审批结果，方便事后审计。",
+    summary: "按角色限定资料与工具的访问范围，记录关键操作和审批结果。",
   },
   {
-    key: "observability", title: "可观测性", icon: DataLine, subtitle: "指标 · 日志 · 链路",
-    summary: "结合运行指标、日志和调用链路，定位响应变慢或请求失败的环节。",
+    key: "observability", title: "运行监测", icon: DataLine, subtitle: "运行指标 · 链路追踪",
+    summary: "结合运行指标和日志，定位响应延迟与调用失败的环节。",
   },
   {
     key: "quality", title: "质量管理", icon: CircleCheck, subtitle: "质量评估 · 人工复核",
-    summary: "用统一测试集比较不同版本的输出质量，对关键结果进行人工复核。",
+    summary: "对比不同版本的输出质量，由业务人员复核关键结果。",
   },
   {
-    key: "cost", title: "成本控制", icon: Wallet, subtitle: "用量统计 · 费用归属",
-    summary: "按模型统计输入与输出用量，将调用费用归集到对应业务项目，识别成本变化的来源。",
+    key: "cost", title: "成本管理", icon: Wallet, subtitle: "用量统计 · 费用归集",
+    summary: "按模型统计输入与输出用量，将费用归入对应项目。",
   },
   {
     key: "devops", title: "持续交付", icon: Refresh, subtitle: "自动测试 · 版本发布",
-    summary: "规则或服务更新后，先运行回归测试，再发布通过验证的版本，并保留变更记录。",
+    summary: "发布前运行回归测试，保留版本变更记录。",
   },
   {
     key: "data", title: "数据治理", icon: Coin, subtitle: "版本管理 · 来源追溯",
-    summary: "记录资料来源、版本和更新时间，让复核人员能从回答中的引用追溯到原文。",
+    summary: "记录资料来源、版本和更新时间，便于核对引用原文。",
   },
 ];
 

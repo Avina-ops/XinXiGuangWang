@@ -11,15 +11,20 @@
   <div v-else-if="accordion" class="product-accordion" :class="{ 'is-single': accordionColumns.length === 1 }">
     <div v-for="(column, ci) in accordionColumns" :key="ci" class="accordion-list">
       <article v-for="product in column" :key="product.code" class="accordion-row reveal"
-        :class="{ open: openCodes[ci] === product.code }">
-        <button type="button" class="accordion-row-head" :aria-expanded="openCodes[ci] === product.code"
-          @pointerenter="$event.pointerType === 'mouse' && (openCodes[ci] = product.code)"
-          @click="toggle(ci, product.code)">
+        :class="{ open: openCode === product.code }">
+        <button type="button" class="accordion-row-head" :aria-expanded="openCode === product.code"
+          @pointerenter="$event.pointerType === 'mouse' && (openCode = product.code)" @click="toggle(product.code)">
           <span class="row-title">{{ product.name }}<small lang="en">{{ product.en }}</small></span>
           <span class="row-desc">{{ product.detail }}</span>
-          <span class="row-toggle" aria-hidden="true">{{ openCodes[ci] === product.code ? "−" : "+" }}</span>
+          <span class="row-toggle" aria-hidden="true">{{ openCode === product.code ? "−" : "+" }}</span>
         </button>
-        <div v-show="openCodes[ci] === product.code" class="accordion-row-detail">
+        <div v-show="openCode === product.code" class="accordion-row-detail">
+          <dl v-if="product.scenarios" class="product-facts">
+            <dt>适用场景</dt>
+            <dd>{{ product.scenarios }}</dd>
+            <dt>主要输出</dt>
+            <dd>{{ product.outputs }}</dd>
+          </dl>
           <div class="detail-tags">
             <span v-for="tag in product.tags" :key="tag">{{ tag }}</span>
           </div>
@@ -65,15 +70,15 @@ const props = defineProps({
   accordion: Boolean,
 });
 
-const openCodes = ref([]);
+const openCode = ref("");
 const accordionColumns = computed(() => {
   const items = props.products;
   if (items.length <= 4) return [items];
   const mid = Math.ceil(items.length / 2);
   return [items.slice(0, mid), items.slice(mid)];
 });
-function toggle(ci, code) {
-  openCodes.value[ci] = openCodes.value[ci] === code ? "" : code;
+function toggle(code) {
+  openCode.value = openCode.value === code ? "" : code;
 }
 
 // 卡片图标按产品编号后缀（SITE / CARD / LEAD…）取，不再显示 01、M01 等编号
@@ -198,7 +203,7 @@ const iconOf = (product) =>
   font: inherit;
   color: inherit;
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) 28px;
+  grid-template-columns: clamp(150px, 10.5vw, 184px) minmax(0, 1fr) 28px;
   align-items: center;
   gap: clamp(10px, 1vw, 16px);
   width: 100%;
@@ -229,7 +234,7 @@ const iconOf = (product) =>
   color: #6f88ab;
   font-weight: 600;
   text-align: left;
-  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .row-desc {
@@ -244,6 +249,7 @@ const iconOf = (product) =>
   line-height: 1.7;
 }
 
+.accordion-row:has(.product-facts) .row-desc,
 .accordion-row.open .row-desc {
   display: block;
   overflow: visible;
@@ -269,13 +275,36 @@ const iconOf = (product) =>
 
 .accordion-row-detail {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) 28px;
+  grid-template-columns: clamp(150px, 10.5vw, 184px) minmax(0, 1fr) 28px;
   gap: clamp(10px, 1vw, 16px);
   padding: 0 4px clamp(18px, 1.8vw, 26px);
 }
 
 .accordion-row-detail> :not(.detail-tags) {
   grid-column: 2 / 3;
+}
+
+.product-facts {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  color: #405a7c;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.product-facts dt {
+  color: #204a82;
+  font-weight: 600;
+}
+
+.product-facts dd {
+  margin: 0;
+}
+
+.product-facts+.detail-tags {
+  margin-bottom: 0;
 }
 
 .detail-tags {
@@ -376,27 +405,27 @@ const iconOf = (product) =>
 
 .product-list a {
   color: #111827;
-  text-decoration: none
+  text-decoration: none;
 }
 
 .product-list a:hover {
-  text-decoration: underline
+  text-decoration: underline;
 }
 
 @media (max-width: 1100px) {
   .product-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr))
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
   .product-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 12px
+    gap: 18px 12px;
   }
 
   .product-list small {
-    font-size: 13px
+    font-size: 13px;
   }
 }
 
@@ -405,7 +434,7 @@ const iconOf = (product) =>
   .product-list li,
   .product-list li:hover {
     transition: none;
-    transform: none
+    transform: none;
   }
 }
 </style>

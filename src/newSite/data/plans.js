@@ -13,13 +13,13 @@ export const plans = [
   {
     "id": "growth",
     "name": "全域增长标准版",
-    "subtitle": "成长型企业 SaaS 订阅",
+    "subtitle": "成长型企业 云端订阅（SaaS）",
     "target": "成长型团队",
     "scenario": "统一管理获客、内容制作与销售跟进。",
     "audience": "实体制造、商务服务、医疗健康、教育培训、本地生活、新零售",
     "products": "全套标准产品与预设行业模板",
-    "deployment": "SaaS 订阅",
-    "price": "年度 SaaS 订阅与算力或业务任务包组合计费"
+    "deployment": "云端订阅（SaaS）",
+    "price": "年度 云端订阅（SaaS）与算力或业务任务包组合计费"
   },
   {
     "id": "global",

@@ -39,10 +39,10 @@ import SiteFooter from '../../layout/SiteFooter.vue'
 
 const audit = '/contact.html?topic=geo#book'
 const benefits = [
-  [View, '品牌可见度分析', '客户问哪些问题时，AI 会提到您？', '按平台和问题查看品牌出现的频率与推荐位置，找出尚未覆盖的选购场景。'],
-  [DataAnalysis, '竞品表现对比', '哪些需求下，竞品更常被推荐？', '对照同一问题下的推荐顺序和理由，了解竞品在哪些产品特点上更受关注。'],
-  [Link, '引用信源分析', 'AI 从哪里了解您的产品？', '沿回答中的引用链接核对官网与第三方资料，找出过时的参数和缺失的产品信息。'],
-  [List, '专属优化建议', '下一步，先改哪些内容？', '列出优先更新的页面、需要补充的资料和复测问题，方便团队执行并验证变化。']
+  [View, '品牌可见度分析', '客户提出哪些问题时，AI 会提到您的品牌？', '按平台和问题查看品牌出现的频率与推荐位置，找出尚未覆盖的选购场景。'],
+  [DataAnalysis, '竞争品牌对比', '哪些选购场景中，竞争对手更常被推荐？', '对照同一问题下的推荐顺序和理由，了解竞争对手在哪些产品特点上更受关注。'],
+  [Link, '引用来源分析', 'AI 介绍您的产品时，引用了哪些资料？', '沿回答中的引用链接核对官网与第三方资料，找出过时的参数和缺失的产品信息。'],
+  [List, '优化建议与行动清单', '哪些内容需要优先优化？', '列出优先更新的页面、需要补充的资料和复测问题，方便团队执行并验证变化。']
 ]
 const cards = { monitor: layers, avi: metrics }
 const aliases = { avi: 'engines', report: 'scenarios' }
@@ -64,7 +64,7 @@ const engines = [
   <section v-for="part in chapters" :id="part.id" :key="part.id" class="geo-page" :class="{
     'geo-hero': part.id === 'geo-hero',
     'section-dark': part.id === 'monitor',
-    'section-light': ['search-shift', 'geo-flow'].includes(part.id)
+    'section-light': part.id === 'search-shift'
   }">
     <span v-if="part.id === 'avi'" id="capabilities" class="alias" aria-hidden="true"></span>
     <span v-if="aliases[part.id]" :id="aliases[part.id]" class="alias" aria-hidden="true"></span>
@@ -156,8 +156,9 @@ const engines = [
 
         <div v-else-if="part.id === 'why-geo'" class="benefits">
           <article v-for="[icon, title, question, detail] in benefits" :key="title">
-            <component :is="icon" aria-hidden="true" />
-            <h3>{{ title }}</h3>
+            <h3>{{ title }}
+              <component :is="icon" aria-hidden="true" />
+            </h3>
             <h4>{{ question }}</h4>
             <p>{{ detail }}</p>
           </article>
@@ -197,6 +198,11 @@ const engines = [
         <CustomerPractice v-else-if="part.id === 'practice'" />
 
         <div v-else-if="part.id === 'geo-flow'" class="rows">
+          <div class="geo-list-head">
+            <span>服务阶段</span>
+            <span>工作内容</span>
+            <span>交付成果</span>
+          </div>
           <article class="reveal" v-for="[stage, en, action, output] in services" :key="en">
             <div><small>{{ en }}</small>
               <h3>{{ stage }}</h3>
@@ -207,6 +213,11 @@ const engines = [
         </div>
 
         <div v-else-if="part.id === 'report'" class="rows">
+          <div class="geo-list-head">
+            <span>行业</span>
+            <span>优化重点</span>
+            <span>重点监测指标</span>
+          </div>
           <article class="reveal" v-for="[name, focus, indicators] in industries" :key="name">
             <h3>{{ name }}</h3>
             <p>{{ focus }}</p>
@@ -216,7 +227,7 @@ const engines = [
       </template>
     </div>
     <div v-if="part.id === 'geo-hero'" class="ai-engines reveal">
-      <span class="ai-engines-label">覆盖主流 AI 引擎</span>
+      <span class="ai-engines-label">已覆盖 14+ 主流 AI 引擎，部分平台展示</span>
       <ul>
         <li v-for="engine in engines" :key="engine.name">
           <img :src="engine.icon" :alt="engine.name" loading="lazy" />{{ engine.name }}
@@ -230,7 +241,7 @@ const engines = [
   </section>
   <section id="geo-closing" ref="closing" class="geo-page geo-closing">
     <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="您的品牌，在 AI 搜索中表现如何？"
-      desc="申请免费 GEO 诊断，了解您的品牌在主流 AI 搜索平台上的表现，发现影响品牌曝光与推荐的关键因素，获取针对性的优化建议。" primary-text="申请免费 GEO 诊断"
+      desc="申请 GEO 诊断，提交您的品牌名称、官网和目标市场，了解您的品牌在主流 AI 搜索平台上的表现，发现影响品牌曝光与推荐的关键因素，获取针对性的优化建议。" primary-text="申请免费 GEO 诊断"
       :primary-to="audit" secondary-text="查看全栈 GEO 智擎" secondary-to="/products.html#cloud1">
       <template #actions>
         <button ref="trigger" type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
@@ -246,12 +257,12 @@ const engines = [
 <style scoped>
 #report-example {
   background: #f1f6ff;
-  outline: none
+  outline: none;
 }
 
 .brand-highlight {
   color: #2165da;
-  white-space: nowrap
+  white-space: nowrap;
 }
 
 #why-geo {
@@ -266,7 +277,7 @@ const engines = [
 #why-geo .sec-head,
 #why-geo .sec-desc {
   max-width: none;
-  width: 100%
+  width: 100%;
 }
 
 .geo-strengths {
@@ -290,43 +301,43 @@ const engines = [
 .geo-strengths svg {
   width: 1.55em;
   height: 1.55em;
-  flex: none
+  flex: none;
 }
 
 .geo-strengths span+span {
-  border-left: 1px solid #bfd4f3
+  border-left: 1px solid #bfd4f3;
 }
 
 @media (max-width: 760px) {
   .geo-strengths {
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 12px
+    row-gap: 12px;
   }
 
   .geo-strengths span {
     min-height: 44px;
     font-size: 16px;
-    gap: 6px
+    gap: 6px;
   }
 
   .geo-strengths span:nth-child(3) {
-    border-left: 0
+    border-left: 0;
   }
 }
 
 @media (min-width: 1001px) and (max-height: 800px) {
   .geo-strengths {
-    margin-block: 12px
+    margin-block: 12px;
   }
 
   #why-geo .benefits h3 {
     margin-block: 10px;
-    padding-bottom: 10px
+    padding-bottom: 10px;
   }
 }
 
 #why-geo .sec-head {
-  margin-bottom: 0
+  margin-bottom: 0;
 }
 
 .benefits {
@@ -338,11 +349,16 @@ const engines = [
 }
 
 .benefits svg {
-  width: 38px;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
   color: #2165da;
 }
 
 .benefits h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 18px 0;
   padding-bottom: 18px;
   border-bottom: 1px solid #c6d9f2;
@@ -364,28 +380,27 @@ const engines = [
 
 @media (max-width: 1000px) {
   .benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .benefits h4 {
-    min-height: 0
+    min-height: 0;
   }
 }
 
 @media (max-width: 600px) {
   .benefits {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .benefits svg {
-    float: left;
-    width: 26px;
-    margin-right: 10px
+    width: 24px;
+    height: 24px;
   }
 
   .benefits h3 {
     margin-top: 0;
-    padding-bottom: 10px
+    padding-bottom: 10px;
   }
 }
 
@@ -400,7 +415,7 @@ const engines = [
 }
 
 .tech-link:hover {
-  color: white
+  color: white;
 }
 
 #practice {
@@ -411,25 +426,26 @@ const engines = [
 #practice .container {
   width: min(88%, 1280px);
   max-width: none;
-  margin-inline: auto
+  margin-inline: auto;
 }
 
 #geo-flow {
+  background: #fff;
   grid-template-columns: minmax(0, 1fr);
   --screen-width: min(94%, 1480px);
 }
 
 #practice .sec-head {
-  margin-bottom: clamp(16px, 2.6dvh, 32px)
+  margin-bottom: clamp(16px, 2.6dvh, 32px);
 }
 
 #practice .sec-desc {
-  margin-bottom: 0
+  margin-bottom: 0;
 }
 
 @media(min-width:1001px) and (max-height:900px) {
   #practice {
-    padding-block: calc(var(--header-height) + 12px) 12px
+    padding-block: calc(var(--header-height) + 12px) 12px;
   }
 }
 
@@ -626,11 +642,11 @@ small {
 @media (max-width: 760px) {
   #avi::before {
     width: 86%;
-    opacity: .72
+    opacity: .72;
   }
 
   #avi::after {
-    width: 72%
+    width: 72%;
   }
 }
 
@@ -640,6 +656,23 @@ small {
 
 #avi .dimensions article {
   padding-block: clamp(12px, 2vh, 28px);
+}
+
+#avi .dimensions article small {
+  font-size: var(--list-meta-size);
+}
+
+#avi .dimensions article h3 {
+  font-size: var(--list-title-size);
+}
+
+#avi .dimensions article p,
+#avi .dimensions .fields {
+  font-size: var(--list-body-size);
+}
+
+#avi .metrics-caption {
+  font-size: var(--list-body-size);
 }
 
 /* 三层监测架构：左说明 + 右三层卡片 */
@@ -897,6 +930,28 @@ small {
   box-shadow: inset 0 0 12px #2f6fd626;
 }
 
+/* 列表屏（品牌可见度、行业优化重点、行业应用、全流程服务）共用一套略小于原服务列表的字号 */
+#avi,
+#report,
+#practice,
+#geo-flow {
+  --list-title-size: clamp(20px, 1.35vw, 26px);
+  --list-body-size: clamp(15px, 0.95vw, 18px);
+  --list-meta-size: clamp(12.5px, 0.85vw, 15px);
+}
+
+@media (max-width: 900px) {
+
+  #avi,
+  #report,
+  #practice,
+  #geo-flow {
+    --list-title-size: 20px;
+    --list-body-size: 15px;
+    --list-meta-size: 12.5px;
+  }
+}
+
 .rows article {
   display: grid;
   grid-template-columns: 1fr 2fr 1.35fr;
@@ -904,6 +959,27 @@ small {
   gap: var(--column-gap);
   border-top: 1px solid #ccd9ec;
   padding-block: clamp(14px, 2.6vh, 34px);
+}
+
+#report .geo-list-head,
+#geo-flow .geo-list-head {
+  grid-template-columns: 1fr 2fr 1.35fr;
+}
+
+.rows .geo-list-head+article {
+  border-top: 0;
+}
+
+.rows article h3 {
+  font-size: var(--list-title-size);
+}
+
+.rows article p {
+  font-size: var(--list-body-size);
+}
+
+#geo-flow .rows article small {
+  font-size: var(--list-meta-size);
 }
 
 .rows p {
@@ -917,24 +993,53 @@ small {
 .report-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .report-tags span {
-  padding: 5px clamp(8px, .8vw, 14px);
-  border: 1px solid #c6e6ff38;
-  border-radius: 999px;
-  background: #b4d9ff17;
-  color: #e1efff;
-  font-size: clamp(13px, .95vw, 15px);
-  line-height: 1.5;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #7ccbff55;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, #ffffff2e 0%, #ffffff00 54%),
+    linear-gradient(150deg, #225da2aa, #081f46d9);
+  box-shadow:
+    inset 0 1px 0 #ffffff66,
+    inset 0 -3px 0 #020f2b99,
+    0 8px 16px -6px #000a2299,
+    0 2px 4px #00000040,
+    0 1px 0 #7ccbff33;
+  color: #edf7ff;
+  font-size: clamp(12px, .9vw, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 2px #000b2499;
+  cursor: default;
+  user-select: none;
+}
+
+.report-tags span::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #d8f7ff, #38b6ff);
+  box-shadow: 0 0 8px #5cc8ffcc, inset 0 0 1px #fff;
 }
 
 @media (max-width: 600px) {
   .report-tags {
     display: grid;
     grid-template-columns: repeat(2, max-content);
+    justify-content: start;
     text-align: center;
   }
 }
@@ -1009,53 +1114,53 @@ small {
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 10px 38px #14386a0c;
-  text-align: left
+  text-align: left;
 }
 
 .comparison :is(th, td) {
   padding: clamp(14px, 2.2vh, 32px) clamp(18px, 2vw, 42px);
-  line-height: 1.5
+  line-height: 1.5;
 }
 
 .comparison th:first-child {
-  width: 19%
+  width: 19%;
 }
 
 .comparison thead th {
   color: #fff;
   font-size: 1.12em;
-  font-weight: 700
+  font-weight: 700;
 }
 
 /* 比较维度列：深海军蓝底白字，作为行标签与右侧两组数据拉开层级 */
 .comparison thead th:first-child {
   background: #122f56;
   color: #fff;
-  font-weight: 600
+  font-weight: 600;
 }
 
 /* SEO 列：红色，与 GEO 品牌蓝形成对比 */
 .comparison thead th:nth-child(2) {
-  background: #d92d20
+  background: #d92d20;
 }
 
 /* GEO 列：品牌亮蓝 */
 .comparison thead th:last-child {
-  background: #165dda
+  background: #165dda;
 }
 
 /* 表头栏间细分隔线，强化三栏边界 */
 .comparison thead th+th {
-  border-left: 1px solid #ffffff2e
+  border-left: 1px solid #ffffff2e;
 }
 
 .comparison tbody td:last-child {
   background: #eaf3ff;
-  color: #103e80
+  color: #103e80;
 }
 
 .comparison tbody tr+tr>* {
-  border-top: 1px solid #d9e5f3
+  border-top: 1px solid #d9e5f3;
 }
 
 @media (min-width: 901px) and (max-height: 800px) {
@@ -1068,16 +1173,16 @@ small {
   .comparison :is(th, td) {
     padding: 12px 7px;
     font-size: 14px;
-    overflow-wrap: anywhere
+    overflow-wrap: anywhere;
   }
 
   .comparison th:first-child {
-    width: 22%
+    width: 22%;
   }
 
   .comparison thead span {
     display: block;
-    font-size: 12px
+    font-size: 12px;
   }
 
   .monitor-tags {
@@ -1086,6 +1191,33 @@ small {
 
   .monitor-tags span {
     font-size: 12px;
+  }
+}
+</style>
+
+<style>
+/* GEO 三处三列列表共用的轻量表头：白底屏用品牌蓝底白字，浅蓝底屏改用红底白字 */
+.geo-list-head {
+  display: grid;
+  align-items: center;
+  gap: var(--column-gap);
+  padding: 7px 4px;
+  margin-inline: -4px;
+  background: #165cc9;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.4;
+}
+
+.geo-list-head span {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .geo-list-head {
+    display: none;
   }
 }
 </style>

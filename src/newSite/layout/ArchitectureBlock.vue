@@ -78,7 +78,7 @@
             @pointerenter="$event.pointerType === 'mouse' && (expanded = i)"
             @click="expanded = expanded === i ? null : i">
             <span class="name"><span class="mechanism-index" aria-hidden="true">0{{ i + 1 }}</span>{{ item.title
-              }}<small lang="en">{{ item.en }}</small></span>
+            }}<small lang="en">{{ item.en }}</small></span>
             <span class="summary">{{ item.summary }}</span>
             <span class="toggle" aria-hidden="true">{{ expanded === i ? '−' : '+' }}</span>
           </button>
@@ -199,6 +199,7 @@ defineProps({
 .core-orbit {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 30dvh;
   margin: clamp(16px, 3dvh, 36px) auto 0;
   color: #3065bf;
@@ -465,7 +466,7 @@ defineProps({
 
 .mechanism-index {
   color: #4877ba;
-  font: 600 13px var(--font-en);
+  font: 600 14px var(--font-en);
   margin-right: 8px
 }
 
@@ -474,7 +475,7 @@ defineProps({
 }
 
 .name {
-  font-size: clamp(17px, 1.4vw, 20px);
+  font-size: clamp(18px, 1.55vw, 23px);
   font-weight: 700;
   line-height: 1.4
 }
@@ -483,7 +484,7 @@ defineProps({
   display: block;
   margin-top: 4px;
   color: #215ddb;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: .04em;
 }
@@ -491,7 +492,7 @@ defineProps({
 .summary,
 .mechanism-list p {
   color: #506480;
-  font-size: 15px;
+  font-size: clamp(16px, 1.1vw, 17px);
   line-height: 1.65;
 }
 

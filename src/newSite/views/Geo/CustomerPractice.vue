@@ -4,30 +4,30 @@ const examples = [
   {
     industry: '出海消费电子',
     title: '某出海消费电子品牌',
-    action: '品牌进入欧美市场后，在 ChatGPT、Google AI Overviews 的品类问答中几乎零提及。通过合规原子源重构与多语种权威信源建设，3 个月内进入主流引擎推荐位。',
+    action: '品牌进入欧美市场后，在 AI 产品选购问答中较少被提及。通过完善多语言产品资料、补充评测信息与官方引用来源，对比优化前后的品牌引用率和推荐表现。',
     highlight: { 'label': 'AI 引用率', 'before': 12, 'after': 68, 'unit': '%' },
     metrics: [['推荐排名', 9, 2, '位'], ['内容抓取率', 35, 88]],
   },
   {
     industry: 'B2B 工业制造',
     title: '某 B2B 工业制造企业',
-    action: '采购决策者向 DeepSeek、豆包询问"供应商推荐"时品牌长期缺席。通过搜索词与问答训练、知识图谱内容重构，让企业成为 AI 答案中的优先选项。',
+    action: '采购人员通过 AI 寻找供应商时，企业较少出现在推荐结果中。针对常见采购问题，补充产品规格、企业资质与选型说明，持续观察品牌提及和信息准确性的变化。',
     highlight: { 'label': 'AI 引用率', 'before': 18, 'after': 63, 'unit': '%' },
     metrics: [['语义匹配度', 52, 89, '分'], ['信息准确率', 70, 96]],
   },
   {
     industry: '本地生活连锁',
     title: '某本地生活连锁品牌',
-    action: '在"哪家好""附近推荐"等 AI 答案场景中曝光不足、口碑参差。通过 Brand 健康度体检 + 差异化内容矩阵 + 情感正向引导，实现从被提及到被优先推荐。',
+    action: '客户通过 AI 查询附近门店或比较服务品牌时，部分门店信息不完整。通过统一营业时间、服务范围与门店资料，持续评估品牌在本地搜索场景中的推荐表现。',
     highlight: { 'label': 'Top3 出现率', 'before': 8, 'after': 47, 'unit': '%' },
     metrics: [['AI 引用率', 15, 71], ['正面推荐率', 58, 85]],
   },
   {
     industry: '跨境电商独立站',
     title: '某跨境电商独立站',
-    action: '面向海外市场的多语种内容资产薄弱，Perplexity、Gemini 等引擎收录有限。通过问答式内容模板与全域信源收录分析，让商品在 AI 购物推荐中持续曝光。',
-    highlight: { 'label': '覆盖平台数', 'before': 22, 'after': 115, 'unit': '个' },
-    metrics: [['内容抓取率', 40, 86], ['AI 引用率', 20, 66]],
+    action: '海外商品页面缺少完整的多语言规格与选购说明。通过补充产品参数、常见问答和购买条件，跟踪商品信息在不同 AI 平台中的引用与推荐变化。',
+    highlight: { label: 'AI 引用率', before: 20, after: 66, unit: '%' },
+    metrics: [['内容抓取率', 40, 86]],
   },
 ]
 
@@ -37,7 +37,12 @@ function format(value, unit = '%') {
 </script>
 
 <template>
-  <div role="region" aria-label="行业应用示例列表">
+  <div role="region" aria-label="行业应用列表">
+    <div class="geo-list-head">
+      <span>行业应用</span>
+      <span>优化动作</span>
+      <span>可见度指标变化</span>
+    </div>
     <article v-for="item in examples" :key="item.industry" class="reveal">
       <div class="who">
         <h3>{{ item.title }}</h3>
@@ -58,7 +63,7 @@ function format(value, unit = '%') {
     </article>
   </div>
   <div class="more reveal">
-    <RouterLink class="btn btn-primary" to="/cases.html">查看更多案例 <span aria-hidden="true">→</span></RouterLink>
+    <RouterLink class="btn btn-primary" to="/cases.html">查看更多行业应用 <span aria-hidden="true">→</span></RouterLink>
   </div>
 </template>
 
@@ -69,12 +74,21 @@ article {
   align-items: center;
   gap: var(--column-gap);
   border-top: 1px solid #ccd9ec;
-  padding-block: clamp(16px, 2.6vh, 30px);
+  padding-block: clamp(14px, 2.1vh, 24px);
+}
+
+[role="region"]>.geo-list-head {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 2.2fr) minmax(0, 1.25fr);
+  background: #c62828;
+}
+
+[role="region"]>.geo-list-head+article {
+  border-top: 0;
 }
 
 h3 {
   margin: 0;
-  font-size: clamp(18px, 1.45vw, 24px);
+  font-size: var(--list-title-size, clamp(20px, 1.35vw, 26px));
   font-weight: 600;
   line-height: 1.4;
   color: #0d2445;
@@ -87,7 +101,7 @@ h3 {
   border-radius: 999px;
   background: #e8f0fb;
   color: #44628a;
-  font-size: 12.5px;
+  font-size: var(--list-meta-size, clamp(12.5px, 0.85vw, 15px));
   line-height: 1.6;
   white-space: nowrap;
 }
@@ -95,7 +109,7 @@ h3 {
 .action {
   margin: 0;
   color: #48607d;
-  font-size: clamp(14px, 1.02vw, 16px);
+  font-size: var(--list-body-size, clamp(15px, 0.95vw, 18px));
   line-height: 1.75;
 }
 
@@ -110,7 +124,7 @@ dl {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  font-size: clamp(13px, .95vw, 15px);
+  font-size: var(--list-body-size, clamp(15px, 0.95vw, 18px));
   line-height: 1.55;
   color: #4c6684;
 }
@@ -148,7 +162,7 @@ dl {
 }
 
 .metric-primary dd {
-  font-size: clamp(18px, 1.4vw, 23px);
+  font-size: calc(var(--list-body-size, clamp(15px, 0.95vw, 18px)) + 3px);
   font-weight: 700;
   line-height: 1.35;
   color: #165dda;
@@ -173,7 +187,7 @@ dl {
 
 @media (min-width: 1001px) and (max-height: 900px) {
   article {
-    padding-block: 12px;
+    padding-block: 9px;
   }
 
   .metric {
@@ -181,20 +195,16 @@ dl {
   }
 
   dl {
-    gap: 2px;
+    gap: 1px;
   }
 
   .metric-primary {
-    padding-bottom: 3px;
+    padding-bottom: 2px;
     margin-bottom: 0;
   }
 
-  .metric-primary dd {
-    font-size: 18px;
-  }
-
   .more {
-    margin-top: 12px;
+    margin-top: 8px;
   }
 
   .more a {
@@ -209,20 +219,8 @@ dl {
     padding-block: 20px;
   }
 
-  .action {
-    font-size: 15px;
-  }
-
   dl {
     gap: 6px;
-  }
-
-  .metric {
-    font-size: 14px;
-  }
-
-  .metric-primary dd {
-    font-size: 19px;
   }
 }
 </style>

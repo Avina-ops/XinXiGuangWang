@@ -1,23 +1,43 @@
 <template>
-  <PageBanner label="ABOUT US" title="关于我们" intro="广东新熙科技有限公司，一家 AI 驱动的营销科技公司，以智能体工程为核心，为企业智慧经营与全域增长全面赋能。" />
+  <PageBanner class="about-hero" label="ABOUT US" title="关于新熙" intro="专注 AI 营销科技，帮助企业拓展市场、连接客户、提升经营效率。">
+    <template #backdrop>
+      <div class="office-scenes" aria-hidden="true">
+        <img v-for="role in team" :key="role.image" :src="role.image" alt="" />
+      </div>
+    </template>
+  </PageBanner>
 
   <!-- 公司简介 -->
   <section class="section section-white">
     <div class="container about-intro split-layout with-intro">
       <div>
         <div class="sec-tag">WHO WE ARE</div>
-        <h2 class="sec-title">AI 驱动的<span class="hl">营销科技公司</span></h2>
-        <p class="about-text">广东新熙科技有限公司是一家 <strong>AI 驱动的营销科技公司</strong>，致力于在人工智能时代，为企业智慧经营与全域增长全面赋能。我们以 Agentic
-          MarTech 为核心，将营销科技（Marketing Technology）与生产级智能体工程深度融合。</p>
-        <p class="about-text">我们以“1 个 Agentic OS 底座 + 3 大核心业务云 + 12 款标准产品 + 3
-          大战略行业套件”的产品矩阵，构建面向全球与本土的数智化全域增长平台，系统解决企业从全域获客、内容生产到数智经营的全链路痛点。</p>
-        <p class="about-text">依托六层分布式架构与六大核心工程机制，我们让 AI 能力真正落地到业务场景，帮助企业在全球与本土市场实现确定性、可持续的增长，让增长持续发生。</p>
-        <RouterLink class="btn btn-primary" to="/contact.html">与我们联系 →</RouterLink>
+        <h2 class="sec-title">一家专注 AI 的<span class="hl">营销科技公司</span></h2>
+        <p class="about-text">广东新熙科技有限公司为企业提供市场获客、内容生产与经营管理产品及服务。</p>
+        <p class="about-text">我们将 AI 搜索优化、多语言内容与客户管理融入日常业务，帮助企业在本土与海外市场发现商机、跟进客户、评估营销成效。</p>
+        <p class="about-text">我们重点关注制造业出海、通信运营商与政企传播三类业务场景。</p>
+        <RouterLink class="btn btn-primary" to="/products.html">了解我们的产品 →</RouterLink>
       </div>
       <div class="about-highlights-grid">
         <article v-for="item in highlights" :key="item.label" class="about-hl-card">
           <strong>{{ item.value }}</strong>
           <span>{{ item.label }}</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="team-title">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="sec-tag">OUR TEAM</div>
+        <h2 id="team-title" class="sec-title">我们的<span class="hl">团队</span></h2>
+      </div>
+      <div class="team-grid">
+        <article v-for="role in team" :key="role.title">
+          <img :src="role.image" :alt="role.alt" width="720" height="480" loading="lazy" decoding="async" />
+          <h3>{{ role.title }}</h3>
+          <p>{{ role.description }}</p>
         </article>
       </div>
     </div>
@@ -46,7 +66,7 @@
   <section class="section section-dark grid-bg-dark">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag cyan">OUR STRENGTH</div>
+        <div class="sec-tag cyan">OUR EXPERTISE</div>
         <h2 class="sec-title">我们的<span class="hl">核心能力</span></h2>
       </div>
       <div class="strength-grid">
@@ -61,46 +81,43 @@
     </div>
   </section>
 
-  <!-- 发展路线图 -->
-  <section class="section section-white">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">MILESTONES</div>
-        <h2 class="sec-title">发展<span class="hl">路线图</span></h2>
-        <p class="sec-desc">四阶段务实落地，从筑基验证到规模化生态共建，每一步都扎实可控。</p>
-      </div>
-      <div class="roadmap about-roadmap">
-        <span class="rm-line" aria-hidden="true"></span>
-        <article v-for="(p, i) in milestones" :key="p.phase" class="rm-item"
-          :class="i % 2 === 0 ? 'is-right' : 'is-left'">
-          <div class="rm-card">
-            <div class="rm-phase">{{ p.phase }}</div>
-            <h3 class="rm-title">{{ p.title }}</h3>
-            <p class="rm-desc">{{ p.desc }}</p>
-          </div>
-          <span class="rm-dot" aria-hidden="true"></span>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <PageClosing>
-    <PageContact title="与新熙科技一同成长" desc="无论是商务合作还是加入团队，我们都期待与您相遇。" primary-text="联系我们" primary-to="/contact.html"
-      secondary-text="加入我们" secondary-to="/contact.html?topic=career" />
+    <PageContact title="与新熙科技合作" desc="欢迎与我们交流业务需求，探讨适合您的 AI 营销方案。" primary-text="联系我们" primary-to="/contact.html"
+      secondary-text="查看 GEO 营销 →" secondary-to="/geo.html" />
   </PageClosing>
 </template>
 
 <script setup>
-import "../../styles/roadmap.css";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
 const highlights = [
-  { value: "12+3", label: "标准产品 + 战略行业套件" },
-  { value: "71 项", label: "标准化能力组件" },
-  { value: "100%", label: "全链路营销覆盖" },
-  { value: "18 个月", label: "产品发展规划" },
+  { value: "1 个", label: "企业智能体平台" },
+  { value: "3 大", label: "核心业务云" },
+  { value: "12 款", label: "标准产品" },
+  { value: "3 大", label: "行业解决方案" },
+];
+
+const team = [
+  {
+    title: "产品研发",
+    image: "/website/team-dev.jpg",
+    alt: "开发人员在工位上讨论代码",
+    description: "开发工程师负责 AI 应用开发与系统对接，根据用户反馈持续改进产品。",
+  },
+  {
+    title: "销售顾问",
+    image: "/website/team-sales.jpg",
+    alt: "销售顾问在会议室倾听客户需求",
+    description: "销售顾问与客户梳理业务需求，协调研发和营销团队制定实施方案。",
+  },
+  {
+    title: "内容营销",
+    image: "/website/team-content.jpg",
+    alt: "内容团队讨论品牌素材与版面设计",
+    description: "内容营销人员围绕客户关心的问题策划选题、撰写内容，跟踪品牌在 AI 搜索中的表现。",
+  },
 ];
 
 const missions = [
@@ -128,61 +145,124 @@ const missions = [
 
 const strengths = [
   {
-    title: "全栈产品能力",
-    text: "基于 Agentic OS 平台，企业可按需组合使用 12 款标准产品和三大行业套件。",
+    title: "AI 技术研发",
+    text: "连接企业数据、业务系统与 AI 模型，让智能体参与日常业务流程。",
     icon: ["M12 2 2 7l10 5 10-5-10-5z", "M2 12l10 5 10-5", "M2 17l10 5 10-5"],
   },
   {
-    title: "生产级工程",
-    text: "六层分布式架构与多纵治理体系，确保系统稳定、安全、可观测。",
+    title: "营销产品体系",
+    text: "企业可按需组合获客、内容制作与客户管理工具。",
     icon: ["M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M9 9h6v6H9z"],
   },
   {
-    title: "全球化视野",
-    text: "覆盖海外与本土市场，多语种、多引擎、多平台能力支撑双向增长。",
+    title: "全球市场服务",
+    text: "通过多语言建站、AI 搜索优化与询盘管理，帮助企业开拓海外市场。",
     icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M2 12h20", "M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"],
   },
   {
-    title: "务实交付",
-    text: "以真实业务流程为验证场景，分阶段推进产品部署、运行评估与持续优化。",
+    title: "行业解决方案",
+    text: "围绕外贸询盘跟进、运营商费用核算与政企内容审核，提供相应的实施方案。",
     icon: ["M5 21V4", "M5 5h11l-2 4 2 4H5"],
-  },
-];
-
-const milestones = [
-  {
-    phase: "PHASE 01",
-    title: "核心平台与场景验证",
-    desc: "以 Agentic OS 为基础，在典型业务流程中验证智能体的任务执行与人工审核机制。",
-  },
-  {
-    phase: "PHASE 02",
-    title: "业务云协同",
-    desc: "计划发布全域获客云与可信内容工场的核心功能，贯通内容发布、线索获取与销售跟进流程。",
-  },
-  {
-    phase: "PHASE 03",
-    title: "行业套件发布",
-    desc: "面向制造业出海、运营商和政企传播推出行业套件，完善各场景的审核规则与效果评估标准。",
-  },
-  {
-    phase: "PHASE 04",
-    title: "行业伙伴协作",
-    desc: "与行业伙伴共同提炼项目经验，形成可复用的实施方案与服务规范。",
   },
 ];
 </script>
 
 <style scoped>
+.office-scenes {
+  position: absolute;
+  inset: 0 0 0 30%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 62%);
+  opacity: .85;
+}
+
+.office-scenes img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.office-scenes img:not(:first-child) {
+  opacity: 0;
+  animation: office-fade 18s ease-in-out infinite;
+}
+
+.office-scenes img:nth-child(2) { animation-delay: 3s; }
+.office-scenes img:nth-child(3) { animation-delay: 9s; }
+
+@keyframes office-fade {
+  0%, 50%, 100% { opacity: 0; }
+  8.333%, 41.667% { opacity: 1; }
+}
+
+.about-hero :deep(.page-banner-desc) {
+  max-width: min(42%, 26em);
+  color: #e1ecff;
+}
+
+@media (max-width: 760px) {
+  .office-scenes {
+    inset: 0;
+    mask-image: linear-gradient(to bottom, #000, #0003 42%, transparent 85%);
+  }
+
+  .about-hero :deep(.page-banner-desc) {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-scenes img:not(:first-child) { animation: none; }
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+
+.team-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.team-grid h3 {
+  margin: 18px 0 8px;
+  color: #10244a;
+  font-size: 20px;
+}
+
+.team-grid p {
+  margin: 0;
+  color: #526580;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (min-width: 1001px) {
+  .team-grid img {
+    max-height: 32vh;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 760px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
 .about-text {
   margin: 0 0 14px;
   color: var(--text-dim);
   font-size: 15px;
   line-height: 1.95;
-}
-
-.about-text strong {
-  color: #10244a;
 }
 
 .about-intro .btn {
@@ -260,7 +340,7 @@ const milestones = [
 
 .strength-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -300,24 +380,6 @@ const milestones = [
   line-height: 1.8;
 }
 
-.about-roadmap {
-  gap: 22px;
-}
-
-.about-roadmap .rm-card {
-  max-width: 340px;
-  padding: 22px 24px;
-}
-
-.about-roadmap .rm-title {
-  font-size: 18px;
-}
-
-.about-roadmap .rm-desc {
-  font-size: 13.5px;
-  line-height: 1.75;
-}
-
 @media (max-width: 1000px) {
 
   .mv-grid,
@@ -336,14 +398,6 @@ const milestones = [
 }
 
 @media (min-width: 1001px) and (max-height: 960px) {
-  .about-roadmap .rm-card {
-    padding: 8px 18px;
-  }
-
-  .about-roadmap .rm-desc {
-    line-height: 1.5;
-  }
-
   .strength-card {
     padding: 16px;
   }

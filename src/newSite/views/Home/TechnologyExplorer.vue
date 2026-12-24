@@ -3,7 +3,7 @@
     <div class="tech-wrap">
       <div class="os-intro reveal">
         <div class="sec-tag">AGENTIC OS</div>
-        <h2 id="os-title">让 AI 智能体协同工作<br>让企业增长更高效</h2>
+        <h2 id="os-title">让 AI 智能体协同工作， 让复杂业务有序推进</h2>
         <p>连接企业知识、业务系统与 AI 模型，让智能体分工处理获客、内容制作、销售跟进和效果分析。关键决策由团队审核。</p>
         <RouterLink to="/technology.html" class="os-link">
           深入了解技术架构

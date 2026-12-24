@@ -1,7 +1,7 @@
 export const painPoints = [
   {
     num: "01",
-    title: "建站配置太折腾",
+    title: "建站流程复杂，维护成本高",
     pain: "域名、备案、解析全要自己搞，官网、小程序、智能商铺多套系统重复打通。",
     product: "智站通",
     solution: "一站托管域名与备案，官网＋小程序＋商铺一套底座搞定。",
@@ -9,7 +9,7 @@ export const painPoints = [
   },
   {
     num: "02",
-    title: "短视频：有播放，没询盘",
+    title: "短视频有播放，询盘却很少",
     pain: "养号慢、缺脚本、无人出镜，热度带不来客户。",
     product: "智播矩阵",
     solution: "AI 脚本＋数字人自动出镜，7×24 小时自动回私信。",
@@ -17,7 +17,7 @@ export const painPoints = [
   },
   {
     num: "03",
-    title: "客户问 AI，查无此人",
+    title: "客户咨询 AI，品牌却未被提及",
     pain: "用户直接问豆包、DeepSeek、ChatGPT，你的品牌不在答案里。",
     product: "全栈 GEO 智擎",
     solution: "主流 AI 引擎全覆盖，让品牌被推荐、效果可量化。",
@@ -25,7 +25,7 @@ export const painPoints = [
   },
   {
     num: "04",
-    title: "4 万点赞，0 询盘",
+    title: "内容互动量高，客户转化率低",
     pain: "内容看着精美，却不带来客户；用户对「AI 味」越来越免疫。",
     product: "内容工场＋增长闭环云",
     solution: "生产即锁定转化钩子，每条内容都能追到成交。",
@@ -33,7 +33,7 @@ export const painPoints = [
   },
   {
     num: "05",
-    title: "销售一走，客户全带走",
+    title: "销售离职，客户资源难以留存",
     pain: "看不到员工拓客量，客户资源随离职全部流失。",
     product: "智名片＋增长闭环云",
     solution: "客户资产 100% 归企业，离职一键交接。",
@@ -41,7 +41,7 @@ export const painPoints = [
   },
   {
     num: "06",
-    title: "展会热闹，跟进断线",
+    title: "	展会结束后，客户跟进不及时",
     pain: "展会结束后商机无人跟进，名片与现场问答白白浪费。",
     product: "出海闭环",
     solution: "展前建库、现场问答、展后 48 小时自动生成跟进邮件草稿。",

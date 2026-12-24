@@ -16,7 +16,7 @@
         </div>
         <div class="footer-col">
           <div class="footer-col-title">解决方案</div>
-          <RouterLink to="/solutions.html#global">出海制造 GTM</RouterLink>
+          <RouterLink to="/solutions.html#global">制造业出海市场拓展</RouterLink>
           <RouterLink to="/solutions.html#operator">运营商生态</RouterLink>
           <RouterLink to="/solutions.html#public">政企可信传播</RouterLink>
           <RouterLink to="/solutions.html#industries">行业解决方案</RouterLink>

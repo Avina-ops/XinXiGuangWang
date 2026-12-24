@@ -1,6 +1,7 @@
 <template>
-  <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="Agentic OS 企业智能体平台"
-    intro="Agentic OS 连接企业数据、模型与业务系统。企业可以统一管理智能体的访问权限，监测运行状态，核算模型调用费用。">
+  <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构"
+    intro="连接企业数据、AI 模型与业务系统，让智能体协同完成获客、内容生产与经营分析。">
+    <template #headline>新熙 Agentic OS<br />企业智能体平台</template>
     <template #backdrop>
       <svg class="tech-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -27,9 +28,8 @@
     <img class="tech-orbit" src="./orbit.svg" width="680" height="500" alt="智能中枢连接数据、模型和应用，统一管理权限、监测和成本" />
   </PageBanner>
 
-  <ArchitectureBlock tag="SIX-LAYER REFERENCE ARCHITECTURE" title="六层分布式" hl="参考架构"
-    desc="从统一接入到基础设施，六层架构各自承担明确职责。业务系统、智能体与底层资源通过标准接口协作。" mech-tag="CORE ENGINEERING" mech-title="六大核心" mech-hl="工程机制"
-    mech-desc="从上下文构建、工具调用到权限审计与运行评估，六项工程机制贯穿智能体执行任务的全过程。" />
+  <ArchitectureBlock tag="SIX-LAYER REFERENCE ARCHITECTURE" title="六层分布式" hl="参考架构" desc="业务应用接收请求，智能体按权限调用数据、模型与工具。"
+    mech-tag="CORE ENGINEERING" mech-title="智能体" mech-hl="工程机制" mech-desc="智能体如何检索知识、调用工具并协同执行任务？" />
 
   <!-- 稳定可靠的技术底座 -->
   <section class="section section-dark grid-bg-dark">
@@ -55,8 +55,9 @@
   </section>
 
   <PageClosing>
-    <PageContact title="以可靠的技术，支撑企业持续增长" desc="与我们的技术团队深入交流，了解系统集成、权限管理、运行监测与成本控制，探讨适合您企业的技术实施方案。" primary-text="预约技术交流"
-      primary-to="/contact.html#book" secondary-text="查看产品矩阵" secondary-to="/products.html" />
+    <PageContact eyebrow="TECHNICAL CONSULTATION" title="探讨适合您的技术方案" desc="结合现有系统与部署需求，与新熙技术团队讨论接入方式和实施方案。"
+      primary-text="预约技术交流" primary-hover-text="联系我们" primary-to="/contact.html#book" secondary-text="查看产品中心"
+      secondary-to="/products.html" />
   </PageClosing>
 </template>
 
@@ -68,8 +69,8 @@ import ArchitectureBlock from "../../layout/ArchitectureBlock.vue";
 import "./horizon.css";
 
 const numbers = [
-  { value: "36", unit: "项", label: "标准化能力组件" },
-  { value: "7+", label: "AI 引擎协议覆盖" },
+  { value: "71", unit: "项", label: "标准化能力组件" },
+  { value: "14+", label: "AI 引擎协议覆盖" },
   { value: "6", unit: "层", label: "分布式参考架构" },
   { value: "10", unit: "个", label: "核心功能子系统" },
 ];
@@ -83,6 +84,11 @@ const strengths = [
 </script>
 
 <style scoped>
+.tech-banner :deep(.page-banner-title) {
+  font-size: clamp(26px, 4vw, 60px);
+  line-height: 1.3;
+}
+
 .tech-banner {
   background: radial-gradient(ellipse at 73% 55%, #193e74, transparent 53%),
     linear-gradient(145deg, #090f20, #122444);

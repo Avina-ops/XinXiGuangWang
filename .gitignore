@@ -3,3 +3,4 @@ dist/
 .vite/
 *.local
 .workbuddy/tmp/
+.screenshots/

@@ -1,22 +1,26 @@
 <template>
   <PageBanner class="cases-banner" label="CUSTOMER CASES" title="客户案例"
-    intro="从本土经营到全球市场，了解不同行业的企业如何借助 AI 提升营销效率、拓展市场、改善经营管理。">
+    intro="以技术创新驱动业务增长，以行业实践创造客户价值。从客户真实需求出发，依托 AI 全域增长平台，将技术能力落地于企业经营场景，助力客户提效降本，探索更多增长可能。">
     <template #backdrop>
       <img class="case-scene" src="/website/industry.webp" alt="" fetchpriority="high" />
     </template>
-    <template #headline><span class="headline-part">探索 AI 在</span><span
-        class="headline-part">不同行业的应用实践</span></template>
+    <template #headline><span>与客户同行，让增长看得见</span></template>
+    <RouterLink class="browse" to="#applications">查看全部客户案例 ↓</RouterLink>
   </PageBanner>
 
-  <section class="section section-white directory" aria-label="客户案例库">
+  <section id="applications" class="section section-white directory" aria-label="客户案例库">
     <div ref="directory" class="container">
+      <header class="directory-head">
+        <h2>客户案例</h2>
+        <p>按行业查找相似项目，了解客户遇到的难题、实施过程和交付内容。</p>
+      </header>
       <div ref="filterBar" class="filters" role="group" aria-label="按行业筛选">
         <button v-for="filter in filters" :key="filter.name" type="button" :aria-pressed="industry === filter.name"
           @click="selectIndustry(filter.name)">
           <component :is="filter.icon" aria-hidden="true" />{{ filter.name }}
         </button>
       </div>
-      <p class="notice" aria-live="polite">共 {{ visibleCases.length }} 个行业应用示例 · 以下场景仅用于演示，不代表实际合作。</p>
+      <p class="notice" aria-live="polite">共 {{ visibleCases.length }} 个案例</p>
       <div class="cards">
         <button v-for="item in visibleCases" :key="item.client" type="button" class="card"
           :style="{ '--accent': item.color }" aria-haspopup="dialog" @click="openCase(item)">
@@ -24,6 +28,7 @@
             <component :is="item.icon" />
           </span>
           <strong>{{ item.client }}</strong>
+          <span class="project-title">{{ item.title }}</span>
           <span class="summary">{{ item.summary }}</span>
           <span class="tags"><span>{{ item.industry }}</span><span>{{ item.service }}</span>
             <Right aria-hidden="true" />
@@ -57,8 +62,8 @@
   </section>
 
   <PageClosing>
-    <PageContact title="下一个增长故事，从您开始" desc="预约专属顾问，获取适合您企业的数智化解决方案。" primary-text="预约咨询" primary-to="/contact.html#book"
-      secondary-text="查看解决方案" secondary-to="/solutions.html" />
+    <PageContact title="下一个增长故事，从您开始" desc="告诉我们您想改善的业务环节，一起梳理现有流程，确定适合先试用的产品。" primary-text="预约专属咨询"
+      primary-to="/contact.html#book" secondary-text="查看行业解决方案" secondary-to="/solutions.html" />
   </PageClosing>
 
   <Teleport to="body">
@@ -68,18 +73,24 @@
         <button class="dismiss" type="button" aria-label="关闭案例" autofocus @click="dialog.close()">
           <Close />
         </button>
-        <strong>{{ selected.client }} · 行业场景示例</strong>
+        <strong>{{ selected.industry }} · {{ selected.client }}</strong>
         <h2 id="case-title">{{ selected.title }}</h2>
         <h3>客户背景</h3>
         <p>{{ selected.background }}</p>
         <h3>业务挑战</h3>
         <p>{{ selected.problem }}</p>
-        <h3>解决方案</h3>
+        <h3>项目实施</h3>
         <p>{{ selected.solution }}</p>
+        <h3>核心交付示例</h3>
+        <p>{{ selected.delivery }}</p>
         <h3>预期价值</h3>
         <p>{{ selected.value }}</p>
         <h3>相关产品与能力</h3>
         <p>{{ selected.features }}</p>
+        <div class="case-actions">
+          <RouterLink class="btn btn-primary" :to="destinations.contact" @click="dialog.close()">咨询同类项目 →</RouterLink>
+          <RouterLink :to="destinations.solution" @click="dialog.close()">查看相关解决方案 →</RouterLink>
+        </div>
       </div>
     </dialog>
   </Teleport>
@@ -87,167 +98,58 @@
 
 <script setup>
 import { computed, nextTick, ref, shallowRef } from "vue";
+import { useRoute } from "vue-router";
 import {
-  Grid, Connection, Van, ShoppingBag, OfficeBuilding, Location, Right, Close,
-  ChatDotRound, DataAnalysis, Tickets, Ship, SetUp, Shop, Document, MapLocation,
+  Right, Close,
   Link, Cpu, Platform, Lock, TrendCharts, Service,
 } from "@element-plus/icons-vue";
+import { cases, filters } from "./cases";
+import CaseRibbons from "./CaseRibbons.vue";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
-const operators = [
-  {
-    name: "某省级通信运营商",
-    title: "让各地营业厅讲清同一款套餐",
-    problem: "省公司推出新套餐，各地市要分别制作海报、短视频和店员问答。资费一变，旧版物料就容易被误用。",
-    solution: "省公司统一审核资费和优惠条款。各地市通过可信内容工场生成不同渠道的宣传材料，保留统一条款，按当地活动补充门店信息，审核后分发。",
-    value: "减少地市团队重复制作的工作，让客户在线上咨询和到店办理时听到一致的资费说明。",
-  },
-  {
-    name: "某通信运营商客服中心",
-    title: "把每笔 AI 用量算到具体项目",
-    problem: "客服、营销和政企应用共用多种 AI 模型。月度账单只有总额，项目负责人很难判断哪项服务超出预算。",
-    solution: "通过成本管理网关按客户、应用和模型记录用量，根据各项目的计费规则生成费用明细，与业务系统账单逐项核对，标出差异。",
-    value: "财务可以直接追查账单差异，业务团队也能根据实际成本调整项目报价和预算。",
-  },
-];
-
-const stories = [
-  {
-    name: "出海制造", topic: "海外展会获客",
-    title: "让一次参展成为全年获客的起点",
-    problem: "展会上收了不少名片，展后却很难把买家和意向产品一一对应。错过展会的海外客户也不容易找到产品资料。",
-    solution: "用智站通搭建多语言产品页，买家扫码即可查看参数、提交询价。增长闭环云按区域分配询盘，展后再根据海外买家在 AI 搜索中的常见问题补充选型指南。",
-    value: "销售能带着具体需求回访买家，展会产品页也能长期承接海外询盘。",
-    features: "60+ 语种建站 · AI 搜索优化 · 询盘跟进",
-  },
-  {
-    name: "实体制造", topic: "线索归集与销售跟进",
-    title: "把分散的询盘交到合适的销售手里",
-    problem: "官网、直播间和经销商都在收集询盘。同一客户可能被反复联系，新的采购需求却迟迟没人跟进。",
-    solution: "用增长闭环云汇总各渠道询盘，核对重复记录，按区域和产品分配负责人。对超时未处理的询盘提醒跟进，必要时重新分配。",
-    value: "销售接手时能看到完整咨询记录，主管也能及时发现无人跟进的商机。",
-    features: "多渠道线索归集 · 自动分配 · 跟进提醒",
-  },
-  {
-    name: "消费零售", topic: "品牌内容批量制作",
-    title: "一份新品资料，做出各渠道需要的内容",
-    problem: "新品上市前，电商、门店和短视频团队各自改稿，反复核对卖点、价格和品牌用语。",
-    solution: "把审核过的产品资料和品牌规范放入可信内容工场，用智文、智图和智视分别生成商品介绍、门店海报和短视频，统一审核后发布。",
-    value: "各渠道可以同步准备上新，减少重复改稿，也降低不同版本宣传信息不一致的风险。",
-    features: "文案生成 · 品牌视觉模板 · 短视频制作",
-  },
-  {
-    name: "政企宣传", topic: "政策解读与分众传播",
-    title: "同一份政策，让不同读者各取所需",
-    problem: "一份申报通知往往包含多个附件。企业想知道能否申报，窗口人员则需要准确回答材料和办理流程问题。",
-    solution: "从原文提取适用对象、期限和材料要求，分别生成企业申报指南、窗口问答和公众号简讯。经办人对照原文审核，保留修改与发布记录。",
-    value: "企业能更快找到适用条款，窗口人员解答问题时也有原文可查。",
-    features: "政策要点提取 · 多版本解读 · 审核留痕",
-  },
-  {
-    name: "通信运营商", topic: "行业应用结算",
-    title: "从模型调用到行业应用结算",
-    problem: "同一套 AI 服务交付给多家企业，有的按月签约，有的按实际用量付费。结算时，各方常要反复核对明细。",
-    solution: "按企业和应用汇总模型调用记录，区分套餐内用量和超额部分。依据合同生成结算清单，再与运营商计费系统核对。",
-    value: "客户能看懂超额费用从何而来，渠道经理处理账单异议时也能快速定位对应记录。",
-    features: "用量计量 · 套餐核算 · 账单核对",
-  },
-  {
-    name: "本土服务品牌", topic: "AI 搜索优化（GEO）",
-    title: "在 AI 搜索时代被看见",
-    problem: "顾客通过 AI 比较服务商时，品牌很少被提及。即使出现，服务范围和价格说明也可能已经过时。",
-    solution: "用全栈 GEO 智擎跟踪品牌在选购、对比等问题中的表现，查看 AI 引用了哪些网页，再补齐官网上的服务说明、价格条件和常见问答，定期复查。",
-    value: "团队能判断哪些内容值得优先更新，帮助潜在客户在比较服务时获得准确的品牌信息。",
-    features: "14+ AI 引擎监测 · 引用来源分析 · 品牌提及追踪",
-  },
-];
-const filters = [
-  { name: "全部案例", icon: Grid },
-  { name: "通信运营商", icon: Connection },
-  { name: "制造业出海", icon: Van },
-  { name: "消费零售", icon: ShoppingBag },
-  { name: "政企机构", icon: OfficeBuilding },
-  { name: "生活服务", icon: Location },
-];
-
-const cases = [
-  {
-    ...stories[5], client: "某本地服务品牌", industry: "生活服务", service: "AI 搜索优化",
-    icon: MapLocation, color: "#008668",
-    background: "品牌在多个城市提供服务，顾客常用 AI 搜索比较服务范围和价格。",
-    summary: "追踪 AI 搜索引用的网页，找出需要更新的服务信息。",
-  },
-  {
-    ...stories[0], client: "某装备制造企业", industry: "制造业出海", service: "海外获客",
-    icon: Ship, color: "#375acc",
-    background: "企业通过海外展会拓展市场，销售团队按地区跟进不同语言的买家。",
-    summary: "用多语言产品页承接展会询盘，让海外买家离开展台后也能询价。",
-  },
-  {
-    ...stories[1], client: "某工业设备厂商", industry: "制造业出海", service: "线索管理",
-    icon: SetUp, color: "#387195",
-    background: "销售团队同时接收官网、直播间和经销商转来的采购需求。",
-    summary: "汇总多个渠道的询盘，按区域分配销售，减少漏跟和重复联系。",
-  },
-  {
-    ...stories[2], client: "某连锁零售品牌", industry: "消费零售", service: "内容制作",
-    icon: Shop, color: "#d47922",
-    background: "品牌定期推出新品，需要线上商城和线下门店同步开展推广。",
-    summary: "用同一份新品资料制作商品介绍、门店海报和短视频。",
-  },
-  {
-    ...operators[0], client: "某省级通信运营商", industry: "通信运营商", service: "可信内容",
-    icon: ChatDotRound, color: "#155ed7", features: "可信内容工场 · 多渠道物料制作 · 发布审核",
-    background: "省公司负责制定套餐规则，各地市团队负责推广和门店培训。",
-    summary: "统一套餐资费说明，让各地营业厅更快制作海报和销售问答。",
-  },
-  {
-    ...operators[1], client: "某通信运营商客服中心", industry: "通信运营商", service: "数智经营",
-    icon: DataAnalysis, color: "#008d94", features: "成本管理网关 · 模型用量统计 · 项目对账",
-    background: "多个项目共用 AI 模型服务，财务和业务团队需要按项目管理预算。",
-    summary: "按项目核算 AI 服务费用，帮业务团队查清预算花在哪里。",
-  },
-  {
-    ...stories[4], client: "某运营商政企事业部", industry: "通信运营商", service: "应用结算",
-    icon: Tickets, color: "#d94857",
-    background: "面向企业客户提供 AI 服务，合同包含包月和按量计费等多种结算方式。",
-    summary: "为企业客户生成分项账单，让套餐用量和额外费用一目了然。",
-  },
-  {
-    ...stories[3], client: "某政务服务中心", industry: "政企机构", service: "政策解读",
-    icon: Document, color: "#7255bf",
-    background: "中心负责发布企业申报通知，并为窗口工作人员提供办事指引。",
-    summary: "把申报通知整理成企业办事指南和窗口问答，让政策更易读。",
-  },
-];
-const industry = ref(filters[0].name);
+const route = useRoute();
+const industry = ref(filters.find(f => f.solution && f.solution === route.query.solution)?.name ?? filters[0].name);
 const directory = ref(null);
 const filterBar = ref(null);
 function selectIndustry(name) {
   if (industry.value === name) return;
-  const delta = directory.value.getBoundingClientRect().top - filterBar.value.getBoundingClientRect().top;
-  if (delta < 0) window.scrollBy({ top: delta, behavior: "instant" });
+  // 桌面端整屏滚动使用 mandatory scroll-snap，主动向上滚动会被吸附回上一屏；
+  // 且筛选栏本身 sticky 可见，无需调整滚动位置。
+  const snapScreens = document.querySelector("main.screens") &&
+    window.matchMedia("(min-width: 1001px)").matches;
+  if (!snapScreens) {
+    const delta = directory.value.getBoundingClientRect().top - filterBar.value.getBoundingClientRect().top;
+    if (delta < 0) window.scrollBy({ top: delta, behavior: "instant" });
+  }
   industry.value = name;
 }
 const visibleCases = computed(() => industry.value === filters[0].name
   ? cases : cases.filter(item => item.industry === industry.value));
 const selected = shallowRef(null);
+const destinations = computed(() => {
+  const { solution, sector } = filters.find(f => f.name === selected.value.industry);
+  return {
+    solution: solution ? '/solutions.html#' + solution : '/solutions.html?sector=' + sector + '#industries',
+    contact: { path: '/contact.html', query: { solution, sector, project: selected.value.title }, hash: '#book' },
+  };
+});
 const dialog = ref(null);
 async function openCase(item) {
   selected.value = item;
   await nextTick();
   dialog.value.showModal();
+  dialog.value.scrollTop = 0;
 }
 
 const reasons = [
-  { icon: Link, title: "全链路覆盖", text: "从内容发布到销售跟进，随时查看商机进展。" },
-  { icon: Cpu, title: "技术实力", text: "监测 AI 应用的运行状态，帮助团队及时排查异常。" },
-  { icon: Platform, title: "全球化能力", text: "用多语言网站和本地化内容触达海外买家。" },
-  { icon: Lock, title: "安全可信", text: "按岗位设置访问权限，保留审核和操作记录。" },
-  { icon: TrendCharts, title: "数据驱动", text: "对比渠道投入、询盘和成交情况，优化预算分配。" },
-  { icon: Service, title: "持续服务", text: "从需求梳理到试点验收，分阶段推进项目落地。" },
+  { icon: Link, title: "从询盘到销售跟进", text: "销售接手询盘时，能看到客户从哪里来、问过什么产品，以及上一次沟通的内容。" },
+  { icon: Cpu, title: "AI 用量与成本核算", text: "多个项目共用模型时，可按应用查用量，按项目核对费用，找出预算变化的原因。" },
+  { icon: Platform, title: "多语言产品展示", text: "外贸团队用一份规格书准备多语言产品页，逐项核对型号、参数和计量单位。" },
+  { icon: Lock, title: "内容审核与追溯", text: "资费或政策有调整时，编辑可以查到稿件引用的版本、修改意见和审核记录。" },
+  { icon: TrendCharts, title: "渠道效果对比", text: "把官网和展会的询盘、报价与成交记录放在一起，判断哪些渠道带来了有效商机。" },
+  { icon: Service, title: "试点与验收", text: "以询盘分配为例，先选一个区域试用，再和销售逐项确认分配规则、超时提醒和跟进记录。" },
 ];
 </script>
 
@@ -268,12 +170,12 @@ const reasons = [
 .case-scene {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+  z-index: -2;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  pointer-events: none;
-  z-index: -2;
   mask-image: linear-gradient(90deg, transparent 18%, #0003 48%, black 69%);
   transform-origin: 82% 48%;
 }
@@ -343,6 +245,56 @@ const reasons = [
 
 .headline-part {
   display: inline-block;
+}
+
+.headline-part:last-child {
+  color: #92d7ff;
+}
+
+.browse {
+  display: inline-block;
+  color: #b3e4ff;
+  margin-top: 24px;
+  font-weight: 600;
+}
+
+.directory-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 16px 0 20px;
+  flex-wrap: wrap;
+}
+
+.directory-head h2 {
+  font-size: clamp(24px, 2vw, 34px);
+  margin: 0;
+}
+
+.directory-head p {
+  color: #506580;
+  font-size: 15px;
+  margin: 0;
+}
+
+.project-title {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.case-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.case-actions a:last-child {
+  color: #145ed7;
+  font-weight: 600;
 }
 
 @media (max-width: 1000px) {
@@ -427,7 +379,7 @@ svg {
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   background: #f4f7fc;
   border-radius: 14px;
   padding: 6px;
@@ -718,12 +670,23 @@ dialog::backdrop {
 }
 
 @media (max-width: 680px) {
+  .directory-head {
+    gap: 6px;
+  }
+
+  .project-title,
+  .summary {
+    grid-column: 2;
+  }
+
   .filters {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    top: var(--header-height);
   }
 
   .filters button {
-    font-size: 14px;
+    font-size: clamp(12px, 3vw, 14px);
+    padding-inline: 0;
   }
 
   .cards {

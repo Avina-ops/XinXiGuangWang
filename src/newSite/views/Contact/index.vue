@@ -1,8 +1,9 @@
 <template>
   <PageBanner id="audit-intro" :label="isGeo ? 'REQUEST A GEO AUDIT' : 'BOOK A DEMO'"
-    :title="isGeo ? '申请 GEO 诊断' : '预约产品演示'"
-    :intro="isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
-    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isGeo ? '填写诊断申请' : '填写预约信息' }} ↓</RouterLink>
+    :title="isGeo ? '申请 GEO 诊断' : isQuote ? '咨询方案报价' : '预约产品演示'"
+    :intro="isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isQuote ? '提交您关注的版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
+    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ isGeo ? '填写诊断申请' : isQuote ? '填写报价需求' : '填写预约信息' }} ↓
+    </RouterLink>
   </PageBanner>
 
   <section id="book" class="section section-white contact-section audit-book">
@@ -10,7 +11,7 @@
       <!-- 预约表单 -->
       <form class="contact-card" @submit.prevent="submit">
         <div class="sec-tag">{{ isGeo ? "GEO AUDIT" : "BOOK A DEMO" }}</div>
-        <h2 class="sec-title">{{ isGeo ? "填写诊断申请" : "预约产品演示" }}</h2>
+        <h2 class="sec-title">{{ isGeo ? "填写诊断申请" : isQuote ? "提交报价需求" : "预约产品演示" }}</h2>
         <p class="contact-lead">{{ isGeo ? "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。" : "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。" }}
         </p>
         <div class="form-grid">
@@ -76,7 +77,7 @@
             <strong>{{ isGeo ? '诊断流程' : '预约流程' }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-              }}</span>{{ step }}</li>
+                  }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -109,7 +110,7 @@ const interests = [
   "全栈 GEO 智擎",
   "可信内容工场",
   "数智经营云",
-  "出海制造 GTM",
+  "制造业出海市场拓展",
   "运营商生态",
   "政企可信传播",
   "其他",
@@ -126,15 +127,20 @@ const contactInfo = [
   { label: "服务时间", value: "周一至周五 9:00 - 18:00", icon: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M12 6v6l4 2"] },
 ];
 
-const industry = ref("");
 const route = useRoute();
+const industry = ref(new Map([
+  ["manufacturing", "制造业"], ["retail", "消费零售"], ["healthcare", "医疗健康"],
+  ["education", "教育培训"], ["local", "本地生活"], ["business", "商务服务"]
+]).get(route.query.sector) ?? "");
 const isGeo = route.query.topic === "geo";
+const isQuote = route.query.intent === "quote";
 const materials = isGeo
   ? ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"]
   : ["公司所属行业和主要业务", "希望了解的产品或方案", "演示中希望解决的具体问题"];
 const steps = isGeo
   ? ["提交品牌信息", "分析 AI 搜索表现", "获取诊断报告", "顾问解读"]
-  : ["提交预约信息", "确认业务需求", "约定演示时间", "产品演示与答疑"];
+  : isQuote ? ["提交版本需求", "确认业务范围", "沟通报价内容", "确定服务方案"]
+    : ["提交预约信息", "确认业务需求", "约定演示时间", "产品演示与答疑"];
 const bookLink = { path: route.path, query: route.query, hash: "#book" };
 const solution = new Map([
   ["global", "出海制造 GTM"],
@@ -144,7 +150,9 @@ const solution = new Map([
 const interest = ref(isGeo ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? solution ?? "");
 const sector = new Map([["b2b", "B2B 企业"], ["export", "出海品牌"], ["local", "本地生活"], ["ecommerce", "跨境电商"], ["professional", "专业服务"], ["enterprise", "大型企业"]]).get(route.query.industry);
 const market = new Map([["domestic", "国内市场"], ["global", "海外市场"]]).get(route.query.market);
-const initialMessage = isGeo ? [sector, market].filter(Boolean).join(" / ") : "";
+const project = route.query.project;
+const initialMessage = isGeo ? [sector, market].filter(Boolean).join(" / ")
+  : typeof project === "string" && project.length <= 60 ? "想咨询与「" + project + "」类似的项目。" : "";
 const status = ref("");
 
 async function submit(event) {
