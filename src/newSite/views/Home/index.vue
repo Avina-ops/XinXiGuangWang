@@ -4,14 +4,12 @@
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
-          <h1 class="geo-wordmark">新熙 <strong>GEO</strong></h1>
-          <div class="hero-kicker" lang="en">Agentic MarTech</div>
-          <p class="geo-promise"><span>让世界看见你 让增长可衡量</span></p>
+          <div class="hero-kicker">新熙科技 · Agentic MarTech</div>
+          <h1 class="geo-wordmark">让世界看见你<br><strong>让增长可衡量</strong></h1>
+          <p class="geo-promise">面向全球与本土的数智化全域增长平台</p>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="geo-platform">面向全球与本土市场的 AI 全域增长平台，以 AI 搜索营销、智能内容生产与数智化经营，<br>帮助企业提升品牌曝光、获取更多有效询盘，让每一次营销投入和商机进展都有迹可循
-            AI 全域增长平台</p>
+          <p class="geo-platform">通过 AI 搜索营销、智能内容生产与销售管理，帮助企业拓展国内外市场、获取有效商机，追踪从营销投入到销售转化的全过程。</p>
         </div>
-        <!-- <p class="hero-sub">通过 AI 搜索营销、智能内容生产与数智化经营<br>帮助企业提升品牌曝光，获取更多有效询盘，让每一次营销投入和商机进展都有迹可循。</p> -->
       </div>
       <div class="hero-actions">
         <div class="hero-btns reveal">
@@ -32,7 +30,7 @@
         </div>
         <div class="hero-stat">
           <div class="hero-stat-num"><span>60</span>+</div>
-          <div class="hero-stat-label">多语言建站支持</div>
+          <div class="hero-stat-label">建站语种支持</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-num"><span>12</span> 款</div>
@@ -48,9 +46,9 @@
     <div class="container identity">
       <div class="identity-intro reveal">
         <div class="sec-tag">WHO WE ARE</div>
-        <h2>致力于成为一家在 AI 时代，为企业智慧经营与全域增长全面赋能的营销科技公司。</h2>
+        <h2>连接营销与经营，构建企业持续增长能力</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="intro-sub">从品牌曝光、内容生产到客户转化，让 AI 融入企业营销与经营的每一个关键环节</p>
+        <p class="intro-sub">新熙科技致力于成为一家在 AI 时代为企业智慧经营与全域增长全面赋能的营销科技公司。我们将人工智能融入客户获取、内容运营与销售管理，帮助企业从市场触达走向商机转化。</p>
       </div>
 
       <div class="capabilities">
@@ -82,7 +80,7 @@
     <div class="container featured">
       <div class="featured-intro reveal">
         <div class="sec-tag">FEATURED PRODUCT / XINXI GEO</div>
-        <h2>让品牌在 AI 搜索中<br><span class="geo-h2-line">被看见、被推荐、被选择</span></h2>
+        <h2>提升品牌在 AI 搜索中的<br><span class="geo-h2-line">可见度与影响力</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
         <p>新熙全栈 GEO 智擎监测品牌在主流 AI 搜索平台中的提及、引用与推荐表现，结合竞品分析、内容优化与持续复测，帮助企业提升品牌可见度。</p>
         <div class="metrics">
@@ -159,14 +157,15 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">PRODUCT PORTFOLIO</div>
-        <h2 class="sec-title">三大业务云，12 款标准产品</h2>
+        <h2 class="sec-title">一个增长平台，连接企业经营全链路</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">覆盖企业获客、内容生产与销售管理，支持单独使用或灵活组合，满足不同阶段的业务需求。</p>
+        <p class="sec-desc">三大业务云、12 款标准化产品，覆盖客户获取、内容运营与经营管理，支持独立应用与灵活组合。</p>
       </div>
       <div class="cloud-directory">
         <div v-for="cloud in clouds" :key="cloud.id" class="cloud-band reveal">
           <div class="cloud-heading">
             <h3>{{ cloud.label.split(" · ")[1] }}</h3>
+            <p class="cloud-value">{{ cloudValues[cloud.id] }}</p>
             <RouterLink :to="'/products.html#' + cloud.id">
               了解{{ categories[cloud.id] }}产品 <span aria-hidden="true">→</span>
             </RouterLink>
@@ -189,9 +188,9 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">INDUSTRY SOLUTIONS</div>
-        <h2 class="sec-title">多元行业，一体化 AI 增长方案</h2>
+        <h2 class="sec-title">深入行业场景，解决关键业务问题</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">面向不同行业与业务场景，从生产制造到消费零售，从本地服务到全球市场，新熙科技结合不同行业的业务特点，提供灵活、可落地的 AI 解决方案。</p>
+        <p class="sec-desc">聚焦制造业出海、通信运营商与政企机构，提供海外获客、AI 成本管理与可信传播解决方案。</p>
       </div>
       <div class="solutions-frame">
         <div class="frame-lines" aria-hidden="true">
@@ -202,6 +201,25 @@
       </div>
       <div class="reveal home-more">
         <RouterLink class="btn btn-outline-light" to="/solutions.html#industries">查看更多行业解决方案 →</RouterLink>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners" class="section section-white" aria-labelledby="partners-title">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">CLIENT STORIES</div>
+        <h2 id="partners-title" class="sec-title">客户实践与合作品牌</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+      </div>
+      <ul class="partner-grid reveal">
+        <li v-for="partner in partners" :key="partner.industry">
+          <span>{{ partner.industry }}</span>
+          <h3>{{ partner.client }}</h3>
+        </li>
+      </ul>
+      <div class="home-more reveal">
+        <RouterLink class="btn btn-outline" to="/cases.html">查看客户案例 →</RouterLink>
       </div>
     </div>
   </section>
@@ -226,7 +244,7 @@
           </span>
           <span class="news-main">
             <span class="news-title">新熙科技发布《面向全球与本土的 AI 全域增长平台完整解决方案》</span>
-            <span class="news-excerpt">依托 Agentic OS 企业智能体平台，整合三大业务云与12款标准产品，覆盖企业获客、内容生产和销售管理。</span>
+            <span class="news-excerpt">介绍三大业务云如何协同支持获客、内容生产与销售管理。</span>
           </span>
           <span class="news-arrow" aria-hidden="true">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -241,7 +259,7 @@
           </span>
           <span class="news-main">
             <span class="news-title">全栈 GEO 智擎升级：覆盖海内外 14+ 主流 AI 引擎</span>
-            <span class="news-excerpt">支持跨平台品牌监测、竞品对比与引用来源分析，帮助企业了解品牌在国内外 AI 搜索中的表现。</span>
+            <span class="news-excerpt">支持跨平台监测品牌表现、对比竞品并追踪引用来源。</span>
           </span>
           <span class="news-arrow" aria-hidden="true">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -256,7 +274,7 @@
           </span>
           <span class="news-main">
             <span class="news-title">新熙科技推出多项行业解决方案，拓展 AI 在企业业务中的应用</span>
-            <span class="news-excerpt">围绕海外获客、AI 业务成本管理与政企可信传播，为不同行业提供针对性的产品组合与实施方案。</span>
+            <span class="news-excerpt">聚焦海外获客、AI 业务成本管理与政企可信传播。</span>
           </span>
           <span class="news-arrow" aria-hidden="true">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -277,7 +295,7 @@
 
   <!-- H11 预约咨询与页脚合并为同一屏 -->
   <PageClosing>
-    <PageContact eyebrow="GET IN TOUCH" title="让增长，在全球与本土同时发生" desc="告诉我们您的目标市场与业务需求，我们将结合实际场景，为您安排针对性的产品演。"
+    <PageContact eyebrow="GET IN TOUCH" title="开启企业增长的下一步" desc="告诉我们您的业务需求与目标市场，新熙科技将为您提供针对性的产品演示与解决方案建议。"
       primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请免费 GEO 诊断"
       secondary-to="/contact.html?topic=geo#book" />
   </PageClosing>
@@ -295,36 +313,47 @@ import ServicePlans from "./ServicePlans.vue";
 import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
 
+import { cases } from "../Cases/cases";
+
+const partners = cases.filter((item, index) =>
+  cases.findIndex(entry => entry.industry === item.industry) === index
+).slice(0, 6);
+
 const capabilities = [
   {
-    name: "全域获客", en: "CUSTOMER GROWTH",
+    name: "全域客户获取", en: "CUSTOMER GROWTH",
     desc: "从搜索曝光到销售跟进，追踪每条商机的来源与进展。",
     detail: "整合 AI 搜索、官网询盘与销售跟进记录，了解哪些渠道带来了有效商机，哪些客户需要及时跟进。",
     tags: ["AI 搜索洞察", "渠道效果分析", "销售跟进"],
     to: "#products", action: "查看产品矩阵",
   },
   {
-    name: "智能内容", en: "CONTENT AI",
+    name: "可信内容生产", en: "CONTENT AI",
     desc: "将企业知识转化为风格一致、出处可查的图文与视频。",
     detail: "用同一份产品规格书生成官网文案、海报和视频脚本。发布前，审核人员可回到原文核对参数与表述。",
     tags: ["知识资产", "风格一致", "来源可查"],
     to: "/products.html#cloud2", action: "探索可信内容工场",
   },
   {
-    name: "全球市场拓展", en: "GLOBAL EXPANSION",
-    desc: "通过多语言官网与海外 AI 搜索营销，帮助企业触达国际买家、获取海外询盘。",
-    detail: "根据目标市场的采购习惯调整产品页和常见问答，让海外买家用当地语言查找规格、索取样品并提交询盘。",
-    tags: ["多语种站点", "海外 AI 搜索", "询盘承接"],
-    to: "/solutions.html#global", action: "查看出海方案",
+    name: "销售与经营管理", en: "SALES & OPERATIONS",
+    desc: "统一管理客户资料与销售进度，衡量各渠道的获客成本和成交表现。",
+    detail: "汇总官网、展会与社交平台的询盘，分配跟进人员，识别从询价到成交过程中流失较多的环节。",
+    tags: ["客户资产", "销售跟进", "经营分析"],
+    to: "/products.html#cloud3", action: "查看经营产品",
   },
   {
-    name: "智能体底座", en: "AGENTIC OS",
+    name: "企业智能体协同", en: "AGENTIC OS",
     desc: "连接企业知识库、AI 模型与业务系统，让智能体协同工作，关键环节由人工审核。",
     detail: "智能体从企业知识库查找依据，调用业务工具生成草稿。涉及价格或交付承诺时，交由负责人确认后再发布。",
     tags: ["企业知识库", "模型与工具", "人工审核"],
     to: "#technology", action: "查看技术架构",
   },
 ];
+const cloudValues = {
+  cloud1: "拓展获客渠道，识别有效商机。",
+  cloud2: "高效制作图文与视频，统一品牌表达。",
+  cloud3: "统一客户资料，追踪销售与转化表现。",
+};
 const categories = { cloud1: "获客", cloud2: "内容", cloud3: "经营" };
 const openIndex = ref(-1);
 function toggleCapability(i) {
@@ -332,8 +361,8 @@ function toggleCapability(i) {
 }
 
 const geoSteps = [
-  { name: "品牌智能诊断", question: "客户提出哪些问题时，AI 没有提到您的品牌？" },
-  { name: "品牌知识优化", question: "哪些产品信息需要补充或核实？" },
+  { name: "品牌诊断", question: "客户提出哪些问题时，AI 没有提到您的品牌？" },
+  { name: "知识优化", question: "哪些产品信息需要补充或核实？" },
   { name: "多渠道发布", question: "哪些页面和渠道需要更新内容？" },
   { name: "持续监测", question: "优化后，品牌提及与推荐表现有何变化？" },
 ];
@@ -351,7 +380,7 @@ const geoSteps = [
   --frame-gap: clamp(24px, 2.2vw, 54px);
   --frame-pad-t: clamp(16px, 2.2dvh, 32px);
   --frame-pad-b: clamp(22px, 3dvh, 40px);
-  --divider-width: clamp(10px, 0.9vw, 16px);
+  --divider-width: clamp(2px, 0.18vw, 3px);
 }
 
 #solutions::before {
@@ -414,13 +443,13 @@ const geoSteps = [
 
 #solutions .frame-divider {
   position: absolute;
-  top: -5%;
-  bottom: -5%;
+  top: -3%;
+  bottom: -3%;
   width: var(--divider-width);
   margin-left: calc(var(--divider-width) * -0.5);
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: linear-gradient(180deg, #2b8cff00, #176aff 36%, #def3ff 50%, #176aff 64%, #2b8cff00);
-  filter: drop-shadow(0 0 5px #207aff) drop-shadow(0 0 18px #176affaa);
+  background: linear-gradient(180deg, #2b8cff00, #176aff 36%, #cfe9ff 50%, #176aff 64%, #2b8cff00);
+  filter: drop-shadow(0 0 3px #207aff99) drop-shadow(0 0 10px #176aff66);
 }
 
 #solutions .frame-divider--1 {
@@ -437,7 +466,7 @@ const geoSteps = [
   }
 }
 
-/* Shared by the eleven home sections, including child component roots. */
+
 section {
   --home-width: var(--screen-width, 90%);
   --home-gap: clamp(20px, 1.8vw, 40px);
@@ -764,6 +793,19 @@ section[id] .hero-stats-inner {
 
 .cloud-band+.cloud-band {
   border-top: 1px solid #d6e1ef;
+}
+
+.cloud-value {
+  margin: 0 0 8px;
+  color: #506681;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media(max-width: 1000px) {
+  .cloud-value {
+    display: none;
+  }
 }
 
 .cloud-heading h3 {
@@ -1099,6 +1141,8 @@ section[id] .hero-stats-inner {
 }
 
 #news .news-index {
+  max-width: 1080px;
+  margin-inline: auto;
   border-top: 1px solid #dbe5f2;
 }
 
@@ -1314,6 +1358,72 @@ section[id] .hero-stats-inner {
 
   #products :deep(.product-list li) {
     padding: 6px 10px;
+  }
+}
+
+#hero .geo-brand p {
+  white-space: normal;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+#hero .geo-promise {
+  font-size: clamp(16px, 5.5cqi, 28px);
+}
+
+#hero .geo-wordmark {
+  font-size: clamp(32px, 11cqi, 68px);
+}
+
+#hero .hero-kicker {
+  font-size: clamp(15px, 4cqi, 22px);
+}
+
+#partners {
+  background: linear-gradient(180deg, #edf5ff, white 72%);
+}
+
+.partner-grid {
+  list-style: none;
+  padding: 0;
+  margin: clamp(24px, 5vh, 64px) auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #d7e4f5;
+  border: 1px solid #d7e4f5;
+}
+
+.partner-grid li {
+  background: white;
+  text-align: center;
+  padding: clamp(32px, 6vh, 78px) 8px;
+}
+
+.partner-grid span {
+  color: #285ca7;
+  font-size: 14px;
+  letter-spacing: .1em;
+}
+
+.partner-grid h3 {
+  margin: 12px 0 0;
+  color: #122c52;
+  font-size: clamp(18px, 1.6vw, 28px);
+  text-wrap: balance;
+}
+
+@media(max-width:760px) {
+  .partner-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .partner-grid li {
+    padding: 24px 6px;
+  }
+
+  .partner-grid h3 {
+    font-size: 16px;
   }
 }
 </style>

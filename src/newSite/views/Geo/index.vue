@@ -4,11 +4,12 @@ const ReportExample = defineAsyncComponent(() => import('./ReportExample.vue'))
 const expanded = ref(false)
 const preview = ref(null)
 const trigger = ref(null)
-const closing = ref(null)
+
 let observer
 onUnmounted(() => observer?.disconnect())
 
-async function showExample() {
+async function showExample(event) {
+  trigger.value = event.currentTarget
   observer?.disconnect()
   expanded.value = true
   await nextTick()
@@ -28,7 +29,7 @@ async function exitExample() {
   observer?.disconnect()
   expanded.value = false
   await nextTick()
-  closing.value.scrollIntoView({ block: 'start', behavior: 'instant' })
+  trigger.value.closest('section').scrollIntoView({ block: 'start', behavior: 'instant' })
   trigger.value.focus({ preventScroll: true })
 }
 import { Document, Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
@@ -39,10 +40,10 @@ import SiteFooter from '../../layout/SiteFooter.vue'
 
 const audit = '/contact.html?topic=geo#book'
 const benefits = [
-  [View, '品牌可见度分析', '客户提出哪些问题时，AI 会提到您的品牌？', '按平台和问题查看品牌出现的频率与推荐位置，找出尚未覆盖的选购场景。'],
-  [DataAnalysis, '竞争品牌对比', '哪些选购场景中，竞争对手更常被推荐？', '对照同一问题下的推荐顺序和理由，了解竞争对手在哪些产品特点上更受关注。'],
-  [Link, '引用来源分析', 'AI 介绍您的产品时，引用了哪些资料？', '沿回答中的引用链接核对官网与第三方资料，找出过时的参数和缺失的产品信息。'],
-  [List, '优化建议与行动清单', '哪些内容需要优先优化？', '列出优先更新的页面、需要补充的资料和复测问题，方便团队执行并验证变化。']
+  [View, '全球多平台监测', '不同市场的客户能否找到品牌？', '按平台、语种与市场对比同一类选购问题，识别品牌较少出现的场景。'],
+  [List, '企业品牌知识优化', 'AI 介绍的产品信息是否准确？', '核对产品参数、企业资质与服务范围，统一官网、产品手册与常见问答中的关键事实。'],
+  [Link, '引用来源与内容分析', '哪些资料影响了品牌呈现？', '沿公开引用链接核对原文，对比竞品资料，定位过期信息和缺失的选型依据。'],
+  [DataAnalysis, '营销效果关联分析', '品牌曝光能否带来有效询盘？', '在来源可识别时，结合官网访问与销售线索分析询盘质量，单独记录来源不明的访问。']
 ]
 const cards = { monitor: layers, avi: metrics }
 const aliases = { avi: 'engines', report: 'scenarios' }
@@ -80,10 +81,12 @@ const engines = [
             <div class="actions">
               <RouterLink class="btn btn-primary btn-lg" :to="audit">申请免费 GEO 诊断 →
               </RouterLink>
+              <button type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
+                :aria-expanded="expanded" @click="showExample">查看诊断报告示例</button>
               <div class="report-tags">
                 <span>品牌可见度分析</span>
                 <span>竞品表现对比</span>
-                <span>引用信源分析</span>
+                <span>引用来源分析</span>
                 <span>优化方向建议</span>
               </div>
             </div>
@@ -118,7 +121,7 @@ const engines = [
               <Histogram aria-hidden="true" />竞品对比
             </span>
             <span>
-              <Connection aria-hidden="true" />信源溯源
+              <Connection aria-hidden="true" />引用溯源
             </span>
             <span>
               <TrendCharts aria-hidden="true" />持续优化
@@ -196,6 +199,8 @@ const engines = [
               <div v-if="fields" class="fields">{{ fields }}</div>
             </article>
           </div>
+          <button type="button" class="btn btn-outline report-open" aria-controls="report-example"
+            :aria-expanded="expanded" @click="showExample">查看诊断报告示例 →</button>
         </template>
 
         <CustomerPractice v-else-if="part.id === 'practice'" />
@@ -218,13 +223,13 @@ const engines = [
         <div v-else-if="part.id === 'report'" class="rows">
           <div class="geo-list-head">
             <span>行业</span>
+            <span>典型 AI 搜索问题</span>
             <span>优化重点</span>
-            <span>重点监测指标</span>
           </div>
-          <article class="reveal" v-for="[name, focus, indicators] in industries" :key="name">
+          <article class="reveal" v-for="[name, question, focus] in industries" :key="name">
             <h3>{{ name }}</h3>
-            <p>{{ focus }}</p>
-            <p class="output">{{ indicators }}</p>
+            <p>{{ question }}</p>
+            <p class="output">{{ focus }}</p>
           </article>
         </div>
       </template>
@@ -240,16 +245,16 @@ const engines = [
   </section>
   <section v-show="expanded" id="report-example" ref="preview" class="geo-page" tabindex="-1" aria-label="品牌诊断报告示例"
     @keydown.esc="exitExample">
+    <button type="button" class="btn btn-outline report-open" @click="exitExample">← 返回原位置</button>
     <ReportExample v-if="expanded" :audit="audit" />
   </section>
-  <section id="geo-closing" ref="closing" class="geo-page geo-closing">
-    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="您的品牌，在 AI 搜索中表现如何？"
-      desc="申请 GEO 诊断，提交您的品牌名称、官网和目标市场，了解您的品牌在主流 AI 搜索平台上的表现，发现影响品牌曝光与推荐的关键因素，获取针对性的优化建议。" primary-text="申请免费 GEO 诊断"
-      :primary-to="audit" secondary-text="查看全栈 GEO 智擎" secondary-to="/products.html#cloud1">
+  <section id="geo-closing" class="geo-page geo-closing">
+    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="了解您的品牌在 AI 搜索中的表现"
+      desc="提交品牌名称、企业官网与目标市场，获取品牌可见度分析、竞品对比及针对性的优化建议。" primary-text="申请免费 GEO 诊断" :primary-to="audit" secondary-text="">
       <template #actions>
-        <button ref="trigger" type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
+        <button type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
           :aria-expanded="expanded" @click="showExample">
-          查看报告示例
+          查看诊断报告示例
         </button>
       </template>
     </PageContact>
@@ -258,6 +263,24 @@ const engines = [
 </template>
 
 <style scoped>
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.actions .report-tags {
+  flex-basis: 100%;
+  margin-top: 4px;
+}
+
+.report-open {
+  display: flex;
+  width: fit-content;
+  margin: 20px auto;
+}
+
 #report-example {
   background: #f1f6ff;
   outline: none;

@@ -12,7 +12,7 @@
           <circle cx="9" cy="7.5" r="3.5" />
           <path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4.5a3.2 3.2 0 0 1 0 6.2M18 14.5c2.7.6 4 2.2 4 5" />
         </svg>
-        <span><span class="sr-only">适用对象：</span>{{ suite.audience }}</span>
+        <span>{{ suite.audience }}</span>
       </p>
       <RouterLink :to="suite.to">
         {{ suite.action }}
@@ -30,8 +30,8 @@ const suites = [
     id: "global",
     order: 0,
     en: "GLOBAL GO-TO-MARKET",
-    name: "制造业出海与全球市场拓展",
-    audience: "出口制造企业、专精特新工厂、广交会及海外展会参展商。",
+    name: "让一次展会，成为全年的增长起点",
+    audience: "为出口制造企业连接展前推广、现场获客与展后跟进，持续获取海外商机。",
     action: "查看制造业出海方案",
     to: "/solutions.html#global",
     image: "/website/industry.webp",
@@ -40,8 +40,8 @@ const suites = [
     id: "operator",
     order: 1,
     en: "TELECOM TOKEN FINOPS",
-    name: "运营商 AI 业务管理与成本治理",
-    audience: "三大运营商集团、省级及地市级产品部门、政企 DICT 部门及渠道网格团队。",
+    name: "从算力供给，到场景经营",
+    audience: "帮助通信运营商分析 AI 用量与成本，面向不同企业客户设计服务方案。",
     action: "查看运营商方案",
     to: "/solutions.html#operator",
     image: "/website/business.webp",
@@ -50,8 +50,8 @@ const suites = [
     id: "public",
     order: 2,
     en: "TRUSTED COMMUNICATIONS",
-    name: "政企可信传播与品牌声誉管理",
-    audience: "政企宣传部门、融媒体中心、央国企品牌宣传部门及党群工作部门。",
+    name: "让每一次表达，都有据可循",
+    audience: "帮助政企机构统一知识来源、审核发布内容，让重要表述有据可查。",
     action: "查看政企传播方案",
     to: "/solutions.html#public",
     image: "/website/acquisition.webp",

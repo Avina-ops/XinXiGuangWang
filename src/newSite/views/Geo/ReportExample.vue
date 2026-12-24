@@ -9,12 +9,12 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
   <div class="sample-report">
     <header>
       <div>
-        <div class="sec-tag">GEO REPORT · 模拟数据</div>
+        <div class="sec-tag">GEO REPORT</div>
         <h2>品牌诊断报告示例</h2>
         <div class="heading-rule" aria-hidden="true"></div>
       </div>
     </header>
-    <p>示例品牌 · 家用净水器 ｜ 20 个选购问题 × 4 个 AI 平台，共 80 条回答。以下数据仅用于展示报告形式。</p>
+    <p>家用净水器 · 中国大陆市场 · 7 天监测周期｜20 个选购问题 × 4 个 AI 平台，每组采集 1 条回答，共 80 条。以下数据仅用于展示报告形式。</p>
     <div class="report-grid">
       <article class="summary">
         <h3>品牌可见度 · 提及率</h3>
@@ -45,7 +45,7 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
         <p>按回答中出现的 100 次引用统计。</p>
       </article>
       <article>
-        <h3>品牌信息准确性</h3>
+        <h3>信息准确率</h3>
         <strong>90%</strong>
         <p>对照官网核查 50 条产品信息，45 条准确。其余 5 条涉及旧版滤芯寿命和保修期限。</p>
       </article>

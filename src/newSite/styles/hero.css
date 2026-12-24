@@ -112,6 +112,9 @@
   background:
     linear-gradient(90deg, #020b1c88 32%, transparent 68%),
     url("/website/geo-skyline.jpg") right bottom / cover no-repeat;
+  /* 左缘渐隐，让右侧配图与左侧文案自然衔接 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 72%);
+  mask-image: linear-gradient(90deg, transparent 30%, #000 72%);
 }
 @media (max-width: 1000px) {
   .hero::before {
@@ -120,6 +123,8 @@
         100% 460px no-repeat,
       url("/website/geo-skyline.jpg") right bottom / auto 460px no-repeat
         #010b1a;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 .hero-layout {

@@ -3,9 +3,9 @@
     <div class="tech-wrap">
       <div class="os-intro reveal">
         <div class="sec-tag">AGENTIC OS</div>
-        <h2 id="os-title">让 AI 智能体协同工作， 让复杂业务有序推进</h2>
+        <h2 id="os-title">让 AI 深入业务流程，让每一步执行可控</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p>连接企业知识、业务系统与 AI 模型，让智能体分工处理获客、内容制作、销售跟进和效果分析。关键决策由团队审核。</p>
+        <p>统一管理企业知识，协调多个智能体分工执行任务。关键决策由业务人员审核，执行记录可追溯。</p>
         <RouterLink to="/technology.html" class="os-link">
           深入了解技术架构
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -17,12 +17,12 @@
       <div class="simulation reveal" :class="{ running: playing }">
         <div class="network" role="group" aria-label="选择智能体查看分工">
           <svg class="connections" viewBox="0 0 720 400" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <ellipse cx="360" cy="200" rx="290" ry="171" stroke="#799ed840" stroke-dasharray="2 7" />
-            <ellipse cx="360" cy="200" rx="335" ry="144" stroke="#799ed82e" />
+            <ellipse cx="360" cy="200" rx="290" ry="171" stroke="#7fb6ff2e" stroke-dasharray="3 9" />
+            <ellipse cx="360" cy="200" rx="335" ry="144" stroke="#7fb6ff1c" />
             <g v-for="(agent, i) in agents" :key="agent.name">
-              <path :d="agent.path" stroke="#70b9ff4d" />
-              <path v-if="i === active" class="signal" :d="agent.path" stroke="#7ee7ff" stroke-width="2"
-                stroke-linecap="round" pathLength="100" stroke-dasharray="22 78" />
+              <path :d="agent.path" stroke="#86c6ff3d" stroke-width="1.2" stroke-linecap="round" />
+              <path v-if="i === active" class="signal" :d="agent.path" stroke="#8ceaff" stroke-width="2"
+                stroke-linecap="round" pathLength="100" stroke-dasharray="26 74" />
             </g>
           </svg>
           <div class="core" aria-hidden="true">
@@ -40,18 +40,18 @@
                   <stop offset="1" stop-color="#b2dfff" />
                 </linearGradient>
               </defs>
-              <circle cx="130" cy="130" r="122" stroke="#7fcbff55" stroke-dasharray="1 6" />
-              <g class="threads" stroke="url(#os-thread)" stroke-width=".9">
-                <ellipse v-for="n in 32" :key="n" cx="130" cy="130" rx="116" ry="81"
-                  :transform="'rotate(' + (n * 5.625) + ' 130 130)'" />
+              <circle cx="130" cy="130" r="122" stroke="#7fcbff3d" stroke-dasharray="1 8" />
+              <g class="threads" stroke="url(#os-thread)" stroke-width=".8">
+                <ellipse v-for="n in 24" :key="n" cx="130" cy="130" rx="116" ry="81"
+                  :transform="'rotate(' + (n * 7.5) + ' 130 130)'" />
               </g>
               <circle cx="130" cy="130" r="80" fill="url(#os-sphere)" stroke="#87edff" />
-              <circle cx="130" cy="130" r="73" stroke="#82cfff55" />
+              <circle cx="130" cy="130" r="73" stroke="#82cfff40" />
             </svg>
             <span>Agentic OS</span>
           </div>
           <button v-for="(agent, i) in agents" :key="agent.name" type="button" class="agent"
-            :style="{ left: agent.x, top: agent.y }" :aria-pressed="i === active" aria-controls="agent-example"
+            :style="{ left: agent.x, top: agent.y }" :aria-pressed="i === active" aria-controls="agent-role"
             @pointerenter="$event.pointerType === 'mouse' && (select(i))" @click="select(i)">
             <span class="symbol">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
@@ -64,16 +64,15 @@
         </div>
         <div class="example">
           <div class="example-head">
-            <span>协同示例</span>海外询盘跟进
             <button type="button" class="playback" :aria-label="paused ? '继续演示' : '暂停演示'" @click="paused = !paused">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path :d="paused ? 'M7 4v16l13-8Z' : 'M6 5h4v14H6zM14 5h4v14h-4z'" />
               </svg>
             </button>
           </div>
-          <div id="agent-example" :aria-live="paused ? 'polite' : 'off'" aria-atomic="true">
+          <div id="agent-role" :aria-live="paused ? 'polite' : 'off'" aria-atomic="true">
             <p v-for="(agent, i) in agents" :key="agent.name" :aria-hidden="i !== active">
-              <span>{{ agent.task }}</span>{{ agent.example }}
+              <span>{{ agent.task }}</span>{{ agent.responsibility }}
             </p>
           </div>
         </div>
@@ -88,25 +87,25 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 const agents = [
   {
     name: "获客", task: "识别商机",
-    example: "海外买家从英文官网询问工业泵选型。获客智能体提取流量、扬程和交付地区，登记询盘来源。",
+    responsibility: "归集官网、展会与社交平台的客户需求，识别意向产品与商机来源。",
     x: "15%", y: "22%", path: "M108 88 H171 C240 88 244 200 360 200",
     icon: "M18 10a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-4 4V2m0 3h4m-3 11 6 6",
   },
   {
-    name: "内容", task: "准备回复",
-    example: "内容智能体根据询盘参数查找产品规格书，起草英文选型建议，并附上对应的资料出处。",
+    name: "内容", task: "内容编制",
+    responsibility: "调用经审核的企业知识，生成产品介绍、销售问答与推广文案，并保留资料出处。",
     x: "85%", y: "22%", path: "M360 200 C476 200 480 88 549 88 H612",
     icon: "M13 3H5v18h14v-8M8 8h4m-4 4h2m3-1 7-7 2 2-7 7-3 1zM8 17h8",
   },
   {
     name: "销售", task: "安排跟进",
-    example: "销售智能体把英文草稿交给客户经理核对。负责人确认报价和交期后发送回复，并安排下次回访。",
+    responsibility: "依据客户需求与销售进度安排跟进，涉及报价和交付承诺时提交负责人审核。",
     x: "85%", y: "78%", path: "M360 200 C476 200 480 312 549 312 H612",
     icon: "M3 4h18v13H10l-6 4v-4H3zM8 10l3 3 5-6",
   },
   {
-    name: "分析", task: "复盘渠道",
-    example: "分析智能体把这条询盘的来源、报价和跟进记录关联起来，帮助团队比较不同渠道的有效询盘与成交情况。",
+    name: "分析", task: "经营分析",
+    responsibility: "关联营销投入、客户线索与成交记录，比较各渠道的获客成本与转化表现。",
     x: "15%", y: "78%", path: "M108 312 H171 C240 312 244 200 360 200",
     icon: "M3 3v18h18M7 16v-3m5 3V9m5 7v-5M6 9l6-5 4 2 5-4",
   },
@@ -152,8 +151,53 @@ onUnmounted(() => {
 
 <style scoped>
 .technology {
+  position: relative;
+  isolation: isolate;
   color: white;
-  background: radial-gradient(ellipse at 72% 44%, #103774 0%, #091f47 26%, transparent 58%), #04132b;
+  background:
+    radial-gradient(ellipse at 72% 44%, #103774 0%, #091f47 26%, transparent 58%),
+    radial-gradient(ellipse at 16% 82%, #0c2a5c 0%, transparent 52%),
+    #04132b;
+}
+
+/* 网格底纹 + 金色角标，沿用「深入行业场景」板块的装饰语言 */
+.technology::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, #8dbeff0f 1px, transparent 1px),
+    linear-gradient(to bottom, #8dbeff0f 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 82% at 50% 48%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 82% at 50% 48%, #000 30%, transparent 100%);
+}
+
+.technology::after {
+  content: "";
+  position: absolute;
+  inset: clamp(12px, 1.8vw, 26px);
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--brand-gold), var(--brand-gold)),
+    linear-gradient(var(--brand-gold), var(--brand-gold)),
+    linear-gradient(var(--brand-gold), var(--brand-gold)),
+    linear-gradient(var(--brand-gold), var(--brand-gold)),
+    linear-gradient(var(--brand-gold), var(--brand-gold)),
+    linear-gradient(var(--brand-gold), var(--brand-gold)),
+    linear-gradient(var(--brand-gold), var(--brand-gold)),
+    linear-gradient(var(--brand-gold), var(--brand-gold));
+  background-repeat: no-repeat;
+  background-size: 18px 2px, 2px 18px, 18px 2px, 2px 18px, 18px 2px, 2px 18px, 18px 2px, 2px 18px;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+  opacity: .35;
 }
 
 .tech-wrap {
@@ -217,7 +261,7 @@ onUnmounted(() => {
   place-items: center;
   width: min(38cqi, 43dvh);
   aspect-ratio: 1;
-  background: radial-gradient(circle, #1877ff70, transparent 70%);
+  background: radial-gradient(circle, #1877ff59, transparent 72%);
 }
 
 .core span {
@@ -255,10 +299,11 @@ button:focus-visible,
   place-items: center;
   width: clamp(54px, 8.5cqi, 80px);
   aspect-ratio: 1;
-  border: 1px solid #79baf98c;
+  border: 1px solid #7fc7ff59;
   border-radius: 50%;
-  color: #a7d9ff;
-  background: #092349;
+  color: #a9cdf0;
+  background: radial-gradient(circle at 50% 30%, #14376e, #081d3d 74%);
+  box-shadow: inset 0 0 18px #2f7bff2e;
 }
 
 .symbol svg {
@@ -273,16 +318,19 @@ button:focus-visible,
 
 .agent[aria-pressed=true] .symbol,
 .agent:hover .symbol {
-  color: #031d43;
-  background: #8de7ff;
-  box-shadow: 0 0 0 6px #77daff1a, 0 0 36px #409bff55;
+  color: #04203f;
+  background: radial-gradient(circle at 50% 28%, #b9f4ff, #6cd3ff 72%);
+  box-shadow: 0 0 0 6px #77daff12, 0 0 30px #409bff4d;
 }
 
 .example {
   width: min(92%, 680px);
-  margin: 16px auto 0;
-  border-top: 1px solid #a1ceff47;
-  padding-top: 14px;
+  margin: 18px auto 0;
+  padding: 10px 16px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff0f, #ffffff04);
+  border: 1px solid #8ec4ff24;
+  box-shadow: inset 0 1px #ffffff12;
 }
 
 .example-head {
@@ -303,7 +351,7 @@ button:focus-visible,
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid #8ab5e380;
+  border: 1px solid #8ab5e35c;
   border-radius: 50%;
 }
 
@@ -313,14 +361,19 @@ button:focus-visible,
 }
 
 .playback:hover {
-  background: #195199
+  background: #ffffff14;
+  border-color: #a7d8ff99
 }
 
-#agent-example {
+.signal {
+  filter: drop-shadow(0 0 5px #7ee7ff8c)
+}
+
+#agent-role {
   display: grid
 }
 
-#agent-example p {
+#agent-role p {
   grid-area: 1/1;
   color: #c4d4ec;
   margin: 10px 0 0;
@@ -328,12 +381,12 @@ button:focus-visible,
   line-height: 1.8;
 }
 
-#agent-example span {
+#agent-role span {
   margin-right: 1em;
   color: #83e2ff
 }
 
-#agent-example [aria-hidden=true] {
+#agent-role [aria-hidden=true] {
   visibility: hidden
 }
 
@@ -355,7 +408,7 @@ button:focus-visible,
     transition: background .3s, color .3s, box-shadow .3s
   }
 
-  #agent-example [aria-hidden=false] {
+  #agent-role [aria-hidden=false] {
     animation: appear .32s ease-out
   }
 }
@@ -417,7 +470,7 @@ button:focus-visible,
 
   .example {
     margin-top: 8px;
-    padding-top: 10px
+    padding: 8px 12px 12px
   }
 
   .os-link {
