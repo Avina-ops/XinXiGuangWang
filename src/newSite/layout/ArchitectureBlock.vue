@@ -78,7 +78,7 @@
         <li v-for="(item, i) in mechanisms" :key="item.title">
           <button type="button" :aria-expanded="expanded === i" :aria-controls="'mechanism-' + i"
             @pointerenter="$event.pointerType === 'mouse' && (expanded = i)"
-            @click="expanded = expanded === i ? null : i">
+            @click="expanded = $event.detail && $event.pointerType === 'mouse' ? i : expanded === i ? null : i">
             <span class="name"><span class="mechanism-index" aria-hidden="true">0{{ i + 1 }}</span>{{ item.title
             }}<small lang="en">{{ item.en }}</small></span>
             <span class="summary">{{ item.summary }}</span>
@@ -105,20 +105,19 @@ import { layers, mechanisms } from "../data/architecture";
 import GovernanceSection from "../views/Technology/GovernanceSection.vue";
 
 import {
-  Monitor, Platform, SetUp, Connection, Coin, Cpu, OfficeBuilding, ChatDotRound,
-  VideoPlay, Promotion, Link, Sunrise, Document, DataAnalysis, Briefcase, Grid,
-  Box, Wallet, Edit, Lock, Tickets, Message, Share, Switch, Tools, Notebook,
-  User, Files, Collection, Refresh, DataLine, Cloudy, MostlyCloudy, Location, FullScreen,
+  Platform, Sunrise, Document, DataAnalysis, Briefcase, Connection, Share, Switch,
+  Tools, User, SetUp, Cpu, Lock, Tickets, Wallet, Coin, Files, Collection, Notebook,
+  Refresh, Link, Box, Grid, OfficeBuilding, MostlyCloudy, Cloudy, FullScreen,
 } from "@element-plus/icons-vue";
 
 // 每行首个图标对应层级，其余按组件顺序排列。
 const layerIcons = [
-  [Monitor, OfficeBuilding, ChatDotRound, VideoPlay, Promotion, Link],
-  [Platform, Sunrise, Document, DataAnalysis, Briefcase, Grid],
-  [SetUp, Box, Wallet, Edit, Lock, Tickets, Message],
-  [Connection, Share, Switch, Tools, Notebook, User],
-  [Coin, Files, Collection, Refresh, Cpu, Share, DataLine],
-  [MostlyCloudy, Cloudy, Box, Cpu, Promotion, Location, FullScreen],
+  [Platform, Sunrise, Document, DataAnalysis, Briefcase],
+  [Connection, Share, Switch, Tools, User],
+  [SetUp, Cpu, Lock, Tickets, Wallet],
+  [Coin, Files, Collection, Notebook, Refresh],
+  [Link, Tools, Share, Grid, OfficeBuilding],
+  [MostlyCloudy, Cloudy, Box, Cpu, FullScreen],
 ];
 
 const activeLayer = ref(null);

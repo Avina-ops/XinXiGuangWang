@@ -81,36 +81,36 @@
     </g>
   </g>
   <g text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-weight="600" font-size="22" fill="#effaff">
-    <text x="340" y="408">智能中枢</text>
+    <text x="340" y="408">Agentic OS</text>
     <g transform="translate(200 92)">
       <use xlink:href="#pod"/>
       <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cy="-10" rx="14" ry="6"/><path d="M-14-10V10a14 6 0 0 0 28 0V-10M-14 0a14 6 0 0 0 28 0"/></g>
-      <text y="59">数据</text>
+      <text y="59">企业知识</text>
     </g>
     <g transform="translate(480 92)">
       <use xlink:href="#pod"/>
       <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0-18 16-9V9L0 18-16 9V-9ZM-16-9 0 0 16-9M0 0V18"/></g>
-      <text y="59">模型</text>
+      <text y="59">模型调度</text>
     </g>
     <g transform="translate(620 260)">
       <use xlink:href="#pod"/>
       <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="-18" y="-14" width="36" height="25" rx="3"/><path d="M-12 3h5l5-10 5 13 4-6h6M0 11v6m-8 0H8"/></g>
-      <text y="59">监测</text>
+      <text y="59">运行监测</text>
     </g>
     <g transform="translate(480 428)">
       <use xlink:href="#pod"/>
       <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-15-15h12v12h-12ZM3-15h12v12H3ZM-15 3h12v12h-12ZM3 3h12v12H3Z"/></g>
-      <text y="59">应用</text>
+      <text y="59">业务应用</text>
     </g>
     <g transform="translate(200 428)">
       <use xlink:href="#pod"/>
       <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="17"/><path d="M-7-9 0-1 7-9M0-1V10M-7 0H7M-7 5H7"/></g>
-      <text y="59">成本</text>
+      <text y="59">成本治理</text>
     </g>
     <g transform="translate(60 260)">
       <use xlink:href="#pod"/>
       <g transform="translate(0 -16)" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0-18 15-12V0Q15 11 0 18Q-15 11-15 0V-12ZM-7-1l5 5 9-10"/></g>
-      <text y="59">权限</text>
+      <text y="59">安全管控</text>
     </g>
   </g>
 </svg>

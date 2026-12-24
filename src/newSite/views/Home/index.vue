@@ -4,7 +4,7 @@
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
-          <div class="hero-kicker">新熙科技 · Agentic MarTech</div>
+          <div class="hero-kicker">新熙GEO · Agentic MarTech</div>
           <h1 class="geo-wordmark">让世界看见你<br><strong>让增长可衡量</strong></h1>
           <p class="geo-promise">面向全球与本土的数智化全域增长平台</p>
           <div class="heading-rule" aria-hidden="true"></div>
@@ -298,6 +298,10 @@
     <PageContact eyebrow="GET IN TOUCH" title="开启企业增长的下一步" desc="告诉我们您的业务需求与目标市场，新熙科技将为您提供针对性的产品演示与解决方案建议。"
       primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请免费 GEO 诊断"
       secondary-to="/contact.html?topic=geo#book" />
+    <nav class="governance-links" aria-label="智能体治理能力">
+      <RouterLink v-for="[key, label] in governanceLinks" :key="key"
+        :to="{ path: '/technology.html', query: { governance: key }, hash: '#governance' }">{{ label }}</RouterLink>
+    </nav>
   </PageClosing>
 </template>
 
@@ -314,6 +318,11 @@ import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
 
 import { cases } from "../Cases/cases";
+
+const governanceLinks = [
+  ["security", "安全与权限管理"], ["observability", "全链路追踪"],
+  ["quality", "质量评测"], ["cost", "成本治理"],
+];
 
 const partners = cases.filter((item, index) =>
   cases.findIndex(entry => entry.industry === item.industry) === index
@@ -1384,11 +1393,11 @@ section[id] .hero-stats-inner {
 }
 
 #hero .geo-promise {
-  font-size: clamp(16px, 5.5cqi, 28px);
+  font-size: clamp(15px, 4.2cqi, 22px);
 }
 
 #hero .geo-wordmark {
-  font-size: clamp(32px, 11cqi, 68px);
+  font-size: clamp(28px, 8.6cqi, 52px);
 }
 
 #hero .hero-kicker {
@@ -1440,6 +1449,42 @@ section[id] .hero-stats-inner {
 
   .partner-grid h3 {
     font-size: 16px;
+  }
+}
+
+.governance-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  background: linear-gradient(105deg, #092451, #113e75, #092451);
+  border-block: 1px solid #89ccff42;
+}
+
+.governance-links a {
+  text-align: center;
+  color: #e1f2ff;
+  font-size: clamp(15px, 1.15vw, 20px);
+  font-weight: 600;
+  padding: clamp(18px, 3vh, 32px) 6px;
+  transition: background .2s, color .2s;
+}
+
+.governance-links a+a {
+  border-left: 1px solid #89ccff42;
+}
+
+.governance-links a:is(:hover, :focus-visible) {
+  color: white;
+  background: #388ee945;
+}
+
+@media(max-width: 680px) {
+  .governance-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .governance-links a:nth-child(n+3) {
+    border-top: 1px solid #89ccff42;
   }
 }
 </style>

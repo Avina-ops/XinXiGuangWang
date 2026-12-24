@@ -6,20 +6,20 @@
         <div class="sec-tag cyan">AI GOVERNANCE</div>
         <h2 class="sec-title">智能体<span class="hl">治理体系</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">统一管理数据访问、运行质量、模型成本与版本发布。</p>
+        <p class="sec-desc">从知识接入到任务执行与版本更新，统一管理访问权限、运行质量和资源成本。</p>
       </div>
       <div class="timeline reveal" role="group" aria-label="选择治理维度">
         <button v-for="(item, index) in dimensions" :key="item.key" type="button" :style="{ '--column': index + 1 }"
           :aria-pressed="current === item" aria-controls="governance-detail" @mouseenter="current = item"
-          @click="current = item">
+          @focus="current = item" @click="current = item">
           <component :is="item.icon" aria-hidden="true" />
           <span class="dimension-title">{{ item.title }}</span>
           <small>{{ item.subtitle }}</small>
         </button>
       </div>
-      <div class="detail reveal">
-        <p id="governance-detail" aria-live="polite">{{ current.summary }}</p>
-        <RouterLink class="btn btn-primary" to="/technology.html#engineering">了解工程实现</RouterLink>
+      <div class="detail reveal" id="governance-detail" aria-live="polite" aria-atomic="true">
+        <p>{{ current.summary }}</p>
+        <p class="business-value">{{ current.value }}</p>
       </div>
     </div>
   </section>
@@ -32,28 +32,34 @@ import { Lock, DataLine, CircleCheck, Wallet, Refresh, Coin } from "@element-plu
 
 const dimensions = [
   {
-    key: "security", title: "安全合规", icon: Lock, subtitle: "权限控制 · 合规审计",
-    summary: "按角色限定资料与工具的访问范围，记录关键操作和审批结果。",
+    key: "security", title: "安全与权限治理", icon: Lock, subtitle: "角色权限 · 操作审计",
+    summary: "按岗位与业务范围配置数据访问和工具调用权限，对敏感操作设置审批节点，记录执行人和审批结果。",
+    value: "企业可以明确谁能访问哪些资料、执行哪些操作，并在需要时追查责任。",
   },
   {
-    key: "observability", title: "运行监测", icon: DataLine, subtitle: "运行指标 · 链路追踪",
-    summary: "结合运行指标和日志，定位响应延迟与调用失败的环节。",
+    key: "observability", title: "全链路可观测性", icon: DataLine, subtitle: "运行监测 · 链路追踪",
+    summary: "关联任务执行、知识检索、模型调用与工具响应记录，结合耗时和异常信息定位问题环节。",
+    value: "运维团队可以更快判断故障影响范围，缩短业务排查时间。",
   },
   {
-    key: "quality", title: "质量管理", icon: CircleCheck, subtitle: "质量评估 · 人工复核",
-    summary: "对比不同版本的输出质量，由业务人员复核关键结果。",
+    key: "quality", title: "智能体质量评测", icon: CircleCheck, subtitle: "标准测试 · 人工复核",
+    summary: "以典型业务问题建立测试集，比较不同版本的事实准确性、规则遵循情况与任务完成质量，关键结果交由人工复核。",
+    value: "业务团队可以在更新前识别质量变化，降低错误结果进入正式流程的风险。",
   },
   {
-    key: "cost", title: "成本管理", icon: Wallet, subtitle: "用量统计 · 费用归集",
-    summary: "按模型统计输入与输出用量，将费用归入对应项目。",
+    key: "cost", title: "AI FinOps 成本治理", icon: Wallet, subtitle: "用量计量 · 预算分析",
+    summary: "按模型、应用与项目记录 Token 用量，结合计费规则归集调用费用，对照预算分析支出变化。",
+    value: "企业可以据此调整模型选择与资源分配，为业务定价提供成本依据。",
   },
   {
-    key: "devops", title: "持续交付", icon: Refresh, subtitle: "自动测试 · 版本发布",
-    summary: "发布前运行回归测试，保留版本变更记录。",
+    key: "devops", title: "智能体生命周期管理", icon: Refresh, subtitle: "版本管理 · 发布控制",
+    summary: "管理智能体配置、技能和工作流版本，发布前执行回归测试，保留变更记录与回退方案。",
+    value: "团队可以明确每次更新的影响，在异常发生时恢复到已验证的版本。",
   },
   {
-    key: "data", title: "数据治理", icon: Coin, subtitle: "版本管理 · 来源追溯",
-    summary: "记录资料来源、版本和更新时间，便于核对引用原文。",
+    key: "data", title: "数据与知识治理", icon: Coin, subtitle: "来源追溯 · 版本控制",
+    summary: "登记企业资料的来源、版本、有效期与访问范围，更新时核查引用关系，标记失效内容。",
+    value: "业务人员可以核对引用原文，减少因资料过期或版本不一致造成的误差。",
   },
 ];
 
@@ -83,7 +89,8 @@ watch(() => route.query.governance, key => {
 
 .dimension-title {
   display: block;
-  white-space: nowrap;
+  text-wrap: balance;
+  font-size: clamp(14px, 1.24vw, 19px);
   letter-spacing: .05em;
   margin: 0 auto 6px;
 }
@@ -134,12 +141,18 @@ watch(() => route.query.governance, key => {
   color: #95eaff;
 }
 
+.detail .business-value {
+  color: #82dcff;
+  font-weight: 600;
+}
+
 .detail {
+  min-height: 9em;
   text-align: center
 }
 
 .detail p {
-  margin: 0 auto 30px;
+  margin: 0 auto 12px;
   max-width: 42em;
   color: #d5e6ff;
   font-size: clamp(16px, 1.3vw, 20px);

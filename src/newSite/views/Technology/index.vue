@@ -1,6 +1,6 @@
 <template>
   <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构"
-    intro="连接企业数据、AI 模型与业务系统，让智能体协同完成获客、内容生产与经营分析。">
+    intro="连接企业知识、AI 模型与业务系统，协调智能体分工执行任务，让关键决策可控、业务过程可查、执行结果可追溯。">
     <template #headline>新熙 Agentic OS<br />企业智能体平台</template>
     <template #backdrop>
       <svg class="tech-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
@@ -25,11 +25,12 @@
         </g>
       </svg>
     </template>
-    <img class="tech-orbit" src="./orbit.svg" width="680" height="500" alt="智能中枢连接数据、模型和应用，统一管理权限、监测和成本" />
+    <img class="tech-orbit" src="./orbit.svg" width="680" height="500" alt="Agentic OS 连接企业知识、模型调度与业务应用，统一管理安全、监测与成本" />
   </PageBanner>
 
-  <ArchitectureBlock tag="SIX-LAYER REFERENCE ARCHITECTURE" title="六层分布式" hl="参考架构" desc="业务应用接收请求，智能体按权限调用数据、模型与工具。"
-    mech-tag="CORE ENGINEERING" mech-title="智能体" mech-hl="工程机制" mech-desc="智能体如何检索知识、调用工具并协同执行任务？" />
+  <ArchitectureBlock tag="SIX-LAYER REFERENCE ARCHITECTURE" title="六层架构，支撑" hl="企业智能化应用"
+    desc="从底层资源、企业知识与系统接入，到模型调用、智能体协同与业务应用，各层分工协作，让不同业务共享数据与服务。" mech-tag="CORE ENGINEERING" mech-title="智能体核心"
+    mech-hl="工程机制" mech-desc="将企业知识、业务规则与系统工具转化为智能体可调用、可协同执行的业务能力。" />
 
   <!-- 稳定可靠的技术底座 -->
   <section class="section section-dark grid-bg-dark">
@@ -37,7 +38,8 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">TECHNICAL STRENGTH</div>
-        <h2 class="sec-title">稳定可靠的<span class="hl">技术底座</span></h2>
+        <h2 class="sec-title">面向企业级应用的<span class="hl">部署与运行保障</span></h2>
+        <p class="sec-desc">根据企业系统环境、数据管理与业务连续性要求，选择适合的部署方式与运行保障方案。</p>
       </div>
       <div class="strength-nums reveal">
         <div v-for="item in numbers" :key="item.label" class="strength-num">
@@ -55,9 +57,9 @@
   </section>
 
   <PageClosing>
-    <PageContact eyebrow="TECHNICAL CONSULTATION" title="探讨适合您的技术方案" desc="结合现有系统与部署需求，与新熙技术团队讨论接入方式和实施方案。"
-      primary-text="预约技术交流" primary-hover-text="联系我们" primary-to="/contact.html#book" secondary-text="查看产品中心"
-      secondary-to="/products.html" />
+    <PageContact eyebrow="TECHNICAL CONSULTATION" title="探索适合企业的智能化技术方案"
+      desc="围绕系统集成、企业知识管理、智能体应用与部署需求，与新熙技术团队共同规划实施路径。" primary-text="预约技术交流"
+      primary-to="/contact.html?topic=technology#book" secondary-text="查看行业解决方案" secondary-to="/solutions.html" />
   </PageClosing>
 </template>
 
@@ -69,17 +71,17 @@ import ArchitectureBlock from "../../layout/ArchitectureBlock.vue";
 import "./horizon.css";
 
 const numbers = [
-  { value: "71", unit: "项", label: "标准化能力组件" },
-  { value: "14+", label: "AI 引擎协议覆盖" },
-  { value: "6", unit: "层", label: "分布式参考架构" },
-  { value: "10", unit: "个", label: "核心功能子系统" },
+  { value: "6", unit: "层", label: "技术架构" },
+  { value: "3", unit: "大", label: "业务云" },
+  { value: "12", unit: "款", label: "标准产品" },
+  { value: "71", unit: "项", label: "标准化能力清单（含规划项）" },
 ];
 
 const strengths = [
-  { title: "安全稳定", text: "混合云部署、云防火墙、多地互备、服务治理、全方位监控，为业务保驾护航。" },
-  { title: "高效访问", text: "BGP 网络、CDN 加速、单页面技术，让用户无论身处全球何处都获得流畅体验。" },
-  { title: "智能高效", text: "大数据与人工智能技术，提供 BI 报表、智能客服、精准会员营销等能力。" },
-  { title: "弹性伸缩", text: "容器化技术与自研智能编排系统，自动部署、秒级扩缩容，从容应对流量高峰。" },
+  { title: "灵活部署", text: "根据数据边界和运维要求，评估云端订阅、专属虚拟私有云与私有化部署方案。" },
+  { title: "开放集成", text: "通过标准接口对接现有 CRM、ERP 与 OA 系统，按授权范围共享信息与调用服务。" },
+  { title: "稳定运行", text: "结合运行监测、异常告警与任务恢复机制，及时定位故障，降低业务中断风险。" },
+  { title: "弹性扩展", text: "根据任务量与业务高峰调整模型、算力和应用资源，满足不同阶段的使用需求。" },
 ];
 </script>
 
