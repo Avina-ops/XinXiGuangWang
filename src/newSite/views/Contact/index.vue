@@ -85,7 +85,7 @@
             <strong>{{ isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程' }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-              }}</span>{{ step }}</li>
+                  }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>

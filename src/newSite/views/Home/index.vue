@@ -1397,11 +1397,11 @@ section[id] .hero-stats-inner {
 }
 
 #hero .geo-wordmark {
-  font-size: clamp(28px, 8.6cqi, 52px);
+  font-size: clamp(26px, 7.6cqi, 44px);
 }
 
 #hero .hero-kicker {
-  font-size: clamp(15px, 4cqi, 22px);
+  font-size: clamp(16px, 4.8cqi, 26px);
 }
 
 #partners {
