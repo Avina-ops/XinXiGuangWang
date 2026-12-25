@@ -45,7 +45,6 @@
       <div class="geo-flow reveal" aria-label="GEO 营销四步流程">
         <template v-for="(step, i) in geoSteps" :key="step.name">
           <div class="geo-flow-node">
-            <span class="geo-flow-index" aria-hidden="true">0{{ i + 1 }}</span>
             <span class="geo-flow-icon" aria-hidden="true">
               <svg v-if="i === 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -70,7 +69,8 @@
                 <path d="M16.5 7h3v3" />
               </svg>
             </span>
-            <strong class="geo-flow-title">{{ step.name }}</strong>
+            <strong class="geo-flow-title"><span class="geo-flow-index" aria-hidden="true">0{{ i + 1 }}</span>{{
+              step.name }}</strong>
             <span class="geo-flow-desc">{{ step.question }}</span>
           </div>
         </template>
@@ -849,8 +849,9 @@ section[id] .hero-stats-inner {
   grid-template-columns: 1fr 1fr;
   /* 1px 缝隙露出底色，只在相邻卡片之间形成分隔线 */
   gap: 1px;
-  width: 100%;
+  width: min(100%, 460px);
   min-width: 0;
+  justify-self: end;
   border-radius: 16px;
   overflow: hidden;
   background: #8bbfff3d;
@@ -894,13 +895,11 @@ section[id] .hero-stats-inner {
   opacity: 1;
 }
 
-/* 右上角序号，增强数据面板的观感 */
+/* 标题左侧序号，增强数据面板的观感 */
 .geo-flow-index {
-  position: absolute;
-  top: clamp(14px, 1.4vw, 20px);
-  right: clamp(14px, 1.4vw, 20px);
-  font: 700 12px/1 var(--font-en);
-  letter-spacing: .16em;
+  margin-right: 10px;
+  font: 700 16px/1 var(--font-en);
+  letter-spacing: .08em;
   color: #5b8fc7;
   transition: color .25s ease;
 }
@@ -951,6 +950,10 @@ section[id] .hero-stats-inner {
   .featured {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .geo-flow {
+    justify-self: center;
   }
 }
 
