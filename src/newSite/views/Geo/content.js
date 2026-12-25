@@ -1,5 +1,5 @@
 export const chapters = [
-  {"id":"geo-hero","tag":"GENERATIVE ENGINE OPTIMIZATION","title":"让您的品牌\n成为 AI 的推荐之选","desc":"面向全球主流 AI 搜索平台，提供品牌洞察、竞争分析、内容优化与持续监测服务，帮助企业提升品牌在智能搜索时代的可见度与影响力。"},
+  {"id":"geo-hero","tag":"GENERATIVE ENGINE OPTIMIZATION","title":"让品牌在 AI 搜索中\n被看见、被推荐、被选择","desc":"面向全球主流 AI 搜索平台，提供品牌洞察、竞争分析、内容优化与持续监测服务，帮助企业提升品牌在智能搜索时代的可见度与影响力。"},
   {"id":"search-shift","tag":"SEO & GEO","title":"从搜索排名到 AI 推荐，品牌营销迎来新机遇","desc":"随着生成式人工智能改变用户获取信息与消费决策的方式，品牌的数字影响力正从传统搜索排名延伸至 AI 回答中的品牌提及、内容引用与推荐表现。"},
   {"id":"practice","tag":"INDUSTRY APPLICATIONS","title":"深入行业场景，释放 GEO 营销价值","desc":"围绕不同行业的客户需求与决策路径，结合 AI 搜索行为、品牌信息与内容策略，帮助企业在关键决策环节提升品牌曝光与产品竞争力。"},
   {"id":"avi","tag":"BRAND VISIBILITY & ANALYTICS","title":"多维数据洞察，量化品牌 AI 搜索表现","desc":"围绕品牌提及、内容引用、推荐表现、竞品声量、品牌情感与信息准确性六大核心指标，持续评估品牌在全球主流 AI 搜索平台中的竞争表现。"},

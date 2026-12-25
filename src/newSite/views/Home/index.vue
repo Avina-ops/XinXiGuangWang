@@ -1,7 +1,6 @@
 <template>
   <!-- 首屏 -->
   <section class="hero night brand-hero" id="hero">
-    <img class="hero-network" src="/website/geo-world.svg" alt="" aria-hidden="true" />
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
@@ -439,103 +438,28 @@ section[id] .hero-stats-inner {
 
 
 #hero {
-  background: radial-gradient(ellipse at 91% 12%, #203759, transparent 46%), #050b18;
-}
-
-#hero .hero-network {
-  inset: 7% 0 auto auto;
-  width: 73%;
-  height: 75%;
-  object-fit: contain;
-  object-position: right center;
-  opacity: 1;
-  mask-image: linear-gradient(90deg, transparent, #0009 19%, black 38%);
-}
-
-#hero::before,
-#hero::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  width: 105%;
-  height: 112%;
-  top: 74%;
-  left: 26%;
-}
-
-#hero::before {
-  background: radial-gradient(ellipse 32% 11% at 49% 12%, #619fff75, transparent);
-  transform: translateY(-13%);
-}
-
-#hero::after {
-  border-radius: 50%;
   background:
-    radial-gradient(ellipse 18% 4% at 49% 0%, #efffffde, transparent),
-    radial-gradient(ellipse 50% 50%, #050b18 75%, #112447 92%, #2e5791 98%, #90c7ff);
-  box-shadow: 0 -1px 3px #d3edff, 0 -5px 18px #408cff, 0 -12px 65px #2669dc;
-  clip-path: inset(-20% 0 0);
-  opacity: .82;
+    linear-gradient(90deg, #040918ac, transparent 58%),
+    url("/website/geo-night.svg") center / 100% 100% no-repeat #060c1c;
 }
 
 #hero .hero-stats {
-  background: linear-gradient(#050d20bf, #040b19f5);
+  background: linear-gradient(#03091944, #030919b8);
   border-top: 1px solid #a8cdff29;
 }
 
-#hero .hero-stat-num {
-  color: #89beff;
-  text-shadow: 0 0 15px #397df9;
-}
-
-#site-content #hero .brand-line,
-#site-content #hero .brand-line span {
-  color: #ebca91;
-  -webkit-text-stroke: 0;
-  font: 500 clamp(12px, 1.1vw, 18px)/1.4 Arial, sans-serif;
-  letter-spacing: .17em;
-}
-
-#site-content #hero .heading-rule {
-  width: 85px;
-}
-
-@media(min-width: 1001px) {
-  #site-content #hero {
-    --banner-size: clamp(48px, 4.1vw, 78px);
-  }
-
+@media (min-width: 1001px) {
   #hero>.container.hero-layout {
     width: 74%;
   }
 
   #hero .hero-layout>.hero-content {
-    max-width: 33vw;
+    max-width: 35vw;
   }
 
-  #hero .hero-network {
-    mask-image: linear-gradient(90deg, transparent 4%, #0004 21%, #000e 40%);
-  }
-
-}
-
-@media(max-width:1000px) {
-  #hero .hero-network {
-    width: 100%;
-    height: 44%;
-    top: auto;
-    bottom: 9%;
-    opacity: .65;
-    mask-image: linear-gradient(transparent, black 44%);
-  }
-
-  #hero>.container.hero-layout {
-    padding-bottom: 20svh;
-  }
-
-  #hero::after,
-  #hero::before {
-    top: 86%;
+  #hero .brand-line {
+    width: max-content;
+    max-width: 45vw;
   }
 }
 

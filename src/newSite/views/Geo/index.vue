@@ -489,6 +489,11 @@ const engines = [
   align-content: center;
 }
 
+/* 引擎条自带上下等距留白，去掉首屏区块的底部内边距，避免下方多出一截 */
+.geo-page.geo-hero {
+  padding-block-end: 0;
+}
+
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
