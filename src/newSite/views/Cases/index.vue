@@ -1,47 +1,47 @@
 <template>
   <PageBanner class="cases-banner" label="CUSTOMER STORIES" title="客户案例"
-    intro="从本土市场到全球业务，深入不同行业的真实商业场景，携手客户将技术创新转化为市场竞争力与可持续的商业价值。">
+    intro="从本土市场到全球舞台，携手不同行业的客户与合作伙伴，融合人工智能、营销科技与行业经验，共同探索企业数字化转型与业务增长的新路径。">
     <template #backdrop>
       <img class="case-scene" src="/website/industry.webp" alt="" fetchpriority="high" />
     </template>
     <template #headline>与客户同行，<br>创造真实价值</template>
     <div class="banner-actions">
-      <RouterLink class="btn btn-lg btn-primary" to="#applications">查看客户案例</RouterLink>
+      <RouterLink class="btn btn-lg btn-primary" to="#applications">探索客户案例</RouterLink>
     </div>
   </PageBanner>
 
   <section id="applications" class="section section-white directory" aria-label="客户案例库">
     <div ref="directory" class="container">
       <header class="directory-head reveal">
-        <h2>客户案例</h2>
+        <div class="sec-tag">CASE STUDIES</div>
+        <h2>看见创新的力量</h2>
         <span class="directory-rule" aria-hidden="true"></span>
-        <p>按行业浏览项目，了解客户的业务需求与实施方式。</p>
+        <p>从全球市场拓展到数字化经营，从智能内容生产到可信传播，探索人工智能与营销科技在不同行业中的应用实践。</p>
       </header>
       <div class="directory-bar reveal">
         <div ref="filterBar" class="filters" role="group" aria-label="按行业筛选">
           <button v-for="filter in filters" :key="filter.name" type="button" :aria-pressed="industry === filter.name"
-            @click="selectIndustry(filter.name)">{{ filter.name }}</button>
+            @click="selectIndustry(filter.name)">{{ filter.solution === "global" ? "全球化与出海" : filter.name }}</button>
         </div>
         <p class="notice" aria-live="polite">共 <b>{{ visibleCases.length }}</b> 个案例</p>
       </div>
       <div class="cards">
-        <article v-for="item in visibleCases" :key="item.title" class="card reveal" :style="{ '--accent': item.color }">
-          <div class="card-top">
-            <div class="tags"><span>{{ item.industry }}</span><span>{{ item.service }}</span></div>
-            <span class="mark" aria-hidden="true">
-              <component :is="item.icon" />
-            </span>
-          </div>
-          <h3 class="project-title">{{ item.title }}</h3>
-          <span class="card-rule" aria-hidden="true"></span>
-          <span class="client">{{ item.client }}</span>
-          <p class="summary">{{ item.summary }}</p>
-        </article>
-      </div>
-      <div class="directory-foot reveal">
-        <span class="foot-brand">新熙科技<i aria-hidden="true">|</i>让企业的每一次触达，都更有价值</span>
-        <a class="foot-more" href="#applications" @click.prevent="resetFilter">查看更多案例 <span
-            aria-hidden="true">→</span></a>
+        <button v-for="item in visibleCases" :key="item.title" type="button" class="card reveal"
+          :style="{ '--accent': item.color }" :aria-expanded="active === item"
+          :aria-label="item.headline + '，' + item.clientType"
+          :aria-describedby="active === item ? 'details-' + item.displayOrder : undefined"
+          @pointerenter="$event.pointerType === 'mouse' && (active = item)"
+          @pointerleave="$event.pointerType === 'mouse' && closeCard(item)" @click="toggleCard($event, item)"
+          @blur="closeCard(item)" @keydown.esc="closeCard(item)">
+          <span class="card-front" :aria-hidden="active === item">
+            <span class="project-title">{{ item.headline }}</span>
+            <span class="client">{{ item.clientType }}</span>
+          </span>
+          <span class="card-back" :id="'details-' + item.displayOrder" :aria-hidden="active !== item">
+            <span class="summary">{{ item.summary }}</span>
+            <span class="features"><strong>应用能力</strong>{{ item.features }}</span>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -56,9 +56,9 @@
     </div>
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag cyan">PROJECT DELIVERY</div>
-        <h2 class="sec-title">从需求到交付，<span class="hl">保障项目持续落地</span></h2>
-        <p class="delivery-intro">围绕企业实际业务流程，明确每个阶段的实施任务、交付内容与验收标准。</p>
+        <div class="sec-tag cyan">SERVICE EXCELLENCE</div>
+        <h2 class="sec-title">以专业服务，<span class="hl">成就客户成功</span></h2>
+        <p class="delivery-intro">从业务洞察、方案规划到项目实施与持续运营，融合技术、产品与行业服务能力，为企业提供贯穿项目全生命周期的专业支持。</p>
       </div>
       <div class="reasons reveal">
         <div v-for="item in reasons" :key="item.title">
@@ -71,14 +71,14 @@
   </section>
 
   <PageClosing>
-    <PageContact title="探索适合您的行业实践" desc="结合您的业务现状与发展目标，了解同类项目的实施经验、产品应用与服务方式。" primary-text="咨询同类项目"
-      :primary-to="consultLink" secondary-text="查看行业解决方案" :secondary-to="solutionLink" />
+    <PageContact eyebrow="PARTNER WITH US" title="期待与您，共创下一个精彩案例" desc="从业务需求到创新实践，携手探索适合您的产品与解决方案，让技术创新成为推动企业发展的持续动力。"
+      primary-text="咨询解决方案" :primary-to="consultLink" secondary-text="探索行业方案" :secondary-to="solutionLink" />
   </PageClosing>
 
 </template>
 
 <script setup>
-import { computed, ref, watch } from "vue";
+import { computed, ref, shallowRef, watch } from "vue";
 import { useRoute } from "vue-router";
 import {
   Search, Document, CircleCheck, SetUp, Reading, Service,
@@ -119,19 +119,25 @@ function selectIndustry(name) {
   }
   industry.value = name;
 }
-function resetFilter() {
-  industry.value = filters[0].name;
-  directory.value?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
+const orderedCases = [...cases].sort((a, b) => a.displayOrder - b.displayOrder);
 const visibleCases = computed(() => industry.value === filters[0].name
-  ? cases : cases.filter(item => item.industry === industry.value));
+  ? orderedCases : orderedCases.filter(item => item.industry === industry.value));
+const active = shallowRef(null);
+watch(industry, () => { active.value = null; });
+function closeCard(item) {
+  if (active.value === item) active.value = null;
+}
+function toggleCard(event, item) {
+  if (event.pointerType === "mouse" && event.detail) return;
+  active.value = active.value === item ? null : item;
+}
 const reasons = [
-  { icon: Search, title: "需求诊断", text: "梳理现有业务流程与系统环境，明确优先解决的问题和项目范围。" },
-  { icon: Document, title: "方案规划", text: "结合业务目标确定产品组合、实施计划、双方分工与验收标准。" },
-  { icon: CircleCheck, title: "试点验证", text: "选取代表性业务场景开展小范围试用，依据一线反馈调整流程与规则。" },
-  { icon: SetUp, title: "部署实施", text: "完成系统配置、数据对接与权限设置，逐项检查关键业务流程。" },
-  { icon: Reading, title: "培训与验收", text: "按岗位开展操作培训，依据约定标准核验功能与交付材料。" },
-  { icon: Service, title: "持续运营", text: "跟踪使用情况与业务反馈，定期复盘运行效果，提出后续优化建议。" },
+  { icon: Search, title: "业务洞察", text: "深入了解企业发展目标、业务现状与核心需求，明确项目方向与优先事项。" },
+  { icon: Document, title: "方案规划", text: "融合行业经验与产品能力，制定契合企业实际需求的解决方案与实施计划。" },
+  { icon: CircleCheck, title: "场景验证", text: "围绕关键业务场景开展试点验证，通过实际应用反馈优化方案设计。" },
+  { icon: SetUp, title: "项目实施", text: "协同推进系统部署、数据对接与业务配置，确保各环节有序衔接。" },
+  { icon: Reading, title: "培训与验收", text: "提供面向不同岗位的应用培训，依据项目目标与验收标准完成交付。" },
+  { icon: Service, title: "持续运营", text: "结合业务数据与客户反馈，持续优化产品应用与运营策略。" },
 ];
 </script>
 
@@ -382,16 +388,10 @@ svg {
 }
 
 @media (min-width: 1001px) {
-  .screens>section.directory {
-    height: 100vh;
-    height: 100dvh;
-  }
-
   .directory>.container {
     display: flex;
     flex-direction: column;
-    height: 100%;
-    min-height: 0;
+    margin-block: auto;
   }
 
   .directory .cards {
@@ -470,134 +470,99 @@ svg {
   font-weight: 700;
 }
 
-.directory-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 26px;
-  font-size: 14px;
-  color: #7c8da4;
-}
-
-.foot-brand i {
-  font-style: normal;
-  margin: 0 10px;
-  color: #b4c4d8;
-}
-
-.foot-more {
-  color: #2f6fd6;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.foot-more:hover {
-  color: #105ed5;
-}
-
-.foot-more span {
-  display: inline-block;
-  margin-left: 4px;
-  transition: transform .2s ease;
-}
-
-.foot-more:hover span {
-  transform: translateX(3px);
-}
-
 .cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 18px;
 }
 
 .card {
-  position: relative;
+  display: grid;
+  text-align: left;
+  min-height: clamp(190px, 24vh, 260px);
+  padding: clamp(16px, 1.5vw, 26px);
+  border: 1px solid #dce8fa;
+  border-radius: 16px;
+  font: inherit;
+  background: white;
+  box-shadow: 0 10px 32px -12px #28569938;
+  cursor: pointer;
+  transition: box-shadow .2s;
+}
+
+.card:focus-visible {
+  outline: 3px solid #2872da;
+  outline-offset: 3px;
+}
+
+.card-front,
+.card-back {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 12px 18px 14px;
-  background: #ffffff;
-  border: 0;
-  border-radius: 18px;
-  box-shadow:
-    0 0 0 1px #ffffffcc,
-    0 12px 40px -8px #3b7dd82e,
-    0 0 34px #c8e2ff73;
-  transition: transform .25s ease, box-shadow .25s ease;
+  justify-content: center;
+  gap: 14px;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 0 0 1px #ffffff,
-    0 20px 52px -8px #3b7dd83d,
-    0 0 44px #b8dbff99;
-}
-
-.card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  margin-bottom: 6px;
-}
-
-.tags {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.tags span {
-  font-size: 13px;
-  padding: 4px 9px;
-  color: #3c6ab0;
-  background: #eef5ff;
-  border-radius: 5px;
-  white-space: nowrap;
-}
-
-.mark {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  color: #2f6fd6;
-  font-size: 36px;
-  line-height: 1;
-}
-
-.card-rule {
-  display: block;
-  width: 40px;
-  height: 1px;
-  background: #c7d7ec;
-  margin: 0 0 6px;
+.card [aria-hidden="true"] {
+  visibility: hidden;
 }
 
 .client {
-  margin: 0 0 6px;
-  font-size: 15px;
-  color: #7a8aa1;
+  font-size: 14px;
+  color: #526987;
+}
+
+.client::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--accent);
+}
+
+.card[aria-expanded="true"] {
+  background: #102f61;
+  box-shadow: 0 12px 34px -10px #153f7955;
 }
 
 .summary {
-  margin: 0;
-  flex: 1;
-  font-size: 16px;
-  line-height: 1.45;
-  color: #60748e;
-  text-align: left;
-  width: 100%;
+  color: white;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
+.features {
+  color: #dbeaff;
+  font-size: 13px;
+  line-height: 1.65;
+}
 
+.features strong {
+  display: block;
+  color: #efc982;
+  margin-bottom: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card [aria-hidden="false"] {
+    animation: case-in .2s ease-out;
+  }
+
+  @keyframes case-in {
+    from {
+      opacity: .4;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
 
 .reasons-section {
   --screen-width: min(93%, 1480px);
@@ -713,73 +678,8 @@ svg {
     padding: 14px 16px;
   }
 
-  .card-top {
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .tags {
-    gap: 5px;
-  }
-
-  .tags span {
-    font-size: 11px;
-    padding: 3px 7px;
-  }
-
-  .mark {
-    width: 24px;
-    height: 24px;
-    font-size: 23px;
-  }
-
   .project-title {
-    font-size: 15px;
-    margin-bottom: 7px;
-  }
-
-  .card-rule,
-  .client {
-    margin-bottom: 7px;
-  }
-
-  .summary {
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .directory-foot {
-    margin-top: 12px;
-  }
-}
-
-@media (min-width: 1001px) and (max-height: 820px) {
-  .directory {
-    padding-block: calc(var(--header-height) + 6px) 24px;
-  }
-
-  .directory-head {
-    margin-bottom: 12px;
-  }
-
-  .directory-rule {
-    margin: 12px 0 10px;
-  }
-
-  .directory-bar {
-    margin: 14px 0 14px;
-  }
-
-  .card {
-    padding: 14px 18px;
-  }
-
-  .card-top {
-    margin-bottom: 8px;
-  }
-
-  .directory-foot {
-    margin-top: 16px;
+    font-size: 19px;
   }
 }
 
@@ -823,12 +723,6 @@ svg {
 
   .summary {
     font-size: 14px;
-  }
-
-  .directory-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
   }
 
   .reasons {
