@@ -135,28 +135,12 @@
 @media (min-width: 1001px) {
   #site-content
     > :where(section ~ section)
-    :is(
-      .pain,
-      .solution,
-      .suite-desc,
-      .suite-audience p,
-      .card-desc,
-      .scenario,
-      .news-excerpt,
-      .geo-row small,
-      .suite-features p,
-      .product-desc,
-      .contact-info p,
-      .mechanism-desc
-    ) {
+    :is(.scenario, .news-excerpt, .product-desc, .contact-info p) {
     font-size: var(--copy-size);
-  }
-  #site-content .chip h3 {
-    font-size: clamp(17px, 1.2vw, 23px);
   }
   #site-content
     > :where(section ~ section)
-    :is(.groups button, .solution span, .product-list small) {
+    :is(.groups button, .product-list small) {
     font-size: clamp(14px, 0.95vw, 19px);
   }
 }
@@ -168,28 +152,13 @@
 }
 
 @media (min-width: 1001px) and (max-height: 980px) {
-  #site-content #challenges .chip {
-    padding: clamp(12px, 1.75vh, 16px) clamp(14px, 1.4vw, 22px);
-  }
   #site-content #challenges .foot {
     margin-top: 18px;
   }
 }
 @media (min-width: 1001px) and (max-height: 820px) {
-  #site-content #challenges .chip-head {
-    gap: 8px;
-    margin-bottom: 7px;
-  }
-  #site-content #challenges .icon-box {
-    width: 26px;
-    height: 26px;
-    font-size: 14px;
-  }
   #site-content #challenges h3 {
     font-size: 15px;
-  }
-  #site-content #solutions .suite-body {
-    padding-block: 12px;
   }
   #site-content #sku .sec-head {
     margin-bottom: 16px;

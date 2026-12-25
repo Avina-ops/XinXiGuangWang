@@ -1,6 +1,6 @@
 <template>
-  <PageBanner class="about-hero" label="ABOUT US" title="关于新熙科技"
-    intro="广东新熙科技有限公司是一家以人工智能驱动的营销科技公司，为企业提供数智化营销与经营服务，助力企业拓展全球与本土市场。">
+  <PageBanner class="about-hero" label="ABOUT US" title="关于我们"
+    intro="一家专注于人工智能与营销科技融合创新的科技企业，立足中国，服务全球，致力于推动企业营销数智化与经营智能化升级。">
     <template #backdrop>
       <div class="office-scenes" aria-hidden="true">
         <img src="/website/global.webp" alt="" fetchpriority="high" />
@@ -8,14 +8,19 @@
         <img src="/website/geo-skyline.jpg" alt="" />
       </div>
     </template>
+    <template #headline>以科技之力<br>连接更广阔的市场</template>
+    <div class="banner-actions">
+      <RouterLink class="btn btn-lg btn-primary" to="#company">了解公司</RouterLink>
+      <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html">联系我们</RouterLink>
+    </div>
   </PageBanner>
 
   <!-- 公司简介 -->
-  <section class="section section-white">
+  <section id="company" class="section section-white">
     <div class="container about-intro split-layout with-intro">
       <div>
         <div class="sec-tag reveal">WHO WE ARE</div>
-        <h2 class="sec-title reveal">以营销科技，<span class="hl">驱动企业持续增长</span></h2>
+        <h2 class="sec-title reveal">以营销科技，<span class="hl mobile-line">驱动企业持续增长</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
         <p class="about-text reveal">新熙科技专注于人工智能与营销科技的融合创新，帮助企业从市场获客、内容运营到销售管理，建立相互衔接的业务流程。</p>
         <p class="about-text reveal">以 Agentic OS 企业智能体平台为基础，我们构建了全域获客云、可信内容工场与数智经营云三大业务体系，让营销与销售团队共享企业知识、客户需求和商机进展。</p>

@@ -31,13 +31,6 @@ section {
   --text-dim: #b5c7e2;
   --primary: #5ddaff;
 }
-.glow-orb {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  filter: blur(96px);
-}
 .channel-contact::before {
   content: "";
   position: absolute;
@@ -62,8 +55,7 @@ section {
 .sec-head {
   margin-bottom: 36px;
 }
-.center,
-.positioning-statement {
+.center {
   text-align: center;
 }
 
@@ -87,12 +79,8 @@ section {
 .sec-tag,
 .page-banner-tag,
 .geo-kicker,
-.suite-label,
-.product-id,
-.sku-id,
 .link-arrow,
-.hl,
-.arch-layer-id {
+.hl {
   color: var(--primary);
   font-weight: 700;
   font-size: 14px;
@@ -103,8 +91,7 @@ section {
   letter-spacing: inherit;
 }
 .sec-title,
-.cta-title,
-.positioning-statement {
+.cta-title {
   font-size: clamp(26px, 3vw, 38px);
   line-height: 1.35;
   margin: 10px 0 16px;
@@ -135,136 +122,55 @@ section {
 .breadcrumb,
 .news-date,
 .product-en,
-.positioning-en,
 .sku-sub,
 .product-desc,
-.news-excerpt,
-.pain-desc,
-.suite-desc,
-.mechanism-desc,
-.sku-row-text,
-.monitor-layer-en,
-.geo-cap-desc,
-.avic-challenge,
-.avic-disclaimer {
+.news-excerpt {
   color: var(--text-dim);
   font-size: 14px;
 }
-.breadcrumb a,
-.sep {
+.breadcrumb a {
   margin-right: 10px;
 }
 .cta-btns,
-.cloud-tabs,
 .product-tags,
-.arch-layer-items,
 .hero-btns,
-.about-highlights,
-.geo-engine-strip-inner {
+.about-highlights {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
 }
-.cta-btns,
-.cloud-tabs {
+.cta-btns {
   justify-content: center;
   margin-top: 28px;
 }
-.cloud-tabs {
-  margin-bottom: 28px;
-}
-.cloud-tab {
-  border: 1px solid #d7e3f6;
-  border-radius: 8px;
-  padding: 12px 18px;
-  background: white;
-  color: #314969;
-  font: inherit;
-  cursor: pointer;
-}
-.cloud-tab.active {
-  background: #185ede;
-  color: white;
-}
-.cnt {
-  font-size: 12px;
-  margin-left: 6px;
-}
 .product-grid,
-.suite-grid,
-.mechanism-grid,
-.news-list,
-.geo-cap-grid,
-.avi-grid,
-.avic-grid,
-.avi-principle,
-.pain-grid,
-.positioning-grid,
 .sku-grid,
 .geo-flow,
-.source-levels,
-.geo-compare,
 .about-intro,
-.footer-top,
-.geo-engine-grid {
+.footer-top {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
-.pain-grid,
-.positioning-grid,
 .sku-grid,
-.geo-flow,
-.source-levels {
+.geo-flow {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.about-intro,
-.geo-compare {
+.about-intro {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px;
   align-items: center;
 }
 .product-card,
-.suite-card,
-.mechanism-card,
-.news-card,
-.geo-cap-card,
-.avi-metric,
-.avic-card,
-.avi-principle-card,
-.pain-card,
-.positioning-item,
-.sku-card,
-.geo-flow-step,
-.source-level,
-.geo-compare-col,
-.arch-layer,
-.monitor-layer,
-.geo-engine-cell {
+.sku-card {
   padding: clamp(16px, 2vw, 26px);
   border: 1px solid #dce6f5;
   border-radius: 14px;
   background: white;
   min-width: 0;
 }
-.section-dark
-  :is(
-    .avi-principle-card,
-    .geo-cap-card,
-    .avi-metric,
-    .arch-layer,
-    .source-level,
-    .geo-flow-step,
-    .mechanism-card
-  ) {
-  background: #ffffff09;
-  border-color: #ffffff26;
-}
 .product-card-head,
-.avic-card-top,
-.avi-metric-head,
-.avic-metric-head,
 #news .sec-head {
   display: flex;
   justify-content: space-between;
@@ -272,10 +178,7 @@ section {
   flex-wrap: wrap;
   gap: 8px;
 }
-.product-icon,
-.positioning-icon,
-.mechanism-icon,
-.avi-principle-ico {
+.product-icon {
   display: grid;
   place-items: center;
   background: #e8f3ff;
@@ -287,16 +190,8 @@ section {
   font-size: 20px;
 }
 .product-name,
-.positioning-title,
-.mechanism-title,
 .sku-name,
-.geo-compare-head,
-.geo-cap-title,
-.avic-name,
-.monitor-layer-name,
 .suite-title,
-.pain-title,
-.avi-metric-name,
 .news-title,
 .nm {
   font-size: 20px;
@@ -306,87 +201,28 @@ section {
 }
 .product-desc,
 .product-tags,
-.about-highlights,
-.avi-principle,
-.source-levels,
-.geo-engine-strip,
-.avic-disclaimer,
-.arch-layer-items {
+.about-highlights {
   margin-top: 18px;
 }
-.product-tag,
-.geo-engine-chip,
-.avic-tag,
-.badge,
-.arch-item {
+.product-tag {
   padding: 4px 10px;
   font-size: 13px;
   color: var(--primary);
   background: #388fff16;
   border-radius: 6px;
 }
-.sku-row,
-.geo-compare-row {
-  padding: 14px 0;
-  border-top: 1px solid #dfebfa;
-}
-.sku-row-label,
-.geo-compare-row .k,
-.footer-col-title,
-.ge-name {
+.footer-col-title {
   font-weight: bold;
 }
-.sku-price,
 .sku-head {
   margin-bottom: 18px;
-}
-.pain-num,
-.sku-price-text,
-.about-highlight-num,
-.geo-flow-num,
-.geo-cap-num,
-.avic-score,
-.monitor-layer-num {
-  font: 700 28px/1.4 var(--font-en);
-  color: var(--primary);
 }
 .about-highlight {
   flex: 1;
 }
-.about-highlight-label,
-.arch-layer-name,
-.avi-metric-en,
-.ge-type,
 .ds {
   font-size: 13px;
   color: var(--text-dim);
-}
-.arch-layer,
-.monitor-layer {
-  display: grid;
-  grid-template-columns: 25% 1fr;
-  gap: 12px;
-  align-items: center;
-  margin: 12px 0;
-}
-.arch-layer-items {
-  margin: 0;
-}
-.news-card {
-  padding: 0;
-  overflow: hidden;
-}
-.news-cover {
-  display: grid;
-  place-items: center;
-  min-height: 145px;
-  color: white;
-  background: linear-gradient(125deg, #122859, #197ac6);
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-.news-body {
-  padding: 22px;
 }
 .footer-top {
   grid-template-columns: 2fr repeat(4, 1fr);
@@ -410,25 +246,6 @@ section {
 }
 .footer a:hover {
   color: var(--cyan-bright);
-}
-.pain-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.pain-num,
-.sku-price-text {
-  font: 700 15px/1.65 var(--font-en);
-  letter-spacing: 0.02em;
-}
-.sku-price-label {
-  font-size: 13px;
-  color: var(--text-dim);
-}
-.sku-price {
-  padding-top: 16px;
-  border-top: 1px solid #dfebfa;
-}
-.arch-layer-id {
-  display: block;
 }
 .product-grid:has(> :nth-child(2):last-child) {
   grid-template-columns: repeat(2, minmax(0, 1fr));

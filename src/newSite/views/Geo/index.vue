@@ -32,8 +32,8 @@ async function exitExample() {
   trigger.value.closest('section').scrollIntoView({ block: 'start', behavior: 'instant' })
   trigger.value.focus({ preventScroll: true })
 }
-import { Document, Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
-import { chapters, comparison, metrics, services, layers, industries } from './content'
+import { Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
+import { chapters, comparison, metrics, services, industries } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
@@ -45,11 +45,7 @@ const benefits = [
   [Link, '引用来源与内容分析', '哪些资料影响了品牌呈现？', '沿公开引用链接核对原文，对比竞品资料，定位过期信息和缺失的选型依据。'],
   [DataAnalysis, '营销效果关联分析', '品牌曝光能否带来有效询盘？', '对来源可追踪的访问，结合询盘、报价与跟进记录，比较各渠道带来的有效商机。']
 ]
-const cards = { monitor: layers, avi: metrics }
 const aliases = { avi: 'engines', report: 'scenarios' }
-// 三层示意图：图标与逐层落点
-const layerIcons = [Document, Link, DataAnalysis]
-const pad = index => String(index + 1).padStart(2, '0')
 // 首屏底部：已覆盖的 AI 引擎
 const engines = [
   { name: '豆包', icon: '/AiPlatformIcon/DouBao.png' },
@@ -63,8 +59,7 @@ const engines = [
 
 <template>
   <section v-for="part in chapters" :id="part.id" :key="part.id" class="geo-page" :class="{
-    'geo-hero': part.id === 'geo-hero',
-    'section-dark': part.id === 'monitor',
+    'brand-hero geo-hero': part.id === 'geo-hero',
     'section-light': part.id === 'search-shift'
   }">
     <span v-if="part.id === 'avi'" id="capabilities" class="alias" aria-hidden="true"></span>
@@ -78,17 +73,11 @@ const engines = [
             <h1 class="geo-hero-title">{{ part.title }}</h1>
             <div class="heading-rule" aria-hidden="true"></div>
             <p class="geo-hero-sub">{{ part.desc }}</p>
-            <div class="actions">
-              <RouterLink class="btn btn-primary btn-lg" :to="audit">申请免费 GEO 诊断 →
+            <div class="actions banner-actions">
+              <RouterLink class="btn btn-primary btn-lg" :to="audit">申请免费 GEO 诊断
               </RouterLink>
               <button type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
                 :aria-expanded="expanded" @click="showExample">查看诊断报告示例</button>
-              <div class="report-tags">
-                <span>品牌可见度分析</span>
-                <span>竞品表现对比</span>
-                <span>引用来源分析</span>
-                <span>优化方向建议</span>
-              </div>
             </div>
           </div>
           <dl class="overview reveal">
@@ -108,7 +97,7 @@ const engines = [
         </div>
       </template>
       <template v-else>
-        <header v-if="part.id !== 'monitor'" class="sec-head center reveal">
+        <header class="sec-head center reveal">
           <div class="sec-tag">{{ part.tag }}</div>
           <h2 class="sec-title">{{ part.title }}<template v-if="part.highlight"><span class="brand-highlight">{{
             part.highlight }}</span>？</template>
@@ -131,36 +120,7 @@ const engines = [
           <p class="sec-desc">{{ part.desc }}</p>
         </header>
 
-        <div v-if="part.id === 'monitor'" class="monitor">
-          <div class="monitor-intro reveal">
-            <div class="sec-tag monitor-tag">{{ part.tag }}</div>
-            <h2 class="monitor-title">{{ part.title }}</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
-            <p class="monitor-desc">{{ part.desc }}</p>
-            <RouterLink class="tech-link" to="/technology.html">了解技术架构 <span aria-hidden="true">→</span></RouterLink>
-          </div>
-          <ol class="monitor-cards">
-            <li v-for="([name, en, desc, fields], i) in layers" :key="name" class="reveal">
-              <article class="monitor-card">
-                <div class="monitor-card-main">
-                  <div class="monitor-card-top">
-                    <span class="monitor-num">{{ pad(i) }}</span>
-                    <small>{{ en }}</small>
-                  </div>
-                  <h3><span class="monitor-icon">
-                      <component :is="layerIcons[i]" />
-                    </span>{{ name }}</h3>
-                  <p>{{ desc }}</p>
-                </div>
-                <div class="monitor-tags">
-                  <span v-for="field in fields.split('、')" :key="field">{{ field }}</span>
-                </div>
-              </article>
-            </li>
-          </ol>
-        </div>
-
-        <div v-else-if="part.id === 'why-geo'" class="benefits">
+        <div v-if="part.id === 'why-geo'" class="benefits">
           <article v-for="[icon, title, question, detail] in benefits" :key="title">
             <h3>{{ title }}
               <component :is="icon" aria-hidden="true" />
@@ -189,14 +149,13 @@ const engines = [
           </table>
         </template>
 
-        <template v-else-if="cards[part.id]">
+        <template v-else-if="part.id === 'avi'">
           <p v-if="part.caption" class="metrics-caption reveal">{{ part.caption }}</p>
           <div class="dimensions">
-            <article class="reveal" v-for="[name, en, description, fields] in cards[part.id]" :key="name">
+            <article class="reveal" v-for="[name, en, description] in metrics" :key="name">
               <small>{{ en }}</small>
               <h3>{{ name }}</h3>
               <p>{{ description }}</p>
-              <div v-if="fields" class="fields">{{ fields }}</div>
             </article>
           </div>
           <button type="button" class="btn btn-outline report-open" aria-controls="report-example"
@@ -270,10 +229,7 @@ const engines = [
   align-items: center;
 }
 
-.actions .report-tags {
-  flex-basis: 100%;
-  margin-top: 4px;
-}
+
 
 .geo-page button.btn {
   appearance: none;
@@ -481,19 +437,7 @@ const engines = [
   }
 }
 
-.tech-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 22px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
-  color: #91e1ff;
-}
 
-.tech-link:hover {
-  color: white;
-}
 
 #practice {
   background: #f5f8fd;
@@ -676,10 +620,6 @@ small {
   color: #d7e6fa;
 }
 
-.fields {
-  margin-top: 22px;
-  color: #8ddfff;
-}
 
 .metrics-caption {
   margin: 0 0 14px;
@@ -743,203 +683,12 @@ small {
   font-size: var(--list-title-size);
 }
 
-#avi .dimensions article p,
-#avi .dimensions .fields {
+#avi .dimensions article p {
   font-size: var(--list-body-size);
 }
 
 #avi .metrics-caption {
   font-size: var(--list-body-size);
-}
-
-/* 三层监测架构：左说明 + 右三层卡片 */
-#monitor {
-  position: relative;
-  overflow: hidden;
-  /* 蓝到黑的斜向渐变：左侧偏蓝，右侧压暗，让卡片发光更突出 */
-  background:
-    radial-gradient(52% 48% at 86% 26%, #10397f4d, transparent 72%),
-    radial-gradient(58% 52% at 4% 76%, #0d2f6b3d, transparent 72%),
-    linear-gradient(115deg, #0a1a37 0%, #050c1c 46%, #000206 100%);
-}
-
-/* 背景网格 */
-#monitor::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(#9fc6ff0f 1px, transparent 1px),
-    linear-gradient(90deg, #9fc6ff0f 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(72% 72% at 52% 46%, #000 12%, transparent 78%);
-  pointer-events: none;
-}
-
-/* 背景斜向极光光带，缓慢漂移 */
-#monitor::after {
-  content: '';
-  position: absolute;
-  inset: -12% -8%;
-  background:
-    linear-gradient(104deg, transparent 12%, #2f7bff3d 24%, transparent 37%),
-    linear-gradient(104deg, transparent 34%, #4f8cff2e 45%, transparent 57%),
-    linear-gradient(112deg, transparent 58%, #2f6fd626 69%, transparent 81%);
-  filter: blur(26px);
-  pointer-events: none;
-  animation: monitor-aurora 18s ease-in-out infinite alternate;
-}
-
-@keyframes monitor-aurora {
-  from {
-    translate: -1% 1%;
-  }
-
-  to {
-    translate: 1% -1%;
-  }
-}
-
-#monitor>.container {
-  position: relative;
-  z-index: 1;
-}
-
-.monitor {
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
-  gap: clamp(64px, 8vw, 180px);
-  align-items: center;
-}
-
-.monitor-tag {
-  color: #6ed0ff;
-}
-
-.monitor-title {
-  margin: 14px 0 16px;
-  font-size: clamp(28px, 2.6vw, 42px);
-  line-height: 1.3;
-}
-
-.monitor-desc {
-  max-width: 27em;
-  margin: 0;
-  color: #a9c2e3;
-}
-
-.monitor-cards {
-  position: relative;
-  display: grid;
-  --monitor-gap: clamp(26px, 3.6vh, 42px);
-  --timeline-gap: clamp(26px, 2.6vw, 40px);
-  gap: var(--monitor-gap);
-  margin: 0;
-  padding: 0 0 0 var(--timeline-gap);
-  list-style: none;
-}
-
-/* 左侧竖向主干，串联三层 */
-.monitor-cards::before {
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, #6fa8ffe6 10%, #6fa8ffe6 90%, transparent);
-  box-shadow: 0 0 10px #4f8cff99;
-  pointer-events: none;
-}
-
-.monitor-cards li {
-  position: relative;
-}
-
-/* 主干上每层的发光节点 */
-.monitor-cards li::before {
-  content: '';
-  position: absolute;
-  top: 9px;
-  left: calc(-1 * var(--timeline-gap) + 3px);
-  translate: -50% 0;
-  width: 7px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #7cc4ff;
-  box-shadow:
-    0 0 8px #4fa9ff,
-    0 0 18px #2f7bff99;
-}
-
-.monitor-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  gap: clamp(16px, 1.8vw, 32px);
-  align-items: start;
-}
-
-.monitor-card-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.monitor-num {
-  color: #7fb6ff;
-  font: 600 clamp(13px, .95vw, 15px)/1 ui-monospace, Menlo, monospace;
-  letter-spacing: .08em;
-  text-shadow: 0 0 12px #4f8dff8c;
-}
-
-#monitor .monitor-card-top small {
-  margin: 0;
-  color: #6f9fd8;
-  font-size: 10.5px;
-  letter-spacing: .14em;
-}
-
-.monitor-card h3 {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 7px 0 8px;
-  font-size: clamp(17px, 1.3vw, 21px);
-}
-
-.monitor-card p {
-  margin: 0;
-  color: #a6bfe0;
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-
-.monitor-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  color: #8fc4ff;
-  font-size: clamp(17px, 1.25vw, 20px);
-  line-height: 1;
-  filter: drop-shadow(0 0 7px #4f8cff66);
-}
-
-.monitor-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-content: start;
-}
-
-.monitor-tags span {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #ffffff0f;
-  color: #b9d2ec;
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 /* 列表屏（品牌可见度、行业优化重点、行业应用、全流程服务）共用一套略小于原服务列表的字号 */
@@ -1002,59 +751,7 @@ small {
   color: #195bc4;
 }
 
-.report-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
 
-.report-tags span {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 13px;
-  border: 1px solid #7ccbff55;
-  border-radius: 10px;
-  background:
-    linear-gradient(180deg, #ffffff2e 0%, #ffffff00 54%),
-    linear-gradient(150deg, #225da2aa, #081f46d9);
-  box-shadow:
-    inset 0 1px 0 #ffffff66,
-    inset 0 -3px 0 #020f2b99,
-    0 8px 16px -6px #000a2299,
-    0 2px 4px #00000040,
-    0 1px 0 #7ccbff33;
-  color: #edf7ff;
-  font-size: clamp(12px, .9vw, 14px);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: .02em;
-  text-shadow: 0 1px 2px #000b2499;
-  cursor: default;
-  user-select: none;
-}
-
-.report-tags span::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 1.5px;
-  transform: rotate(45deg);
-  background: linear-gradient(135deg, #d8f7ff, #38b6ff);
-  box-shadow: 0 0 8px #5cc8ffcc, inset 0 0 1px #fff;
-}
-
-@media (max-width: 600px) {
-  .report-tags {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    justify-content: start;
-    text-align: center;
-  }
-}
 
 .geo-page.geo-closing {
   display: flex;
@@ -1093,32 +790,29 @@ small {
 
   .pair,
   .dimensions,
-  .rows article,
-  .monitor,
-  .monitor-card {
+  .rows article {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
-  .monitor {
-    gap: 28px;
+  .ai-engines ul {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   }
 
-  .monitor-cards {
-    padding-left: 0;
-  }
-
-  .monitor-cards::before,
-  .monitor-cards li::before {
-    display: none;
-  }
-
-  .ai-engines li {
-    flex: 1 1 30%;
+  .ai-engines-label {
+    white-space: normal;
   }
 
   .geo-page {
     padding-block: calc(var(--header-height) + 24px) 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-engines img {
+    display: none;
   }
 }
 
@@ -1201,9 +895,7 @@ small {
     font-size: 12px;
   }
 
-  .monitor-tags span {
-    font-size: 11.5px;
-  }
+
 }
 </style>
 

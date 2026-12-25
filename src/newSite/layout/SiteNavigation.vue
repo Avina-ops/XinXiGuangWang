@@ -13,12 +13,13 @@
         </button>
       </nav>
       <div class="nav-actions">
-        <RouterLink class="nav-cta" :to="contactTo">{{ isGeo ? '申请免费 GEO 诊断' : '预约演示' }}
+        <RouterLink class="nav-cta" :to="contactTo">
+          <span v-if="isGeo"><span class="cta-prefix">申请免费 </span>GEO 诊断</span>
+          <template v-else>预约演示</template>
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </RouterLink>
-        <a class="original-link" href="../original.html">原版官网</a>
         <button class="menu-toggle" aria-label="切换导航" aria-controls="site-menu" :aria-expanded="open"
           @click="open = !open">
           <span></span><span></span><span></span>
@@ -92,9 +93,9 @@ button.workspace-login:focus-visible {
   filter: drop-shadow(0 0 6px #20deff66);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .nav-menu.open button.workspace-login {
-    margin-top: 8px;
+    display: none;
   }
 }
 </style>

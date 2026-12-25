@@ -1,10 +1,18 @@
 <template>
+  <PageBanner class="news-banner" label="NEWS &amp; INSIGHTS" title="洞察趋势，探索营销新未来"
+    intro="汇聚企业最新动态、技术创新成果与行业前沿洞察，关注人工智能驱动下的营销变革与全球商业新机遇。">
+    <template #headline>洞察趋势<br>探索营销新未来</template>
+    <div class="banner-actions">
+      <RouterLink class="btn btn-lg btn-primary" to="#latest">浏览最新动态</RouterLink>
+      <RouterLink class="btn btn-lg btn-outline-light" to="#insights">查看行业洞察</RouterLink>
+    </div>
+  </PageBanner>
   <section class="section section-white news-overview">
     <div class="container">
-      <h1 class="sec-title news-title reveal">新闻动态与行业洞察</h1>
+      <h2 class="sec-title news-title reveal">新闻动态与行业洞察</h2>
       <div class="news-columns">
-        <div v-for="(group, gi) in groups" :key="group.label" class="news-column reveal"
-          :class="gi ? 'reveal-delay-1' : ''">
+        <div v-for="(group, gi) in groups" :key="group.label" :id="gi ? 'insights' : 'latest'"
+          class="news-column reveal" :class="gi ? 'reveal-delay-1' : ''">
           <div class="news-column-head">
             <div class="sec-tag">{{ group.label }}</div>
             <h2 class="sec-title">{{ group.title }}</h2>
@@ -17,7 +25,6 @@
                 <small class="news-row-meta">{{ post.date }} · {{ post.type }}</small>
                 <span class="news-row-desc">{{ post.text }}</span>
               </span>
-              <span class="news-row-go" aria-hidden="true">→</span>
             </article>
           </div>
         </div>
@@ -32,6 +39,7 @@
 </template>
 
 <script setup>
+import PageBanner from "../../layout/PageBanner.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
@@ -129,7 +137,7 @@ const groups = [
 
 .news-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 26px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(10px, 1vw, 16px);
   width: 100%;
@@ -178,30 +186,15 @@ const groups = [
   min-width: 0;
   margin-top: 6px;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   color: #5a7091;
   font-size: clamp(13px, 0.95vw, 15px);
   line-height: 1.7;
 }
 
-.news-row-go {
-  justify-self: end;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  color: var(--news-accent);
-  font-size: 13px;
-  line-height: 1;
-  transition: background .2s, color .2s, transform .2s;
-}
-
-.news-row:hover .news-row-go {
-  background: var(--news-accent);
-  color: #fff;
-  transform: translateX(2px);
+.news-column:target .news-column-head {
+  border-left: 3px solid #c79d59;
+  padding-left: 16px;
 }
 
 @media (max-width: 1000px) {

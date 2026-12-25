@@ -1,5 +1,5 @@
 <template>
-  <section class="page-banner channel-banner">
+  <section class="page-banner channel-banner brand-hero">
     <slot name="backdrop" />
     <div class="container">
       <div class="page-banner-tag">{{ label }}</div>
@@ -8,9 +8,6 @@
       </h1>
       <div class="heading-rule" aria-hidden="true"></div>
       <p class="page-banner-desc">{{ intro }}</p>
-      <div class="breadcrumb">
-        <RouterLink to="/index.html">首页</RouterLink> / <span>{{ title }}</span>
-      </div>
       <slot />
     </div>
   </section>

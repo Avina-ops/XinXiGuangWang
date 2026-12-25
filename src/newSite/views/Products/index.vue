@@ -1,25 +1,19 @@
 <template>
-  <PageBanner id="products-hero" class="products-banner" label="PRODUCT CENTER" title="以 AI 贯通营销全流程，释放企业增长潜力"
-    intro="三大业务云、12 款标准化产品，覆盖市场拓展、内容生产、客户转化与经营分析。企业可按当前需求独立使用，也可跨业务组合应用。">
+  <PageBanner id="products-hero" class="products-banner" label="PRODUCT PORTFOLIO" title="以 AI 连接营销与经营"
+    intro="融合人工智能、数据与营销科技，构建覆盖全球市场拓展、智能内容生产与企业经营管理的多元化产品矩阵，满足企业不同发展阶段的业务需求。">
     <template #backdrop>
       <div class="product-spotlight" aria-hidden="true"></div>
     </template>
-    <nav id="clouds" class="cloud-nav" aria-label="三大业务云">
-      <h2>探索产品体系</h2>
-      <RouterLink v-for="(cloud, i) in clouds" :key="cloud.id" :to="'#' + cloud.id">
-        <span class="number">0{{ i + 1 }}</span>
-        <span>{{ cloud.label.split(" · ")[1] }}<em>{{ cloud.promise }}</em></span>
-        <small><b>{{ cloud.products.length }}</b> 款产品</small>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M5 12h14m-6-6 6 6-6 6" />
-        </svg>
-      </RouterLink>
-    </nav>
+    <div class="banner-actions">
+      <RouterLink class="btn btn-lg btn-primary" to="#clouds">探索产品体系</RouterLink>
+      <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html#book">预约产品演示</RouterLink>
+    </div>
   </PageBanner>
 
   <section v-for="(cloud, i) in clouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
     :class="i === 1 ? 'section-dark' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
     :aria-labelledby="cloud.id + '-title'">
+    <span v-if="i === 0" id="clouds" aria-hidden="true"></span>
     <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
     <div class="container" v-center-catalog>
       <div class="catalog-heading reveal">
@@ -223,9 +217,17 @@ const vCenterCatalog = {
   color: #f3f8ff;
 }
 
-#product-combinations .sec-title { color: #f3f8ff; }
-#product-combinations :is(.sec-tag, .hl) { color: #80dfff; }
-#product-combinations .sec-desc { color: #bdcee7; }
+#product-combinations .sec-title {
+  color: #f3f8ff;
+}
+
+#product-combinations :is(.sec-tag, .hl) {
+  color: #80dfff;
+}
+
+#product-combinations .sec-desc {
+  color: #bdcee7;
+}
 
 .cloud-nav em {
   display: block;
@@ -774,33 +776,6 @@ const vCenterCatalog = {
   color: #a9bcd8;
 }
 
-.products-banner :deep(.breadcrumb) {
-  position: relative;
-  padding-top: 20px;
-}
-
-.products-banner :deep(.breadcrumb)::before {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: 0;
-  width: 132px;
-  height: 1px;
-  background: linear-gradient(90deg, #83dcffb0, #83dcff22);
-}
-
-.products-banner :deep(.breadcrumb)::after {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 64px;
-  width: 7px;
-  height: 7px;
-  transform: rotate(45deg);
-  border: 1px solid #83dcff;
-  background: #0a1632;
-}
-
 .cloud-nav {
   grid-column: 2;
   grid-row: 1 / 5;
@@ -995,6 +970,7 @@ section.cloud-screen[id]>.container {
   }
 }
 
+#clouds,
 #catalog {
   position: absolute;
   top: 0;

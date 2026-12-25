@@ -44,10 +44,6 @@
     font-size: 18px;
   }
 }
-.hero-positioning {
-  font-size: clamp(19px, 2.5vh, 24px);
-  margin: 0 0 6px;
-}
 .hero-kicker {
   margin: 8px 0 clamp(14px, 2.2vh, 24px);
   color: #65bdff;
@@ -137,15 +133,6 @@
   margin: 16px 0 24px;
   container-type: inline-size;
 }
-.hero-signature {
-  margin: 0 0 24px;
-  text-align: center;
-  color: #acd9ff;
-  font:
-    600 12px/1.5 "Segoe UI",
-    sans-serif;
-  letter-spacing: 0.2em;
-}
 .geo-wordmark {
   margin: 0;
   font-size: clamp(42px, 11cqi, 64px);
@@ -175,9 +162,6 @@
   font-size: clamp(14px, 3.5cqi, 19px);
 }
 @media (max-width: 1000px) {
-  .hero-signature {
-    display: none;
-  }
   .hero-layout {
     grid-template-columns: 1fr;
     margin-bottom: 32px;

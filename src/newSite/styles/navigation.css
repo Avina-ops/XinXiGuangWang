@@ -54,9 +54,7 @@ main:not(.screens)::before {
   gap: clamp(2px, 2vw - 24px, 32px);
   font-size: 15px;
 }
-.active,
-.hero-eyebrow,
-.hero-badge {
+.active {
   color: #20deff;
 }
 .btn,
@@ -87,7 +85,8 @@ main:not(.screens)::before {
 .menu-toggle {
   display: none;
 }
-.mobile-contact {
+.mobile-contact,
+.mobile-original {
   display: none;
 }
 .menu-toggle {
@@ -120,7 +119,7 @@ main:not(.screens)::before {
   width: 14px;
   height: 14px;
 }
-@media (max-width: 1399px) {
+@media (max-width: 1540px) {
   .nav-inner {
     width: 95%;
   }
@@ -128,14 +127,24 @@ main:not(.screens)::before {
     padding-inline: 8px;
   }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1350px) {
+  .cta-prefix {
+    display: none;
+  }
+}
+@media (max-width: 1240px) {
+  body:has(.nav-menu.open) {
+    overflow: hidden;
+  }
+  .navbar {
+    background: #0d203ff5;
+  }
   .nav-menu.open {
     max-height: calc(100dvh - var(--header-height));
     overflow: auto;
   }
 }
-@media (max-width: 360px) {
-  .nav-brand img {
-    height: 42px;
-  }
+
+.navbar:has(+ main .news-overview) {
+  background: #0d203f;
 }

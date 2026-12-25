@@ -47,71 +47,9 @@
   .screens > section > .container {
     width: var(--screen-width);
   }
-  .screens .avic-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .screens .avic-card {
-    padding: 18px;
-  }
-  .screens .avic-name {
-    font-size: 17px;
-  }
-  .screens .avic-score {
-    font-size: 21px;
-  }
-  .screens .monitor-stack {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr;
-    gap: 18px;
-  }
-  .screens .monitor-layer {
-    display: block;
-    margin: 0;
-    padding: 20px;
-  }
-  .screens .monitor-arrow {
-    display: none;
-  }
-  .screens .monitor-layer-name {
-    margin: 4px 0;
-  }
-  .screens .monitor-layer-body {
-    font-size: 14px;
-  }
-  .screens .monitor-layer-body ul {
-    padding-left: 18px;
-  }
-  .screens .source-levels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .screens .source-level {
-    padding: 10px;
-  }
-  .screens .source-level .nm {
-    margin: 3px 0;
-    font-size: 16px;
-  }
-  /* Half-column tracks keep short rows centered at the product card width. */
-  .screens .pain-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-  }
-  .screens .pain-grid > article {
-    grid-column: span 2;
-  }
-  .screens .pain-grid > article:nth-child(4n + 1):nth-last-child(3) {
-    grid-column: 2 / span 2;
-  }
-  .screens .pain-grid > article:nth-child(4n + 1):nth-last-child(2) {
-    grid-column: 3 / span 2;
-  }
-  .screens #products .product-card,
-  .screens .pain-grid > article {
+  .screens #products .product-card {
     min-height: clamp(180px, 23vh, 224px);
   }
-  .screens .pain-grid > article,
   .screens .product-card {
     padding: 16px;
   }
@@ -133,9 +71,6 @@
   .screens .arch-more {
     margin-top: 2vh;
   }
-  .screens .cloud-tabs {
-    margin: 0 0 2vh;
-  }
   .screens .sec-head {
     margin-bottom: clamp(16px, 3vh, 36px);
   }
@@ -152,23 +87,6 @@
   }
   .screens .sku-body {
     padding: 16px;
-  }
-  .screens .sku-row {
-    padding-bottom: 10px;
-  }
-  .screens .arch-layer-name {
-    padding: 14px;
-  }
-  .screens .avi-quote {
-    padding: 14px 20px;
-  }
-  .screens .avi-quote-sub {
-    max-width: 1000px;
-    margin-top: 4px;
-  }
-  .screens .avi-formula {
-    padding: 12px;
-    margin-block: 14px;
   }
 }
 @media (min-width: 1001px) and (max-height: 960px) {
@@ -196,33 +114,7 @@
   .screens .sec-desc {
     font-size: 14px;
   }
-  .screens .positioning-statement {
-    margin-bottom: 22px;
-  }
-  .screens .positioning-statement .positioning-title {
-    font-size: 36px;
-  }
-  .screens :is(.pain-card, .mechanism-card, .geo-compare-col) {
-    padding: 18px;
-  }
-  .screens #technology .arch-layer {
-    margin: 8px 0;
-  }
-  .screens .arch-layer-name {
-    padding: 10px 15px;
-  }
-  .screens .arch-layer-items {
-    padding: 8px;
-  }
-  .screens .roadmap {
-    gap: 8px;
-  }
-  .screens .rm-card {
-    padding-block: 8px;
-  }
-  .screens .pain-grid,
-  .screens .product-grid,
-  .screens .avi-grid {
+  .screens .product-grid {
     gap: 12px;
   }
   .screens .product-icon {
@@ -230,7 +122,6 @@
     height: 30px;
     font-size: 14px;
   }
-  .screens .pain-grid > article,
   .screens .product-card {
     padding: 12px 14px;
   }
@@ -240,75 +131,8 @@
   .screens .product-tag {
     padding: 2px 6px;
   }
-  .screens .cloud-tab {
-    padding: 6px 16px;
-  }
-  .screens .avi-metric,
-  .screens .avi-principle-card {
-    padding: 12px 16px;
-  }
-  .screens .avi-metric-bar {
-    margin: 6px 0;
-  }
-  .screens .avi-metric-en {
-    margin-top: 3px;
-  }
-  .screens .avi-quote {
-    margin-bottom: 10px;
-    padding: 10px;
-    font-size: 18px;
-  }
-  .screens .avi-formula {
-    margin: 10px 0;
-    padding: 8px;
-  }
-  .screens .avi-principle {
-    margin-top: 10px;
-  }
-  .screens .avic-card {
-    padding: 14px;
-  }
-  .screens .avic-metric {
-    margin-top: 10px;
-    font-size: 14px;
-  }
-  .screens .avic-track {
-    margin: 6px 0 10px;
-  }
 }
 @media (min-width: 1001px) and (max-height: 820px) {
-  .screens .avi-formula {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-  }
-  .screens .avi-formula-exp {
-    margin: 0;
-    font-size: 13px;
-  }
-  .screens .avi-quote {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-  }
-  .screens .avi-quote-sub {
-    margin: 0;
-    font-size: 13px;
-  }
-  .screens .avi-metric {
-    padding-block: 8px;
-  }
-  .screens .avi-metric-target {
-    line-height: 1.45;
-  }
-  .screens .avi-principle-card {
-    padding: 8px 12px;
-  }
-  .screens .avi-principle-body p {
-    margin-top: 2px;
-  }
   .screens #products .product-card {
     display: block;
     position: relative;
@@ -346,19 +170,6 @@
   .screens #sku .sku-body {
     padding: 12px;
   }
-  .screens #sku .sku-row-text {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .screens #sku .sku-price {
-    padding-top: 8px;
-  }
-  .screens #sku .sku-row {
-    padding-bottom: 6px;
-  }
-  .screens #sku .sku-price-text {
-    line-height: 1.4;
-  }
 }
 @media (max-width: 720px) {
   .screens .hero-title {
@@ -370,15 +181,8 @@
   .screens .hero-sub {
     font-size: 16px;
   }
-  .screens .hero-eyebrow {
-    margin-top: 14px;
-    font-size: 12px;
-  }
   .screens .hero-stat-num {
     font-size: 28px;
-  }
-  .screens .hero-badge {
-    font-size: 11px;
   }
   .screens .hero-stats {
     padding-block: 12px;

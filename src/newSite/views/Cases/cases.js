@@ -1,22 +1,23 @@
 import {
-  Grid, Connection, Van, ShoppingBag, OfficeBuilding, Location, ChatDotRound,
-  DataAnalysis, Tickets, Ship, SetUp, Shop, Document, MapLocation,
+  ChatDotRound, Tickets, Document, DocumentChecked, Picture, Search,
 } from "@element-plus/icons-vue";
+import GlobeIcon from "./GlobeIcon.vue";
+import TargetIcon from "./TargetIcon.vue";
 
 export const filters = [
-  { name: "全部案例", icon: Grid },
-  { name: "制造业出海", icon: Van, solution: "global" },
-  { name: "通信运营商", icon: Connection, solution: "operator" },
-  { name: "政企机构", icon: OfficeBuilding, solution: "public" },
-  { name: "工业制造", icon: SetUp, sector: "manufacturing" },
-  { name: "消费零售", icon: ShoppingBag, sector: "retail" },
-  { name: "本地生活", icon: Location, sector: "local" },
+  { name: "全部案例" },
+  { name: "制造业出海", solution: "global" },
+  { name: "通信运营商", solution: "operator" },
+  { name: "政企机构", solution: "public" },
+  { name: "工业制造", sector: "manufacturing" },
+  { name: "消费零售", sector: "retail" },
+  { name: "本地生活", sector: "local" },
 ];
 
 export const cases = [
   {
     client: "某装备制造企业", industry: "制造业出海", service: "海外获客",
-    icon: Ship, color: "#375acc",
+    icon: GlobeIcon, color: "#375acc",
     background: "企业通过海外展会拓展市场，销售团队按地区跟进不同语言的买家。",
     title: "海外展会商机管理与持续转化",
     summary: "买家扫码查看多语言产品资料并提交询价，区域销售根据意向型号和采购需求安排回访。",
@@ -28,7 +29,7 @@ export const cases = [
   },
   {
     client: "某通信运营商客服中心", industry: "通信运营商", service: "成本治理",
-    icon: DataAnalysis, color: "#008d94",
+    icon: Document, color: "#008d94",
     background: "多个项目共用 AI 模型服务，财务和业务团队需要按项目管理预算。",
     title: "多模型调用成本核算与项目管理",
     summary: "针对客服与营销项目共用模型的情况，按应用归集调用费用，逐项核对项目预算与账单差异。",
@@ -40,7 +41,7 @@ export const cases = [
   },
   {
     client: "某政务服务中心", industry: "政企机构", service: "政策解读",
-    icon: Document, color: "#7255bf",
+    icon: DocumentChecked, color: "#7255bf",
     background: "中心负责发布企业申报通知，并为窗口工作人员提供办事指引。",
     title: "政策解读与政务服务内容协同",
     summary: "将申报通知和附件整理为企业办事指南与窗口问答，保留条款出处和审核记录。",
@@ -52,7 +53,7 @@ export const cases = [
   },
   {
     client: "某工业设备厂商", industry: "工业制造", service: "线索管理",
-    icon: SetUp, color: "#387195",
+    icon: TargetIcon, color: "#387195",
     background: "销售团队同时接收官网、直播间和经销商转来的采购需求。",
     title: "多渠道销售线索归集与区域协同",
     summary: "汇总官网、直播间与经销商的询盘，合并重复记录，按区域分配负责人并提醒超时任务。",
@@ -88,7 +89,7 @@ export const cases = [
   },
   {
     client: "某连锁零售品牌", industry: "消费零售", service: "内容制作",
-    icon: Shop, color: "#d47922",
+    icon: Picture, color: "#d47922",
     background: "品牌定期推出新品，需要线上商城和线下门店同步开展推广。",
     title: "连锁零售新品内容协同生产",
     summary: "电商、门店与短视频团队共用一份新品资料，同步制作商品详情、活动海报与视频。",
@@ -100,7 +101,7 @@ export const cases = [
   },
   {
     client: "某本地服务品牌", industry: "本地生活", service: "AI 搜索优化",
-    icon: MapLocation, color: "#008668",
+    icon: Search, color: "#008668",
     background: "品牌在多个城市提供服务，顾客常用 AI 搜索比较服务范围和价格。",
     title: "本地服务品牌 AI 搜索信息优化",
     summary: "核查 AI 回答引用的门店资料，定位过期服务信息，更新官方页面与常见问答。",

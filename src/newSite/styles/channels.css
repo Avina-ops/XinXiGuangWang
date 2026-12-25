@@ -32,12 +32,3 @@
   background: #ffffff12;
   border-color: #ffffff60;
 }
-.news-list .news-card:nth-child(3n + 2) .news-cover {
-  background: linear-gradient(120deg, #087a9b, #5055e2);
-}
-.news-list .news-card:nth-child(3n) .news-cover {
-  background: linear-gradient(120deg, #3935aa, #00b9d5);
-}
-.news-card:target {
-  outline: 2px solid #238af0;
-}

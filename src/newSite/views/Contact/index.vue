@@ -1,13 +1,19 @@
 <template>
   <PageBanner id="audit-intro"
-    :label="profile ? profile.tag : isTech ? 'TECHNICAL CONSULTATION' : isGeo ? 'REQUEST A GEO AUDIT' : isSolution ? 'INDUSTRY SOLUTIONS' : 'BOOK A DEMO'"
-    :title="profile ? profile.title : isTech ? '预约技术交流' : isGeo ? '申请 GEO 诊断' : isSolution ? '咨询行业解决方案' : isQuote ? '咨询方案报价' : '预约产品演示'"
-    :intro="profile ? profile.intro : isTech ? '结合企业现有系统、数据管理与部署要求，与技术团队共同梳理接入方式和实施路径。' : isGeo ? '提供品牌信息和客户常问的问题，我们将与您确认目标市场、评估范围与监测平台。' : isSolution ? '告诉我们您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。' : isQuote ? '提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。' : '告诉我们您关注的产品和业务场景，顾问将与您确认演示内容和时间。'">
-    <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ profile ? profile.action : isTech ? '填写技术需求' : isGeo ?
-      '填写诊断申请' : isSolution ?
-        '填写咨询需求' : isQuote ?
-          '填写报价需求' : '填写预约信息' }} ↓
-    </RouterLink>
+    :label="profile ? profile.tag : isTech ? 'TECHNICAL CONSULTATION' : isGeo ? 'REQUEST A GEO AUDIT' : isSolution ? 'INDUSTRY SOLUTIONS' : isQuote ? 'REQUEST A QUOTE' : 'GET IN TOUCH'"
+    :title="profile ? profile.title : isTech ? '预约技术交流' : isGeo ? '申请 GEO 诊断' : isSolution ? '咨询行业解决方案' : isQuote ? '咨询方案报价' : '携手同行，探索增长新可能'"
+    :intro="profile ? profile.intro : isTech ? '结合企业现有系统、数据管理与部署要求，与技术团队共同梳理接入方式和实施路径。' : isGeo ? '提供品牌信息和客户常问的问题，顾问将与您确认目标市场、评估范围与监测平台。' : isSolution ? '介绍您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。' : isQuote ? '提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。' : '从业务咨询、产品体验到战略合作，期待与您携手，以专业的技术能力与服务经验，共同开拓更广阔的商业空间。'">
+    <template v-if="general" #headline>携手同行<br>探索增长新可能</template>
+    <div class="banner-actions">
+      <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ profile ? profile.action : isTech ? '填写技术需求' : isGeo
+        ?
+        '填写诊断申请' : isSolution ?
+          '填写咨询需求' : isQuote ?
+            '填写报价需求' : '预约产品演示' }}
+      </RouterLink>
+      <RouterLink v-if="general" class="btn btn-outline-light btn-lg" to="/contact.html?topic=partner#book">咨询合作
+      </RouterLink>
+    </div>
   </PageBanner>
 
   <section id="book" class="section section-white contact-section audit-book">
@@ -84,10 +90,10 @@
           </ol>
           <div class="audit-process">
             <strong>{{ profile ? profile.process : isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程'
-              }}</strong>
+            }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-              }}</span>{{ step }}</li>
+                  }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -156,8 +162,9 @@ const industry = ref(new Map([
 ]).get(route.query.sector) ?? "");
 const isGeo = route.query.topic === "geo";
 const isSolution = route.query.topic === "solutions";
-const submitLabel = (profile?.submit ?? (isGeo ? "提交诊断申请" : isSolution ? "提交咨询" : "提交预约")) + " →";
 const isQuote = route.query.intent === "quote";
+const general = !profile && !isTech && !isGeo && !isSolution && !isQuote;
+const submitLabel = (profile?.submit ?? (isGeo ? "提交诊断申请" : isSolution ? "提交咨询" : "提交预约")) + " →";
 // 长文案放在脚本里，避免模板行过长被折行截断
 const formTag = profile ? profile.tag : isTech ? "TECHNICAL CONSULTATION" : isGeo ? "GEO AUDIT" : isSolution ? "INDUSTRY SOLUTIONS" : "BOOK A DEMO";
 const sentText = profile ? profile.sent : isGeo ? "已收到您的诊断申请，我们将与您确认具体需求。" : isSolution ? "已收到您的咨询，顾问将与您联系。" : "已收到您的预约申请，顾问将在 24 小时内与您联系。";
@@ -224,7 +231,6 @@ async function submit(event) {
   padding-block: calc(var(--header-height) + 2dvh) 2dvh;
 }
 
-#audit-intro .btn,
 .audit-help .btn {
   margin-top: 28px
 }
@@ -618,8 +624,20 @@ async function submit(event) {
 }
 
 @media (max-width: 1000px) {
+
+  #audit-intro,
+  #book.audit-book,
+  #audit-contact {
+    min-height: auto;
+    padding-block: 36px;
+  }
+
+  #audit-intro {
+    padding-top: calc(var(--header-height) + 36px);
+  }
+
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

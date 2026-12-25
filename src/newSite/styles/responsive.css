@@ -1,10 +1,11 @@
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .nav-menu {
     display: none;
   }
   .nav-menu.open a {
     display: block;
-    padding: 10px 14px;
+    padding: 10px 4px;
+    font-size: 14px;
   }
   .menu-toggle {
     display: grid;
@@ -21,7 +22,11 @@
   }
   .nav-menu.open {
     left: 0;
-    display: block;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    text-align: center;
+    overscroll-behavior: contain;
     position: fixed;
     top: var(--header-height);
     width: 100%;
@@ -30,14 +35,42 @@
   }
 }
 @media (max-width: 720px) {
-  .nav-cta {
+  .original-link,
+  .nav-cta svg,
+  .breadcrumb {
     display: none;
+  }
+  .nav-cta {
+    padding: 0 12px;
+    min-height: 44px;
+    align-items: center;
+  }
+  .nav-inner {
+    width: 92%;
+    gap: 8px;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  .channel-banner {
+    padding-bottom: 36px;
+  }
+  .mobile-line {
+    display: block;
+  }
+  #site-content section h1:has(.mobile-line) {
+    font-size: clamp(24px, 7.6vw, 34px);
   }
   .hero-stats-inner {
     gap: 12px;
   }
-  .btn-lg,
-  .original-link {
+  .btn-lg {
     padding: 9px 12px;
     font-size: 13px;
   }
@@ -68,18 +101,13 @@
   }
 }
 @media (max-width: 1000px) {
-  .pain-grid,
-  .positioning-grid,
   .sku-grid,
   .geo-flow,
-  .source-levels,
   .product-grid,
-  .avi-grid,
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .about-intro,
-  .avic-grid {
+  .about-intro {
     grid-template-columns: 1fr;
   }
   .footer-brand {
@@ -87,32 +115,14 @@
   }
 }
 @media (max-width: 760px) {
-  .suite-grid,
-  .mechanism-grid,
-  .news-list,
-  .geo-cap-grid,
-  .avi-principle,
-  .geo-compare,
-  .arch-layer,
-  .monitor-layer {
-    grid-template-columns: 1fr;
-  }
-  .cloud-tab {
-    width: 100%;
-  }
-  .about-intro,
-  .geo-compare {
+  .about-intro {
     gap: 16px;
   }
 }
 @media (max-width: 560px) {
-  .pain-grid,
-  .positioning-grid,
   .sku-grid,
   .geo-flow,
-  .source-levels,
-  .product-grid,
-  .avi-grid {
+  .product-grid {
     grid-template-columns: 1fr;
   }
   #geo .about-highlights {

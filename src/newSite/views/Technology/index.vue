@@ -1,7 +1,7 @@
 <template>
   <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构"
-    intro="连接企业知识、AI 模型与业务系统，协调智能体分工执行任务，让关键决策可控、业务过程可查、执行结果可追溯。">
-    <template #headline>新熙 Agentic OS<br />企业智能体平台</template>
+    intro="连接企业知识、AI 模型与业务系统，构建可协同、可管理、可追溯的智能体平台，让关键决策可控、业务过程可查、执行结果可追溯。">
+    <template #headline>Agentic OS<br>让 AI 深入企业核心业务</template>
     <template #backdrop>
       <svg class="tech-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -25,6 +25,10 @@
         </g>
       </svg>
     </template>
+    <div class="banner-actions">
+      <RouterLink class="btn btn-lg btn-primary" to="#technology">探索技术架构</RouterLink>
+      <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=technology#book">预约技术交流</RouterLink>
+    </div>
     <img class="tech-orbit" src="./orbit.svg" width="680" height="500" alt="Agentic OS 连接企业知识、模型调度与业务应用，统一管理安全、监测与成本" />
   </PageBanner>
 
@@ -126,8 +130,8 @@ const strengths = [
 @media (min-width: 801px) {
   .tech-banner :deep(.container) {
     display: grid;
-    grid-template-columns: 42% 58%;
-    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: 56% 44%;
+    grid-template-rows: repeat(5, auto);
   }
 
   .tech-banner :deep(.page-banner-tag) {
@@ -135,7 +139,7 @@ const strengths = [
   }
 
   .tech-orbit {
-    grid-area: 1 / 2 / 5 / 3;
+    grid-area: 1 / 2 / 6 / 3;
     align-self: center;
     margin: 0;
   }

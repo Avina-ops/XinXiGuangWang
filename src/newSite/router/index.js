@@ -60,11 +60,11 @@ const router = createRouter({
     const costLink = to.path === "/technology.html" && to.query.governance === "cost";
     const anchor = to.hash || (costLink ? "#governance" : "");
     if (!anchor) return { top: 0 };
-    if (to.path === "/contact.html" && to.hash === "#book") {
-      return { el: "#book", behavior: "instant" };
-    }
     const fullScreen = to.meta.screens && window.matchMedia("(min-width: 1001px)").matches;
     const headerHeight = document.querySelector(".navbar")?.offsetHeight ?? 0;
+    if (to.path === "/contact.html" && anchor === "#book") {
+      return { el: anchor, top: fullScreen ? 0 : headerHeight, behavior: "instant" };
+    }
     if (to.path === "/products.html" && /^#product-\d+$/.test(anchor)) {
       const row = document.querySelector(anchor);
       if (row) {

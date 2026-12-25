@@ -1,12 +1,11 @@
 export const chapters = [
-  {"id":"geo-hero","tag":"GEO MARKETING","title":"当客户向 AI 提问时，您的品牌能否被看见？","desc":"新熙全栈 GEO 智擎面向国内外主流 AI 搜索平台，提供品牌可见度诊断、竞争分析、知识优化与持续监测服务，帮助企业提升品牌信息的准确性与可信度。"},
+  {"id":"geo-hero","tag":"GENERATIVE ENGINE OPTIMIZATION","title":"让您的品牌\n成为 AI 的推荐之选","desc":"面向全球主流 AI 搜索平台，提供品牌洞察、竞争分析、内容优化与持续监测服务，帮助企业提升品牌在智能搜索时代的可见度与影响力。"},
   {"id":"search-shift","tag":"SEO & GEO","title":"从搜索结果到 AI 回答，品牌曝光方式正在改变","desc":"GEO（生成式引擎优化）通过完善公开资料、优化内容结构与补充可信依据，帮助 AI 准确理解和引用品牌信息。结合 SEO，企业可同时改善网站搜索表现与 AI 回答中的品牌呈现。"},
   {"id":"why-geo","tag":"WHY XINXI GEO","title":"为什么选择","highlight":"新熙 GEO","desc":"从客户的选购问题出发，核对品牌资料与 AI 回答，结合竞品表现确定内容优化的优先顺序。"},
   {"id":"avi","tag":"BRAND VISIBILITY","title":"衡量品牌在 AI 搜索中的表现","desc":"按目标市场、平台与语种分组，使用同一组问题定期复测，对比优化前后的变化。","caption":"品牌在 AI 搜索中的六项核心监测指标"},
   {"id":"report","tag":"GEO BY INDUSTRY","title":"不同场景下，客户如何向 AI 提问？","desc":"围绕客户选型、采购与服务需求，明确企业需要优先完善的公开信息。"},
   {"id":"practice","tag":"INDUSTRY APPLICATIONS","title":"GEO 行业应用","desc":"从具体业务问题出发，确定内容优化措施与效果评估指标。"},
-  {"id":"geo-flow","tag":"GEO SERVICES","title":"从品牌诊断到持续复测","desc":"四个服务阶段，逐项明确工作内容与交付成果。"},
-  {"id":"monitor","tag":"MONITORING ARCHITECTURE","title":"三层监测架构，追溯品牌信息来源","desc":"以经过核验的企业资料为依据，对照不同平台的回答与公开引用，识别信息偏差，指导内容修订。"}
+  {"id":"geo-flow","tag":"GEO SERVICES","title":"从品牌诊断到持续复测","desc":"四个服务阶段，逐项明确工作内容与交付成果。"}
 ];
 
 export const comparison = [
@@ -31,12 +30,6 @@ export const services = [
   ["02 知识优化","CONTENT","核查企业资料，完善产品参数、常见问答与页面结构。","品牌知识清单、内容优化方案"],
   ["03 多渠道发布","DISTRIBUTION","按计划更新官网与相关渠道内容，核对跨平台信息。","内容交付清单、发布记录"],
   ["04 监测复盘","MONITORING","使用同一问题集复测，分析指标变化与异常原因。","阶段监测报告、后续优化建议"]
-];
-
-export const layers = [
-  ["品牌知识与信息基础","BRAND KNOWLEDGE","整理官网、产品资料及权威公开信息，按统一结构组织内容，由业务人员核验关键事实。","产品参数、资质证明、来源与更新日期"],
-  ["多平台智能监测","MULTIPLATFORM MONITORING","围绕不同市场的选购问题，采集多语言回答，追溯公开引用并对比竞品表现。","原始问题、回答片段、引用链接、竞品提及"],
-  ["效果评估与持续优化","PERFORMANCE REVIEW","对照已核验资料识别偏差，明确修订优先级，更新内容后定期复测。","品牌表现、信息偏差、修订清单与复测记录"]
 ];
 
 export const industries = [

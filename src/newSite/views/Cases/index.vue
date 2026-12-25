@@ -1,37 +1,47 @@
 <template>
-  <PageBanner class="cases-banner" label="CUSTOMER CASES" title="客户案例"
-    intro="从海外展会的商机跟进，到多模型费用核算与政务内容审核，了解不同团队如何将 AI 应用于日常业务。">
+  <PageBanner class="cases-banner" label="CUSTOMER STORIES" title="客户案例"
+    intro="从本土市场到全球业务，深入不同行业的真实商业场景，携手客户将技术创新转化为市场竞争力与可持续的商业价值。">
     <template #backdrop>
       <img class="case-scene" src="/website/industry.webp" alt="" fetchpriority="high" />
     </template>
-    <template #headline><span>与客户同行，让增长看得见</span></template>
-    <RouterLink class="browse" to="#applications">探索客户案例 ↓</RouterLink>
+    <template #headline>与客户同行，<br>创造真实价值</template>
+    <div class="banner-actions">
+      <RouterLink class="btn btn-lg btn-primary" to="#applications">查看客户案例</RouterLink>
+    </div>
   </PageBanner>
 
   <section id="applications" class="section section-white directory" aria-label="客户案例库">
     <div ref="directory" class="container">
       <header class="directory-head reveal">
         <h2>客户案例</h2>
-        <div class="heading-rule" aria-hidden="true"></div>
+        <span class="directory-rule" aria-hidden="true"></span>
         <p>按行业浏览项目，了解客户的业务需求与实施方式。</p>
       </header>
-      <div ref="filterBar" class="filters reveal" role="group" aria-label="按行业筛选">
-        <button v-for="filter in filters" :key="filter.name" type="button" :aria-pressed="industry === filter.name"
-          @click="selectIndustry(filter.name)">
-          <component :is="filter.icon" aria-hidden="true" />{{ filter.name }}
-        </button>
+      <div class="directory-bar reveal">
+        <div ref="filterBar" class="filters" role="group" aria-label="按行业筛选">
+          <button v-for="filter in filters" :key="filter.name" type="button" :aria-pressed="industry === filter.name"
+            @click="selectIndustry(filter.name)">{{ filter.name }}</button>
+        </div>
+        <p class="notice" aria-live="polite">共 <b>{{ visibleCases.length }}</b> 个案例</p>
       </div>
-      <p class="notice" aria-live="polite">共 {{ visibleCases.length }} 个案例</p>
       <div class="cards">
         <article v-for="item in visibleCases" :key="item.title" class="card reveal" :style="{ '--accent': item.color }">
-          <span class="mark" aria-hidden="true">
-            <component :is="item.icon" />
-          </span>
-          <div class="tags"><span>{{ item.industry }}</span><span>{{ item.service }}</span></div>
+          <div class="card-top">
+            <div class="tags"><span>{{ item.industry }}</span><span>{{ item.service }}</span></div>
+            <span class="mark" aria-hidden="true">
+              <component :is="item.icon" />
+            </span>
+          </div>
           <h3 class="project-title">{{ item.title }}</h3>
+          <span class="card-rule" aria-hidden="true"></span>
           <span class="client">{{ item.client }}</span>
           <p class="summary">{{ item.summary }}</p>
         </article>
+      </div>
+      <div class="directory-foot reveal">
+        <span class="foot-brand">新熙科技<i aria-hidden="true">|</i>让企业的每一次触达，都更有价值</span>
+        <a class="foot-more" href="#applications" @click.prevent="resetFilter">查看更多案例 <span
+            aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -108,6 +118,10 @@ function selectIndustry(name) {
     if (delta < 0) window.scrollBy({ top: delta, behavior: "instant" });
   }
   industry.value = name;
+}
+function resetFilter() {
+  industry.value = filters[0].name;
+  directory.value?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 const visibleCases = computed(() => industry.value === filters[0].name
   ? cases : cases.filter(item => item.industry === industry.value));
@@ -226,27 +240,75 @@ const reasons = [
   font-weight: 600;
 }
 
+.directory {
+  background:
+    radial-gradient(ellipse 42% 46% at 98% 14%, #d5e7ff 0%, transparent 70%),
+    radial-gradient(ellipse 52% 40% at 4% 74%, #d9eaff 0%, transparent 72%),
+    radial-gradient(ellipse 74% 34% at 52% 102%, #cfe5ff 0%, transparent 76%),
+    linear-gradient(180deg, #fbfdff 0%, #f4f8ff 58%, #eaf3ff 100%);
+}
+
+.directory::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 34%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 62%, #ffffff 1.4px, transparent 2.8px) 0 0 / 118px 96px,
+    radial-gradient(circle at 72% 34%, #ffffffcc 1px, transparent 2.4px) 0 0 / 163px 131px,
+    radial-gradient(ellipse 72% 56% at 50% 108%, #ffffff 0%, #cfe7ff77 42%, transparent 76%);
+  mask-image: linear-gradient(to top, #000 0%, #000a 55%, transparent 100%);
+}
+
 .directory-head {
   display: block;
-  margin: 16px 0 20px;
+  margin: 0 0 18px;
 }
 
 .directory-head h2 {
-  font-size: clamp(24px, 2vw, 34px);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  color: #0c2748;
   margin: 0;
 }
 
+.directory-rule {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin: 16px 0 14px;
+  background: linear-gradient(90deg, #c2d3e8, #d3e0f0 78%, #c7d7ec);
+}
+
+.directory-rule::after {
+  content: "";
+  position: absolute;
+  right: 2.4%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2f6fd6;
+  transform: translateY(-50%);
+}
+
 .directory-head p {
-  color: #506580;
-  font-size: 15px;
+  color: #5b6d85;
+  font-size: 16px;
   margin: 0;
 }
 
 .project-title {
-  color: #122d51;
-  margin: 0;
-  font-size: clamp(17px, 1.25vw, 20px);
-  line-height: 1.45;
+  color: #10233f;
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
@@ -314,8 +376,31 @@ svg {
 }
 
 .screens>section.directory {
+  --screen-width: min(96%, 1680px);
   justify-content: flex-start;
   padding-top: calc(var(--header-height) + 8px);
+}
+
+@media (min-width: 1001px) {
+  .screens>section.directory {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .directory>.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .directory .cards {
+    flex: 1;
+    min-height: 0;
+    align-content: center;
+    row-gap: clamp(26px, 4.6vh, 46px);
+    column-gap: clamp(20px, 2vw, 32px);
+  }
 }
 
 @media (max-width: 1000px) {
@@ -325,59 +410,104 @@ svg {
 }
 
 .directory .container {
-  max-width: 1200px;
   color: #16345d;
 }
 
-.filters {
-  position: sticky;
-  top: calc(var(--header-height) + 8px);
-  z-index: 2;
-  box-shadow: 0 0 0 8px white;
+.directory-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 20px 0 24px;
+  border-bottom: 1px solid #d7e4f4;
 }
 
 .filters {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  background: #f4f7fc;
-  border-radius: 14px;
-  padding: 6px;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 34px);
+  flex-wrap: wrap;
 }
 
 .filters button {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 10px 0;
-  color: #526681;
-  font-size: 15px;
-  border-radius: 10px;
+  position: relative;
+  padding: 0 0 11px;
+  color: #6a7c95;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: color .2s ease;
 }
 
-.filters svg {
-  font-size: 26px;
-}
-
-.filters button:hover,
-.filters button[aria-pressed=true] {
-  color: #105ed5;
-  background: white;
-  box-shadow: 0 3px 12px #17467d0e;
+.filters button:hover {
+  color: #1b64d6;
 }
 
 .filters button[aria-pressed=true] {
+  color: #1b64d6;
   font-weight: 700;
 }
 
-.notice {
-  text-align: center;
-  font-size: 13px;
-  color: #61748e;
-  margin: 16px 0;
+.filters button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: #1b64d6;
 }
 
-.cards,
-.reasons {
+.notice {
+  font-size: 15px;
+  color: #61748e;
+  margin: 0 0 11px;
+  white-space: nowrap;
+}
+
+.notice b {
+  color: #16345d;
+  font-weight: 700;
+}
+
+.directory-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+  font-size: 14px;
+  color: #7c8da4;
+}
+
+.foot-brand i {
+  font-style: normal;
+  margin: 0 10px;
+  color: #b4c4d8;
+}
+
+.foot-more {
+  color: #2f6fd6;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.foot-more:hover {
+  color: #105ed5;
+}
+
+.foot-more span {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform .2s ease;
+}
+
+.foot-more:hover span {
+  transform: translateX(3px);
+}
+
+.cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
@@ -388,57 +518,83 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 22px;
-  background: white;
-  border: 1px solid #dae4f0;
-  border-radius: 14px;
+  padding: 12px 18px 14px;
+  background: #ffffff;
+  border: 0;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px #ffffffcc,
+    0 12px 40px -8px #3b7dd82e,
+    0 0 34px #c8e2ff73;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
 
-.mark {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 9%, white);
-  font-size: 19px;
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px #ffffff,
+    0 20px 52px -8px #3b7dd83d,
+    0 0 44px #b8dbff99;
 }
 
-.client {
-  margin: 6px 0 10px;
-  font-size: 14px;
-  color: #506580;
-}
-
-.summary {
-  margin: 0;
-  flex: 1;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #506580;
-  text-align: left;
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
   width: 100%;
+  margin-bottom: 6px;
 }
 
 .tags {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  padding-right: 38px;
-  margin-bottom: 16px;
 }
 
 .tags span {
-  font-size: 12px;
-  padding: 4px 7px;
-  color: #365c90;
-  background: #f0f5fc;
+  font-size: 13px;
+  padding: 4px 9px;
+  color: #3c6ab0;
+  background: #eef5ff;
   border-radius: 5px;
+  white-space: nowrap;
+}
+
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #2f6fd6;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.card-rule {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: #c7d7ec;
+  margin: 0 0 6px;
+}
+
+.client {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #7a8aa1;
+}
+
+.summary {
+  margin: 0;
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #60748e;
+  text-align: left;
+  width: 100%;
 }
 
 
@@ -502,6 +658,7 @@ svg {
 }
 
 .reasons {
+  display: grid;
   grid-template-columns: repeat(3, 1fr);
   max-width: none;
   margin: auto;
@@ -535,17 +692,94 @@ svg {
   text-wrap: balance;
 }
 
-@media (min-width: 1001px) and (max-height: 820px) {
-  .card {
-    padding: 14px;
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .screens>section.directory {
+    --screen-width: min(98%, 1680px);
   }
 
-  .tags {
+  .directory-head {
     margin-bottom: 12px;
   }
 
-  .notice {
-    margin: 10px 0;
+  .directory-rule {
+    margin: 12px 0 10px;
+  }
+
+  .directory-bar {
+    margin: 12px 0 12px;
+  }
+
+  .card {
+    padding: 14px 16px;
+  }
+
+  .card-top {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tags {
+    gap: 5px;
+  }
+
+  .tags span {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+
+  .mark {
+    width: 24px;
+    height: 24px;
+    font-size: 23px;
+  }
+
+  .project-title {
+    font-size: 15px;
+    margin-bottom: 7px;
+  }
+
+  .card-rule,
+  .client {
+    margin-bottom: 7px;
+  }
+
+  .summary {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .directory-foot {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 820px) {
+  .directory {
+    padding-block: calc(var(--header-height) + 6px) 24px;
+  }
+
+  .directory-head {
+    margin-bottom: 12px;
+  }
+
+  .directory-rule {
+    margin: 12px 0 10px;
+  }
+
+  .directory-bar {
+    margin: 14px 0 14px;
+  }
+
+  .card {
+    padding: 14px 18px;
+  }
+
+  .card-top {
+    margin-bottom: 8px;
+  }
+
+  .directory-foot {
+    margin-top: 16px;
   }
 }
 
@@ -558,20 +792,24 @@ svg {
 }
 
 @media (max-width: 680px) {
-  .directory-head {
-    gap: 6px;
+  .directory-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
   }
 
-
-
   .filters {
-    grid-template-columns: repeat(4, 1fr);
-    top: var(--header-height);
+    gap: 16px;
+    width: 100%;
   }
 
   .filters button {
-    font-size: clamp(12px, 3vw, 14px);
-    padding-inline: 0;
+    font-size: 12px;
+    padding-bottom: 9px;
+  }
+
+  .notice {
+    margin: 0;
   }
 
   .cards {
@@ -585,6 +823,12 @@ svg {
 
   .summary {
     font-size: 14px;
+  }
+
+  .directory-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .reasons {

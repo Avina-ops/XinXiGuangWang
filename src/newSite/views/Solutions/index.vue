@@ -60,10 +60,6 @@ function restartPreviewTimer() {
     preview.value = scenes[(index + 1) % scenes.length]
   }, 3000)
 }
-function selectPreview(scene) {
-  preview.value = scene
-  restartPreviewTimer()
-}
 function updatePage() {
   current.value = pages.reduce((active, [id], i) =>
     document.getElementById(id)?.getBoundingClientRect().top <= innerHeight / 2 ? i : active, 0)
@@ -87,7 +83,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <nav class="progress-sol" aria-label="本页目录" :class="{ open: menu }">
+  <nav v-show="current > 0" class="progress-sol" aria-label="本页目录" :class="{ open: menu }">
     <button :aria-expanded="menu" @pointerenter="$event.pointerType === 'mouse' && (menu = true)"
       @click="menu = !menu">本页目录</button>
     <RouterLink v-for="([id, name], i) in pages" :key="id" :to="'#' + id"
@@ -95,7 +91,7 @@ onUnmounted(() => {
       <span>{{ name }}</span> 0{{ i + 1 }}
     </RouterLink>
   </nav>
-  <section id="solutions-hero" class="panel night">
+  <section id="solutions-hero" class="panel night brand-hero">
     <div class="hero-photo" aria-hidden="true">
       <Transition name="hero-fade">
         <div :key="preview.id" class="hero-photo-img"
@@ -104,16 +100,13 @@ onUnmounted(() => {
     </div>
     <div class="wrap">
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
-      <h1 class="page-banner-title reveal">立足行业需求，构建数智化增长方案</h1>
+      <h1 class="page-banner-title reveal">深入行业场景<br>释放 AI 商业价值</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc reveal">从拓展市场、提升运营效率到加强信息治理，新熙科技结合不同行业的业务流程与管理需求，将 AI 应用融入企业日常经营，提供从方案规划到落地实施的服务。</p>
-      <RouterLink v-for="(s, i) in scenes" :key="s.id" :to="'#' + s.id" class="entry reveal"
-        :class="{ chosen: preview.id === s.id }" @mouseenter="selectPreview(s)" @focus="selectPreview(s)">
-        <small>0{{ i + 1 }}</small>
-        <div>{{ s.name }}<div class="entry-value">{{ s.value }}</div>
-        </div>
-      </RouterLink>
-      <RouterLink class="next" to="#industries">更多行业应用 ↓</RouterLink>
+      <p class="page-banner-desc reveal">深入制造业出海、通信运营与政企传播场景，围绕海外获客、AI 成本管理与内容审核，为企业和机构提供契合业务流程的解决方案。</p>
+      <div class="banner-actions">
+        <RouterLink class="btn btn-lg btn-primary" to="#global">探索行业方案</RouterLink>
+        <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=solutions#book">咨询解决方案</RouterLink>
+      </div>
     </div>
   </section>
 

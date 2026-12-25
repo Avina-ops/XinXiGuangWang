@@ -1,24 +1,19 @@
 <template>
   <!-- 首屏 -->
-  <section class="hero night" id="hero">
+  <section class="hero night brand-hero" id="hero">
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
-          <div class="hero-kicker">新熙GEO · Agentic MarTech</div>
-          <h1 class="geo-wordmark">让世界看见你<br><strong>让增长可衡量</strong></h1>
-          <p class="geo-promise">面向全球与本土的数智化全域增长平台</p>
+          <div class="brand-line"><span>新熙</span> GEO　AGENTIC MARKETING</div>
+          <h1 class="brand-title">让世界看见你<br>让增长可衡量</h1>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="geo-platform">通过 AI 搜索营销、智能内容生产与销售管理，帮助企业拓展国内外市场、获取有效商机，追踪从营销投入到销售转化的全过程。</p>
+          <p class="geo-platform">致力于成为一家以人工智能驱动的营销科技公司，以人工智能为驱动，融合全球化营销、智能内容与数字化经营，为企业提供从品牌传播、市场获客到销售转化的一体化增长服务。</p>
         </div>
       </div>
       <div class="hero-actions">
-        <div class="hero-btns reveal">
-          <RouterLink class="btn btn-primary btn-lg" to="/contact.html?topic=geo#book">申请免费 GEO 诊断
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </RouterLink>
-          <RouterLink class="btn btn-outline-light btn-lg" to="/solutions.html">了解行业解决方案</RouterLink>
+        <div class="banner-actions">
+          <RouterLink class="btn btn-lg btn-primary" to="/contact.html?topic=geo#book">申请免费 GEO 诊断</RouterLink>
+          <RouterLink class="btn btn-lg btn-outline-light" to="/solutions.html">探索解决方案</RouterLink>
         </div>
       </div>
     </div>
@@ -85,7 +80,7 @@
         <p>新熙全栈 GEO 智擎监测品牌在主流 AI 搜索平台中的提及、引用与推荐表现，结合竞品分析、内容优化与持续复测，帮助企业提升品牌可见度。</p>
         <div class="metrics">
           <RouterLink to="/geo.html#avi">品牌可见度评估 <span>↗</span></RouterLink>
-          <RouterLink to="/geo.html#monitor">AI 引用来源分析 <span>↗</span></RouterLink>
+          <RouterLink to="/geo.html#why-geo">AI 引用来源分析 <span>↗</span></RouterLink>
         </div>
         <div class="geo-actions">
           <RouterLink class="btn btn-primary" to="/geo.html">深入了解 GEO 营销</RouterLink>
@@ -617,8 +612,31 @@ section[id] .hero-stats-inner {
     --home-inset: 20px;
   }
 
+  #hero .geo-brand .geo-wordmark {
+    font-size: clamp(32px, 9.6vw, 44px);
+  }
+
+  #hero .hero-kicker {
+    color: #9ed2ff;
+    -webkit-text-stroke: 0;
+  }
+
+  .hero-layout .hero-actions {
+    justify-self: stretch;
+  }
+
+  .hero-layout .hero-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .hero-layout .btn svg {
+    display: none;
+  }
+
   .hero-layout .btn {
-    padding-inline: 10px;
+    padding-inline: 4px;
   }
 
   .geo-brand .geo-platform {
@@ -1128,6 +1146,26 @@ section[id] .hero-stats-inner {
 }
 
 @media(max-width:520px) {
+
+  .geo-flow-icon {
+    display: none;
+  }
+
+  .geo-flow {
+    gap: 12px;
+  }
+
+  .geo-flow-node {
+    padding: 12px 4px;
+    background: #ffffff0d;
+    border: 1px solid #8bbfff55;
+    border-radius: 10px;
+  }
+
+  .geo-flow-title {
+    margin-top: 0;
+    white-space: normal;
+  }
 
   .geo-actions .btn {
     width: 100%;
