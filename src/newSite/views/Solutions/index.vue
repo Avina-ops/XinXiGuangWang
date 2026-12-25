@@ -75,6 +75,65 @@ onUnmounted(() => {
     <div class="hero-photo" aria-hidden="true">
       <div class="hero-photo-img" :style="{ backgroundImage: 'url(/website/' + scenes[2].image + '.webp)' }"></div>
     </div>
+    <svg class="hero-network" viewBox="0 0 640 440" aria-hidden="true">
+      <defs>
+        <radialGradient id="hero-node-glow">
+          <stop offset="0" stop-color="#e6f4ff" stop-opacity=".9" />
+          <stop offset=".38" stop-color="#8fc2ff" stop-opacity=".32" />
+          <stop offset="1" stop-color="#5f9dff" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g fill="none" stroke="#b7d5ff" stroke-opacity=".2">
+        <path
+          d="M96 236 38 152M96 236 152 132M96 236 214 64M96 236 268 176M96 236 198 302M96 236 122 358M96 236 300 268M38 152 28 64M152 132 214 64M118 38 214 64M214 64 330 96M330 96 392 46M392 46 470 116M470 116 596 74M268 176 420 212M420 212 540 190M420 212 438 300M438 300 596 286M300 268 420 212M300 268 352 348M352 348 500 382M500 382 596 286M198 302 250 392M250 392 352 348M122 358 250 392" />
+      </g>
+      <g class="hero-node-halo" fill="url(#hero-node-glow)">
+        <circle cx="96" cy="236" r="16" />
+        <circle cx="28" cy="64" r="9" />
+        <circle cx="118" cy="38" r="8" />
+        <circle cx="214" cy="64" r="10" />
+        <circle cx="330" cy="96" r="10" />
+        <circle cx="392" cy="46" r="9" />
+        <circle cx="470" cy="116" r="9" />
+        <circle cx="596" cy="74" r="8" />
+        <circle cx="38" cy="152" r="11" />
+        <circle cx="152" cy="132" r="12" />
+        <circle cx="268" cy="176" r="11" />
+        <circle cx="420" cy="212" r="10" />
+        <circle cx="540" cy="190" r="8" />
+        <circle cx="198" cy="302" r="11" />
+        <circle cx="300" cy="268" r="10" />
+        <circle cx="438" cy="300" r="9" />
+        <circle cx="596" cy="286" r="8" />
+        <circle cx="122" cy="358" r="12" />
+        <circle cx="250" cy="392" r="9" />
+        <circle cx="352" cy="348" r="10" />
+        <circle cx="500" cy="382" r="9" />
+      </g>
+      <g fill="#e9f5ff">
+        <circle cx="96" cy="236" r="3" />
+        <circle cx="28" cy="64" r="1.6" />
+        <circle cx="118" cy="38" r="1.4" />
+        <circle cx="214" cy="64" r="1.8" />
+        <circle cx="330" cy="96" r="1.8" />
+        <circle cx="392" cy="46" r="1.6" />
+        <circle cx="470" cy="116" r="1.6" />
+        <circle cx="596" cy="74" r="1.4" />
+        <circle cx="38" cy="152" r="2" />
+        <circle cx="152" cy="132" r="2.2" />
+        <circle cx="268" cy="176" r="2" />
+        <circle cx="420" cy="212" r="1.8" />
+        <circle cx="540" cy="190" r="1.4" />
+        <circle cx="198" cy="302" r="2" />
+        <circle cx="300" cy="268" r="1.8" />
+        <circle cx="438" cy="300" r="1.6" />
+        <circle cx="596" cy="286" r="1.4" />
+        <circle cx="122" cy="358" r="2.2" />
+        <circle cx="250" cy="392" r="1.6" />
+        <circle cx="352" cy="348" r="1.8" />
+        <circle cx="500" cy="382" r="1.6" />
+      </g>
+    </svg>
     <div class="wrap">
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
       <h1 class="page-banner-title reveal">深入行业场景<br>释放 AI 商业价值</h1>

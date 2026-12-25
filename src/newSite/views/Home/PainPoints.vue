@@ -7,7 +7,7 @@
           <div class="sec-tag">GROWTH CHALLENGES</div>
           <h2 id="challenge-title">从发现客户到赢得订单，难点在哪里？</h2>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="intro-desc">从市场触达、内容生产、销售跟进到经营管理，梳理企业增长链路中的 16 个常见难题，帮助团队看清问题所在。</p>
+          <p class="intro-desc">从市场获客、内容运营到销售转化与经营管理，展开您关心的问题，查看常见原因和具体解决办法。</p>
           <div class="foot">
             <RouterLink class="btn btn-lg cta-primary" :to="current.to">
               <component :is="MagicStick" />{{ current.action }}
@@ -38,7 +38,8 @@
               <div class="expand-panel" :inert="expanded !== i">
                 <div class="expand-clip">
                   <div :id="'answer-' + i" class="answer">
-                    <p>{{ item.solution }}</p>
+                    <p><strong>常见原因</strong>{{ item.cause }}</p>
+                    <p><strong>怎么解决</strong>{{ item.solution }}</p>
                   </div>
                 </div>
               </div>
@@ -293,7 +294,13 @@ button:hover {
 }
 
 .answer p+p {
-  margin-top: 6px
+  margin-top: 8px;
+  color: #17345f;
+}
+
+.answer p:first-child strong {
+  color: #506480;
+  background: #edf1f6;
 }
 
 .answer strong {

@@ -14,7 +14,6 @@
         </button>
       </nav>
       <div class="nav-actions">
-        <a class="original-link" href="../original.html">查看原版</a>
         <RouterLink class="nav-cta" :to="contactTo">
           <span v-if="isGeo"><span class="cta-prefix">申请免费 </span>GEO 诊断</span>
           <template v-else>预约演示</template>
@@ -22,6 +21,7 @@
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </RouterLink>
+        <a class="original-link" href="../original.html">查看原版</a>
         <button class="menu-toggle" aria-label="切换导航" aria-controls="site-menu" :aria-expanded="open"
           @click="open = !open">
           <span></span><span></span><span></span>

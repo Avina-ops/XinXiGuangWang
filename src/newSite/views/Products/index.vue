@@ -6,11 +6,13 @@
       <div class="hero-grid" aria-hidden="true"></div>
     </template>
     <div class="banner-actions">
-      <RouterLink class="btn btn-lg btn-primary" to="#clouds">探索产品体系</RouterLink>
+      <RouterLink class="btn btn-lg btn-primary" to="#product-guide">探索产品体系</RouterLink>
       <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html#book">预约产品演示</RouterLink>
     </div>
     <ProductOrbit />
   </PageBanner>
+
+  <ProductGuide @select="selection = { id: $event }" />
 
   <section v-for="(cloud, i) in displayClouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
     :class="i === 1 ? 'section-dark' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
@@ -167,6 +169,7 @@ import { ref } from "vue";
 import { plans } from "../../data/plans";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import ProductOrbit from "./ProductOrbit.vue";
+import ProductGuide from "./ProductGuide.vue";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageContact from "../../layout/PageContact.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";

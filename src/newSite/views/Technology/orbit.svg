@@ -40,20 +40,40 @@
       <path d="M-25-27Q-17-47 4-44Q-15-39-25-27" fill="white"/>
       <ellipse cx="-18" cy="-36" rx="5" ry="3" fill="white" opacity=".7"/>
     </g>
+    <clipPath id="disk-front">
+      <rect x="-300" y="0" width="600" height="300"/>
+    </clipPath>
   </defs>
   <g transform="translate(340 260)">
     <ellipse rx="300" ry="218" fill="url(#halo)" opacity=".5"/>
-    <g fill="none" stroke="#66baff">
-      <ellipse rx="332" ry="231" opacity=".1"/>
-      <ellipse rx="260" ry="180" opacity=".16"/>
-      <ellipse rx="280" ry="194" stroke="url(#edge)" stroke-width="1.5" opacity=".8"/>
-      <path d="M-280 0H280M-140-168 140 168M140-168-140 168" opacity=".53"/>
-      <path d="M0-240V240M-340-140 340 140M340-140-340 140" opacity=".15"/>
-      <ellipse rx="175" ry="121" opacity=".28"/>
-      <ellipse rx="156" ry="108" stroke-dasharray="2 13" stroke-width="4"/>
-      <ellipse rx="141" ry="97" stroke-width="2"/>
+    <!-- 银河盘：整体倾斜压扁，多条疏密不一的虚线椭圆叠加出星尘带 -->
+    <g transform="rotate(-22)">
+      <g transform="scale(1 .42)" fill="none" stroke-linecap="round">
+        <circle r="300" stroke="#2d6ee0" stroke-width="36" opacity=".08"/>
+        <circle r="296" stroke="#7fd2ff" stroke-width="11" opacity=".12"/>
+        <circle r="274" stroke="url(#edge)" stroke-width="1" opacity=".18" stroke-dasharray=".2 4 1 7 .4 11"/>
+        <circle r="258" stroke="url(#edge)" stroke-width="1.4" opacity=".26" stroke-dasharray=".2 6 1 9 .4 13" stroke-dashoffset="20"/>
+        <circle r="243" stroke="#9fe4ff" stroke-width="1" opacity=".2" stroke-dasharray=".2 5 1 8" stroke-dashoffset="40"/>
+        <circle r="228" stroke="url(#edge)" stroke-width="2.2" opacity=".3" stroke-dasharray=".2 9 1 14 .4 7" stroke-dashoffset="60"/>
+        <circle r="212" stroke="#89d8ff" stroke-width="1" opacity=".16" stroke-dasharray=".2 3 1 6" stroke-dashoffset="80"/>
+        <circle r="196" stroke="url(#edge)" stroke-width="1.6" opacity=".32" stroke-dasharray=".2 7 1 11" stroke-dashoffset="-30"/>
+        <circle r="180" stroke="#a8ecff" stroke-width="1" opacity=".22" stroke-dasharray=".2 5 1 9" stroke-dashoffset="-60"/>
+        <circle r="164" stroke="url(#edge)" stroke-width="2.4" opacity=".34" stroke-dasharray=".2 12 1 18" stroke-dashoffset="10"/>
+        <circle r="148" stroke="#7fd6ff" stroke-width="1" opacity=".18" stroke-dasharray=".2 4 1 7" stroke-dashoffset="45"/>
+        <circle r="132" stroke="url(#edge)" stroke-width="1.4" opacity=".28" stroke-dasharray=".2 8 1 13" stroke-dashoffset="-15"/>
+        <circle r="116" stroke="#b7f0ff" stroke-width="1" opacity=".24" stroke-dasharray=".2 6 1 10" stroke-dashoffset="70"/>
+        <circle r="300" stroke="#e0faff" stroke-width="4" opacity=".8" stroke-dasharray=".1 96 .2 132 .1 71"/>
+        <path d="M-86 0C-86-132 138-170 158-8Q170 86 78 156" stroke="url(#edge)" stroke-width="2" opacity=".55"/>
+        <path d="M86 0C86 132-138 170-158 8Q-170-86-78-156" stroke="url(#edge)" stroke-width="1.3" opacity=".35"/>
+      </g>
     </g>
-    <g transform="scale(1 .69286)">
+    <g class="light" fill="#d9f4ff">
+      <path d="M0-9 1-1 7 0 1 1 0 9-1 1-7 0-1-1Z" transform="translate(-206 -104)"/>
+      <path d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z" transform="translate(198 -122) scale(.8)"/>
+      <path d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z" transform="translate(-176 132) scale(.9)"/>
+      <path d="M0-6 1-1 5 0 1 1 0 6-1 1-5 0-1-1Z" transform="translate(226 118) scale(.75)"/>
+    </g>
+    <g transform="rotate(-22) scale(1 .69286)">
       <g class="satellites">
         <path d="M265-90A280 280 0 0 1 280 0M-265 90A280 280 0 0 1-280 0" fill="none" stroke="#9ff8ff" stroke-width="3"/>
         <use xlink:href="#spark" x="280"/>
@@ -69,6 +89,16 @@
     <ellipse cy="-9" rx="119" ry="84" fill="url(#edge)"/>
     <ellipse cy="-18" rx="119" ry="84" fill="url(#face)" stroke="#adebff" stroke-width="2"/>
     <ellipse cy="-18" rx="106" ry="73" fill="none" stroke="#eeffff" stroke-opacity=".65"/>
+    <!-- 星尘从星球前方掠过，制造盘面穿插的层次 -->
+    <g clip-path="url(#disk-front)">
+      <g transform="rotate(-22)">
+        <g transform="scale(1 .42)" fill="none" stroke-linecap="round">
+          <circle r="272" stroke="url(#edge)" stroke-width="1.6" opacity=".28" stroke-dasharray=".2 8 1 12"/>
+          <circle r="196" stroke="#9fe4ff" stroke-width="1.2" opacity=".26" stroke-dasharray=".2 6 1 10" stroke-dashoffset="30"/>
+          <circle r="150" stroke="url(#edge)" stroke-width="2" opacity=".3" stroke-dasharray=".2 10 1 16" stroke-dashoffset="-20"/>
+        </g>
+      </g>
+    </g>
     <ellipse class="light" cy="29" rx="68" ry="22" fill="url(#halo)"/>
     <g class="stack">
     <g fill="url(#edge)" stroke="#d4ffff" stroke-linejoin="round">

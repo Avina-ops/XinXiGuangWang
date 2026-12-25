@@ -143,6 +143,8 @@ const strengths = [
     grid-area: 1 / 2 / 6 / 3;
     align-self: center;
     margin: 0;
+    /* 用 transform 而非 translate，避免与首屏入场动画的 translate 位移冲突 */
+    transform: translateX(clamp(6px, 1.2vw, 20px));
   }
 }
 

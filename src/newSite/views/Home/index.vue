@@ -20,15 +20,15 @@
     <div class="hero-stats">
       <div class="hero-stats-inner">
         <div class="hero-stat">
-          <div class="hero-stat-num"><span>14</span>+</div>
+          <div class="hero-stat-num"><span>{{ countUp(14) }}</span>+</div>
           <div class="hero-stat-label"> 主流 AI 引擎覆盖</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num"><span>60</span>+</div>
+          <div class="hero-stat-num"><span>{{ countUp(60) }}</span>+</div>
           <div class="hero-stat-label">建站语种支持</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num"><span>12</span> 款</div>
+          <div class="hero-stat-num"><span>{{ countUp(12) }}</span> 款</div>
           <div class="hero-stat-label">标准化产品</div>
         </div>
       </div>
@@ -281,7 +281,7 @@
 <script setup>
 import PainPoints from "./PainPoints.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
-import { ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
@@ -289,6 +289,25 @@ import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
 
 import { cases } from "../Cases/cases";
+
+const statProgress = ref(1);
+const countUp = target => Math.floor(target * statProgress.value);
+let statFrame;
+
+onMounted(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  statProgress.value = 0;
+  let start;
+  function tick(now) {
+    start ??= now;
+    const t = Math.min((now - start) / 1500, 1);
+    statProgress.value = t * (2 - t);
+    if (t < 1) statFrame = requestAnimationFrame(tick);
+  }
+  statFrame = requestAnimationFrame(tick);
+});
+
+onUnmounted(() => cancelAnimationFrame(statFrame));
 
 const governanceLinks = [
   ["security", "安全与权限管理"], ["observability", "全链路追踪"],
@@ -435,23 +454,19 @@ section[id] .hero-stats-inner {
 #hero {
   padding-top: var(--header-height);
   background:
-    radial-gradient(ellipse 54% 45% at 22% 35%, #030716ee, #040a1b99 63%, transparent),
-    url("/website/hero-trails.svg") center / 100% 100% no-repeat #040a1b;
+    radial-gradient(ellipse 32% 38% at 50% 44%, #030716dd, #040a1b77 62%, transparent),
+    url("/website/hero-constellation.svg") center / 100% 100% no-repeat #040a1b;
 }
 
 @media (max-width: 760px) {
   #hero {
-    background-size: 100% 100%, 100% 73%;
-    background-position: center, center bottom;
-    background-image:
-      linear-gradient(#040a1b 27%, #040a1bba 48%, transparent 78%),
-      url("/website/hero-trails.svg");
+    background-size: 160% 100%, 135% 100%;
   }
 }
 
 #hero .hero-stats {
-  background: linear-gradient(#03091980, #030919cf);
-  border-top: 1px solid #a8cdff29;
+  background: linear-gradient(#03091933, #03091988);
+  border-top: 1px solid #a8cdff18;
 }
 
 @media (min-width: 1001px) {
@@ -459,14 +474,6 @@ section[id] .hero-stats-inner {
     width: 74%;
   }
 
-  #hero .hero-layout>.hero-content {
-    max-width: 35vw;
-  }
-
-  #hero .brand-line {
-    width: max-content;
-    max-width: 45vw;
-  }
 }
 
 #hero>.hero-layout {
@@ -477,12 +484,23 @@ section[id] .hero-stats-inner {
 
 .hero-layout>.hero-content {
   left: auto;
-  max-width: min(48vw, 740px);
+  max-width: 740px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+#site-content #hero .geo-brand :is(.heading-rule, .geo-platform) {
+  margin-inline: auto;
+}
+
+#site-content #hero .banner-actions {
+  justify-content: center;
+  align-items: center;
 }
 
 .hero-layout .hero-actions {
   width: auto;
-  justify-self: start;
+  justify-self: center;
 }
 
 .hero-layout .hero-btns {
