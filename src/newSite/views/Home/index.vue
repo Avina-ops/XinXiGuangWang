@@ -897,7 +897,7 @@ section[id] .hero-stats-inner {
 /* 标题左侧序号，增强数据面板的观感 */
 .geo-flow-index {
   margin-right: 10px;
-  font: 700 16px/1 var(--font-en);
+  font: 700 19px/1 var(--font-en);
   letter-spacing: .08em;
   color: #5b8fc7;
   transition: color .25s ease;
@@ -910,9 +910,9 @@ section[id] .hero-stats-inner {
 .geo-flow-icon {
   display: grid;
   place-items: center;
-  width: clamp(46px, 3.2vw, 54px);
-  height: clamp(46px, 3.2vw, 54px);
-  margin-bottom: clamp(14px, 1.8vh, 22px);
+  width: clamp(54px, 3.8vw, 64px);
+  height: clamp(54px, 3.8vw, 64px);
+  margin-bottom: clamp(16px, 2vh, 24px);
   border: 1px solid #6fc3ff40;
   border-radius: 14px;
   background: linear-gradient(150deg, #a9dcff1f, #0f264114);
@@ -922,8 +922,8 @@ section[id] .hero-stats-inner {
 }
 
 .geo-flow-icon svg {
-  width: 54%;
-  height: 54%;
+  width: 52%;
+  height: 52%;
 }
 
 .geo-flow-node:hover .geo-flow-icon {
@@ -933,13 +933,13 @@ section[id] .hero-stats-inner {
 }
 
 .geo-flow-title {
-  font-size: clamp(15px, 1.15vw, 18px);
+  font-size: clamp(17px, 1.35vw, 21px);
   font-weight: 700;
   color: #fff;
 }
 
 .geo-flow-desc {
-  font-size: clamp(13px, 0.95vw, 15px);
+  font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.7;
   color: #b9cde6;
   text-wrap: pretty;
