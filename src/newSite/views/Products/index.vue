@@ -18,12 +18,12 @@
     <div class="container" v-center-catalog>
       <div class="catalog-heading reveal">
         <div>
-          <div class="sec-tag">PRODUCT PORTFOLIO</div>
+          <div class="sec-tag">{{ cloud.en }}</div>
           <h2 :id="cloud.id + '-title'">
             <span>{{ cloud.label.split(" · ")[1] }}</span>
           </h2>
         </div>
-        <div class="cloud-caption">{{ cloud.en }} · {{ cloud.products.length }} 款产品</div>
+        <div class="cloud-caption">SUITE 0{{ i + 1 }} · {{ cloud.products.length }} 款产品</div>
       </div>
       <div class="heading-rule" aria-hidden="true"></div>
       <p class="cloud-intro reveal">{{ cloud.desc }}</p>
@@ -987,6 +987,12 @@ section.cloud-screen[id]>.container {
 .cloud-screen .catalog-heading {
   margin-bottom: 0;
   align-items: center;
+}
+
+.cloud-screen .sec-tag {
+  margin-bottom: 8px;
+  font-size: 14px;
+  letter-spacing: 2.2px;
 }
 
 .catalog-heading h2 {

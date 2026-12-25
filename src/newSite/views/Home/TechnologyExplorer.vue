@@ -3,9 +3,9 @@
     <div class="tech-wrap">
       <div class="os-intro reveal">
         <div class="sec-tag">AGENTIC OS</div>
-        <h2 id="os-title">让 AI 深入业务流程，让每一步执行可控</h2>
+        <h2 id="os-title">让智能体协同工作，让关键环节由人把关</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p>统一管理企业知识，协调多个智能体分工执行任务。关键决策由业务人员审核，执行记录可追溯。</p>
+        <p>连接企业知识与业务系统，让智能体按分工处理任务。团队可以核对依据、复核关键结果，并回看执行记录。</p>
         <RouterLink to="/technology.html" class="os-link">
           深入了解技术架构
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">

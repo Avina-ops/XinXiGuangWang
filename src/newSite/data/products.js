@@ -4,11 +4,11 @@ export const clouds = [
   {
     id: "cloud1",
     label: "套件一 · 全域获客云",
-    en: "Business Growth Cloud",
+    en: "CUSTOMER ACQUISITION",
     titleColor: "#1E3A8A",
     accent: "#2563EB",
     promise: "拓展营销渠道，获取有效商机",
-    desc: "连接官网、AI 搜索、B2B 平台、社交媒体与线下展会，帮助企业在国内外市场触达目标客户，持续获取有效线索。",
+    desc: "通过多语种网站、AI 搜索、短视频与社交媒体触达潜在客户，将分散在不同渠道的咨询汇集起来，方便销售团队及时跟进。",
     products: [
       {
         icon: "01",
@@ -115,11 +115,11 @@ export const clouds = [
   {
     id: "cloud2",
     label: "套件二 · 可信内容工场",
-    en: "Verifiable Studio",
+    en: "CONTENT STUDIO",
     titleColor: "#0E7490",
     accent: "#06B6D4",
     promise: "高效生产内容，统一品牌表达",
-    desc: "以企业知识与品牌规范为基础，协同制作文案、图片与视频。通过来源核验和人工审核，提升内容生产效率与传播质量。",
+    desc: "以企业资料和品牌规范为依据，协同制作文字、图片与视频。团队可复用素材、核对信息来源，保持不同渠道的品牌表达一致。",
     products: [
       {
         icon: "08",
@@ -168,11 +168,11 @@ export const clouds = [
   {
     id: "cloud3",
     label: "套件三 · 数智经营云",
-    en: "Revenue & Gov Cloud",
+    en: "SALES & ANALYTICS",
     titleColor: "#4F46E5",
     accent: "#4F46E5",
     promise: "管理客户资产，提升经营效率",
-    desc: "汇总多渠道客户线索、销售进度与经营数据，帮助企业沉淀客户资产、协调销售跟进，衡量营销投入与成交表现。",
+    desc: "把客户来源、跟进记录和成交进展联系起来，帮助销售团队安排下一步行动，也让管理者看清不同渠道的投入与回报。",
     products: [
       {
         icon: "11",

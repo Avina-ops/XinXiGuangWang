@@ -102,7 +102,7 @@ onUnmounted(() => {
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
       <h1 class="page-banner-title reveal">深入行业场景<br>释放 AI 商业价值</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc reveal">深入制造业出海、通信运营与政企传播场景，围绕海外获客、AI 成本管理与内容审核，为企业和机构提供契合业务流程的解决方案。</p>
+      <p class="page-banner-desc reveal">基于对不同行业发展趋势与业务需求的深入洞察，融合人工智能、营销科技与数字化运营能力，为企业和机构提供从方案规划到落地实施的行业解决方案。</p>
       <div class="banner-actions">
         <RouterLink class="btn btn-lg btn-primary" to="#global">探索行业方案</RouterLink>
         <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=solutions#book">咨询解决方案</RouterLink>
@@ -121,13 +121,13 @@ onUnmounted(() => {
         </div>
         <div class="overview-grid">
           <div class="pain-list reveal">
-            <h3>行业挑战</h3>
+            <h3>行业核心挑战</h3>
             <ul>
               <li v-for="pain in s.pains" :key="pain">{{ pain }}</li>
             </ul>
           </div>
           <div class="capabilities reveal">
-            <h3>核心解决能力</h3>
+            <h3>解决方案优势</h3>
             <dl>
               <div v-for="[name, detail] in s.capabilities" :key="name">
                 <dt>{{ name }}</dt>
@@ -136,13 +136,13 @@ onUnmounted(() => {
             </dl>
           </div>
         </div>
-        <RouterLink class="next" :to="'#' + s.id + '-flow'">了解{{ s.flowTitle }} ↓</RouterLink>
+        <RouterLink class="next" :to="'#' + s.id + '-flow'">查看业务流程 ↓</RouterLink>
       </div>
     </section>
     <section :id="s.id + '-flow'" class="panel" :class="{ night: s.id === 'operator', example: s.id !== 'global' }">
       <div class="wrap">
         <div class="industry-heading reveal">
-          <small class="sec-tag">BUSINESS WORKFLOW</small>
+          <small class="sec-tag">{{ s.flowTag }}</small>
           <h2>{{ s.flowTitle }}</h2>
           <div class="heading-rule" aria-hidden="true"></div>
           <p :class="s.id === 'global' ? 'export-intro' : 'solution-intro'">{{ s.intro }}</p>
@@ -185,8 +185,10 @@ onUnmounted(() => {
   <section id="industries" class="panel night">
     <div class="wrap">
       <div class="industry-heading reveal">
-        <small class="sec-tag">MORE INDUSTRIES</small>
-        <h2>面向多元行业，提供针对性的业务解决方案</h2>
+        <small class="sec-tag">INDUSTRY APPLICATIONS</small>
+        <h2>多元行业应用，拓展 AI 商业价值</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+        <p class="solution-intro">结合不同行业的客户需求、经营模式与服务场景，灵活组合获客、内容与经营管理能力，为企业提供更具针对性的数字化应用方案。</p>
       </div>
       <div class="industry-board reveal">
         <div class="industry-menu" role="group" aria-label="选择行业">
@@ -203,7 +205,7 @@ onUnmounted(() => {
               <thead>
                 <tr>
                   <th scope="col">行业需求</th>
-                  <th scope="col">核心解决能力</th>
+                  <th scope="col">解决方案优势</th>
                 </tr>
               </thead>
               <tbody>
@@ -242,9 +244,9 @@ onUnmounted(() => {
   <section id="solution-contact" class="panel night">
     <div class="consult reveal">
       <small class="sec-tag">SOLUTION CONSULTATION</small>
-      <h2>为您的行业，定制数智化解决方案</h2>
+      <h2>与您共创更具价值的行业解决方案</h2>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p>基于企业的业务场景、发展目标与系统环境，提供针对性的产品组合、实施建议与服务规划。</p>
+      <p>从业务需求洞察到产品组合与实施规划，结合您的行业特点、发展目标与现有系统环境，共同探索适合企业发展的数字化解决方案。</p>
       <div class="actions">
         <RouterLink class="btn btn-primary cta-swap" to="/contact.html?topic=solutions#book">
           <span class="cta-label">

@@ -7,7 +7,7 @@
           <div class="brand-line"><span>新熙</span> GEO　AGENTIC MARKETING</div>
           <h1 class="brand-title">让世界看见你<br>让增长可衡量</h1>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="geo-platform">致力于成为一家以人工智能驱动的营销科技公司，以人工智能为驱动，融合全球化营销、智能内容与数字化经营，为企业提供从品牌传播、市场获客到销售转化的一体化增长服务。</p>
+          <p class="geo-platform">面向全球与本土市场，将 AI 搜索营销、内容创作与销售管理融为一体，帮助企业拓展客户来源，衡量从品牌曝光到商机转化的成效。</p>
         </div>
       </div>
       <div class="hero-actions">
@@ -37,47 +37,14 @@
 
   <PainPoints />
 
-  <section class="section section-white about-section" id="about">
-    <div class="container identity">
-      <div class="identity-intro reveal">
-        <div class="sec-tag">WHO WE ARE</div>
-        <h2>连接营销与经营，构建企业持续增长能力</h2>
-        <div class="heading-rule" aria-hidden="true"></div>
-        <p class="intro-sub">新熙科技致力于成为一家在 AI 时代为企业智慧经营与全域增长全面赋能的营销科技公司。我们将人工智能融入客户获取、内容运营与销售管理，帮助企业从市场触达走向商机转化。</p>
-      </div>
-
-      <div class="capabilities">
-        <div class="capability-list" role="group" aria-label="企业能力">
-          <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row reveal"
-            :class="{ open: openIndex === i }">
-            <button type="button" class="capability-row-head" :aria-expanded="openIndex === i"
-              @pointerenter="$event.pointerType === 'mouse' && (openIndex = i)" @click="toggleCapability(i)">
-              <span class="row-title">{{ item.name }}<small lang="en">{{ item.en }}</small></span>
-              <span class="row-desc">{{ item.desc }}{{ item.detail }}</span>
-              <span class="row-toggle" aria-hidden="true">{{ openIndex === i ? "−" : "+" }}</span>
-            </button>
-            <div v-show="openIndex === i" class="capability-row-detail">
-              <div class="detail-tags">
-                <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
-              </div>
-              <RouterLink class="btn btn-primary" :to="item.to">
-                {{ item.action }} <span aria-hidden="true">→</span>
-              </RouterLink>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 旗舰产品 GEO -->
   <section id="geo" class="section section-dark">
     <div class="container featured">
       <div class="featured-intro reveal">
-        <div class="sec-tag">FEATURED PRODUCT / XINXI GEO</div>
-        <h2>提升品牌在 AI 搜索中的<br><span class="geo-h2-line">可见度与影响力</span></h2>
+        <div class="sec-tag">XINXI GEO</div>
+        <h2>客户向 AI 寻找供应商时，<br><span class="geo-h2-line">能看到您的品牌吗？</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p>新熙全栈 GEO 智擎监测品牌在主流 AI 搜索平台中的提及、引用与推荐表现，结合竞品分析、内容优化与持续复测，帮助企业提升品牌可见度。</p>
+        <p>从采购者常问的问题出发，了解 AI 如何介绍您的产品、引用哪些资料，以及同类品牌在哪些问题中更常出现。</p>
         <div class="metrics">
           <RouterLink to="/geo.html#avi">品牌可见度评估 <span>↗</span></RouterLink>
           <RouterLink to="/geo.html#why-geo">AI 引用来源分析 <span>↗</span></RouterLink>
@@ -147,33 +114,44 @@
     </div>
   </section>
 
-  <!-- 产品矩阵 -->
-  <section class="section section-light" id="products">
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag">PRODUCT PORTFOLIO</div>
-        <h2 class="sec-title">一个增长平台，连接企业经营全链路</h2>
+  <section class="section section-white about-section" id="about">
+    <div class="container identity" id="products">
+      <div class="identity-intro reveal">
+        <div class="sec-tag">WHO WE ARE</div>
+        <h2>以营销科技连接企业与全球客户</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">三大业务云、12 款标准化产品，覆盖客户获取、内容运营与经营管理，支持独立应用与灵活组合。</p>
-      </div>
-      <div class="cloud-directory">
-        <div v-for="cloud in clouds" :key="cloud.id" class="cloud-band reveal">
-          <div class="cloud-heading">
-            <h3>{{ cloud.label.split(" · ")[1] }}</h3>
-            <p class="cloud-value">{{ cloudValues[cloud.id] }}</p>
-            <RouterLink :to="'/products.html#' + cloud.id">
-              了解{{ categories[cloud.id] }}产品 <span aria-hidden="true">→</span>
-            </RouterLink>
-          </div>
-          <ProductGrid :products="cloud.products" compact />
+        <p class="intro-sub">以 Agentic OS 企业智能体平台为基础，围绕全域获客、可信内容与数智经营打造 12 款产品，帮助企业开拓海内外市场，连接品牌传播、客户开发与销售跟进。</p>
+        <div class="product-actions" id="sku">
+          <RouterLink class="btn btn-primary" to="/products.html">查看全部产品</RouterLink>
+          <RouterLink class="btn btn-outline" to="/products.html#sku">对比服务版本</RouterLink>
         </div>
       </div>
-      <div class="reveal home-more">
-        <RouterLink class="btn btn-outline" to="/products.html">查看全部产品
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </RouterLink>
+
+      <div class="capabilities">
+        <div class="capability-list" role="group" aria-label="产品与平台能力">
+          <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row reveal"
+            :class="{ open: openIndex === i }">
+            <button type="button" class="capability-row-head" :aria-expanded="openIndex === i"
+              @pointerenter="$event.pointerType === 'mouse' && (openIndex = i)" @click="toggleCapability(i)">
+              <span class="row-title">{{ item.name }}<small lang="en">{{ item.en }}</small></span>
+              <span class="row-desc">{{ item.desc }}</span>
+              <span class="row-toggle" aria-hidden="true">{{ openIndex === i ? "−" : "+" }}</span>
+            </button>
+            <div v-show="openIndex === i" class="capability-row-detail">
+              <div class="detail-tags">
+                <RouterLink v-for="product in item.products" :key="product.code" class="series-product"
+                  :to="product.to || '/products.html#product-' + product.icon">
+                  <span>{{ product.name }}<template v-if="product.to"> ↗</template></span>
+                  <small>{{ (product.homeTags || product.tags).slice(0, 2).join(" · ") }}</small>
+                </RouterLink>
+                <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
+              </div>
+              <RouterLink class="btn btn-primary" :to="item.to">
+                {{ item.action }} <span aria-hidden="true">→</span>
+              </RouterLink>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -183,9 +161,9 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">INDUSTRY SOLUTIONS</div>
-        <h2 class="sec-title">深入行业场景，解决关键业务问题</h2>
+        <h2 class="sec-title">让 AI 走进具体的行业流程</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">聚焦制造业出海、通信运营商与政企机构，提供海外获客、AI 成本管理与可信传播解决方案。</p>
+        <p class="sec-desc">从制造企业拓展海外市场，到运营商核算 AI 服务成本、政企机构审核发布内容，按行业查看工作流程与产品组合。</p>
       </div>
       <div class="solutions-frame">
         <div class="frame-lines" aria-hidden="true">
@@ -203,14 +181,14 @@
   <section id="partners" class="section section-white" aria-labelledby="partners-title">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag">CLIENT STORIES</div>
-        <h2 id="partners-title" class="sec-title">客户实践与合作品牌</h2>
+        <div class="sec-tag">CUSTOMER STORIES</div>
+        <h2 id="partners-title" class="sec-title">不同的业务难题，客户如何解决？</h2>
         <div class="heading-rule" aria-hidden="true"></div>
       </div>
       <ul class="partner-grid reveal">
         <li v-for="partner in partners" :key="partner.industry">
           <span>{{ partner.industry }}</span>
-          <h3>{{ partner.client }}</h3>
+          <h3>{{ partner.title }}</h3>
         </li>
       </ul>
       <div class="home-more reveal">
@@ -219,17 +197,16 @@
     </div>
   </section>
 
-  <ServicePlans />
   <TechnologyExplorer />
 
   <!-- 新闻动态与行业洞察 -->
   <section class="section section-light" id="news">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag">News &amp; Insights</div>
+        <div class="sec-tag">NEWS &amp; INSIGHTS</div>
         <h2 class="sec-title">新闻动态与行业洞察</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">了解新熙科技的产品动态、行业观察与客户实践。</p>
+        <p class="sec-desc">了解最新产品进展，以及 AI 搜索、内容运营与海外获客的行业观察。</p>
       </div>
       <div id="news-list" class="news-index">
         <RouterLink class="news-row reveal" to="/news.html#post1">
@@ -290,7 +267,7 @@
 
   <!-- H11 预约咨询与页脚合并为同一屏 -->
   <PageClosing>
-    <PageContact eyebrow="GET IN TOUCH" title="开启企业增长的下一步" desc="告诉我们您的业务需求与目标市场，新熙科技将为您提供针对性的产品演示与解决方案建议。"
+    <PageContact eyebrow="GET IN TOUCH" title="从您最想解决的业务问题开始" desc="告诉顾问您的目标市场、客户群体与当前难题，围绕实际业务安排产品演示或方案交流。"
       primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请免费 GEO 诊断"
       secondary-to="/contact.html?topic=geo#book" />
     <nav class="governance-links" aria-label="智能体治理能力">
@@ -303,12 +280,10 @@
 <script setup>
 import PainPoints from "./PainPoints.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
-import ProductGrid from "../../layout/ProductGrid.vue";
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
-import ServicePlans from "./ServicePlans.vue";
 import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
 
@@ -323,43 +298,27 @@ const partners = cases.filter((item, index) =>
   cases.findIndex(entry => entry.industry === item.industry) === index
 ).slice(0, 6);
 
+const series = {
+  cloud1: { en: "CUSTOMER ACQUISITION", desc: "拓展获客渠道，识别有效商机。" },
+  cloud2: { en: "CONTENT STUDIO", desc: "统一品牌表达，协同制作图文与视频。" },
+  cloud3: { en: "SALES & ANALYTICS", desc: "跟进客户需求，分析销售转化与经营成效。" },
+};
 const capabilities = [
+  ...clouds.map(cloud => ({
+    name: cloud.label.split(" · ")[1],
+    ...series[cloud.id],
+    products: cloud.products,
+    to: "/products.html#" + cloud.id,
+    action: "查看系列产品",
+  })),
   {
-    name: "全域客户获取", en: "CUSTOMER GROWTH",
-    desc: "从搜索曝光到销售跟进，追踪每条商机的来源与进展。",
-    detail: "整合 AI 搜索、官网询盘与销售跟进记录，了解哪些渠道带来了有效商机，哪些客户需要及时跟进。",
-    tags: ["AI 搜索洞察", "渠道效果分析", "销售跟进"],
-    to: "#products", action: "查看产品矩阵",
-  },
-  {
-    name: "可信内容生产", en: "CONTENT AI",
-    desc: "将企业知识转化为风格一致、出处可查的图文与视频。",
-    detail: "用同一份产品规格书生成官网文案、海报和视频脚本。发布前，审核人员可回到原文核对参数与表述。",
-    tags: ["知识资产", "风格一致", "来源可查"],
-    to: "/products.html#cloud2", action: "探索可信内容工场",
-  },
-  {
-    name: "销售与经营管理", en: "SALES & OPERATIONS",
-    desc: "统一管理客户资料与销售进度，衡量各渠道的获客成本和成交表现。",
-    detail: "汇总官网、展会与社交平台的询盘，分配跟进人员，识别从询价到成交过程中流失较多的环节。",
-    tags: ["客户资产", "销售跟进", "经营分析"],
-    to: "/products.html#cloud3", action: "查看经营产品",
-  },
-  {
-    name: "企业智能体协同", en: "AGENTIC OS",
-    desc: "连接企业知识库、AI 模型与业务系统，让智能体协同工作，关键环节由人工审核。",
-    detail: "智能体从企业知识库查找依据，调用业务工具生成草稿。涉及价格或交付承诺时，交由负责人确认后再发布。",
+    name: "企业智能体平台", en: "AGENTIC OS",
+    desc: "连接企业知识与业务系统，让智能体协同执行任务。",
     tags: ["企业知识库", "模型与工具", "人工审核"],
-    to: "#technology", action: "查看技术架构",
+    to: "#technology", action: "了解智能体协同",
   },
 ];
-const cloudValues = {
-  cloud1: "拓展获客渠道，识别有效商机。",
-  cloud2: "高效制作图文与视频，统一品牌表达。",
-  cloud3: "统一客户资料，追踪销售与转化表现。",
-};
-const categories = { cloud1: "获客", cloud2: "内容", cloud3: "经营" };
-const openIndex = ref(-1);
+const openIndex = ref(0);
 function toggleCapability(i) {
   openIndex.value = openIndex.value === i ? -1 : i;
 }
@@ -768,18 +727,47 @@ section[id] .hero-stats-inner {
 }
 
 .capability-row-detail> :not(.detail-tags) {
-  grid-column: 2 / 3;
+  grid-column: 1 / -1;
 }
 
 .detail-tags {
-  grid-column: 2 / 3;
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px 14px;
   margin: 0 0 20px;
 }
 
-.detail-tags span {
+.series-product {
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px #102c541a, 0 1px 4px #102c540d;
+  color: #17243b;
+  font-size: 17px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.series-product small {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  white-space: normal;
+  color: #526880;
+}
+
+.series-product:is(:hover, :focus-visible) {
+  box-shadow: 0 6px 18px #102c5426;
+  color: #195bd9;
+}
+
+.detail-tags>span {
+  text-decoration: none;
   padding: 5px 11px;
   border-radius: 20px;
   background: #e7f1ff;
@@ -804,50 +792,6 @@ section[id] .hero-stats-inner {
     opacity: 0;
     transform: translateY(-8px);
   }
-}
-
-.cloud-directory {
-  border-block: 1px solid #d6e1ef;
-}
-
-.cloud-band {
-  display: grid;
-  grid-template-columns: 20% 1fr;
-  align-items: start;
-  gap: 28px;
-  padding: clamp(14px, 2.4dvh, 30px) 0;
-}
-
-.cloud-band+.cloud-band {
-  border-top: 1px solid #d6e1ef;
-}
-
-.cloud-value {
-  margin: 0 0 8px;
-  color: #506681;
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-@media(max-width: 1000px) {
-  .cloud-value {
-    display: none;
-  }
-}
-
-.cloud-heading h3 {
-  margin: 0 0 6px;
-  font-size: clamp(21px, 1.8vw, 26px);
-  line-height: 1.4;
-}
-
-.cloud-heading a {
-  color: #165dda;
-  font-size: 14px;
-}
-
-.cloud-heading a:hover {
-  text-decoration: underline;
 }
 
 @media (min-width: 1001px) {
@@ -885,23 +829,6 @@ section[id] .hero-stats-inner {
     gap: clamp(26px, 4vh, 44px);
   }
 
-}
-
-@media(max-width:900px) {
-  .cloud-band {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .cloud-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .cloud-heading h3 {
-    margin: 0;
-  }
 }
 
 @media(max-width:760px) {
@@ -943,6 +870,13 @@ section[id] .hero-stats-inner {
   .detail-tags {
     grid-column: 1;
   }
+}
+
+.product-actions {
+  display: flex;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
 }
 
 .home-more {
@@ -1337,33 +1271,6 @@ section[id] .hero-stats-inner {
   }
 }
 
-#products .sec-head {
-  margin-bottom: clamp(14px, 2.2dvh, 28px);
-}
-
-#products :deep(.product-list) {
-  font-size: clamp(16px, 1.15vw, 17px);
-}
-
-#products :deep(.product-list li) {
-  padding: 11px 14px;
-}
-
-#products :deep(.product-list small) {
-  font-size: 13px;
-}
-
-@media (min-width: 1001px) {
-
-  #products :deep(.product-list) {
-    gap: clamp(16px, 3dvh, 38px) var(--home-gap);
-  }
-
-  #sku :deep(.versions) {
-    gap: var(--home-gap);
-  }
-}
-
 @media (min-width: 1001px) and (max-height: 900px) {
   section {
     --home-space: clamp(14px, 2dvh, 18px);
@@ -1373,55 +1280,6 @@ section[id] .hero-stats-inner {
     margin-bottom: 20px;
   }
 
-}
-
-@media (min-width: 1001px) and (max-height: 800px) {
-  .cloud-band {
-    padding-block: 2.6dvh;
-  }
-}
-
-@media (min-width: 1001px) and (max-width: 1100px) {
-  #sku :deep(.versions) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  #sku :deep(.versions article) {
-    padding-inline: 16px;
-  }
-
-  #products .cloud-band {
-    padding-block: 2.2dvh;
-  }
-}
-
-@media (min-width: 1001px) and (max-height: 960px) {
-  #products .cloud-band {
-    padding-block: 1.6dvh;
-  }
-
-  #products :deep(.product-list) {
-    row-gap: 12px;
-  }
-
-  #products :deep(.product-list li) {
-    padding-block: 8px;
-  }
-}
-
-@media (min-width: 1001px) and (max-height: 820px) {
-  #sku :deep(.plan-links) {
-    margin-top: 12px;
-  }
-
-  #products .sec-desc {
-    max-width: 52em;
-  }
-
-  #products :deep(.product-list li) {
-    padding: 6px 10px;
-  }
 }
 
 #hero .geo-brand p {

@@ -33,7 +33,7 @@ async function exitExample() {
   trigger.value.focus({ preventScroll: true })
 }
 import { Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
-import { chapters, comparison, metrics, services, industries } from './content'
+import { chapters, comparison, metrics, services } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
@@ -45,7 +45,7 @@ const benefits = [
   [Link, '引用来源与内容分析', '哪些资料影响了品牌呈现？', '沿公开引用链接核对原文，对比竞品资料，定位过期信息和缺失的选型依据。'],
   [DataAnalysis, '营销效果关联分析', '品牌曝光能否带来有效询盘？', '对来源可追踪的访问，结合询盘、报价与跟进记录，比较各渠道带来的有效商机。']
 ]
-const aliases = { avi: 'engines', report: 'scenarios' }
+const aliases = { avi: 'engines', practice: 'scenarios' }
 // 首屏底部：已覆盖的 AI 引擎
 const engines = [
   { name: '豆包', icon: '/AiPlatformIcon/DouBao.png' },
@@ -63,6 +63,7 @@ const engines = [
     'section-light': part.id === 'search-shift'
   }">
     <span v-if="part.id === 'avi'" id="capabilities" class="alias" aria-hidden="true"></span>
+    <span v-if="part.id === 'practice'" id="report" class="alias" aria-hidden="true"></span>
     <span v-if="aliases[part.id]" :id="aliases[part.id]" class="alias" aria-hidden="true"></span>
     <div v-if="part.id === 'geo-hero'" class="hero-grid"></div>
     <div class="container">
@@ -150,7 +151,6 @@ const engines = [
         </template>
 
         <template v-else-if="part.id === 'avi'">
-          <p v-if="part.caption" class="metrics-caption reveal">{{ part.caption }}</p>
           <div class="dimensions">
             <article class="reveal" v-for="[name, en, description] in metrics" :key="name">
               <small>{{ en }}</small>
@@ -179,18 +179,6 @@ const engines = [
           </article>
         </div>
 
-        <div v-else-if="part.id === 'report'" class="rows">
-          <div class="geo-list-head">
-            <span>行业</span>
-            <span>典型 AI 搜索问题</span>
-            <span>优化重点</span>
-          </div>
-          <article class="reveal" v-for="[name, question, focus] in industries" :key="name">
-            <h3>{{ name }}</h3>
-            <p>{{ question }}</p>
-            <p class="output">{{ focus }}</p>
-          </article>
-        </div>
       </template>
     </div>
     <div v-if="part.id === 'geo-hero'" class="ai-engines reveal">
@@ -208,8 +196,9 @@ const engines = [
     <ReportExample v-if="expanded" :audit="audit" />
   </section>
   <section id="geo-closing" class="geo-page geo-closing">
-    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="了解您的品牌在 AI 搜索中的表现"
-      desc="提交品牌名称、企业官网与目标市场，获取品牌可见度分析、竞品对比及针对性的优化建议。" primary-text="申请免费 GEO 诊断" :primary-to="audit" secondary-text="">
+    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="开启品牌 AI 搜索增长新机遇"
+      desc="获取专属 GEO 品牌诊断，了解品牌可见度、竞品表现与内容优化方向，探索 AI 搜索时代的更多增长机会。" primary-text="申请免费 GEO 诊断" :primary-to="audit"
+      secondary-text="">
       <template #actions>
         <button type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
           :aria-expanded="expanded" @click="showExample">
@@ -440,6 +429,7 @@ const engines = [
 
 
 #practice {
+  position: relative;
   background: #f5f8fd;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -687,13 +677,10 @@ small {
   font-size: var(--list-body-size);
 }
 
-#avi .metrics-caption {
-  font-size: var(--list-body-size);
-}
+
 
 /* 列表屏（品牌可见度、行业优化重点、行业应用、全流程服务）共用一套略小于原服务列表的字号 */
 #avi,
-#report,
 #practice,
 #geo-flow {
   --list-title-size: clamp(20px, 1.35vw, 26px);
@@ -704,7 +691,6 @@ small {
 @media (max-width: 900px) {
 
   #avi,
-  #report,
   #practice,
   #geo-flow {
     --list-title-size: 20px;
@@ -722,7 +708,6 @@ small {
   padding-block: clamp(14px, 2.6vh, 34px);
 }
 
-#report .geo-list-head,
 #geo-flow .geo-list-head {
   grid-template-columns: 1fr 2fr 1.35fr;
 }
@@ -779,12 +764,7 @@ small {
   padding-top: clamp(12px, 1.6dvh, 18px);
 }
 
-@media (min-width: 1001px) {
-  #report {
-    --screen-width: min(88%, 1280px);
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+
 
 @media(max-width:900px) {
 
@@ -873,11 +853,7 @@ small {
   border-top: 1px solid #d9e5f3;
 }
 
-@media (min-width: 901px) and (max-height: 800px) {
-  #report .rows article {
-    padding-block: 12px;
-  }
-}
+
 
 @media(max-width:700px) {
   .comparison :is(th, td) {

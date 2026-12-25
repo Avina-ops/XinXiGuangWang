@@ -5,9 +5,9 @@
       <div class="layout">
         <div class="intro reveal">
           <div class="sec-tag">GROWTH CHALLENGES</div>
-          <h2 id="challenge-title">企业增长，面临哪些关键挑战？</h2>
+          <h2 id="challenge-title">从发现客户到赢得订单，难点在哪里？</h2>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="intro-desc">从品牌曝光、客户获取到销售转化与经营管理，找到影响企业增长的关键问题，了解新熙科技如何帮助您解决。</p>
+          <p class="intro-desc">客户从哪里来？哪些内容带来了询盘？销售跟进到了哪一步？从获客、内容、转化与经营四个环节，找到值得优先改善的问题。</p>
         </div>
 
         <div class="panel">

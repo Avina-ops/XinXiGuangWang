@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 
 export async function inquiries(req, res, next) {
-  if (req.url !== "/home/api/inquiries") return next();
+  if (req.url !== "/api/inquiries") return next();
   const end = status => res.writeHead(status, { "Cache-Control": "no-store" }).end();
   if (req.method !== "POST") return end(405);
   if (req.headers["sec-fetch-site"] === "cross-site") return end(403);

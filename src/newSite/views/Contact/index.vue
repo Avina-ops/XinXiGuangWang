@@ -90,10 +90,10 @@
           </ol>
           <div class="audit-process">
             <strong>{{ profile ? profile.process : isTech ? '技术交流流程' : isGeo ? '诊断流程' : isSolution ? '咨询流程' : '预约流程'
-            }}</strong>
+              }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-                  }}</span>{{ step }}</li>
+              }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -129,6 +129,8 @@ const solutionNames = new Map([
   ["public", "政企可信传播"],
 ]);
 const route = useRoute();
+// 表单接口前缀由 .env.development / .env.production 的 VITE_API_BASE 提供
+const API_BASE = import.meta.env.VITE_API_BASE || "/api";
 const profile = [partner, career].find(item => item.topic === route.query.topic);
 const isTech = route.query.topic === "technology";
 const interests = profile ? profile.options : isTech ? [
@@ -204,7 +206,7 @@ async function submit(event) {
   ].filter(Boolean).join("\n");
   status.value = "sending";
   try {
-    const response = await fetch("/home/api/inquiries", {
+    const response = await fetch(API_BASE + "/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: data.name, phone: data.phone, topic: profile?.topic || "consult", message }),
