@@ -14,14 +14,14 @@ const targets = [
 export function observeEntrances(root) {
   if (!window.IntersectionObserver || !root.animate) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const active = new Set();
+  const active = new Map();
   const cancel = () => {
-    for (const animation of active) animation.cancel();
+    for (const animation of active.values()) animation.cancel();
     active.clear();
   };
   function showFocused(event) {
-    for (const animation of active) {
-      if (animation.effect.target.contains(event.target)) animation.cancel();
+    for (const [target, animation] of active) {
+      if (target.contains(event.target)) animation.cancel();
     }
   }
   root.addEventListener("focusin", showFocused);
@@ -29,7 +29,8 @@ export function observeEntrances(root) {
 
   // 同一列表按视觉行排序，滚动分批触发时延续上一行的节奏。
   const rowLike = "li, tr, .capability-row, .news-row, .accordion-row, .contact-row, .capabilities dl > div";
-  const rowClocks = new WeakMap();
+  let rowClocks = new WeakMap();
+  const listFor = target => target.closest(".product-accordion, .news-columns, table") || target.parentElement;
   function rowDelays(entries) {
     const delays = new Map();
     const now = performance.now();
@@ -38,7 +39,7 @@ export function observeEntrances(root) {
     ).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     const positions = new Map();
     for (const { target, boundingClientRect } of rows) {
-      const list = target.closest(".product-accordion, .news-columns, table") || target.parentElement;
+      const list = listFor(target);
       const top = boundingClientRect.top;
       const previous = positions.get(list);
       if (!previous || top - previous.top > 4) {
@@ -51,14 +52,31 @@ export function observeEntrances(root) {
     return delays;
   }
 
-  // Wait until the entrance is visible during full-screen scroll snapping.
+  function reset(target) {
+    active.get(target)?.cancel();
+    active.delete(target);
+    if (target.matches(rowLike)) rowClocks.delete(listFor(target));
+  }
+
+  // 离开视口后再留出超过动画位移的缓冲，避免入场位移本身触发重播。
+  const exits = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) continue;
+      exits.unobserve(target);
+      reset(target);
+      if (root.contains(target)) viewport.observe(target);
+    }
+  }, { rootMargin: "32px" });
+
   const threshold = 0.12;
   const viewport = new IntersectionObserver(entries => {
     const groups = new Map();
     const visible = entries.filter(({ target, intersectionRatio }) => {
       if (intersectionRatio < threshold) return false;
       viewport.unobserve(target);
-      return !reduced.matches && root.contains(target) && !target.matches(":focus-within");
+      if (!root.contains(target)) return false;
+      exits.observe(target);
+      return !reduced.matches && !target.matches(":focus-within");
     });
     const delays = rowDelays(visible);
     for (const { target } of visible) {
@@ -87,16 +105,21 @@ export function observeEntrances(root) {
         easing: "cubic-bezier(.22,.61,.36,1)",
         fill: "backwards",
       });
-      active.add(animation);
-      animation.onfinish = animation.oncancel = () => active.delete(animation);
+      active.set(target, animation);
+      animation.onfinish = animation.oncancel = () => {
+        if (active.get(target) === animation) active.delete(target);
+      };
     }
   }, { threshold });
 
   function visit(node, added) {
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     const register = element => {
-      if (!added) viewport.unobserve(element);
-      else {
+      if (!added) {
+        viewport.unobserve(element);
+        exits.unobserve(element);
+        reset(element);
+      } else {
         if (element.matches(split)) return;
         // An unsplit card animates as one unit, including its copy and icons.
         const ancestor = element.parentElement?.closest(targets);
@@ -114,11 +137,23 @@ export function observeEntrances(root) {
       record.addedNodes.forEach(node => visit(node, true));
     }
   });
+  // 浏览器从前进/后退缓存恢复页面时，Vue 不会重新挂载。
+  function restore(event) {
+    if (!event.persisted) return;
+    viewport.disconnect();
+    exits.disconnect();
+    cancel();
+    rowClocks = new WeakMap();
+    visit(root, true);
+  }
+  window.addEventListener("pageshow", restore);
   visit(root, true);
   changes.observe(root, { childList: true, subtree: true });
   return () => {
     changes.disconnect();
     viewport.disconnect();
+    exits.disconnect();
+    window.removeEventListener("pageshow", restore);
     root.removeEventListener("focusin", showFocused);
     reduced.removeEventListener("change", cancel);
     cancel();
