@@ -858,10 +858,11 @@ section[id] .hero-stats-inner {
 
 .geo-flow-node {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(12px, 1.1vw, 16px);
+  row-gap: clamp(12px, 1.6vh, 18px);
   padding: clamp(18px, 1.7vw, 26px) clamp(16px, 1.5vw, 24px);
   /* 左上角一层淡蓝光晕，叠加在深色玻璃底上 */
   background:
@@ -910,9 +911,8 @@ section[id] .hero-stats-inner {
 .geo-flow-icon {
   display: grid;
   place-items: center;
-  width: clamp(54px, 3.8vw, 64px);
-  height: clamp(54px, 3.8vw, 64px);
-  margin-bottom: clamp(16px, 2vh, 24px);
+  width: clamp(50px, 3.4vw, 60px);
+  height: clamp(50px, 3.4vw, 60px);
   border: 1px solid #6fc3ff40;
   border-radius: 14px;
   background: linear-gradient(150deg, #a9dcff1f, #0f264114);
@@ -939,6 +939,7 @@ section[id] .hero-stats-inner {
 }
 
 .geo-flow-desc {
+  grid-column: 1 / -1;
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.7;
   color: #b9cde6;
