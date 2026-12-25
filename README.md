@@ -30,6 +30,19 @@ npm run dev
 | Services   | 服务版本   | plans.js、routes.js                     |
 | Contact    | 咨询与页脚 | ContactSection.vue                      |
 
+## 环境配置
+
+接口地址不写死在代码里，统一由 Vite 环境变量 `VITE_API_BASE` 提供，页面请求为 `VITE_API_BASE + "/inquiries"` 和 `VITE_API_BASE + "/appointments"`。
+
+| 文件               | 生效命令                        | 默认值 | 说明                               |
+| ------------------ | ------------------------------- | ------ | ---------------------------------- |
+| `.env.development` | `npm run dev`、`npm run preview` | `/api` | 本地由 Vite 中间件接收并保存申请    |
+| `.env.production`  | `npm run build`                 | `/api` | 线上由服务器把 `/api` 反向代理到后端 |
+
+- 值末尾不带斜杠。后端使用独立域名时只改 `.env.production`，例如 `VITE_API_BASE=https://api.example.com/api`，不需要改业务代码。
+- 网站部署在子目录时改成子目录地址，例如 `VITE_API_BASE=/newsite/api`。
+- 构建前先在测试环境用 `npm run build` 加 `npm run preview` 回归表单提交，再发布 `dist/`。
+
 ## 构建与部署
 
 ```sh
@@ -54,6 +67,6 @@ npm run preview
 首页和栏目页的预约入口先打开 business.html。演示页的「立即预约」和「预约专属演示」打开同一表单。服务端保存申请后返回编号，时间需要人工确认。
 
 - 开发及预览使用 Vite 内置中间件，修改配置后重新启动已有开发服务。
-- 生产环境在服务器运行 `node appointments.js`，默认监听 127.0.0.1:8787，可用 PORT 修改。将网站部署路径下的 POST /api/appointments 反向代理至该服务的 /api/appointments。只发布 dist 无法保存申请。
+- 生产环境在服务器运行 `node appointments.js`，默认监听 127.0.0.1:8787，可用 PORT 修改。将 POST /api/appointments 反向代理至该服务。咨询表单的 POST /api/inquiries 同样需要后端接收，可直接把 `src/newSite/server/inquiries.js` 挂到同一个 Node 服务上。只发布 dist 无法保存申请。
 - 预约记录默认存入运行服务的用户主目录下的 .xinxi-appointments，每个申请一个 JSON 文件。回执编号为文件名前八位。可用 APPOINTMENT_DIR 指向独立的持久化私有目录，禁止放入网站公开目录。记录包含个人联系方式，上线时限制访问、设置保留期限，在代理层配置 HTTPS 和请求限流。
 - 目前由工作人员查看记录、电话确认，不会自动通知销售或占用日历时段。
