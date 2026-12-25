@@ -118,13 +118,30 @@ button {
 }
 
 .groups {
+  --group-gap: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--group-gap);
   margin-bottom: clamp(18px, 2.4vh, 30px)
 }
 
+/* 竖直光梭放在四个分组按钮之间，造型沿用首页行业方案原分隔线 */
+.groups button+button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--group-gap) / -2 - 1px);
+  width: clamp(2px, .18vw, 3px);
+  height: 32px;
+  transform: translateY(-50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: linear-gradient(180deg, #2b8cff00, #176aff 36%, #cfe9ff 50%, #176aff 64%, #2b8cff00);
+  filter: drop-shadow(0 0 3px #207aff99) drop-shadow(0 0 10px #176aff66);
+  pointer-events: none;
+}
+
 .groups button {
+  position: relative;
   padding: 9px clamp(8px, 1vw, 16px);
   background: #ffffff0e;
   border: 1px solid #ffffff38;
@@ -317,8 +334,12 @@ button:hover {
   }
 
   .groups {
-    gap: 8px;
+    --group-gap: 8px;
     justify-content: center;
+  }
+
+  .groups button+button::before {
+    display: none;
   }
 
   .groups button {

@@ -157,7 +157,7 @@
   </section>
 
   <!-- 行业解决方案 -->
-  <section id="solutions" class="section section-dark">
+  <section id="solutions" class="section section-dark grid-bg-dark">
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">INDUSTRY SOLUTIONS</div>
@@ -166,10 +166,6 @@
         <p class="sec-desc">从制造企业拓展海外市场，到运营商核算 AI 服务成本、政企机构审核发布内容，按行业查看工作流程与产品组合。</p>
       </div>
       <div class="solutions-frame">
-        <div class="frame-lines" aria-hidden="true">
-          <span class="frame-divider frame-divider--1"></span>
-          <span class="frame-divider frame-divider--2"></span>
-        </div>
         <IndustrySuites />
       </div>
       <div class="reveal home-more">
@@ -337,27 +333,11 @@ const geoSteps = [
   border-color: #ffffff60;
 }
 
-/* H06 行业方案：沿用站内 1px 网格与四角金色短线点缀；三栏之间只用两条竖直光梭分隔，
-   光梭造型取自原版官网「让智能技术真正走进产业与经营」展开态，但保持竖直、不做倾斜 */
+/* H06 行业方案：沿用站内 1px 网格与四角金色短线点缀 */
 #solutions {
   --frame-gap: clamp(24px, 2.2vw, 54px);
   --frame-pad-t: clamp(16px, 2.2dvh, 32px);
   --frame-pad-b: clamp(22px, 3dvh, 40px);
-  --divider-width: clamp(2px, 0.18vw, 3px);
-}
-
-#solutions::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(141, 190, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(141, 190, 255, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, #000 35%, transparent 100%);
 }
 
 #solutions::after {
@@ -388,20 +368,51 @@ const geoSteps = [
 #solutions .solutions-frame {
   position: relative;
   padding-block: var(--frame-pad-t) var(--frame-pad-b);
+  background: radial-gradient(ellipse 55% 48% at center, #287eff36, transparent);
 }
 
 #solutions .solutions-frame :deep(.industries) {
   column-gap: var(--frame-gap);
 }
 
-#solutions .frame-lines {
+#solutions :deep(.industry)::before,
+#solutions :deep(.industry)::after {
+  content: "";
   position: absolute;
-  top: var(--frame-pad-t);
-  bottom: var(--frame-pad-b);
-  left: 0;
-  right: 0;
   pointer-events: none;
-  z-index: 2;
+}
+
+#solutions :deep(.industry)::before {
+  inset: calc(-1 * var(--frame-pad-t)) 10% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a4e4ff, transparent);
+}
+
+#solutions :deep(.industry)::after {
+  inset: auto 0 -16px;
+  height: 4px;
+  background: radial-gradient(circle, #9adaff 1px, transparent 2px) center / 10px 4px;
+  filter: drop-shadow(0 0 4px #328aff);
+  mask-image: linear-gradient(90deg, transparent, black, transparent);
+}
+
+#solutions .frame-divider {
+  position: absolute;
+  top: -3%;
+  bottom: -3%;
+  width: var(--divider-width);
+  margin-left: calc(var(--divider-width) * -0.5);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: linear-gradient(180deg, #2b8cff00, #176aff 36%, #cfe9ff 50%, #176aff 64%, #2b8cff00);
+  filter: drop-shadow(0 0 3px #207aff99) drop-shadow(0 0 10px #176aff66);
+}
+
+#solutions .frame-divider--1 {
+  left: calc(33.3333% - var(--frame-gap) / 6);
+}
+
+#solutions .frame-divider--2 {
+  left: calc(66.6667% + var(--frame-gap) / 6);
 }
 
 #solutions .frame-divider {
@@ -424,6 +435,9 @@ const geoSteps = [
 }
 
 @media (max-width: 1000px) {
+  #solutions {
+    --frame-pad-t: 16px;
+  }
   #solutions .frame-lines {
     display: none;
   }

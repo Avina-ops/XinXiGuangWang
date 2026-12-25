@@ -1,6 +1,6 @@
 <template>
   <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构"
-    intro="连接企业知识、AI 模型与业务系统，构建可协同、可管理、可追溯的智能体平台，让关键决策可控、业务过程可查、执行结果可追溯。">
+    intro="融合企业知识、AI 模型与业务系统，通过智能编排与全流程治理，让多个智能体协同执行复杂任务，关键决策由人把关。">
     <template #headline>Agentic OS<br>让 AI 深入企业核心业务</template>
     <template #backdrop>
       <svg class="tech-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
@@ -32,27 +32,29 @@
     <img class="tech-orbit" src="./orbit.svg" width="680" height="500" alt="Agentic OS 连接企业知识、模型调度与业务应用，统一管理安全、监测与成本" />
   </PageBanner>
 
-  <ArchitectureBlock tag="SIX-LAYER REFERENCE ARCHITECTURE" title="六层架构，支撑" hl="企业智能化应用"
-    desc="从底层资源、企业知识与系统接入，到模型调用、智能体协同与业务应用，各层分工协作，让不同业务共享数据与服务。" mech-tag="CORE ENGINEERING" mech-title="智能体核心"
-    mech-hl="工程机制" mech-desc="将企业知识、业务规则与系统工具转化为智能体可调用、可协同执行的业务能力。" />
+  <ArchitectureBlock tag="PLATFORM ARCHITECTURE" title="六层技术架构，" hl="构建企业智能化基石"
+    desc="以模块化、开放式的技术架构，连接底层基础设施、企业知识与智能应用，为多模型协同、业务系统集成及企业级智能化应用提供统一的技术支撑。" mech-tag="CORE TECHNOLOGIES"
+    mech-title="六大核心技术，" mech-hl="驱动智能体高效协同"
+    mech-desc="融合上下文工程、知识增强、多智能体协同与开放系统集成技术，让 AI 理解企业知识、遵循业务规则，并在复杂业务场景中协同执行任务。" />
 
-  <!-- 稳定可靠的技术底座 -->
   <section class="section section-dark grid-bg-dark">
     <div class="tech-horizon" aria-hidden="true"></div>
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag cyan">TECHNICAL STRENGTH</div>
-        <h2 class="sec-title">面向企业级应用的<span class="hl">部署与运行保障</span></h2>
-        <p class="sec-desc">根据企业系统环境、数据管理与业务连续性要求，选择适合的部署方式与运行保障方案。</p>
+        <div class="sec-tag cyan">DEPLOYMENT &amp; OPERATIONS</div>
+        <h2 class="sec-title">灵活部署，稳定运行，<span class="hl">持续演进</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+        <p class="sec-desc">根据企业现有系统、数据管理要求与业务负载，评估适合的部署模式。具体部署方式与服务范围以项目方案为准。</p>
       </div>
-      <div class="strength-nums reveal">
-        <div v-for="item in numbers" :key="item.label" class="strength-num">
-          <strong>{{ item.value }}<small v-if="item.unit">{{ item.unit }}</small></strong>
-          <span>{{ item.label }}</span>
-        </div>
+      <div class="strength-grid deployments reveal" role="group" aria-label="部署模式">
+        <article v-for="mode in deployments" :key="mode.title" class="strength">
+          <small lang="en">{{ mode.en }}</small>
+          <h3>{{ mode.title }}</h3>
+          <p>{{ mode.text }}</p>
+        </article>
       </div>
-      <div class="strength-grid">
-        <article v-for="item in strengths" :key="item.title" class="strength-card reveal">
+      <div class="strength-grid operations reveal" role="group" aria-label="运行保障">
+        <article v-for="item in strengths" :key="item.title" class="strength">
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
         </article>
@@ -61,8 +63,8 @@
   </section>
 
   <PageClosing>
-    <PageContact eyebrow="TECHNICAL CONSULTATION" title="探索适合企业的智能化技术方案"
-      desc="围绕系统集成、企业知识管理、智能体应用与部署需求，与新熙技术团队共同规划实施路径。" primary-text="预约技术交流"
+    <PageContact eyebrow="TECHNICAL CONSULTATION" title="携手探索企业智能化新可能"
+      desc="围绕企业知识管理、智能体应用、系统集成与部署需求，与专业技术团队深入交流，共同规划适合企业发展的智能化实施路径。" primary-text="预约技术交流"
       primary-to="/contact.html?topic=technology#book" secondary-text="查看行业解决方案" secondary-to="/solutions.html" />
   </PageClosing>
 </template>
@@ -74,18 +76,17 @@ import PageContact from "../../layout/PageContact.vue";
 import ArchitectureBlock from "../../layout/ArchitectureBlock.vue";
 import "./horizon.css";
 
-const numbers = [
-  { value: "6", unit: "层", label: "技术架构" },
-  { value: "3", unit: "大", label: "业务云" },
-  { value: "12", unit: "款", label: "标准产品" },
-  { value: "71", unit: "项", label: "标准化能力清单（含规划项）" },
+const deployments = [
+  { title: "云端订阅", en: "SaaS", text: "通过云端订阅使用标准应用，适合希望快速启动业务、减少基础设施维护投入的团队。" },
+  { title: "专属云部署", en: "VIRTUAL PRIVATE CLOUD", text: "在专属虚拟私有云（VPC）中配置网络与访问权限，适合有环境隔离和系统集成需求的企业。" },
+  { title: "私有化部署", en: "PRIVATE DEPLOYMENT", text: "依托企业现有基础设施部署应用，适合对数据存放、内网接入和自主运维有明确要求的机构。" },
 ];
 
 const strengths = [
-  { title: "灵活部署", text: "根据数据边界和运维要求，评估云端订阅、专属虚拟私有云与私有化部署方案。" },
-  { title: "开放集成", text: "通过标准接口对接现有 CRM、ERP 与 OA 系统，按授权范围共享信息与调用服务。" },
-  { title: "稳定运行", text: "结合运行监测、异常告警与任务恢复机制，及时定位故障，降低业务中断风险。" },
-  { title: "弹性扩展", text: "根据任务量与业务高峰调整模型、算力和应用资源，满足不同阶段的使用需求。" },
+  { title: "开放集成", text: "通过标准接口连接企业现有的 CRM、ERP 与 OA 系统，按授权范围共享数据与调用服务。" },
+  { title: "运行监测", text: "关注系统运行状态，结合异常告警与任务恢复机制，及时定位问题，降低业务中断风险。" },
+  { title: "弹性扩展", text: "根据业务规模和应用负载，灵活配置模型、算力及系统资源，适应业务高峰与长期增长。" },
+  { title: "持续运维", text: "结合版本管理、运行反馈与技术支持，持续改进系统配置与应用表现。" },
 ];
 </script>
 
@@ -156,117 +157,91 @@ const strengths = [
   }
 }
 
-.strength-nums,
 .strength-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.5vw, 26px);
-}
-
-.strength-nums {
-  margin: clamp(26px, 5dvh, 64px) 0 clamp(20px, 3dvh, 36px);
+  gap: clamp(18px, 2vw, 36px);
+  margin-top: clamp(20px, 3.5dvh, 42px);
   text-align: center;
   background: radial-gradient(ellipse 55% 48% at center, #287eff36, transparent);
 }
 
-.strength-num {
-  position: relative;
-  padding-block: clamp(14px, 3dvh, 36px);
+.deployments {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.strength-num::before,
-.strength-card::before {
+.deployments small {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 13px/1.4 var(--font-en);
+  letter-spacing: .1em;
+  color: #efc982;
+}
+
+.operations {
+  background: none;
+}
+
+.operations .strength h3 {
+  font-size: clamp(19px, 1.55vw, 25px);
+}
+
+.strength {
+  position: relative;
+  padding: clamp(16px, 2.6dvh, 32px) 4%;
+}
+
+.strength::before,
+.strength::after {
   content: "";
   position: absolute;
+  pointer-events: none;
+}
+
+.strength::before {
   inset: 0 10% auto;
   height: 1px;
   background: linear-gradient(90deg, transparent, #a4e4ff, transparent);
 }
 
-.strength-num::after {
-  content: "";
-  display: block;
-  margin-top: 18px;
+.strength::after {
+  inset: auto 0 0;
   height: 4px;
   background: radial-gradient(circle, #9adaff 1px, transparent 2px) center / 10px 4px;
   filter: drop-shadow(0 0 4px #328aff);
   mask-image: linear-gradient(90deg, transparent, black, transparent);
 }
 
-.strength-num strong {
-  display: block;
+.strength h3 {
   color: #c7edff;
   text-shadow: 0 0 28px #318aff66;
-  font: 700 clamp(48px, min(5vw, 8dvh), 92px)/1.1 "Segoe UI", sans-serif;
+  font-size: clamp(24px, 2.3vw, 38px);
+  line-height: 1.3;
+  margin: 0 0 10px;
 }
 
-.strength-num small {
-  margin-left: .25em;
-  font-size: .42em;
-}
-
-.strength-num span {
-  display: block;
-  margin-top: 14px;
+.strength p {
+  margin: 0 auto;
+  max-width: 21em;
   color: #dbebff;
-  font-size: clamp(16px, 1.15vw, 21px);
-}
-
-.strength-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: clamp(190px, 25dvh, 300px);
-  padding: clamp(18px, 2vw, 36px);
-  border: 1px solid #a6d4ff38;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #85caff26, #3962af19 70%, #52beff14);
-  backdrop-filter: blur(16px);
-  box-shadow: inset 0 1px 12px #bceaff09, 0 16px 36px #02091d40;
-}
-
-.strength-card h3 {
-  margin: 0 0 16px;
-  color: white;
-  font-size: clamp(21px, 1.5vw, 26px);
-}
-
-.strength-card p {
-  margin: 0;
-  color: #bfd3ef;
   font-size: clamp(15px, 1vw, 17px);
   line-height: 1.85;
+  text-wrap: pretty;
 }
 
 @media (max-width: 900px) {
-
-  .strength-nums,
-  .strength-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+  .deployments {
+    grid-template-columns: 1fr;
   }
 
-  .strength-num strong {
-    font-size: 40px
-  }
-
-  .strength-num span {
-    font-size: 14px
+  .operations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 540px) {
   .strength-grid {
-    grid-template-columns: 1fr
-  }
-
-  .strength-card {
-    min-height: auto;
-    padding: 24px
-  }
-
-  .strength-card h3 {
-    margin-bottom: 8px
+    grid-template-columns: 1fr;
   }
 }
 </style>

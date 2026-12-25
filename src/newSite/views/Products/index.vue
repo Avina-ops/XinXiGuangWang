@@ -1,6 +1,6 @@
 <template>
   <PageBanner id="products-hero" class="products-banner" label="PRODUCT PORTFOLIO" title="以 AI 连接营销与经营"
-    intro="融合人工智能、数据与营销科技，构建覆盖全球市场拓展、智能内容生产与企业经营管理的多元化产品矩阵，满足企业不同发展阶段的业务需求。">
+    intro="以人工智能为核心，融合全球市场拓展、智能内容创作与数字化经营能力，构建贯穿品牌传播、客户获取、销售转化与经营决策的一体化产品体系。">
     <template #backdrop>
       <div class="product-spotlight" aria-hidden="true"></div>
     </template>
@@ -10,7 +10,7 @@
     </div>
   </PageBanner>
 
-  <section v-for="(cloud, i) in clouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
+  <section v-for="(cloud, i) in displayClouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
     :class="i === 1 ? 'section-dark' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
     :aria-labelledby="cloud.id + '-title'">
     <span v-if="i === 0" id="clouds" aria-hidden="true"></span>
@@ -27,28 +27,34 @@
       </div>
       <div class="heading-rule" aria-hidden="true"></div>
       <p class="cloud-intro reveal">{{ cloud.desc }}</p>
-      <ProductGrid class="catalog-grid" :products="cloud.products" accordion :selection="selection" />
+      <ProductGrid class="catalog-grid" :products="cloud.products" accordion :selection="selection">
+        <template #related="{ product }">
+          <RouterLink v-if="related[product.icon]" :to="related[product.icon].to">
+            {{ related[product.icon].label }} →
+          </RouterLink>
+        </template>
+      </ProductGrid>
     </div>
-    <ul v-if="cloud.id === 'cloud2'" class="trust" aria-label="可信内容工场能力">
-      <li v-for="item in ['企业知识驱动', '品牌规范统一', '内容审核可控', '数字资产沉淀']" :key="item">{{ item }}</li>
+    <ul v-if="highlights[cloud.id]" class="trust" :aria-label="cloud.label + '能力'">
+      <li v-for="item in highlights[cloud.id]" :key="item">{{ item }}</li>
     </ul>
   </section>
 
   <section id="product-combinations" class="section section-dark combo-section">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag">PRODUCT COMBINATIONS</div>
-        <h2 class="sec-title">围绕业务目标，<span class="hl">灵活组合产品能力</span></h2>
+        <div class="sec-tag">PRODUCT SOLUTIONS</div>
+        <h2 class="sec-title">多元产品协同，<span class="hl">释放业务增长潜力</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">按业务场景选择产品组合，点击产品名称查看具体能力与交付成果。</p>
+        <p class="sec-desc">围绕企业不同发展阶段与业务需求，灵活组合获客、内容与经营管理产品，为多元化营销场景提供相互协同的产品与服务支持。</p>
       </div>
       <table class="combo-grid reveal">
         <thead>
           <tr>
-            <th>业务场景</th>
+            <th>核心业务场景</th>
             <th>推荐产品组合</th>
-            <th>业务价值</th>
-            <th>方案咨询</th>
+            <th>核心价值</th>
+            <th aria-label="方案咨询"></th>
           </tr>
         </thead>
         <tbody>
@@ -69,10 +75,13 @@
           </tr>
         </tbody>
       </table>
-      <h3 class="suite-title">行业增强套件</h3>
+      <h3 class="suite-title">行业专属解决方案</h3>
       <div class="suite-links">
-        <RouterLink v-for="[id, name, text] in suites" :key="id" :to="'/solutions.html#' + id">
-          <strong>{{ name }} ↗</strong>{{ text }}
+        <RouterLink v-for="[id, name, text] in suites" :key="id" :to="'/solutions.html#' + id"
+          :class="{ previewing: preview === id }" @pointerdown="pointerType = $event.pointerType"
+          @click.capture="previewSuite($event, id)" @blur="preview = null">
+          <strong>{{ name }}</strong>
+          <span>{{ text }}</span>
         </RouterLink>
       </div>
     </div>
@@ -82,10 +91,10 @@
   <section class="section sku-section" id="sku">
     <div class="container">
       <div class="sec-head center reveal">
-        <div class="sec-tag">Service Plans</div>
-        <h2 class="sec-title">选择适合企业发展阶段的<span class="hl">服务版本</span></h2>
+        <div class="sec-tag">SERVICE PLANS</div>
+        <h2 class="sec-title">多元服务选择，<span class="hl">满足不同发展需求</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">对比四种版本的适用对象、核心产品、交付方式与计费构成。</p>
+        <p class="sec-desc">从数字化营销起步到全球业务拓展，从标准化应用到企业专属部署，提供灵活的产品配置与服务模式，适应不同规模企业的业务需求。</p>
       </div>
       <div class="sku-grid">
         <article v-for="(plan, i) in plans" :key="plan.id" class="sku-card reveal"
@@ -143,8 +152,8 @@
 
   <!-- 底部 CTA 与页脚合并为同一屏 -->
   <section id="product-demo" class="products-closing">
-    <PageContact eyebrow="GET IN TOUCH" class="products-cta" title="找到适合企业的增长方案"
-      desc="根据您的行业特点、业务目标与部署需求，新熙科技将为您提供产品演示、选型建议与服务方案。" primary-text="预约产品演示"
+    <PageContact eyebrow="PRODUCT CONSULTATION" class="products-cta" title="让合适的产品，创造更大的业务价值"
+      desc="结合您的行业特点、业务需求与系统环境，提供专业的产品演示、选型建议与实施规划，探索人工智能在企业经营中的更多应用。" primary-text="预约产品演示"
       primary-to="/contact.html?intent=demo#book" secondary-text="获取方案报价"
       secondary-to="/contact.html?intent=quote#book" />
     <SiteFooter />
@@ -168,11 +177,34 @@ const planIcons = {
   enterprise: OfficeBuilding,
 };
 import { combinations } from "../../data/combinations";
+const order = ["01", "07", "06", "03", "02", "04", "05"];
+const displayClouds = clouds.map(cloud => cloud.id !== "cloud1" ? cloud : {
+  ...cloud,
+  products: [...cloud.products].sort((a, b) => order.indexOf(a.icon) - order.indexOf(b.icon)),
+});
+const related = {
+  "01": { to: "/solutions.html#global", label: "制造业出海方案" },
+  "08": { to: "/solutions.html#public", label: "政企可信传播方案" },
+  "11": { to: "/cases.html?sector=manufacturing#applications", label: "工业制造案例" },
+  "12": { to: "#product-combinations", label: "查看产品组合" },
+};
+const highlights = {
+  cloud2: ["企业知识驱动", "品牌表达统一", "内容来源可溯", "审核流程可控", "数字资产沉淀"],
+  cloud3: ["客户资产管理", "销售过程协同", "渠道转化分析", "经营数据洞察"],
+};
 const suites = [
-  ["global", "全球出海与展会营销套件", "展前推广、多语言资料、现场获客与展后跟进"],
-  ["operator", "运营商 AI 经营管理套件", "AI 用量管理、成本分析与业务结算"],
-  ["public", "政企可信传播套件", "权威知识管理、内容审核与品牌声誉监测"],
+  ["global", "全球出海与展会营销", "融合海外市场推广、多语言数字门户与展会商机运营，助力企业持续拓展国际市场。"],
+  ["operator", "通信运营商 AI 经营", "整合模型计量、成本治理与商业结算，推动 AI 资源向行业应用及企业服务延伸。"],
+  ["public", "政企可信传播与品牌声誉管理", "围绕权威知识、内容审核与传播监测，提升多渠道信息发布的准确性与可信度。"],
 ];
+const preview = ref(null);
+let pointerType = "";
+function previewSuite(event, id) {
+  if (event.detail && pointerType === "touch" && preview.value !== id) {
+    event.preventDefault();
+    preview.value = id;
+  }
+}
 const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: planId, intent }, hash: "#book" });
 
 // 以收起状态的内容高度计算上方留白：展开详情只在下方展开，居中位置保持不变。
@@ -243,6 +275,29 @@ const vCenterCatalog = {
 /* 可信内容工场底部四项能力：整条贴屏底，只留顶部一条分割线 */
 #cloud2 {
   padding-bottom: 0;
+}
+
+#cloud3 .trust {
+  background: #ffffffcc;
+  border-color: #dbe6f5;
+}
+
+#cloud3 .trust li {
+  color: #173563;
+  border-color: #dbe6f5;
+  text-shadow: none;
+}
+
+@media (min-width: 901px) {
+  #cloud2 .trust {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  #cloud2 .trust li:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .trust {
@@ -327,7 +382,6 @@ const vCenterCatalog = {
 }
 
 .combo-grid a:hover,
-.suite-links a:hover strong,
 .sku-consult:hover {
   text-decoration: underline;
 }
@@ -358,18 +412,76 @@ const vCenterCatalog = {
 }
 
 .suite-links a {
-  padding: 16px;
+  display: grid;
+  align-content: center;
+  padding: 12px 16px;
   background: #173563;
-  color: #c7d7ee;
+  color: #dbeaff;
   font-size: 14px;
+  line-height: 1.55;
   border-top: 2px solid #5185df;
 }
 
 .suite-links strong {
-  display: block;
-  margin-bottom: 6px;
   color: #eff7ff;
   font-size: 16px;
+}
+
+.suite-links span {
+  display: none;
+  margin-top: 5px;
+}
+
+.suite-links a:is(:focus-visible, .previewing) span {
+  display: block;
+}
+
+@media (hover: hover) {
+  .suite-links a:hover span {
+    display: block;
+  }
+}
+
+@media (min-width: 901px) {
+
+  /* Reserve the description height without moving the surrounding cards on hover. */
+  .suite-links a {
+    align-content: stretch;
+  }
+
+  .suite-links strong,
+  .suite-links span {
+    grid-area: 1 / 1;
+  }
+
+  .suite-links strong {
+    align-self: center;
+    line-height: 1.35;
+  }
+
+  .suite-links span {
+    display: block;
+    visibility: hidden;
+    margin-top: 3.2em;
+  }
+
+  .suite-links a:is(:focus-visible, .previewing) strong {
+    align-self: start;
+  }
+
+  .suite-links a:is(:focus-visible, .previewing) span {
+    visibility: visible;
+  }
+}
+
+@media (min-width: 901px) and (hover: hover) {
+  .suite-links a:hover strong {
+    align-self: start;
+  }
+
+  .suite-links a:hover span {
+    visibility: visible;
+  }
 }
 
 .sku-consult {

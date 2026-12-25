@@ -4,9 +4,9 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">AI GOVERNANCE</div>
-        <h2 class="sec-title">智能体<span class="hl">治理体系</span></h2>
+        <h2 class="sec-title">构建安全、可信、可控的<span class="hl">AI 治理体系</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">从知识接入到任务执行与版本更新，统一管理访问权限、运行质量和资源成本。</p>
+        <p class="sec-desc">围绕数据安全、权限管理、运行监测、质量评测与成本治理，建立覆盖智能体全生命周期的管理机制，为企业规模化应用人工智能提供保障。</p>
       </div>
       <div class="timeline reveal" role="group" aria-label="选择治理维度">
         <button v-for="(item, index) in dimensions" :key="item.key" type="button" :style="{ '--column': index + 1 }"
@@ -18,6 +18,7 @@
         </button>
       </div>
       <div class="detail reveal" id="governance-detail" aria-live="polite" aria-atomic="true">
+        <small lang="en" class="dimension-en">{{ current.en }}</small>
         <p>{{ current.summary }}</p>
         <p class="business-value">{{ current.value }}</p>
       </div>
@@ -32,34 +33,34 @@ import { Lock, DataLine, CircleCheck, Wallet, Refresh, Coin } from "@element-plu
 
 const dimensions = [
   {
-    key: "security", title: "安全与权限治理", icon: Lock, subtitle: "角色权限 · 操作审计",
-    summary: "按岗位与业务范围配置数据访问和工具调用权限，对敏感操作设置审批节点，记录执行人和审批结果。",
-    value: "企业可以明确谁能访问哪些资料、执行哪些操作，并在需要时追查责任。",
+    key: "security", en: "Security & Access Control", title: "安全与权限治理", icon: Lock, subtitle: "身份权限 · 操作审计",
+    summary: "按岗位职责与业务范围配置数据访问和工具调用权限，为敏感操作设置审批节点，记录执行人与审批结果。",
+    value: "明确数据使用边界与操作责任，降低越权访问及不当操作风险。",
   },
   {
-    key: "observability", title: "全链路可观测性", icon: DataLine, subtitle: "运行监测 · 链路追踪",
-    summary: "关联任务执行、知识检索、模型调用与工具响应记录，结合耗时和异常信息定位问题环节。",
-    value: "运维团队可以更快判断故障影响范围，缩短业务排查时间。",
+    key: "observability", en: "End-to-End Observability", title: "全链路可观测性", icon: DataLine, subtitle: "运行监测 · 链路追踪",
+    summary: "关联任务执行、知识检索、模型调用与工具响应记录，监测运行状态、处理耗时及异常情况。",
+    value: "帮助技术团队定位故障环节，判断影响范围并分析异常原因。",
   },
   {
-    key: "quality", title: "智能体质量评测", icon: CircleCheck, subtitle: "标准测试 · 人工复核",
-    summary: "以典型业务问题建立测试集，比较不同版本的事实准确性、规则遵循情况与任务完成质量，关键结果交由人工复核。",
-    value: "业务团队可以在更新前识别质量变化，降低错误结果进入正式流程的风险。",
+    key: "quality", en: "AI Evaluation", title: "智能体质量评测", icon: CircleCheck, subtitle: "质量评测 · 人工复核",
+    summary: "围绕事实准确性、规则遵循与任务完成质量建立测试集，结合典型业务场景开展版本对比与人工复核。",
+    value: "在版本更新前识别质量变化，降低错误结果进入正式业务流程的风险。",
   },
   {
-    key: "cost", title: "AI FinOps 成本治理", icon: Wallet, subtitle: "用量计量 · 预算分析",
-    summary: "按模型、应用与项目记录 Token 用量，结合计费规则归集调用费用，对照预算分析支出变化。",
-    value: "企业可以据此调整模型选择与资源分配，为业务定价提供成本依据。",
+    key: "cost", en: "AI FinOps", title: "AI FinOps 成本治理", icon: Wallet, subtitle: "用量计量 · 成本优化",
+    summary: "按模型、应用与项目记录 Token 用量，依据计费规则归集调用成本，对照预算分析支出变化。",
+    value: "让 AI 资源投入更加透明，为模型选择、预算规划与业务定价提供依据。",
   },
   {
-    key: "devops", title: "智能体生命周期管理", icon: Refresh, subtitle: "版本管理 · 发布控制",
-    summary: "管理智能体配置、技能和工作流版本，发布前执行回归测试，保留变更记录与回退方案。",
-    value: "团队可以明确每次更新的影响，在异常发生时恢复到已验证的版本。",
+    key: "devops", en: "Agent Lifecycle Management", title: "智能体生命周期管理", icon: Refresh, subtitle: "版本管理 · 发布控制",
+    summary: "统一管理智能体配置、技能与工作流版本，发布前开展回归测试，保留变更记录与版本回退方案。",
+    value: "让团队掌握每次更新的影响，出现异常时可恢复到已验证的版本。",
   },
   {
-    key: "data", title: "数据与知识治理", icon: Coin, subtitle: "来源追溯 · 版本控制",
-    summary: "登记企业资料的来源、版本、有效期与访问范围，更新时核查引用关系，标记失效内容。",
-    value: "业务人员可以核对引用原文，减少因资料过期或版本不一致造成的误差。",
+    key: "data", en: "Data & Knowledge Governance", title: "数据与知识治理", icon: Coin, subtitle: "来源追溯 · 版本控制",
+    summary: "统一管理企业知识的来源、版本、有效期与访问范围，核查引用关系，及时更新资料并标记失效内容。",
+    value: "帮助业务人员核对引用原文，减少资料过期或版本差异造成的偏差。",
   },
 ];
 
@@ -71,6 +72,13 @@ watch(() => route.query.governance, key => {
 </script>
 
 <style scoped>
+.dimension-en {
+  display: block;
+  margin-bottom: 8px;
+  color: #a9d9ff;
+  letter-spacing: .05em;
+}
+
 .timeline {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
