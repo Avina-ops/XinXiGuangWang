@@ -35,6 +35,7 @@
               :to="{ path: '/contact.html', query: { intent: 'demo', interest: product.name }, hash: '#book' }">预约产品演示
             </RouterLink>
             <RouterLink v-if="product.to" :to="product.to">进入 GEO 专题 →</RouterLink>
+            <slot name="related" :product="product" />
           </div>
         </div>
       </article>

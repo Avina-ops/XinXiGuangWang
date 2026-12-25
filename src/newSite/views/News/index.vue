@@ -1,7 +1,7 @@
 <template>
-  <PageBanner class="news-banner" label="NEWS &amp; INSIGHTS" title="洞察趋势，探索营销新未来"
-    intro="汇聚企业最新动态、技术创新成果与行业前沿洞察，关注人工智能驱动下的营销变革与全球商业新机遇。">
-    <template #headline>洞察趋势<br>探索营销新未来</template>
+  <PageBanner class="news-banner" label="NEWS &amp; INSIGHTS" title="洞察趋势，连接增长新机遇"
+    intro="关注新熙业务进展与行业变化，分享人工智能、营销科技和企业全球化实践中的新思考。">
+    <template #headline>洞察趋势<br>连接增长新机遇</template>
     <div class="banner-actions">
       <RouterLink class="btn btn-lg btn-primary" to="#latest">浏览最新动态</RouterLink>
       <RouterLink class="btn btn-lg btn-outline-light" to="#insights">查看行业洞察</RouterLink>
@@ -22,7 +22,7 @@
               class="news-row">
               <span class="news-row-main">
                 <span class="news-row-title">{{ post.title }}</span>
-                <small class="news-row-meta">{{ post.date }} · {{ post.type }}</small>
+                <small class="news-row-meta">{{ post.date }}</small>
                 <span class="news-row-desc">{{ post.text }}</span>
               </span>
             </article>
@@ -49,25 +49,19 @@ const groups = [
     title: "最新动态",
     posts: [
       {
-        type: "COMPANY NEWS",
         date: "2026.11.25",
         title: "新熙科技发布《面向全球与本土的 AI 全域增长平台完整解决方案》",
-        text: "以 1 个 Agentic OS 底座、3 大核心业务云、12 款标准产品与 3 大战略行业套件，构建生产级智能体工程体系，100% 覆盖企业全链路营销痛点。",
-        to: "/products.html",
+        text: "方案介绍 Agentic OS、三大核心业务云与标准产品体系，呈现面向全球与本土市场的全域增长实践。",
       },
       {
-        type: "PRODUCT",
         date: "2026.10.18",
         title: "全栈 GEO 智擎升级：覆盖海内外 14+ 主流 AI 引擎",
-        text: "通过跨平台监测，从提及频率、引用来源与推荐顺位分析品牌在 AI 搜索中的表现。",
-        to: "/geo.html",
+        text: "支持跨平台观察品牌在 AI 搜索中的提及与引用表现，为内容优化提供参考。",
       },
       {
-        type: "INDUSTRY",
         date: "2026.09.12",
         title: "三大战略行业套件发布，深耕出海、运营商与政企场景",
-        text: "本次发布的套件分别面向运营商、出海制造企业和政企机构，支持费用核对、展会线索跟进和政策信息发布。",
-        to: "/solutions.html",
+        text: "面向运营商、出海制造企业与政企机构，围绕费用管理、线索跟进和信息发布等场景提供支持。",
       },
     ],
   },
@@ -76,25 +70,19 @@ const groups = [
     title: "行业洞察",
     posts: [
       {
-        type: "INSIGHT",
         date: "2026.08.30",
         title: "Agentic MarTech：营销科技的下一站",
-        text: "从营销自动化到智能体协同，解析生产级智能体工程如何重塑企业的增长逻辑与组织能力。",
-        to: "/technology.html",
+        text: "从营销自动化走向智能体协同，观察 AI 如何融入企业营销流程与日常运营。",
       },
       {
-        type: "INSIGHT",
         date: "2026.07.22",
         title: "GEO 时代：让品牌在 AI 搜索中被看见",
-        text: "当消费者开始向 AI 提问，品牌如何重构内容资产与搜索策略，抢占生成式搜索的曝光先机。",
-        to: "/geo.html",
+        text: "围绕 AI 搜索中的品牌呈现，探讨内容建设与搜索策略的协同方式。",
       },
       {
-        type: "INSIGHT",
         date: "2026.06.15",
         title: "全球与本土双轮驱动：企业出海增长新范式",
-        text: "解析出海制造企业如何借助多语种建站、海外 GEO 与展会 GTM，将短期流量转化为长期数字资产。",
-        to: "/solutions.html#global",
+        text: "从多语种网站、海外搜索营销与展会获客出发，梳理企业开拓海外市场的关键环节。",
       },
     ],
   },

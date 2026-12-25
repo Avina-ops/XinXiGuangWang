@@ -34,7 +34,6 @@
       </div>
     </div>
   </section>
-  <GovernanceSection />
   <section id="engineering" class="section section-white">
     <div class="container mechanisms">
       <div class="mechanism-intro reveal">
@@ -80,7 +79,7 @@
             @pointerenter="$event.pointerType === 'mouse' && (expanded = i)"
             @click="expanded = $event.detail && $event.pointerType === 'mouse' ? i : expanded === i ? null : i">
             <span class="name"><span class="mechanism-index" aria-hidden="true">0{{ i + 1 }}</span>{{ item.title
-            }}<small lang="en">{{ item.en }}</small></span>
+              }}<small lang="en">{{ item.en }}</small></span>
             <span class="summary">{{ item.summary }}</span>
             <span class="toggle" aria-hidden="true">{{ expanded === i ? '−' : '+' }}</span>
           </button>
@@ -96,6 +95,7 @@
       </div>
     </div>
   </section>
+  <GovernanceSection />
 </template>
 
 <script setup>

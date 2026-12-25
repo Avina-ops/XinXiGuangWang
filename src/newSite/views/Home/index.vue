@@ -396,50 +396,9 @@ const geoSteps = [
   mask-image: linear-gradient(90deg, transparent, black, transparent);
 }
 
-#solutions .frame-divider {
-  position: absolute;
-  top: -3%;
-  bottom: -3%;
-  width: var(--divider-width);
-  margin-left: calc(var(--divider-width) * -0.5);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: linear-gradient(180deg, #2b8cff00, #176aff 36%, #cfe9ff 50%, #176aff 64%, #2b8cff00);
-  filter: drop-shadow(0 0 3px #207aff99) drop-shadow(0 0 10px #176aff66);
-}
-
-#solutions .frame-divider--1 {
-  left: calc(33.3333% - var(--frame-gap) / 6);
-}
-
-#solutions .frame-divider--2 {
-  left: calc(66.6667% + var(--frame-gap) / 6);
-}
-
-#solutions .frame-divider {
-  position: absolute;
-  top: -3%;
-  bottom: -3%;
-  width: var(--divider-width);
-  margin-left: calc(var(--divider-width) * -0.5);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: linear-gradient(180deg, #2b8cff00, #176aff 36%, #cfe9ff 50%, #176aff 64%, #2b8cff00);
-  filter: drop-shadow(0 0 3px #207aff99) drop-shadow(0 0 10px #176aff66);
-}
-
-#solutions .frame-divider--1 {
-  left: calc(33.3333% - var(--frame-gap) / 6);
-}
-
-#solutions .frame-divider--2 {
-  left: calc(66.6667% + var(--frame-gap) / 6);
-}
-
 @media (max-width: 1000px) {
   #solutions {
     --frame-pad-t: 16px;
-  }
-  #solutions .frame-lines {
-    display: none;
   }
 }
 
