@@ -849,9 +849,8 @@ section[id] .hero-stats-inner {
   grid-template-columns: 1fr 1fr;
   /* 1px 缝隙露出底色，只在相邻卡片之间形成分隔线 */
   gap: 1px;
-  width: min(100%, 460px);
+  width: 100%;
   min-width: 0;
-  justify-self: end;
   border-radius: 16px;
   overflow: hidden;
   background: #8bbfff3d;
