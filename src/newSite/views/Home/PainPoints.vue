@@ -7,7 +7,15 @@
           <div class="sec-tag">GROWTH CHALLENGES</div>
           <h2 id="challenge-title">从发现客户到赢得订单，难点在哪里？</h2>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="intro-desc">客户从哪里来？哪些内容带来了询盘？销售跟进到了哪一步？从获客、内容、转化与经营四个环节，找到值得优先改善的问题。</p>
+          <p class="intro-desc">从市场触达、内容生产、销售跟进到经营管理，梳理企业增长链路中的 16 个常见难题，帮助团队看清问题所在。</p>
+          <div class="foot">
+            <RouterLink class="btn btn-lg cta-primary" :to="current.to">
+              <component :is="MagicStick" />{{ current.action }}
+            </RouterLink>
+            <RouterLink class="btn btn-lg cta-secondary" to="/contact.html#book">
+              <component :is="Calendar" />预约产品演示
+            </RouterLink>
+          </div>
         </div>
 
         <div class="panel">
@@ -34,14 +42,6 @@
         </div>
       </div>
 
-      <div class="foot reveal">
-        <RouterLink class="btn btn-lg cta-primary" :to="current.to">
-          <component :is="MagicStick" />{{ current.action }}
-        </RouterLink>
-        <RouterLink class="btn btn-lg cta-secondary" to="/contact.html#book">
-          <component :is="Calendar" />预约产品演示
-        </RouterLink>
-      </div>
     </div>
   </section>
 </template>
@@ -67,10 +67,45 @@ watch(() => route.hash, hash => {
 <style scoped>
 .section.challenges {
   position: relative;
-  color: white;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: max(calc(var(--header-height) + 18px), 9dvh) clamp(44px, 6dvh, 80px);
-  background: radial-gradient(ellipse at 82% 30%, #10285c 0%, transparent 58%),
-    linear-gradient(180deg, #030a21 0%, #061331 55%, #020b23 100%);
+  color: #17345f;
+  --heading-ink: #102749;
+  --intro-ink: #506480;
+  --brand-gold: #946700;
+  --primary: #215ddb;
+  background: #f8fbff;
+}
+
+:global(#site-content #challenges) {
+  --heading-ink: #102749;
+  --intro-ink: #506480;
+  --brand-gold: #946700;
+  --primary: #215ddb;
+}
+
+.section.challenges::before,
+.section.challenges::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../Geo/visibility-glow.svg") top right / contain no-repeat;
+}
+
+.section.challenges::before {
+  inset: 0 0 auto auto;
+  width: min(52%, 900px);
+  aspect-ratio: 12 / 7;
+}
+
+.section.challenges::after {
+  inset: auto auto 0 0;
+  width: min(39%, 680px);
+  aspect-ratio: 12 / 7;
+  transform: rotate(180deg);
+  opacity: .55;
 }
 
 .anchor {
@@ -86,24 +121,31 @@ watch(() => route.hash, hash => {
   display: grid;
   grid-template-columns: var(--intro-columns);
   gap: var(--column-gap);
-  align-items: center
+  align-items: start
 }
 
 @media (min-width: 1001px) {
+
+  /* 顶部留白只随视口变化，避免展开问题时整屏重新居中。 */
+  #challenges {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-height) + max(3dvh, (100dvh - var(--header-height) - 540px) / 2));
+  }
+
   .layout {
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   }
 }
 
 .intro {
-  align-self: center
+  align-self: start
 }
 
 
 .intro-desc {
   max-width: 26em;
   margin: 0;
-  color: #aabcd4;
+  color: #526b8f;
   font-size: 15px;
   line-height: 1.9
 }
@@ -143,10 +185,10 @@ button {
 .groups button {
   position: relative;
   padding: 9px clamp(8px, 1vw, 16px);
-  background: #ffffff0e;
-  border: 1px solid #ffffff38;
+  background: #fff;
+  border: 1px solid #cdddf4;
   border-radius: 9px;
-  color: #c9d8ec;
+  color: #536b8c;
   font-size: 13px;
   white-space: nowrap;
   transition: background .2s, border-color .2s, color .2s
@@ -167,7 +209,7 @@ sup {
 }
 
 button:hover {
-  color: #91e2ff
+  color: #165cc9
 }
 
 .groups button[aria-pressed=true]:hover {
@@ -184,11 +226,11 @@ button:hover {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #ffffff30;
+  border-top: 1px solid #dbe5f2;
 }
 
 .challenge-list li {
-  border-bottom: 1px solid #ffffff30
+  border-bottom: 1px solid #dbe5f2
 }
 
 .row-head {
@@ -203,17 +245,18 @@ button:hover {
 }
 
 .row-head:hover {
-  background: #ffffff0a
+  background: #f0f6ff
 }
 
 .row-title {
+  color: #17345f;
   font-size: clamp(16px, 1.25vw, 20px);
   font-weight: 700;
   line-height: 1.4;
 }
 
 .answer {
-  color: #b9cce6;
+  color: #5a7091;
   font-size: 15px;
   line-height: 1.65;
 }
@@ -237,7 +280,7 @@ button:hover {
 
 .answer {
   padding: 0 4px 14px 4px;
-  color: #e2edff;
+  color: #5a7091;
 }
 
 .answer p {
@@ -254,7 +297,7 @@ button:hover {
   padding: 1px 8px;
   border-radius: 5px;
   color: var(--accent);
-  background: #ffffff0d;
+  background: #eaf3ff;
 }
 
 .foot {
@@ -267,6 +310,8 @@ button:hover {
 
 .foot .btn {
   display: inline-flex;
+  justify-content: center;
+  min-width: 13.5em;
   align-items: center;
   gap: 9px;
   padding: 13px 28px;
@@ -285,14 +330,14 @@ button:hover {
 }
 
 .cta-secondary {
-  background: #ffffff0a;
-  border-color: #ffffff59 !important;
-  color: #dbe9fb
+  background: #fff;
+  border-color: #9ab8e3 !important;
+  color: #195bc4
 }
 
 .cta-secondary:hover {
-  background: #ffffff1a;
-  color: #fff
+  background: #edf5ff;
+  color: #12499f
 }
 
 @media (min-width: 1001px) and (max-height: 820px) {
@@ -345,6 +390,15 @@ button:hover {
   .groups button {
     flex: 1 0 28%;
     padding-inline: 4px;
+  }
+
+  .section.challenges::before {
+    width: 86%;
+    opacity: .72;
+  }
+
+  .section.challenges::after {
+    width: 72%;
   }
 }
 

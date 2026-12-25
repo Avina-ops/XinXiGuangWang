@@ -1,6 +1,7 @@
 <template>
   <!-- 首屏 -->
   <section class="hero night brand-hero" id="hero">
+    <img class="hero-network" src="/website/network-bg.svg" alt="" aria-hidden="true" />
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <style>@media (prefers-reduced-motion: reduce) { animate { display: none; } }</style>
+  <defs>
+    <radialGradient id="fade" cx="58%" cy="65%" r="72%">
+      <stop offset="0" stop-color="#0c4d9b" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#06152e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#4b9cff" stop-opacity=".04"/>
+      <stop offset=".5" stop-color="#8ccaff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#4b9cff" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#fade)"/>
+  <g fill="none" stroke="url(#wire)" stroke-width="1">
+    <path d="M-40 490 110 445 265 475 420 410 575 450 725 380 875 425 1030 350 1190 390 1350 315 1640 365"/>
+    <path d="M-30 555 110 445 265 475 350 570 575 450 650 555 875 425 950 535 1190 390 1280 510 1350 315 1640 365"/>
+    <path d="M-30 555 180 590 350 570 500 650 650 555 810 635 950 535 1110 610 1280 510 1460 575 1640 365"/>
+    <path d="M110 445 180 590M265 475 350 570M420 410 500 650M575 450 650 555M725 380 810 635M875 425 950 535M1030 350 1110 610M1190 390 1280 510M1350 315 1460 575"/>
+  </g>
+  <path d="M-30 505Q360 480 690 490T1630 455" fill="none" stroke="#54a9ff" stroke-opacity=".28" stroke-width="1"/>
+  <path d="M-30 505Q360 480 690 490T1630 455" fill="none" stroke="#8ed0ff" stroke-opacity=".32" stroke-width="9" filter="url(#glow)"/>
+  <g fill="#9bd2ff">
+    <circle cx="110" cy="445" r="2.4"/><circle cx="265" cy="475" r="2"/><circle cx="420" cy="410" r="2.2"/>
+    <circle cx="575" cy="450" r="2"/><circle cx="725" cy="380" r="2.4"/><circle cx="875" cy="425" r="2"/>
+    <circle cx="1030" cy="350" r="2.2"/><circle cx="1190" cy="390" r="2"/><circle cx="1350" cy="315" r="2.4"/>
+    <circle cx="350" cy="570" r="1.8"/><circle cx="650" cy="555" r="2"/><circle cx="950" cy="535" r="1.8"/>
+    <circle cx="1280" cy="510" r="2"/><circle cx="1460" cy="575" r="1.8"/>
+  </g>
+  <g fill="#a9d9ff">
+    <circle cx="420" cy="410" r="9" opacity=".2" filter="url(#glow)"><animate attributeName="opacity" values=".08;.32;.08" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="875" cy="425" r="10" opacity=".18" filter="url(#glow)"><animate attributeName="opacity" values=".28;.06;.28" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="1190" cy="390" r="9" opacity=".2" filter="url(#glow)"><animate attributeName="opacity" values=".08;.3;.08" dur="4.5s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

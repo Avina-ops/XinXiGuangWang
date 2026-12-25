@@ -272,20 +272,30 @@ const vCenterCatalog = {
   color: #c3dcff;
 }
 
-/* 可信内容工场底部四项能力：整条贴屏底，只留顶部一条分割线 */
+/* 内容工场底部能力条：整条贴屏底，只留顶部一条分割线 */
 #cloud2 {
   padding-bottom: 0;
 }
 
+/* 数智经营云底部四项能力贴齐屏幕底边 */
+#cloud3 {
+  padding-bottom: 0;
+}
+
 #cloud3 .trust {
-  background: #ffffffcc;
-  border-color: #dbe6f5;
+  background: transparent;
+  border-color: #17356324;
 }
 
 #cloud3 .trust li {
-  color: #173563;
-  border-color: #dbe6f5;
+  color: #29456f;
+  border-color: #17356324;
   text-shadow: none;
+}
+
+#cloud3 .trust li::before {
+  background: #3979d6;
+  box-shadow: 0 0 8px #3979d655;
 }
 
 @media (min-width: 901px) {

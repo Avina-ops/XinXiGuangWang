@@ -6,6 +6,7 @@
       </RouterLink>
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="open = false">
         <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{ item.label }}</RouterLink>
+        <a class="mobile-original" href="../original.html">查看原版</a>
         <RouterLink class="mobile-contact" :to="contactTo">{{ isGeo ? "申请免费 GEO 诊断" : "联系我们 / 预约演示" }}</RouterLink>
         <button type="button" class="workspace-login" disabled>
           <Compass class="workspace-icon" aria-hidden="true" />
@@ -13,6 +14,7 @@
         </button>
       </nav>
       <div class="nav-actions">
+        <a class="original-link" href="../original.html">查看原版</a>
         <RouterLink class="nav-cta" :to="contactTo">
           <span v-if="isGeo"><span class="cta-prefix">申请免费 </span>GEO 诊断</span>
           <template v-else>预约演示</template>
