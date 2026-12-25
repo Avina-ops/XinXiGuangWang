@@ -13,8 +13,8 @@
   <section id="applications" class="section section-white directory" aria-label="客户案例库">
     <div ref="directory" class="container">
       <header class="directory-head reveal">
-        <div class="sec-tag">CASE STUDIES</div>
-        <h2>看见创新的力量</h2>
+        <div class="sec-tag">SUCCESS STORIES</div>
+        <h2>汇聚行业实践，见证创新价值</h2>
         <span class="directory-rule" aria-hidden="true"></span>
         <p>从全球市场拓展到数字化经营，从智能内容生产到可信传播，探索人工智能与营销科技在不同行业中的应用实践。</p>
       </header>
@@ -71,7 +71,7 @@
   </section>
 
   <PageClosing>
-    <PageContact eyebrow="PARTNER WITH US" title="期待与您，共创下一个精彩案例" desc="从业务需求到创新实践，携手探索适合您的产品与解决方案，让技术创新成为推动企业发展的持续动力。"
+    <PageContact eyebrow="PARTNER WITH US" title="携手同行，共创商业新价值" desc="从业务需求到创新实践，携手探索适合您的产品与解决方案，让技术创新成为推动企业发展的持续动力。"
       primary-text="咨询解决方案" :primary-to="consultLink" secondary-text="探索行业方案" :secondary-to="solutionLink" />
   </PageClosing>
 
