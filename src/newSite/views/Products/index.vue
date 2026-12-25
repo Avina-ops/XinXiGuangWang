@@ -24,7 +24,6 @@
             <span>{{ cloud.label.split(" · ")[1] }}</span>
           </h2>
         </div>
-        <div class="cloud-caption">SUITE 0{{ i + 1 }} · {{ cloud.products.length }} 款产品</div>
       </div>
       <div class="heading-rule" aria-hidden="true"></div>
       <p class="cloud-intro reveal">{{ cloud.desc }}</p>
@@ -868,6 +867,23 @@ const vCenterCatalog = {
   }
 }
 
+.product-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 6% 24%, #e5faff 1px, #65adff66 2px, transparent 9px),
+    radial-gradient(circle at 32% 16%, #92cfff 1px, transparent 2px),
+    radial-gradient(circle at 57% 21%, #abdfff 1px, transparent 3px),
+    radial-gradient(circle at 94% 19%, #e5faff 1px, #65adff66 2px, transparent 10px),
+    radial-gradient(circle at 97% 72%, #abdfff 1px, transparent 3px),
+    radial-gradient(circle at 83% 89%, #bddeff 1px, transparent 2px),
+    radial-gradient(circle at 48% 85%, #e5faff 1px, #65adff55 2px, transparent 8px),
+    radial-gradient(circle at 9% 82%, #92cfff 1px, transparent 3px),
+    radial-gradient(ellipse 24% 32% at 100% 17%, #417fff20, transparent),
+    radial-gradient(ellipse 18% 30% at 0 80%, #458fff17, transparent);
+}
+
 @keyframes spotlight-fade {
   from {
     opacity: .76;
@@ -1043,7 +1059,6 @@ section.cloud-screen[id]>.container {
   color: #ccddf5;
 }
 
-#cloud2 .cloud-caption,
 #cloud2 :deep(.row-title small) {
   color: #9eb9df;
 }
@@ -1144,12 +1159,6 @@ section.cloud-screen[id]>.container {
   margin-bottom: clamp(16px, 2.5vh, 30px);
 }
 
-.cloud-caption {
-  text-align: right;
-  color: #526680;
-  font-size: 15px;
-}
-
 .cloud-intro {
   margin: -8px 0 30px;
   font-size: var(--intro-size);
@@ -1182,10 +1191,6 @@ section.cloud-screen[id]>.container {
   .catalog-heading {
     flex-direction: column;
     align-items: start;
-  }
-
-  .cloud-caption {
-    text-align: left;
   }
 }
 

@@ -39,8 +39,24 @@
           <circle r="122" stroke="#e0faff" stroke-width="5" stroke-dasharray=".1 91 .2 128 .1 67" />
         </g>
       </g>
+      <g id="portfolio-spark">
+        <circle r="15" fill="url(#portfolio-halo)" />
+        <path d="M0 -8 1 -1 6 0 1 1 0 8 -1 1 -6 0 -1 -1Z" fill="#ccefff" />
+      </g>
     </defs>
     <circle r="182" fill="url(#portfolio-halo)" />
+    <g class="sparkles">
+      <use href="#portfolio-spark" x="-116" y="-103" />
+      <use href="#portfolio-spark" transform="translate(118 96) scale(.7)" />
+      <path d="M-148 -81h.1 M-67 -127h.1 M98 119h.1 M186 83h.1" stroke="#94ccff" stroke-width="2"
+        stroke-linecap="round" />
+    </g>
+    <g class="sparkles delayed">
+      <use href="#portfolio-spark" transform="translate(167 -94) scale(.8)" />
+      <use href="#portfolio-spark" x="-146" y="111" />
+      <path d="M-183 91h.1 M-89 120h.1 M116 -117h.1 M192 -74h.1" stroke="#b1ddff" stroke-width="2"
+        stroke-linecap="round" />
+    </g>
     <g transform="rotate(-23)">
       <path d="M-178 0A178 58 0 1 1 178 0" stroke="#889cff" opacity=".3" />
       <path d="M-169 0A169 65 0 1 1 169 0" stroke="#93dfff" opacity=".42" stroke-dasharray="1 6" />
@@ -101,7 +117,33 @@ text:not([fill]) {
   }
 }
 
+@media (min-width: 851px) {
+  .product-orbit {
+    position: relative;
+    left: min(3vw, 48px);
+  }
+}
+
+@keyframes starlight {
+  from {
+    opacity: .28;
+  }
+
+  to {
+    opacity: .95;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .sparkles {
+    animation: starlight 3.6s ease-in-out infinite alternate;
+  }
+
+  .sparkles.delayed {
+    animation-delay: -3s;
+    animation-duration: 4.5s;
+  }
+
   .orbit {
     animation: rotate-ring 52s linear infinite;
   }

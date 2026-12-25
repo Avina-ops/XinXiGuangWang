@@ -529,7 +529,7 @@ dd {
   align-items: center;
   gap: 12px clamp(16px, 2vw, 32px);
   margin-top: clamp(16px, 2.4vh, 28px);
-  padding: clamp(14px, 2vh, 22px) 5% clamp(18px, 3vh, 30px);
+  padding: clamp(16px, 2.4vh, 26px) 5%;
   border-top: 1px solid #ffffff1f;
 }
 
@@ -573,8 +573,8 @@ dd {
 }
 
 .ai-engines img {
-  width: clamp(22px, 1.9vw, 34px);
-  height: clamp(22px, 1.9vw, 34px);
+  width: clamp(30px, 2.4vw, 44px);
+  height: clamp(30px, 2.4vw, 44px);
   object-fit: contain;
   border-radius: 6px;
 }
