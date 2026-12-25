@@ -562,6 +562,15 @@ section[id] .hero-stats-inner {
   border-bottom: 1px solid #dbe5f2;
 }
 
+/* 展开时整行用浅蓝底，和上下的收起态区分层级 */
+.capability-row.open {
+  background: #eaf3ff;
+}
+
+.capability-row.open .capability-row-head:hover {
+  background: transparent;
+}
+
 .capability-row-head {
   font: inherit;
   color: inherit;

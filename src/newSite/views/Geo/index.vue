@@ -680,7 +680,7 @@ small {
 #avi,
 #practice,
 #geo-flow {
-  --list-title-size: clamp(20px, 1.35vw, 26px);
+  --list-title-size: var(--subheading-size);
   --list-body-size: clamp(15px, 0.95vw, 18px);
   --list-meta-size: clamp(12.5px, 0.85vw, 15px);
 }
@@ -690,7 +690,6 @@ small {
   #avi,
   #practice,
   #geo-flow {
-    --list-title-size: 20px;
     --list-body-size: 15px;
     --list-meta-size: 12.5px;
   }

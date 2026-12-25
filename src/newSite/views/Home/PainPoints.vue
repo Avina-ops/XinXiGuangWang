@@ -254,6 +254,15 @@ button:hover {
   background: #f0f6ff
 }
 
+/* 展开时整行浅蓝底，与产品能力列表的展开态保持一致 */
+.challenge-list li.open {
+  background: #eaf3ff;
+}
+
+.challenge-list li.open .row-head:hover {
+  background: transparent;
+}
+
 .row-title {
   color: #17345f;
   font-size: clamp(16px, 1.25vw, 20px);

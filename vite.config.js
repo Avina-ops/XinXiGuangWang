@@ -49,8 +49,9 @@ const staticEntries = {
       const route = routes.get(({ index: "home", demo: "contact" })[page] || page);
       const hints = [];
       if (page === "index") {
-        hints.push('<link rel="preload" as="image" href="/website/wave-mobile.webp" media="(max-width: 760px)">',
-          '<link rel="preload" as="image" href="/website/wave.webp" media="(width > 760px)">');
+        hints.push('<link rel="preload" as="image" href="/website/hero-constellation.svg">');
+      } else if (page === "about") {
+        hints.push('<link rel="preload" as="image" href="/website/global.webp">');
       } else if (page === "cases" || page === "solutions") {
         hints.push('<link rel="preload" as="image" href="/website/industry.webp">');
       }
