@@ -27,17 +27,41 @@ export function observeEntrances(root) {
   root.addEventListener("focusin", showFocused);
   reduced.addEventListener("change", cancel);
 
-  // 列表类元素统一从左侧逐行进入，其余内容从下向上淡入
-  const rowLike = "li, tr, .capability-row, .news-row, .accordion-row, .contact-card, .contact-row";
+  // 同一列表按视觉行排序，滚动分批触发时延续上一行的节奏。
+  const rowLike = "li, tr, .capability-row, .news-row, .accordion-row, .contact-row, .capabilities dl > div";
+  const rowClocks = new WeakMap();
+  function rowDelays(entries) {
+    const delays = new Map();
+    const now = performance.now();
+    const rows = entries.filter(({ target }) =>
+      target.matches(rowLike) && !target.matches(".partner-grid > *, .company-stats > *")
+    ).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    const positions = new Map();
+    for (const { target, boundingClientRect } of rows) {
+      const list = target.closest(".product-accordion, .news-columns, table") || target.parentElement;
+      const top = boundingClientRect.top;
+      const previous = positions.get(list);
+      if (!previous || top - previous.top > 4) {
+        const start = Math.max(now + 530, rowClocks.get(list) || 0);
+        positions.set(list, { top, start });
+        rowClocks.set(list, start + 180);
+      }
+      delays.set(target, positions.get(list).start - now);
+    }
+    return delays;
+  }
 
   // Wait until the entrance is visible during full-screen scroll snapping.
   const threshold = 0.12;
   const viewport = new IntersectionObserver(entries => {
     const groups = new Map();
-    for (const { target, intersectionRatio } of entries) {
-      if (intersectionRatio < threshold) continue;
+    const visible = entries.filter(({ target, intersectionRatio }) => {
+      if (intersectionRatio < threshold) return false;
       viewport.unobserve(target);
-      if (reduced.matches || !root.contains(target) || target.matches(":focus-within")) continue;
+      return !reduced.matches && root.contains(target) && !target.matches(":focus-within");
+    });
+    const delays = rowDelays(visible);
+    for (const { target } of visible) {
 
       const parent = target.parentElement;
       const index = groups.get(parent) || 0;
@@ -49,17 +73,17 @@ export function observeEntrances(root) {
       const delay = target.closest("section")?.matches(".brand-hero") && target.matches(".banner-actions, .hero-actions") ? 620
         : label ? 0 : title ? 140 : rule ? 310 : subtitle ? 450
         : 530 + Math.min(index, 7) * 155;
-      const row = target.matches(rowLike) && !target.matches(".partner-grid > *, .company-stats > *");
+      const row = delays.has(target);
       // Independent translate preserves existing hover and layout transforms.
       const animation = target.animate(rule ? [
         { opacity: 0, scale: "0 1" },
         { opacity: 1, scale: "1 1" },
       ] : [
-        { opacity: 0, translate: row ? "-18px 0" : title || label || subtitle ? "0 12px" : "0 22px" },
+        { opacity: 0, translate: row ? "-18px -8px" : title || label || subtitle ? "0 12px" : "0 22px" },
         { opacity: 1, translate: "0 0" },
       ], {
         duration: rule ? 800 : row ? 950 : 1100,
-        delay,
+        delay: delays.get(target) ?? delay,
         easing: "cubic-bezier(.22,.61,.36,1)",
         fill: "backwards",
       });

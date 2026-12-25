@@ -12,24 +12,48 @@
         <stop offset=".75" stop-color="#244a9f" />
         <stop offset="1" stop-color="#699fff" />
       </linearGradient>
+      <radialGradient id="planet-blue" fx=".26" fy=".17">
+        <stop stop-color="#8ddfff" />
+        <stop offset=".22" stop-color="#346dd5" />
+        <stop offset=".55" stop-color="#132f77" />
+        <stop offset=".85" stop-color="#040d2c" />
+        <stop offset=".97" stop-color="#173e89" />
+        <stop offset="1" stop-color="#78cdff" />
+      </radialGradient>
+      <clipPath id="dust-front">
+        <rect x="-190" width="380" height="85" />
+      </clipPath>
+      <clipPath id="dust-back">
+        <rect x="-190" y="-85" width="380" height="85" />
+      </clipPath>
+      <g id="stellar-disk" transform="scale(1 .36)">
+        <g class="orbit" stroke-linecap="round">
+          <circle r="126" stroke="#508aff" stroke-width="40" opacity=".09" />
+          <circle r="122" stroke="#86caff" stroke-width="13" opacity=".17" />
+          <circle v-for="i in 25" :key="i" :r="90 + i * 3" stroke="url(#portfolio-edge)" :opacity=".16 + (i % 5) * .09"
+            :stroke-width="i % 3 ? 1 : 2.4" :stroke-dasharray="'0.2 ' + (3 + i % 7) + ' 1 ' + (5 + i % 4) + ' .4 9'"
+            :stroke-dashoffset="i * 13" />
+          <path v-for="a in [0, 120, 240]" :key="a" :transform="'rotate(' + a + ')'"
+            d="M-84 0 C-84 -125 133 -161 150 -8 Q161 81 76 147" stroke="url(#portfolio-edge)" stroke-width="2"
+            opacity=".75" />
+          <circle r="122" stroke="#e0faff" stroke-width="5" stroke-dasharray=".1 91 .2 128 .1 67" />
+        </g>
+      </g>
     </defs>
-    <circle r="174" fill="url(#portfolio-halo)" />
-    <g stroke="#8ebeff">
-      <path d="M-153 -34 Q-130 -137 -47 -160 M47 -160 Q130 -137 153 -34
-               M-153 34 Q-130 137 -47 160 M47 160 Q130 137 153 34" opacity=".33" />
-      <circle r="96" stroke-dasharray="1 5" opacity=".48" />
-      <circle r="82" opacity=".42" />
-      <path d="M0 -82V-130 M0 82V130 M82 0H148 M-82 0H-148" opacity=".6" />
-    </g>
-    <path class="signals" d="M0 -82V-130 M0 82V130 M82 0H148 M-82 0H-148" stroke="#bcf4ff" stroke-linecap="round"
-      stroke-width="3" stroke-dasharray="2 72" />
-    <circle r="65" stroke="#528eff" stroke-opacity=".2" stroke-width="12" />
-    <circle r="65" stroke="url(#portfolio-edge)" stroke-width="3" fill="#0b1e44" />
-    <circle r="58" stroke="#93cfff" stroke-opacity=".24" fill="url(#portfolio-halo)" />
-    <g class="orbit" fill="#c6edff">
-      <circle r="82" stroke="#aadaff" stroke-dasharray="36 221.61" fill="none" />
-      <circle cx="82" r="3" />
-      <circle cx="-82" r="3" />
+    <circle r="182" fill="url(#portfolio-halo)" />
+    <g transform="rotate(-23)">
+      <path d="M-178 0A178 58 0 1 1 178 0" stroke="#889cff" opacity=".3" />
+      <path d="M-169 0A169 65 0 1 1 169 0" stroke="#93dfff" opacity=".42" stroke-dasharray="1 6" />
+      <g clip-path="url(#dust-back)">
+        <use href="#stellar-disk" />
+      </g>
+      <circle r="78" fill="url(#planet-blue)" stroke="url(#portfolio-edge)" stroke-width="2" />
+      <path d="M-67 -26 A72 72 0 0 1 30 -65" stroke="#c9faff" stroke-width="2" opacity=".65" />
+      <g clip-path="url(#dust-front)">
+        <use href="#stellar-disk" />
+      </g>
+      <path d="M178 0A178 58 0 0 1 -178 0" stroke="#889cff" opacity=".3" />
+      <path d="M169 0A169 65 0 0 1 -169 0" stroke="#93dfff" opacity=".42" stroke-dasharray="1 6" />
     </g>
     <text y="15" font-size="46" font-weight="700">AI</text>
     <g v-for="item in nodes" :key="item.name" :transform="item.position">
@@ -79,23 +103,13 @@ text:not([fill]) {
 
 @media (prefers-reduced-motion: no-preference) {
   .orbit {
-    animation: rotate-ring 32s linear infinite;
-  }
-
-  .signals {
-    animation: send 4s linear infinite;
+    animation: rotate-ring 52s linear infinite;
   }
 }
 
 @keyframes rotate-ring {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes send {
-  to {
-    stroke-dashoffset: -74;
   }
 }
 </style>
