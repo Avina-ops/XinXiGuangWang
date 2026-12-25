@@ -99,9 +99,6 @@
   .screens :is(.hero-title, .geo-hero-title) {
     font-size: clamp(46px, 7.3vh, 64px);
   }
-  .screens .hero-btns {
-    margin-block: 20px;
-  }
   .screens .hero-stats {
     padding: 12px 0;
   }
@@ -174,12 +171,6 @@
 @media (max-width: 720px) {
   .screens .hero-title {
     font-size: clamp(32px, 9vw, 42px);
-  }
-  .screens .hero-btns {
-    margin-block: 20px;
-  }
-  .screens .hero-sub {
-    font-size: 16px;
   }
   .screens .hero-stat-num {
     font-size: 28px;

@@ -614,13 +614,6 @@ small {
   color: #d7e6fa;
 }
 
-
-.metrics-caption {
-  margin: 0 0 14px;
-  font-size: clamp(16px, 1vw, 18px);
-  font-weight: 600;
-}
-
 #avi {
   position: relative;
   isolation: isolate;

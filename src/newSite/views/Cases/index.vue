@@ -232,14 +232,6 @@ const reasons = [
   }
 }
 
-.headline-part {
-  display: inline-block;
-}
-
-.headline-part:last-child {
-  color: #92d7ff;
-}
-
 .browse {
   display: inline-block;
   color: #b3e4ff;
@@ -315,10 +307,6 @@ const reasons = [
     mask-image: linear-gradient(90deg, transparent 35%, #0004 57%, black 78%);
   }
 
-  .headline-part {
-    display: block;
-  }
-
   .cases-banner :deep(.page-banner-desc) {
     max-width: 50%;
   }
@@ -335,11 +323,6 @@ const reasons = [
     object-position: right bottom;
     mask-image: linear-gradient(transparent, black 36%);
     transform-origin: 80% bottom;
-  }
-
-  .headline-part {
-    display: block;
-    font-size: min(1em, 10vw);
   }
 }
 

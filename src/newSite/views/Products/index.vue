@@ -266,17 +266,6 @@ const vCenterCatalog = {
   color: #bdcee7;
 }
 
-.cloud-nav em {
-  display: block;
-  margin-top: 5px;
-  line-height: 1.45;
-  font-family: inherit;
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 400;
-  color: #c3dcff;
-}
-
 /* 内容工场底部能力条：整条贴屏底，只留顶部一条分割线 */
 #cloud2 {
   padding-bottom: 0;
@@ -929,97 +918,6 @@ const vCenterCatalog = {
   color: #a9bcd8;
 }
 
-.cloud-nav {
-  grid-column: 2;
-  grid-row: 1 / 5;
-  align-self: center;
-  width: min(100%, 510px);
-  justify-self: end;
-}
-
-.cloud-nav h2 {
-  margin: 0 0 18px;
-  font-size: clamp(21px, 1.75vw, 30px);
-  line-height: 1.4;
-}
-
-.cloud-nav h2 span,
-.cloud-nav .number,
-.cloud-nav svg {
-  color: #83dcff;
-}
-
-.cloud-nav a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 1vw, 16px);
-  padding: 16px clamp(12px, 1.5vw, 22px);
-  border: 1px solid #92bbff24;
-  border-left-color: #96bdff63;
-  border-radius: 6px;
-  background:
-    radial-gradient(ellipse 44% 40% at 47% 106%, #3478ff57, transparent),
-    linear-gradient(110deg, #25396299, #142549a8 55%, #223b67a8);
-  box-shadow: inset 0 1px 12px #88baff0d, 0 6px 18px #0108192b;
-  color: #f5f8ff;
-  font-size: clamp(16px, 1.2vw, 19px);
-  font-weight: 600;
-}
-
-.cloud-nav a+a {
-  margin-top: 13px;
-}
-
-.cloud-nav a::after {
-  content: "";
-  position: absolute;
-  inset: auto 12% -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #4186ff 38%, #a5d5ff, #4186ff 62%, transparent);
-}
-
-.cloud-nav .number {
-  font: 500 clamp(24px, 2.3vw, 34px)/1 var(--font-en);
-  color: #afcdff;
-  font-variant-numeric: tabular-nums;
-  padding-right: clamp(10px, 1.25vw, 20px);
-  border-right: 1px solid #8bb7ff30;
-}
-
-.cloud-nav small {
-  margin-left: auto;
-  color: #91caff;
-  font-size: 14px;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.cloud-nav small b {
-  font: 600 1.35em/1 var(--font-en);
-}
-
-.cloud-nav svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-}
-
-.cloud-nav a:is(:hover, :focus-visible) {
-  border-color: #74baff99;
-  background-color: #235198;
-}
-
-@media(prefers-reduced-motion:no-preference) {
-  .cloud-nav svg {
-    transition: transform .25s;
-  }
-
-  .cloud-nav a:hover svg {
-    transform: translateX(5px);
-  }
-}
-
 section.cloud-screen[id] {
   justify-content: flex-start;
   overflow-anchor: none;
@@ -1187,11 +1085,6 @@ section.cloud-screen[id]>.container {
     display: block;
   }
 
-  .cloud-nav {
-    width: 100%;
-    margin-top: 38px;
-  }
-
   .catalog-heading {
     flex-direction: column;
     align-items: start;
@@ -1201,16 +1094,6 @@ section.cloud-screen[id]>.container {
 @media(max-width: 560px) {
   .products-banner {
     padding-block: 44px;
-  }
-
-  .cloud-nav a {
-    padding: 12px 9px;
-    gap: 6px;
-    font-size: 15px;
-  }
-
-  .cloud-nav small {
-    font-size: 13px;
   }
 }
 

@@ -48,17 +48,35 @@ const recommended = computed(() => sector.value.products.map(name => catalog.get
 const current = ref(0)
 const menu = ref(false)
 const expanded = ref(false)
+let offsets = []
+let observer
 function updatePage() {
-  current.value = pages.reduce((active, [id], i) =>
-    document.getElementById(id)?.getBoundingClientRect().top <= innerHeight / 2 ? i : active, 0)
+  const middle = window.scrollY + window.innerHeight / 2
+  current.value = offsets.reduce((active, top, i) => top <= middle ? i : active, 0)
 }
 onMounted(() => {
-  updatePage()
-  window.addEventListener('scroll', updatePage, { passive: true })
+  const panels = pages.map(([id]) => document.getElementById(id))
+  function measure() {
+    const scroll = window.scrollY
+    offsets = panels.map(panel => panel ? panel.getBoundingClientRect().top + scroll : Infinity)
+    updatePage()
+  }
+  measure()
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(measure)
+    panels.forEach(panel => panel && observer.observe(panel, { box: 'border-box' }))
+  }
+  const onScroll = observer ? updatePage : measure
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', measure)
+  cleanup = () => {
+    observer?.disconnect()
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', measure)
+  }
 })
-onUnmounted(() => {
-  window.removeEventListener('scroll', updatePage)
-})
+let cleanup
+onUnmounted(() => cleanup?.())
 </script>
 
 <template>

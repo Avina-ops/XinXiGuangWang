@@ -36,8 +36,7 @@ main:not(.screens)::before {
 .nav-actions,
 .btn,
 .nav-cta,
-.original-link,
-.hero-btns {
+.original-link {
   display: flex;
   align-items: center;
   gap: 16px;

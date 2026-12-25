@@ -148,12 +148,6 @@ a:not(.btn) {
   font-size: clamp(19px, 1.65vw, 26px);
   margin-bottom: 10px;
 }
-.entry-value {
-  margin-top: 4px;
-  font-size: clamp(13px, 1vw, 16px);
-  font-weight: 400;
-  color: #d2e3f6;
-}
 #global-flow .export-intro {
   max-width: none;
   margin: 10px auto 0;

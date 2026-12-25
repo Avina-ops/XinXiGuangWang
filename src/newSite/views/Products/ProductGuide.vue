@@ -53,7 +53,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="product-guide" ref="panel" class="section section-light" aria-labelledby="guide-title">
+  <section id="product-guide" ref="panel" class="section section-dark" aria-labelledby="guide-title">
     <div class="container">
       <header>
         <div class="sec-tag">PRODUCT GUIDE</div>
@@ -97,8 +97,8 @@ onUnmounted(() => {
 
 <style scoped>
 #product-guide {
-  background: radial-gradient(ellipse at top, #e3f1ff, transparent 65%), #f8fbff;
-  color: #15315b;
+  background: radial-gradient(ellipse at 50% 0%, #173a6b, transparent 62%), #081528;
+  color: #e8f2ff;
 }
 
 header {
@@ -108,7 +108,7 @@ header {
 
 .sec-title {
   margin: 10px 0 0;
-  color: #102749;
+  color: #f2f8ff;
 }
 
 header .sec-desc {
@@ -128,13 +128,13 @@ li {
   grid-template-columns: 58% 1fr;
   align-items: center;
   padding: clamp(12px, 2.1vh, 24px) 2%;
-  border-bottom: 1px solid #d6e4f5;
+  border-bottom: 1px solid #ffffff26;
 }
 
 .columns {
   grid-template-columns: 58% 1fr;
   font-size: 14px;
-  color: #506480;
+  color: #9db4d4;
 }
 
 .guide-more {
@@ -145,7 +145,7 @@ li {
 
 button,
 a {
-  color: #165cca;
+  color: #6fc3ff;
   font-weight: 600;
 }
 
@@ -175,7 +175,7 @@ li>div:first-child {
   display: flex;
   gap: .65em;
   align-items: center;
-  color: #7796c4;
+  color: #7f9dc4;
 }
 
 .pending,
@@ -190,7 +190,7 @@ li>div:first-child {
   margin-right: -2px;
   height: 1em;
   vertical-align: -.1em;
-  background: #2563eb;
+  background: #7fd4ff;
 }
 
 @media (max-width: 800px) {

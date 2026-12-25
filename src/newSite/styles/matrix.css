@@ -49,15 +49,6 @@
   background: var(--grad-blue);
   color: white;
 }
-#geo .about-highlights {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.about-highlight {
-  border-left: 3px solid;
-  padding: 16px 20px;
-  border-radius: 10px;
-}
 .sku-sub {
   color: #e3f3ff;
 }

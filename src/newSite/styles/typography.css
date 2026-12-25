@@ -52,18 +52,6 @@
   background: var(--brand-gold);
 }
 
-#site-content
-  section
-  :is(.page-banner-title, .geo-hero-title, h2:not(.cloud-nav h2)) {
-  margin-block: var(--title-before) var(--title-after);
-  color: var(--heading-ink);
-  font-size: var(--heading-size);
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
 #site-content section h1:is(.page-banner-title, .geo-hero-title) {
   font-size: clamp(34px, 4vw, 54px);
 }
@@ -72,34 +60,6 @@
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
-}
-
-#site-content
-  section
-  :is(
-    .sec-desc,
-    .cta-sub,
-    .intro-sub,
-    .intro-desc,
-    .contact-lead,
-    .about-text,
-    .monitor-desc,
-    .cloud-intro,
-    .featured h2 + .heading-rule + p,
-    .os-intro h2 + .heading-rule + p,
-    .sec-head h2 + .heading-rule + p,
-    .page-banner-desc,
-    .geo-hero-sub,
-    .consult h2 + .heading-rule + p,
-    .hero-content .hero-sub
-  ) {
-  color: var(--intro-ink);
-  font-size: var(--intro-size);
-  font-weight: 400;
-  line-height: 1.7;
-  letter-spacing: normal;
-  opacity: 1;
-  text-wrap: pretty;
 }
 
 #site-content section :is(h1, h2) + p,

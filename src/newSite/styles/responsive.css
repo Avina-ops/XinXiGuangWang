@@ -88,7 +88,6 @@
   .sec-head {
     margin-bottom: 24px;
   }
-  .hero-btns .btn,
   .cta-btns .btn {
     min-height: 44px;
     justify-content: center;
@@ -107,16 +106,8 @@
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .about-intro {
-    grid-template-columns: 1fr;
-  }
   .footer-brand {
     grid-column: 1/-1;
-  }
-}
-@media (max-width: 760px) {
-  .about-intro {
-    gap: 16px;
   }
 }
 @media (max-width: 560px) {
@@ -125,18 +116,7 @@
   .product-grid {
     grid-template-columns: 1fr;
   }
-  #geo .about-highlights {
-    grid-template-columns: 1fr;
-  }
-  .hero-btns .btn,
   .cta-btns .btn {
     width: 100%;
-  }
-  .about-highlights {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .hero-btns {
-    gap: 8px;
   }
 }

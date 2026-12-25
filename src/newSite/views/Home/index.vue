@@ -18,20 +18,7 @@
       </div>
     </div>
     <div class="hero-stats">
-      <div class="hero-stats-inner">
-        <div class="hero-stat">
-          <div class="hero-stat-num"><span>{{ countUp(14) }}</span>+</div>
-          <div class="hero-stat-label"> 主流 AI 引擎覆盖</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num"><span>{{ countUp(60) }}</span>+</div>
-          <div class="hero-stat-label">建站语种支持</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num"><span>{{ countUp(12) }}</span> 款</div>
-          <div class="hero-stat-label">标准化产品</div>
-        </div>
-      </div>
+      <HeroStats />
     </div>
   </section>
 
@@ -56,32 +43,9 @@
         </div>
       </div>
       <div class="geo-flow reveal" aria-label="GEO 营销四步流程">
-        <svg class="geo-flow-curve" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="geo-curve-stroke" x1="40" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#3f8fe0" stop-opacity=".15" />
-              <stop offset=".18" stop-color="#58b6ff" />
-              <stop offset=".5" stop-color="#9beaff" />
-              <stop offset=".82" stop-color="#58b6ff" />
-              <stop offset="1" stop-color="#3f8fe0" stop-opacity=".15" />
-            </linearGradient>
-          </defs>
-          <path class="geo-flow-path"
-            d="M90 105C150 105 210 175 270 175C330 175 390 105 450 105C510 105 570 175 630 175" />
-          <path class="geo-flow-path-flow"
-            d="M90 105C150 105 210 175 270 175C330 175 390 105 450 105C510 105 570 175 630 175" />
-          <g class="geo-flow-chevron" transform="translate(180 140) rotate(30.3)">
-            <path d="M-7 -6 0.5 0 -7 6" />
-          </g>
-          <g class="geo-flow-chevron" transform="translate(360 140) rotate(-30.3)">
-            <path d="M-7 -6 0.5 0 -7 6" />
-          </g>
-          <g class="geo-flow-chevron" transform="translate(540 140) rotate(30.3)">
-            <path d="M-7 -6 0.5 0 -7 6" />
-          </g>
-        </svg>
         <template v-for="(step, i) in geoSteps" :key="step.name">
           <div class="geo-flow-node">
+            <span class="geo-flow-index" aria-hidden="true">0{{ i + 1 }}</span>
             <span class="geo-flow-icon" aria-hidden="true">
               <svg v-if="i === 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -281,7 +245,8 @@
 <script setup>
 import PainPoints from "./PainPoints.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
-import { onMounted, onUnmounted, ref } from "vue";
+import HeroStats from "./HeroStats.vue";
+import { ref } from "vue";
 import { RouterLink } from "vue-router";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
@@ -289,25 +254,6 @@ import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
 
 import { cases } from "../Cases/cases";
-
-const statProgress = ref(1);
-const countUp = target => Math.floor(target * statProgress.value);
-let statFrame;
-
-onMounted(() => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  statProgress.value = 0;
-  let start;
-  function tick(now) {
-    start ??= now;
-    const t = Math.min((now - start) / 1500, 1);
-    statProgress.value = t * (2 - t);
-    if (t < 1) statFrame = requestAnimationFrame(tick);
-  }
-  statFrame = requestAnimationFrame(tick);
-});
-
-onUnmounted(() => cancelAnimationFrame(statFrame));
 
 const governanceLinks = [
   ["security", "安全与权限管理"], ["observability", "全链路追踪"],
@@ -453,13 +399,37 @@ section[id] .hero-stats-inner {
 
 #hero {
   padding-top: var(--header-height);
+  background: #040a1b;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background:
     radial-gradient(ellipse 32% 38% at 50% 44%, #030716dd, #040a1b77 62%, transparent),
-    url("/website/hero-constellation.svg") center / 100% 100% no-repeat #040a1b;
+    url("/website/hero-constellation.svg") center / 100% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #hero::before {
+    animation: hero-sky-enter 2.6s ease-in-out .2s backwards;
+  }
+}
+
+@keyframes hero-sky-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 760px) {
-  #hero {
+  #hero::before {
     background-size: 160% 100%, 135% 100%;
   }
 }
@@ -503,27 +473,10 @@ section[id] .hero-stats-inner {
   justify-self: center;
 }
 
-.hero-layout .hero-btns {
-  display: flex;
-  margin: 32px 0 0;
-}
-
 .hero-layout .btn {
   width: auto;
   min-height: 52px;
   font-size: 16px;
-}
-
-.geo-brand .geo-promise {
-  flex-direction: column;
-  gap: 0;
-  font-size: clamp(26px, 3.8dvh, 40px);
-  line-height: 1.25;
-}
-
-.hero-layout .hero-content .hero-sub {
-  font-size: clamp(15px, 1vw, 18px);
-  text-wrap: pretty;
 }
 
 @media (max-width: 1000px) {
@@ -534,11 +487,6 @@ section[id] .hero-stats-inner {
 
   .hero-layout>.hero-content {
     max-width: 590px;
-  }
-
-  .hero-layout .hero-btns {
-    flex-wrap: wrap;
-    margin-top: 22px;
   }
 
   .hero-layout .btn {
@@ -554,23 +502,8 @@ section[id] .hero-stats-inner {
     --home-inset: 20px;
   }
 
-  #hero .geo-brand .geo-wordmark {
-    font-size: clamp(32px, 9.6vw, 44px);
-  }
-
-  #hero .hero-kicker {
-    color: #9ed2ff;
-    -webkit-text-stroke: 0;
-  }
-
   .hero-layout .hero-actions {
     justify-self: stretch;
-  }
-
-  .hero-layout .hero-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
   }
 
   .hero-layout .btn svg {
@@ -585,7 +518,7 @@ section[id] .hero-stats-inner {
     white-space: normal;
   }
 
-  .hero-stat-num {
+  .hero-stats :deep(.hero-stat-num) {
     font-size: 28px;
   }
 }
@@ -912,123 +845,106 @@ section[id] .hero-stats-inner {
 }
 
 .geo-flow {
-  --geo-icon: clamp(50px, 4.4vw, 66px);
-  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* 1px 缝隙露出底色，只在相邻卡片之间形成分隔线 */
+  gap: 1px;
   width: 100%;
   min-width: 0;
-  aspect-ratio: 720 / 320;
-}
-
-.geo-flow-curve {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.geo-flow-path {
-  fill: none;
-  stroke: url(#geo-curve-stroke);
-  stroke-width: 1.8;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 6px #4aa8ff80);
-}
-
-.geo-flow-path-flow {
-  fill: none;
-  stroke: #dff6ff;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-dasharray: .5 20;
-  vector-effect: non-scaling-stroke;
-  opacity: .85;
-  animation: geoFlowDash 1.5s linear infinite;
-}
-
-.geo-flow-chevron {
-  fill: none;
-  stroke: #c6eeff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 4px #4aa8ffcc);
-}
-
-@keyframes geoFlowDash {
-  to {
-    stroke-dashoffset: -20.5;
-  }
+  border-radius: 16px;
+  overflow: hidden;
+  background: #8bbfff3d;
 }
 
 .geo-flow-node {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 23%;
-  transform: translate(-50%, calc(var(--geo-icon) / -2));
-  text-align: center;
+  align-items: flex-start;
+  gap: 4px;
+  padding: clamp(18px, 1.7vw, 26px) clamp(16px, 1.5vw, 24px);
+  /* 左上角一层淡蓝光晕，叠加在深色玻璃底上 */
+  background:
+    radial-gradient(ellipse 72% 62% at 10% 0%, #2f86ff2e, transparent 70%),
+    linear-gradient(160deg, #16253fe6, #0c1a30e6);
+  text-align: left;
+  transition: background .25s ease;
 }
 
-.geo-flow-node:nth-of-type(1) {
-  --x: 12.5%;
-  --y: 32.8125%;
+/* 卡片顶部一道渐隐光线 */
+.geo-flow-node::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64%;
+  height: 1px;
+  background: linear-gradient(90deg, #7fd4ffb3, transparent);
+  opacity: .55;
+  transition: opacity .25s ease;
 }
 
-.geo-flow-node:nth-of-type(2) {
-  --x: 37.5%;
-  --y: 54.6875%;
+.geo-flow-node:hover {
+  background:
+    radial-gradient(ellipse 72% 62% at 10% 0%, #3f9bff40, transparent 72%),
+    linear-gradient(160deg, #1c3357f2, #0e2138f2);
 }
 
-.geo-flow-node:nth-of-type(3) {
-  --x: 62.5%;
-  --y: 32.8125%;
+.geo-flow-node:hover::before {
+  opacity: 1;
 }
 
-.geo-flow-node:nth-of-type(4) {
-  --x: 87.5%;
-  --y: 54.6875%;
+/* 右上角序号，增强数据面板的观感 */
+.geo-flow-index {
+  position: absolute;
+  top: clamp(14px, 1.4vw, 20px);
+  right: clamp(14px, 1.4vw, 20px);
+  font: 700 12px/1 var(--font-en);
+  letter-spacing: .16em;
+  color: #5b8fc7;
+  transition: color .25s ease;
+}
+
+.geo-flow-node:hover .geo-flow-index {
+  color: #7fd4ff;
 }
 
 .geo-flow-icon {
   display: grid;
   place-items: center;
-  width: var(--geo-icon);
-  height: var(--geo-icon);
-  border-radius: 50%;
-  background: linear-gradient(160deg, #ffffff, #eaf4ff);
-  color: #1f6fd0;
-  box-shadow: 0 10px 26px -10px #4aa8ff99, inset 0 0 0 1px #cfe4ff;
-  transition: transform .28s ease, box-shadow .28s ease;
+  width: clamp(46px, 3.2vw, 54px);
+  height: clamp(46px, 3.2vw, 54px);
+  margin-bottom: clamp(14px, 1.8vh, 22px);
+  border: 1px solid #6fc3ff40;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #a9dcff1f, #0f264114);
+  box-shadow: inset 0 1px 0 #ffffff26, 0 8px 20px -12px #4aa8ffcc;
+  color: #7fd4ff;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
 }
 
 .geo-flow-icon svg {
-  width: 52%;
-  height: 52%;
+  width: 54%;
+  height: 54%;
 }
 
 .geo-flow-node:hover .geo-flow-icon {
   transform: translateY(-4px);
-  box-shadow: 0 16px 30px -10px #4aa8ffbb, inset 0 0 0 1px #cfe4ff;
+  border-color: #7fd4ff8c;
+  box-shadow: inset 0 1px 0 #ffffff33, 0 12px 26px -12px #4aa8ffee;
 }
 
 .geo-flow-title {
-  margin-top: 16px;
-  font-size: clamp(14px, 1.2vw, 18px);
+  font-size: clamp(15px, 1.15vw, 18px);
   font-weight: 700;
   color: #fff;
-  white-space: nowrap;
 }
 
 .geo-flow-desc {
-  margin-top: 6px;
-  font-size: clamp(11px, 0.95vw, 14px);
-  text-wrap: balance;
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.7;
+  color: #b9cde6;
+  text-wrap: pretty;
 }
 
 @media(max-width:960px) {
@@ -1040,47 +956,13 @@ section[id] .hero-stats-inner {
 
 @media(max-width:620px) {
   .geo-flow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 26px 0;
-    aspect-ratio: auto;
-  }
-
-  .geo-flow-curve {
-    display: none;
-  }
-
-  .geo-flow-node {
-    position: static;
-    width: auto;
-    transform: none;
-  }
-
-  .geo-flow-title {
-    margin-top: 12px;
+    border-radius: 12px;
   }
 }
 
 @media(max-width:520px) {
-
-  .geo-flow-icon {
-    display: none;
-  }
-
   .geo-flow {
-    gap: 12px;
-  }
-
-  .geo-flow-node {
-    padding: 12px 4px;
-    background: #ffffff0d;
-    border: 1px solid #8bbfff55;
-    border-radius: 10px;
-  }
-
-  .geo-flow-title {
-    margin-top: 0;
-    white-space: normal;
+    grid-template-columns: 1fr;
   }
 
   .geo-actions .btn {
@@ -1089,12 +971,6 @@ section[id] .hero-stats-inner {
 
   .metrics {
     gap: 14px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .geo-flow-path-flow {
-    animation: none;
   }
 }
 
@@ -1268,18 +1144,6 @@ section[id] .hero-stats-inner {
   white-space: normal;
   line-height: 1.65;
   text-wrap: pretty;
-}
-
-#hero .geo-promise {
-  font-size: clamp(15px, 4.2cqi, 22px);
-}
-
-#hero .geo-wordmark {
-  font-size: clamp(26px, 7.6cqi, 44px);
-}
-
-#hero .hero-kicker {
-  font-size: clamp(16px, 4.8cqi, 26px);
 }
 
 #partners {

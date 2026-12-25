@@ -455,14 +455,6 @@ const strengths = [
   font-size: clamp(13px, .9vw, 15px);
 }
 
-.culture-label {
-  display: block;
-  color: #2462c8;
-  font-size: 14px;
-  letter-spacing: .1em;
-  margin-top: 12px;
-}
-
 .about-principles {
   position: relative;
   isolation: isolate;

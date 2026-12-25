@@ -138,9 +138,7 @@ section {
   margin-right: 10px;
 }
 .cta-btns,
-.product-tags,
-.hero-btns,
-.about-highlights {
+.product-tags {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -153,7 +151,6 @@ section {
 .product-grid,
 .sku-grid,
 .geo-flow,
-.about-intro,
 .footer-top {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -162,11 +159,6 @@ section {
 .sku-grid,
 .geo-flow {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.about-intro {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
-  align-items: center;
 }
 .product-card,
 .sku-card {
@@ -206,8 +198,7 @@ section {
   margin: 14px 0 6px;
 }
 .product-desc,
-.product-tags,
-.about-highlights {
+.product-tags {
   margin-top: 18px;
 }
 .product-tag {
@@ -222,9 +213,6 @@ section {
 }
 .sku-head {
   margin-bottom: 18px;
-}
-.about-highlight {
-  flex: 1;
 }
 .ds {
   font-size: 13px;
@@ -276,9 +264,6 @@ section {
   #site-content .split-layout {
     grid-template-columns: var(--equal-columns);
     column-gap: var(--column-gap);
-  }
-  #site-content .split-layout.with-intro {
-    grid-template-columns: var(--intro-columns);
   }
   #site-content .contact-grid.split-layout {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
