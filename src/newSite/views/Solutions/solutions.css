@@ -307,14 +307,26 @@ button {
     transform: none;
     right: 12px;
   }
+  .progress-sol {
+    display: flex;
+    flex-direction: column;
+  }
   .progress-sol button {
+    order: 1;
     display: block;
     padding: 9px 14px;
   }
-  .progress-sol:not(.open) a {
-    display: none;
+  .progress-sol a {
+    max-height: 5em;
+    overflow: hidden;
   }
-  .progress-sol.open a span {
+  .progress-sol:not(.open) a {
+    max-height: 0;
+    padding-block: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .progress-sol a span {
     position: static;
     display: inline;
     padding: 0 8px;
@@ -372,8 +384,24 @@ button {
     background: #091c37;
     padding: 12px;
   }
+  .footer-area :deep(.footer-col) {
+    max-height: 26em;
+    overflow: hidden;
+  }
   .compact :deep(.footer-col) {
-    display: none;
+    max-height: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .progress-sol a,
+    .footer-area :deep(.footer-col) {
+      transition:
+        max-height 0.48s,
+        opacity 0.36s,
+        visibility 0.4s,
+        padding 0.4s;
+    }
   }
   #solution-contact :deep(.footer-top) {
     gap: 12px;

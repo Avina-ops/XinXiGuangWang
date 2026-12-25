@@ -8,6 +8,7 @@
       <RouterLink class="btn btn-lg btn-primary" to="#clouds">探索产品体系</RouterLink>
       <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html#book">预约产品演示</RouterLink>
     </div>
+    <ProductOrbit />
   </PageBanner>
 
   <section v-for="(cloud, i) in displayClouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
@@ -165,6 +166,7 @@ import { Promotion, TrendCharts, Ship, OfficeBuilding } from "@element-plus/icon
 import { ref } from "vue";
 import { plans } from "../../data/plans";
 import ProductGrid from "../../layout/ProductGrid.vue";
+import ProductOrbit from "./ProductOrbit.vue";
 import PageBanner from "../../layout/PageBanner.vue";
 import PageContact from "../../layout/PageContact.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
@@ -472,7 +474,14 @@ const vCenterCatalog = {
   .suite-links span {
     display: block;
     visibility: hidden;
+    opacity: 0;
     margin-top: 3.2em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .suite-links span {
+      transition: visibility .4s, opacity .4s;
+    }
   }
 
   .suite-links a:is(:focus-visible, .previewing) strong {
@@ -480,6 +489,7 @@ const vCenterCatalog = {
   }
 
   .suite-links a:is(:focus-visible, .previewing) span {
+    opacity: 1;
     visibility: visible;
   }
 }
@@ -490,6 +500,7 @@ const vCenterCatalog = {
   }
 
   .suite-links a:hover span {
+    opacity: 1;
     visibility: visible;
   }
 }
@@ -877,7 +888,7 @@ const vCenterCatalog = {
   width: min(90%, 1280px);
 }
 
-.products-banner :deep(.container > :not(.cloud-nav)) {
+.products-banner :deep(.container > :not(.product-orbit)) {
   grid-column: 1;
 }
 

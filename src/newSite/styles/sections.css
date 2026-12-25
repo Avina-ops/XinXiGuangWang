@@ -67,6 +67,12 @@ section {
   background: color-mix(in srgb, currentColor 28%, transparent);
   pointer-events: none;
 }
+#site-content section:not(.brand-hero, #hero, .geo-hero) .heading-rule {
+  width: clamp(96px, 12vw, 168px);
+  height: 2px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #dfaa42, #efc982 50%, #efc98233);
+}
 .center .heading-rule {
   margin-inline: auto;
 }
@@ -276,5 +282,25 @@ section {
   }
   #site-content .contact-grid.split-layout {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.expand-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.expand-panel[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.expand-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .expand-panel {
+    transition:
+      grid-template-rows 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.36s ease;
   }
 }

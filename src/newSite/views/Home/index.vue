@@ -1,7 +1,7 @@
 <template>
   <!-- 首屏 -->
   <section class="hero night brand-hero" id="hero">
-    <img class="hero-network" src="/website/network-bg.svg" alt="" aria-hidden="true" />
+    <img class="hero-network" src="/website/geo-world.svg" alt="" aria-hidden="true" />
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="geo-brand">
@@ -131,25 +131,30 @@
       <div class="capabilities">
         <div class="capability-list" role="group" aria-label="产品与平台能力">
           <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row reveal"
-            :class="{ open: openIndex === i }">
+            :class="{ open: openIndex === i }"
+            @pointerleave="$event.pointerType === 'mouse' && openIndex === i && (openIndex = -1)">
             <button type="button" class="capability-row-head" :aria-expanded="openIndex === i"
               @pointerenter="$event.pointerType === 'mouse' && (openIndex = i)" @click="toggleCapability(i)">
               <span class="row-title">{{ item.name }}<small lang="en">{{ item.en }}</small></span>
               <span class="row-desc">{{ item.desc }}</span>
               <span class="row-toggle" aria-hidden="true">{{ openIndex === i ? "−" : "+" }}</span>
             </button>
-            <div v-show="openIndex === i" class="capability-row-detail">
-              <div class="detail-tags">
-                <RouterLink v-for="product in item.products" :key="product.code" class="series-product"
-                  :to="product.to || '/products.html#product-' + product.icon">
-                  <span>{{ product.name }}<template v-if="product.to"> ↗</template></span>
-                  <small>{{ (product.homeTags || product.tags).slice(0, 2).join(" · ") }}</small>
-                </RouterLink>
-                <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
+            <div class="expand-panel" :inert="openIndex !== i">
+              <div class="expand-clip">
+                <div class="capability-row-detail">
+                  <div class="detail-tags">
+                    <RouterLink v-for="product in item.products" :key="product.code" class="series-product"
+                      :to="product.to || '/products.html#product-' + product.icon">
+                      <span>{{ product.name }}<template v-if="product.to"> ↗</template></span>
+                      <small>{{ (product.homeTags || product.tags).slice(0, 2).join(" · ") }}</small>
+                    </RouterLink>
+                    <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
+                  </div>
+                  <RouterLink class="btn btn-primary" :to="item.to">
+                    {{ item.action }} <span aria-hidden="true">→</span>
+                  </RouterLink>
+                </div>
               </div>
-              <RouterLink class="btn btn-primary" :to="item.to">
-                {{ item.action }} <span aria-hidden="true">→</span>
-              </RouterLink>
             </div>
           </div>
         </div>
@@ -432,49 +437,105 @@ section[id] .hero-stats-inner {
   padding-top: var(--header-height);
 }
 
-/* 首屏左侧点缀：沿用客户案例页首屏的星点与柔光，减轻深色区域过暗 */
+
+#hero {
+  background: radial-gradient(ellipse at 91% 12%, #203759, transparent 46%), #050b18;
+}
+
+#hero .hero-network {
+  inset: 7% 0 auto auto;
+  width: 73%;
+  height: 75%;
+  object-fit: contain;
+  object-position: right center;
+  opacity: 1;
+  mask-image: linear-gradient(90deg, transparent, #0009 19%, black 38%);
+}
+
+#hero::before,
 #hero::after {
   content: "";
   position: absolute;
-  inset: var(--header-height) 34% 0 0;
-  z-index: -1;
   pointer-events: none;
+  width: 105%;
+  height: 112%;
+  top: 74%;
+  left: 26%;
+}
+
+#hero::before {
+  background: radial-gradient(ellipse 32% 11% at 49% 12%, #619fff75, transparent);
+  transform: translateY(-13%);
+}
+
+#hero::after {
+  border-radius: 50%;
   background:
-    radial-gradient(circle at 14% 27%, #fff 1px, #59acff66 2px, transparent 6px),
-    radial-gradient(circle at 51% 17%, #c6efff 1px, #428eff55 2px, transparent 5px),
-    radial-gradient(circle at 6% 68%, #cffaff 1px, #448aff66 2px, transparent 7px),
-    radial-gradient(circle at 37% 79%, #fff 1px, #77caff55 2px, transparent 5px),
-    radial-gradient(circle at 73% 66%, #c3eeff 1px, #559aff66 2px, transparent 6px),
-    radial-gradient(circle at 23% 37%, #ceeaff .8px, transparent 1.3px) 0 0 / 137px 157px,
-    radial-gradient(circle at 71% 62%, #82bdff .7px, transparent 1.2px) 0 0 / 193px 113px,
-    radial-gradient(ellipse at 24% 44%, #1d4d9e59, transparent 62%);
-  -webkit-mask-image: linear-gradient(90deg, #000, #000b 58%, transparent);
-  mask-image: linear-gradient(90deg, #000, #000b 58%, transparent);
+    radial-gradient(ellipse 18% 4% at 49% 0%, #efffffde, transparent),
+    radial-gradient(ellipse 50% 50%, #050b18 75%, #112447 92%, #2e5791 98%, #90c7ff);
+  box-shadow: 0 -1px 3px #d3edff, 0 -5px 18px #408cff, 0 -12px 65px #2669dc;
+  clip-path: inset(-20% 0 0);
+  opacity: .82;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  #hero::after {
-    animation: hero-twinkle 5.5s ease-in-out infinite alternate;
-  }
+#hero .hero-stats {
+  background: linear-gradient(#050d20bf, #040b19f5);
+  border-top: 1px solid #a8cdff29;
 }
 
-@keyframes hero-twinkle {
-  from {
-    opacity: .42;
-    transform: translateY(4px);
-  }
-
-  to {
-    opacity: .9;
-    transform: translateY(-5px);
-  }
+#hero .hero-stat-num {
+  color: #89beff;
+  text-shadow: 0 0 15px #397df9;
 }
 
-@media (max-width: 1000px) {
-  #hero::after {
-    inset: var(--header-height) 0 32% 0;
-    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 32% 42%, #000 35%, transparent 100%);
-    mask-image: radial-gradient(ellipse 85% 80% at 32% 42%, #000 35%, transparent 100%);
+#site-content #hero .brand-line,
+#site-content #hero .brand-line span {
+  color: #ebca91;
+  -webkit-text-stroke: 0;
+  font: 500 clamp(12px, 1.1vw, 18px)/1.4 Arial, sans-serif;
+  letter-spacing: .17em;
+}
+
+#site-content #hero .heading-rule {
+  width: 85px;
+}
+
+@media(min-width: 1001px) {
+  #site-content #hero {
+    --banner-size: clamp(48px, 4.1vw, 78px);
+  }
+
+  #hero>.container.hero-layout {
+    width: 74%;
+  }
+
+  #hero .hero-layout>.hero-content {
+    max-width: 33vw;
+  }
+
+  #hero .hero-network {
+    mask-image: linear-gradient(90deg, transparent 4%, #0004 21%, #000e 40%);
+  }
+
+}
+
+@media(max-width:1000px) {
+  #hero .hero-network {
+    width: 100%;
+    height: 44%;
+    top: auto;
+    bottom: 9%;
+    opacity: .65;
+    mask-image: linear-gradient(transparent, black 44%);
+  }
+
+  #hero>.container.hero-layout {
+    padding-bottom: 20svh;
+  }
+
+  #hero::after,
+  #hero::before {
+    top: 86%;
   }
 }
 

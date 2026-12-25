@@ -15,7 +15,7 @@
       <header class="directory-head reveal">
         <div class="sec-tag">SUCCESS STORIES</div>
         <h2>汇聚行业实践，见证创新价值</h2>
-        <span class="directory-rule" aria-hidden="true"></span>
+        <span class="heading-rule" aria-hidden="true"></span>
         <p>从全球市场拓展到数字化经营，从智能内容生产到可信传播，探索人工智能与营销科技在不同行业中的应用实践。</p>
       </header>
       <div class="directory-bar reveal">
@@ -58,6 +58,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">SERVICE EXCELLENCE</div>
         <h2 class="sec-title">以专业服务，<span class="hl">成就客户成功</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="delivery-intro">从业务洞察、方案规划到项目实施与持续运营，融合技术、产品与行业服务能力，为企业提供贯穿项目全生命周期的专业支持。</p>
       </div>
       <div class="reasons reveal">
@@ -280,27 +281,6 @@ const reasons = [
   letter-spacing: .01em;
   color: #0c2748;
   margin: 0;
-}
-
-.directory-rule {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 1px;
-  margin: 16px 0 14px;
-  background: linear-gradient(90deg, #c2d3e8, #d3e0f0 78%, #c7d7ec);
-}
-
-.directory-rule::after {
-  content: "";
-  position: absolute;
-  right: 2.4%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #2f6fd6;
-  transform: translateY(-50%);
 }
 
 .directory-head p {
@@ -547,20 +527,17 @@ svg {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .card [aria-hidden="false"] {
-    animation: case-in .2s ease-out;
+  .card {
+    transition: background-color .45s, box-shadow .45s;
   }
 
-  @keyframes case-in {
-    from {
-      opacity: .4;
-      transform: translateY(4px);
-    }
+  .card-front,
+  .card-back {
+    transition: opacity .38s, visibility .38s;
+  }
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .card [aria-hidden="true"] {
+    opacity: 0;
   }
 }
 
@@ -664,10 +641,6 @@ svg {
 
   .directory-head {
     margin-bottom: 12px;
-  }
-
-  .directory-rule {
-    margin: 12px 0 10px;
   }
 
   .directory-bar {

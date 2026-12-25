@@ -83,7 +83,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <nav v-show="current > 0" class="progress-sol" aria-label="本页目录" :class="{ open: menu }">
+  <nav v-show="current > 0" class="progress-sol" @pointerleave="$event.pointerType === 'mouse' && (menu = false)"
+    aria-label="本页目录" :class="{ open: menu }">
     <button :aria-expanded="menu" @pointerenter="$event.pointerType === 'mouse' && (menu = true)"
       @click="menu = !menu">本页目录</button>
     <RouterLink v-for="([id, name], i) in pages" :key="id" :to="'#' + id"
@@ -257,11 +258,13 @@ onUnmounted(() => {
         <RouterLink class="btn btn-ghost" to="/cases.html">查看客户案例 →</RouterLink>
       </div>
     </div>
-    <button class="footer-toggle" :aria-expanded="expanded"
-      @pointerenter="$event.pointerType === 'mouse' && (expanded = true)" @click="expanded = !expanded">
-      {{ expanded ? '收起网站导航 −' : '展开网站导航 +' }}
-    </button>
-    <SiteFooter :class="{ compact: !expanded }" />
+    <div class="footer-area" @pointerleave="$event.pointerType === 'mouse' && (expanded = false)">
+      <button class="footer-toggle" :aria-expanded="expanded"
+        @pointerenter="$event.pointerType === 'mouse' && (expanded = true)" @click="expanded = !expanded">
+        {{ expanded ? '收起网站导航 −' : '展开网站导航 +' }}
+      </button>
+      <SiteFooter :class="{ compact: !expanded }" />
+    </div>
   </section>
 </template>
 

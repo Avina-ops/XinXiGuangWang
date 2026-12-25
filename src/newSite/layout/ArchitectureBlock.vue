@@ -74,7 +74,8 @@
         </svg>
       </div>
       <ul class="mechanism-list reveal">
-        <li v-for="(item, i) in mechanisms" :key="item.title">
+        <li v-for="(item, i) in mechanisms" :key="item.title"
+          @pointerleave="$event.pointerType === 'mouse' && expanded === i && (expanded = null)">
           <button type="button" :aria-expanded="expanded === i" :aria-controls="'mechanism-' + i"
             @pointerenter="$event.pointerType === 'mouse' && (expanded = i)"
             @click="expanded = $event.detail && $event.pointerType === 'mouse' ? i : expanded === i ? null : i">
@@ -83,7 +84,11 @@
             <span class="summary">{{ item.summary }}</span>
             <span class="toggle" aria-hidden="true">{{ expanded === i ? '−' : '+' }}</span>
           </button>
-          <p v-show="expanded === i" :id="'mechanism-' + i">{{ item.desc }}</p>
+          <div class="expand-panel" :inert="expanded !== i">
+            <div class="expand-clip">
+              <p :id="'mechanism-' + i">{{ item.desc }}</p>
+            </div>
+          </div>
         </li>
       </ul>
       <div v-if="more" class="reveal arch-more">
@@ -360,7 +365,7 @@ defineProps({
 
 @media (prefers-reduced-motion: no-preference) {
   .layer-stack button>span {
-    transition: opacity .16s ease
+    transition: opacity .42s ease
   }
 }
 

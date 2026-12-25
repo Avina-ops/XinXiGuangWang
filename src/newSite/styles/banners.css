@@ -110,9 +110,6 @@
     linear-gradient(90deg, #031630fa, #061938bf 55%, #04193355),
     url(/website/geo-skyline.jpg) center / cover;
 }
-#site-content .products-banner .container {
-  display: block;
-}
 
 #site-content .geo-hero .overview {
   width: min(100%, 318px);

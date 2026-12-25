@@ -48,6 +48,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag cyan">OUR STRENGTHS</div>
         <h2 class="sec-title">融合技术创新与行业洞察，<span class="hl">构筑核心竞争力</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">以人工智能技术研发为基础，融合行业经验、全球化营销能力与开放合作生态，为企业提供从技术应用到业务实践的长期支持。</p>
       </div>
       <div class="strength-grid">
@@ -64,6 +65,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">OUR TEAM</div>
         <h2 id="team-title" class="sec-title">汇聚多元人才，<span class="hl">凝聚创新力量</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">汇聚人工智能、产品研发、营销创意与行业服务等领域的专业人才，以跨领域协作与持续创新，推动技术、产品与客户需求深度融合。</p>
       </div>
       <div class="team-grid">
@@ -82,6 +84,7 @@
       <div class="sec-head center reveal">
         <div class="sec-tag">OUR PURPOSE &amp; PRINCIPLES</div>
         <h2 class="sec-title">以 AI 驱动增长，<span class="hl">以可信创造价值</span></h2>
+        <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">以智能技术回应企业真实需求，以长期主义携手客户与伙伴共同成长。</p>
       </div>
       <div class="principles-grid">

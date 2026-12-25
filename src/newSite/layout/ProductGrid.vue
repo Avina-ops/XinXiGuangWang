@@ -11,31 +11,37 @@
   <div v-else-if="accordion" class="product-accordion" :class="{ 'is-single': accordionColumns.length === 1 }">
     <div v-for="(column, ci) in accordionColumns" :key="ci" class="accordion-list">
       <article v-for="product in column" :key="product.code" :id="'product-' + product.icon"
-        class="accordion-row reveal" :class="{ open: openCode === product.code }" @pointerenter="expand(product.code)"
-        @pointerleave="collapse(product.code)">
+        class="accordion-row reveal" :class="{ open: openCode === product.code }"
+        @pointerenter="$event.pointerType === 'mouse' && expand(product.code)"
+        @pointerleave="$event.pointerType === 'mouse' && collapse(product.code)">
         <button type="button" class="accordion-row-head" :aria-expanded="openCode === product.code"
           @click="onHeadClick($event, product.code)" :aria-controls="'details-' + product.icon">
           <span class="row-title">{{ product.name }}<small>{{ product.position }}</small></span>
           <span class="row-desc">{{ product.detail }}</span>
           <span class="row-toggle" aria-hidden="true">{{ openCode === product.code ? "−" : "+" }}</span>
         </button>
-        <div v-show="openCode === product.code" :id="'details-' + product.icon" class="accordion-row-detail">
-          <dl v-if="product.scenarios" class="product-facts">
-            <dt>核心能力</dt>
-            <dd>{{ product.abilities }}</dd>
-            <dt>适用场景</dt>
-            <dd>{{ product.scenarios }}</dd>
-            <dt>业务价值</dt>
-            <dd>{{ product.value }}</dd>
-            <dt>交付成果</dt>
-            <dd>{{ product.outputs }}</dd>
-          </dl>
-          <div class="detail-actions">
-            <RouterLink class="btn btn-primary"
-              :to="{ path: '/contact.html', query: { intent: 'demo', interest: product.name }, hash: '#book' }">预约产品演示
-            </RouterLink>
-            <RouterLink v-if="product.to" :to="product.to">进入 GEO 专题 →</RouterLink>
-            <slot name="related" :product="product" />
+        <div class="expand-panel" :inert="openCode !== product.code">
+          <div class="expand-clip">
+            <div :id="'details-' + product.icon" class="accordion-row-detail">
+              <dl v-if="product.scenarios" class="product-facts">
+                <dt>核心能力</dt>
+                <dd>{{ product.abilities }}</dd>
+                <dt>适用场景</dt>
+                <dd>{{ product.scenarios }}</dd>
+                <dt>业务价值</dt>
+                <dd>{{ product.value }}</dd>
+                <dt>交付成果</dt>
+                <dd>{{ product.outputs }}</dd>
+              </dl>
+              <div class="detail-actions">
+                <RouterLink class="btn btn-primary"
+                  :to="{ path: '/contact.html', query: { intent: 'demo', interest: product.name }, hash: '#book' }">
+                  预约产品演示
+                </RouterLink>
+                <RouterLink v-if="product.to" :to="product.to">进入 GEO 专题 →</RouterLink>
+                <slot name="related" :product="product" />
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -86,7 +92,7 @@ function collapse(code) {
   if (openCode.value === code) openCode.value = "";
 }
 function onHeadClick(event, code) {
-  if (event.detail === 0) openCode.value = openCode.value === code ? "" : code;
+  if (event.detail === 0 || event.pointerType !== "mouse") openCode.value = openCode.value === code ? "" : code;
 }
 const route = useRoute();
 if (props.accordion) {

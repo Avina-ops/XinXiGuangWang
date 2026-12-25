@@ -27,15 +27,20 @@
           </div>
 
           <ul class="challenge-list reveal" :style="{ '--accent': current.accent }">
-            <li v-for="(item, i) in current.items" :key="item.title" :class="{ open: expanded === i }">
+            <li v-for="(item, i) in current.items" :key="item.title" :class="{ open: expanded === i }"
+              @pointerleave="$event.pointerType === 'mouse' && expanded === i && (expanded = null)">
               <button type="button" class="row-head" :aria-expanded="expanded === i" :aria-controls="'answer-' + i"
                 @pointerenter="$event.pointerType === 'mouse' && (expanded = i)"
                 @click="expanded = expanded === i ? null : i">
                 <span class="row-title">{{ item.title }}</span>
                 <span class="row-toggle" aria-hidden="true">{{ expanded === i ? '−' : '+' }}</span>
               </button>
-              <div v-show="expanded === i" :id="'answer-' + i" class="answer">
-                <p>{{ item.solution }}</p>
+              <div class="expand-panel" :inert="expanded !== i">
+                <div class="expand-clip">
+                  <div :id="'answer-' + i" class="answer">
+                    <p>{{ item.solution }}</p>
+                  </div>
+                </div>
               </div>
             </li>
           </ul>

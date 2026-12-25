@@ -189,13 +189,13 @@ h3 {
   background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 12%, white), white 55%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .26s
+  transition: opacity .44s
 }
 
 @media(min-width:701px) {
 
   article:hover .plan-overlay,
-  article:focus-within .plan-overlay {
+  article:has(:focus-visible) .plan-overlay {
     opacity: 1;
     pointer-events: auto
   }
@@ -255,7 +255,7 @@ h3 {
 
 .consult span {
   grid-area: 1/1;
-  transition: opacity .26s
+  transition: opacity .44s
 }
 
 .consult span+span,
