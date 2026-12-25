@@ -35,7 +35,6 @@ const flowIcons = {
 const pages = [['solutions-hero', '行业总览'], ...scenes.flatMap(s => [
   [s.id, s.name], [s.id + '-flow', s.flowTitle]
 ]), ['industries', '更多行业'], ['solution-contact', '方案咨询']]
-const preview = ref(scenes[0])
 const selected = ref([0, 0, 0])
 const records = computed(() => scenes.map((s, i) => s.steps[selected.value[i]]))
 
@@ -49,35 +48,15 @@ const recommended = computed(() => sector.value.products.map(name => catalog.get
 const current = ref(0)
 const menu = ref(false)
 const expanded = ref(false)
-let previewTimer
-let heroObserver
-let heroVisible = false
-function restartPreviewTimer() {
-  clearInterval(previewTimer)
-  if (!heroVisible || document.hidden) return
-  previewTimer = setInterval(() => {
-    const index = scenes.findIndex(s => s.id === preview.value.id)
-    preview.value = scenes[(index + 1) % scenes.length]
-  }, 3000)
-}
 function updatePage() {
   current.value = pages.reduce((active, [id], i) =>
     document.getElementById(id)?.getBoundingClientRect().top <= innerHeight / 2 ? i : active, 0)
 }
 onMounted(() => {
   updatePage()
-  heroObserver = new IntersectionObserver(([entry]) => {
-    heroVisible = entry.isIntersecting
-    restartPreviewTimer()
-  })
-  heroObserver.observe(document.getElementById('solutions-hero'))
-  document.addEventListener('visibilitychange', restartPreviewTimer)
   window.addEventListener('scroll', updatePage, { passive: true })
 })
 onUnmounted(() => {
-  heroObserver.disconnect()
-  document.removeEventListener('visibilitychange', restartPreviewTimer)
-  clearInterval(previewTimer)
   window.removeEventListener('scroll', updatePage)
 })
 </script>
@@ -94,10 +73,7 @@ onUnmounted(() => {
   </nav>
   <section id="solutions-hero" class="panel night brand-hero">
     <div class="hero-photo" aria-hidden="true">
-      <Transition name="hero-fade">
-        <div :key="preview.id" class="hero-photo-img"
-          :style="{ backgroundImage: 'url(/website/' + preview.image + '.webp)' }"></div>
-      </Transition>
+      <div class="hero-photo-img" :style="{ backgroundImage: 'url(/website/' + scenes[2].image + '.webp)' }"></div>
     </div>
     <div class="wrap">
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>

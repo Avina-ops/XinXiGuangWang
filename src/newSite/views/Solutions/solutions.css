@@ -54,20 +54,6 @@
   animation: hero-photo-drift 4s ease-out both;
 }
 
-.hero-fade-enter-active,
-.hero-fade-leave-active {
-  transition: opacity 0.9s ease;
-}
-
-.hero-fade-enter-from,
-.hero-fade-leave-to {
-  opacity: 0;
-}
-
-.hero-fade-leave-active {
-  animation: none;
-}
-
 @keyframes hero-photo-drift {
   from {
     transform: scale(1.005);

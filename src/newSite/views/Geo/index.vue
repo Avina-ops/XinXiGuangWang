@@ -65,7 +65,6 @@ const engines = [
     <span v-if="part.id === 'avi'" id="capabilities" class="alias" aria-hidden="true"></span>
     <span v-if="part.id === 'practice'" id="report" class="alias" aria-hidden="true"></span>
     <span v-if="aliases[part.id]" :id="aliases[part.id]" class="alias" aria-hidden="true"></span>
-    <div v-if="part.id === 'geo-hero'" class="hero-grid"></div>
     <div class="container">
       <template v-if="part.id === 'geo-hero'">
         <div class="pair split-layout">

@@ -182,6 +182,10 @@ const strengths = [
   background: none;
 }
 
+.operations .strength::before {
+  display: none;
+}
+
 .operations .strength h3 {
   font-size: clamp(19px, 1.55vw, 25px);
 }

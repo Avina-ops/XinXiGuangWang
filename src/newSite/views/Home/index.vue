@@ -434,17 +434,23 @@ section[id] .hero-stats-inner {
 
 #hero {
   padding-top: var(--header-height);
+  background:
+    radial-gradient(ellipse 54% 45% at 22% 35%, #030716ee, #040a1b99 63%, transparent),
+    url("/website/hero-trails.svg") center / 100% 100% no-repeat #040a1b;
 }
 
-
-#hero {
-  background:
-    linear-gradient(90deg, #040918ac, transparent 58%),
-    url("/website/geo-night.svg") center / 100% 100% no-repeat #060c1c;
+@media (max-width: 760px) {
+  #hero {
+    background-size: 100% 100%, 100% 73%;
+    background-position: center, center bottom;
+    background-image:
+      linear-gradient(#040a1b 27%, #040a1bba 48%, transparent 78%),
+      url("/website/hero-trails.svg");
+  }
 }
 
 #hero .hero-stats {
-  background: linear-gradient(#03091944, #030919b8);
+  background: linear-gradient(#03091980, #030919cf);
   border-top: 1px solid #a8cdff29;
 }
 
@@ -755,7 +761,6 @@ section[id] .hero-stats-inner {
 
 @media (min-width: 1001px) {
 
-  .identity-intro,
   .featured-intro {
     order: 1;
   }
@@ -768,7 +773,7 @@ section[id] .hero-stats-inner {
 
 @media (min-width: 1001px) and (max-width: 1340px) {
   .identity {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
   .capability-row-head,

@@ -5,12 +5,15 @@
       <div class="office-scenes" aria-hidden="true">
         <img src="/website/global.webp" alt="" fetchpriority="high" />
       </div>
+      <div class="hero-mesh" aria-hidden="true"></div>
       <div class="hero-orbits" aria-hidden="true">
         <span class="orbit-ring"></span>
         <span class="orbit-ring orbit-ring--inner"></span>
         <span class="orbit-ring orbit-ring--arc"></span>
         <span class="orbit-dot"></span>
         <span class="orbit-dot orbit-dot--inner"></span>
+        <span class="orbit-mark orbit-mark--a"></span>
+        <span class="orbit-mark orbit-mark--b"></span>
       </div>
     </template>
     <template #headline>以科技之力<br>连接更广阔的市场</template>
@@ -205,6 +208,20 @@ const strengths = [
   object-fit: cover;
 }
 
+/* 首屏右侧点缀：复用技术架构首屏的点阵，只铺右半侧并径向渐隐 */
+.hero-mesh {
+  position: absolute;
+  inset: var(--header-height) 0 0 45%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .45;
+  background:
+    radial-gradient(circle, #96eaff 1px, transparent 1.6px) 0 0 / 139px 113px,
+    radial-gradient(circle, #77adff 1px, transparent 1.5px) 29px 37px / 91px 87px,
+    radial-gradient(circle, #60adff66 1px, transparent 1.3px) 0 0 / 24px 24px;
+  mask-image: radial-gradient(ellipse at 62% 50%, #000 6%, transparent 70%);
+}
+
 /* 首屏右侧点缀：两层轨道环 + 两颗沿环缓慢运动的光点 */
 .hero-orbits {
   position: absolute;
@@ -271,6 +288,45 @@ const strengths = [
   margin: -3px 0 0 -3px;
 }
 
+/* 环外两个十字刻度，呼应技术架构首屏的坐标符号 */
+.orbit-mark {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  opacity: .6;
+}
+
+.orbit-mark::before,
+.orbit-mark::after {
+  content: "";
+  position: absolute;
+  background: #9fe6ff;
+}
+
+.orbit-mark::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.orbit-mark::after {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+}
+
+.orbit-mark--a {
+  top: 2%;
+  right: 6%;
+}
+
+.orbit-mark--b {
+  bottom: 8%;
+  left: 1%;
+}
+
 @keyframes orbit-spin {
   to {
     rotate: 360deg;
@@ -288,6 +344,7 @@ const strengths = [
     mask-image: linear-gradient(to bottom, transparent, #000 12%, #0003 42%, transparent 85%);
   }
 
+  .hero-mesh,
   .hero-orbits {
     display: none;
   }

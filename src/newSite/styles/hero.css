@@ -14,6 +14,11 @@
 .hero-stats {
   background: #06152eb8;
 }
+.brand-hero#geo-hero {
+  background:
+    linear-gradient(90deg, #040918ac, transparent 58%),
+    url("/website/geo-night.svg") center / 100% 100% no-repeat #060c1c;
+}
 .hero-grid {
   position: absolute;
   inset: 0;

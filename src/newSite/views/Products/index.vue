@@ -3,6 +3,7 @@
     intro="以人工智能为核心，融合全球市场拓展、智能内容创作与数字化经营能力，构建贯穿品牌传播、客户获取、销售转化与经营决策的一体化产品体系。">
     <template #backdrop>
       <div class="product-spotlight" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
     </template>
     <div class="banner-actions">
       <RouterLink class="btn btn-lg btn-primary" to="#clouds">探索产品体系</RouterLink>
@@ -284,19 +285,19 @@ const vCenterCatalog = {
 }
 
 #cloud3 .trust {
-  background: transparent;
-  border-color: #17356324;
+  background: #ffffff8c;
+  border-color: #1735631f;
+  backdrop-filter: blur(8px);
 }
 
 #cloud3 .trust li {
   color: #29456f;
-  border-color: #17356324;
+  border-color: #1735631f;
   text-shadow: none;
 }
 
 #cloud3 .trust li::before {
-  background: #3979d6;
-  box-shadow: 0 0 8px #3979d655;
+  display: none;
 }
 
 @media (min-width: 901px) {

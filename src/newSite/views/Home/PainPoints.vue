@@ -21,7 +21,7 @@
         <div class="panel">
           <div class="groups reveal" role="group" aria-label="难题分组">
             <button v-for="(section, i) in sections" :key="section.label" :aria-pressed="active === i"
-              @pointerenter="$event.pointerType === 'mouse' && (active = i)" @click="active = i">
+              @click="active = i">
               {{ section.label }} <sup>{{ section.items.length }}</sup>
             </button>
           </div>
@@ -244,7 +244,7 @@ button:hover {
   grid-template-columns: minmax(0, 1fr) 28px;
   align-items: center;
   gap: var(--gap);
-  padding: clamp(12px, 2.1dvh, 24px) 4px;
+  padding: clamp(17px, 2.9dvh, 30px) 4px;
   text-align: left;
   transition: background .2s;
 }
@@ -262,8 +262,8 @@ button:hover {
 
 .answer {
   color: #5a7091;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.75;
 }
 
 .row-toggle {
@@ -351,7 +351,7 @@ button:hover {
   }
 
   .row-head {
-    padding-block: 10px
+    padding-block: 13px
   }
 
   .foot {
