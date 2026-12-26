@@ -5,9 +5,9 @@
       <div class="layout">
         <div class="intro reveal">
           <div class="sec-tag">GROWTH CHALLENGES</div>
-          <h2 id="challenge-title">困扰企业增长的难题，<span class="mobile-line">您是否也正在经历？</span></h2>
+          <h2 id="challenge-title">增长的每一个阶段，都有值得突破的挑战</h2>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="intro-desc">短视频有播放却没询盘，展会收了名片却没人跟进，销售一离职客户也跟着流失。我们梳理了 16 个企业增长难题，看看哪些也让您头疼。</p>
+          <p class="intro-desc">从市场开拓到品牌建设，从客户获取到经营管理，企业增长的每一步，都需要更精准的市场判断、更高效的业务协同与更科学的经营决策。</p>
           <div class="foot">
             <RouterLink class="btn btn-lg cta-primary" :to="current.to">
               <component :is="MagicStick" />{{ current.action }}

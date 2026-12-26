@@ -3,44 +3,23 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase,
-  Search, Monitor, ChatDotRound, User, Calendar, Refresh, EditPen, CircleCheck,
-  Promotion, Tickets, Phone, Location, Timer, Postcard, ChatLineRound, Service
 } from '@element-plus/icons-vue'
 import { catalog } from '../../data/products'
 import SiteFooter from '../../layout/SiteFooter.vue'
-import { filters as caseFilters } from '../Cases/cases'
+import { cases } from '../Cases/cases'
 import { scenes, sectors } from './scenes'
 
-const phaseIcons = {
-  global: [Monitor, Search, Location, ChatLineRound],
-  operator: [Service, Monitor, Tickets, CircleCheck, Promotion],
-  public: [Calendar, EditPen, CircleCheck, ChatLineRound]
+const stories = [...cases].sort((a, b) => a.displayOrder - b.displayOrder)
+const active = ref(null)
+function closeScene(id) {
+  if (active.value === id) active.value = null
 }
-const flowIcons = {
-  operator: [
-    [Tickets, User, CircleCheck], [Monitor, OfficeBuilding, Calendar],
-    [Tickets, OfficeBuilding, Timer], [Postcard, Tickets, CircleCheck], [User, Promotion, Monitor]
-  ],
-  public: [
-    [Tickets, Calendar, CircleCheck], [Reading, EditPen, CircleCheck],
-    [EditPen, User, Tickets], [ChatDotRound, User, Refresh]
-  ],
-  global: [
-    [Tickets, EditPen, Monitor],
-    [OfficeBuilding, EditPen, Calendar],
-    [ChatDotRound, Monitor, Postcard],
-    [Phone, Tickets, CircleCheck]
-  ]
-}
-const selected = ref(scenes.map(() => 0))
-const records = computed(() => scenes.map((s, i) => s.steps[selected.value[i]]))
 
 const route = useRoute()
 const sector = ref(sectors[0])
 watch(() => route.query.sector, id => {
   sector.value = sectors.find(item => item.id === id) ?? sectors[0]
 }, { immediate: true })
-const hasCases = computed(() => caseFilters.some(filter => filter.sector === sector.value.id))
 const industryIcons = [OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase]
 const productsByName = new Map(catalog.map(product => [product.name, product]))
 const recommended = computed(() => sector.value.products.map(name => productsByName.get(name)))
@@ -115,88 +94,59 @@ const expanded = ref(false)
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
       <h1 class="page-banner-title reveal">让 AI 走进业务现场<br>解决企业真正关心的问题</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc reveal">从帮助中国制造企业寻找海外买家，到帮助通信运营商算清每一笔 AI 成本，再到守护政企机构对外发布的信息准确性。我们将 AI
-        融入企业每天都在发生的业务，让技术带来切实的改变。</p>
+      <p class="page-banner-desc reveal">从海外询盘跟进到门店营销，从 AI 服务计费到政策解读，看看不同团队如何用 AI 处理日常业务。</p>
       <div class="banner-actions">
-        <RouterLink class="btn btn-lg btn-primary" to="#global">探索行业方案</RouterLink>
+        <RouterLink class="btn btn-lg btn-primary" to="#applications">查看客户案例</RouterLink>
         <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=solutions#book">咨询解决方案</RouterLink>
       </div>
     </div>
   </section>
 
-  <template v-for="(s, i) in scenes" :key="s.id">
-    <section :id="s.id" class="panel overview" :class="{ night: s.id === 'operator' }">
-      <div class="wrap">
-        <div class="industry-heading reveal">
-          <small class="sec-tag">{{ s.name }} · {{ s.tag }}</small>
-          <h2>{{ s.title }}<em>{{ s.focus }}</em></h2>
-          <div class="heading-rule" aria-hidden="true"></div>
-          <p class="overview-copy">{{ s.overview }}</p>
-        </div>
-        <div class="overview-grid">
-          <div class="pain-list reveal">
-            <h3>行业痛点</h3>
-            <ul>
-              <li v-for="pain in s.pains" :key="pain">{{ pain }}</li>
-            </ul>
+  <section id="applications" class="panel stories">
+    <div class="wrap">
+      <header class="case-heading reveal">
+        <small class="sec-tag">CUSTOMER STORIES</small>
+        <h2>客户案例</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+      </header>
+      <div class="story-grid">
+        <article v-for="item in stories" :key="item.displayOrder" class="story reveal">
+          <div class="client" :style="{ color: item.color }">
+            <component :is="item.icon" aria-hidden="true" />{{ item.clientType }}
           </div>
-          <div class="capabilities reveal">
-            <h3>核心解决能力</h3>
-            <dl>
-              <div v-for="[name, detail] in s.capabilities" :key="name">
-                <dt>{{ name }}</dt>
-                <dd>{{ detail }}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-        <RouterLink class="next" :to="'#' + s.id + '-flow'">{{ s.next }} ↓</RouterLink>
+          <h3>{{ item.headline }}</h3>
+          <p>{{ item.summary }}</p>
+        </article>
       </div>
-    </section>
-    <section :id="s.id + '-flow'" class="panel" :class="{ night: s.id === 'operator', example: s.id !== 'global' }">
-      <div class="wrap">
-        <div class="industry-heading reveal">
-          <small class="sec-tag">{{ s.flowTag }}</small>
-          <h2>{{ s.flowTitle }}</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
-          <p :class="s.id === 'global' ? 'export-intro' : 'solution-intro'">{{ s.intro }}</p>
-        </div>
-        <div class="industry-board reveal">
-          <div class="industry-menu" role="group" :aria-label="s.name + '业务环节'">
-            <button v-for="(phase, j) in s.steps" :key="phase.name" :aria-pressed="selected[i] === j"
-              @click="selected[i] = j">
-              <component :is="phaseIcons[s.id][j]" aria-hidden="true" />{{ phase.name }}
-            </button>
-          </div>
-          <div class="industry-story" aria-live="polite">
-            <h3>{{ records[i].title }}</h3>
-            <p>{{ records[i].copy }}</p>
-            <ol class="industry-flow" aria-label="业务流程">
-              <li v-for="(step, j) in records[i].flow" :key="step">
-                <component :is="flowIcons[s.id][selected[i]][j]" aria-hidden="true" />
-                {{ step }}
-              </li>
-            </ol>
-            <dl class="phase-facts">
-              <dt>相关产品与能力</dt>
-              <dd>{{ records[i].tools }}</dd>
-              <dt>主要交付成果</dt>
-              <dd>{{ records[i].delivery }}</dd>
-            </dl>
-            <div class="actions">
-              <RouterLink class="btn btn-primary" :to="'/contact.html?topic=solutions&solution=' + s.id + '#book'">{{
-                s.consult }} →
-              </RouterLink>
-              <RouterLink class="btn" :to="s.link">{{ s.more }} ↗</RouterLink>
-            </div>
-          </div>
-        </div>
+    </div>
+  </section>
+
+  <section id="classics" class="panel classics">
+    <div class="wrap">
+      <header class="case-heading reveal">
+        <small class="sec-tag">FEATURED CASES</small>
+        <h2>经典案例</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+      </header>
+      <div class="classic-grid">
+        <button v-for="scene in scenes" :key="scene.id" :id="scene.id" type="button" class="classic"
+          :aria-expanded="active === scene.id" @pointerenter="$event.pointerType === 'mouse' && (active = scene.id)"
+          @pointerleave="$event.pointerType === 'mouse' && closeScene(scene.id)"
+          @click="active = active === scene.id ? null : scene.id" @blur="closeScene(scene.id)"
+          @keydown.esc="closeScene(scene.id)">
+          <img :src="'/website/' + scene.image + '.webp'" alt="" loading="lazy" />
+          <strong>{{ scene.name }}</strong>
+          <span class="brief" :aria-hidden="active === scene.id">{{ scene.value }}</span>
+          <span class="details" :aria-hidden="active !== scene.id">
+            <b>行业痛点</b>{{ scene.pains.join('；') }}。
+            <b>核心解决能力</b>{{scene.capabilities.map(([name]) => name).join(' · ')}}
+            <b>业务流程</b>{{scene.steps.map(step => step.name).join(' → ')}}
+          </span>
+          <span class="hint">{{ active === scene.id ? '收起详情 −' : '查看详情 ＋' }}</span>
+        </button>
       </div>
-      <RouterLink class="next wrap" :to="'#' + (scenes[i + 1]?.id ?? 'industries')">
-        {{ scenes[i + 1]?.name ?? '更多行业' }} ↓
-      </RouterLink>
-    </section>
-  </template>
+    </div>
+  </section>
 
   <section id="industries" class="panel night">
     <div class="wrap">
@@ -237,9 +187,7 @@ const expanded = ref(false)
               咨询行业方案
               →
             </RouterLink>
-            <RouterLink v-if="hasCases" class="btn btn-outline-light"
-              :to="{ path: '/cases.html', query: { sector: sector.id }, hash: '#applications' }">查看行业案例 →</RouterLink>
-            <RouterLink v-else class="btn btn-outline-light"
+            <RouterLink class="btn btn-outline-light"
               :to="'/products.html?sector=' + sector.id + '#product-' + recommended[0].icon">
               查看相关产品</RouterLink>
           </div>
@@ -270,7 +218,7 @@ const expanded = ref(false)
             <span class="cta-hover" aria-hidden="true">联系我们</span>
           </span>
         </RouterLink>
-        <RouterLink class="btn btn-ghost" to="/cases.html">查看客户案例 →</RouterLink>
+        <RouterLink class="btn btn-ghost" to="#applications">查看客户案例 →</RouterLink>
       </div>
     </div>
     <div class="footer-area" @pointerleave="$event.pointerType === 'mouse' && (expanded = false)">

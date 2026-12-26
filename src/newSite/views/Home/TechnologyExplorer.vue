@@ -3,19 +3,20 @@
     <div class="tech-wrap">
       <div class="os-intro reveal">
         <div class="sec-tag">AGENTIC OS</div>
-        <h2 id="os-title">一个智能体平台，支撑企业多种业务场景</h2>
+        <h2 id="os-title">以自主创新的技术体系，支撑企业智能增长</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p>新熙 Agentic OS 企业智能体平台，为获客、内容、销售与经营分析提供统一的技术支撑。让 AI 处理重复工作，让团队掌握关键决策与执行过程。</p>
+        <p>新熙将企业知识与现有业务系统连接起来，让多个 AI 智能体分工协作。企业可以明确 AI 能使用哪些资料、执行哪些任务，以及哪些关键操作需要人工确认。</p>
         <RouterLink to="/technology.html" class="os-link">
-          深入了解技术架构
+          了解技术架构
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <path d="M4 12h16m-7-7 7 7-7 7" />
           </svg>
         </RouterLink>
+        <RouterLink class="os-link" to="/contact.html?topic=technology#book">预约技术交流 →</RouterLink>
       </div>
 
       <div class="simulation reveal" :class="{ running: playing }">
-        <div class="network" role="group" aria-label="选择智能体查看分工">
+        <div class="network" role="group" aria-label="选择技术能力查看业务保障">
           <svg class="connections" viewBox="0 0 720 400" preserveAspectRatio="none" fill="none" aria-hidden="true">
             <ellipse cx="360" cy="200" rx="290" ry="171" stroke="#7fb6ff2e" stroke-dasharray="3 9" />
             <ellipse cx="360" cy="200" rx="335" ry="144" stroke="#7fb6ff1c" />
@@ -59,7 +60,7 @@
                 <path :d="agent.icon" />
               </svg>
             </span>
-            {{ agent.name }}智能体
+            {{ agent.name }}
           </button>
         </div>
         <div class="example">
@@ -86,26 +87,26 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
 const agents = [
   {
-    name: "获客", task: "发现潜在客户",
-    responsibility: "归集官网、展会与社交平台的客户需求，识别意向产品与商机来源。",
+    name: "企业知识", task: "企业知识与品牌事实",
+    responsibility: "以经确认的产品资料、业务规则与专业经验为依据，保持内容准确一致。",
     x: "15%", y: "22%", path: "M108 88 H171 C240 88 244 200 360 200",
     icon: "M18 10a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-4 4V2m0 3h4m-3 11 6 6",
   },
   {
-    name: "内容", task: "生成专业内容",
-    responsibility: "调用经审核的企业知识，生成产品介绍、销售问答与推广文案，并保留资料出处。",
+    name: "智能体协同", task: "多智能体协同",
+    responsibility: "分工完成需求分析、内容创作与质量检查，让不同环节的工作成果相互衔接。",
     x: "85%", y: "22%", path: "M360 200 C476 200 480 88 549 88 H612",
     icon: "M13 3H5v18h14v-8M8 8h4m-4 4h2m3-1 7-7 2 2-7 7-3 1zM8 17h8",
   },
   {
-    name: "销售", task: "推进销售机会",
-    responsibility: "依据客户需求与销售进度安排跟进，涉及报价和交付承诺时提交负责人审核。",
+    name: "系统集成", task: "业务系统集成",
+    responsibility: "连接企业已有的业务系统与数据，减少跨部门重复录入和信息遗漏。",
     x: "85%", y: "78%", path: "M360 200 C476 200 480 312 549 312 H612",
     icon: "M3 4h18v13H10l-6 4v-4H3zM8 10l3 3 5-6",
   },
   {
-    name: "分析", task: "分析经营成效",
-    responsibility: "关联营销投入、客户线索与成交记录，比较各渠道的获客成本与转化表现。",
+    name: "安全治理", task: "安全与可信治理",
+    responsibility: "通过权限管理、关键环节审批和操作记录，明确执行边界，保留核查依据。",
     x: "15%", y: "78%", path: "M108 312 H171 C240 312 244 200 360 200",
     icon: "M3 3v18h18M7 16v-3m5 3V9m5 7v-5M6 9l6-5 4 2 5-4",
   },

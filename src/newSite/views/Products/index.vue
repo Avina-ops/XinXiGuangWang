@@ -4,7 +4,7 @@
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container">
       <div class="page-banner-tag">PRODUCT PORTFOLIO</div>
-      <h1 class="page-banner-title">从找到客户，到看清增长</h1>
+      <h1 class="page-banner-title">企业智能营销与客户增长产品中心</h1>
       <div class="heading-rule" aria-hidden="true"></div>
       <p class="page-banner-desc">新熙的 12 款 AI 产品帮助市场团队制作内容、吸引买家，帮助销售跟进商机，也让管理者看清哪些渠道带来了成交。</p>
       <div class="banner-actions">
@@ -216,7 +216,7 @@ const displayClouds = clouds.map(cloud => cloud.id !== "cloud1" ? cloud : {
 const related = {
   "01": { to: "/solutions.html#global", label: "制造业出海方案" },
   "08": { to: "/solutions.html#public", label: "政企可信传播方案" },
-  "11": { to: "/cases.html?sector=manufacturing#applications", label: "工业制造案例" },
+  "11": { to: "/solutions.html#applications", label: "客户案例" },
   "12": { to: "#product-combinations", label: "查看产品组合" },
 };
 const highlights = {

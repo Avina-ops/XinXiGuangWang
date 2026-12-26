@@ -39,7 +39,14 @@
               <option v-for="item in industries" :key="item">{{ item }}</option>
             </select>
           </label>
-          <label>{{ content.direction }}
+          <template v-if="isGeo">
+            <label>品牌名称<input name="brand" maxlength="60" placeholder="请输入品牌名称" /></label>
+            <label>企业官网<input name="website" maxlength="120" placeholder="请输入官网地址" /></label>
+            <label>目标市场<input name="targetMarket" :value="market" maxlength="50" placeholder="国家或地区" /></label>
+            <label class="form-full">核心产品或服务<input name="offering" maxlength="80"
+                placeholder="希望了解哪款产品或服务的表现" /></label>
+          </template>
+          <label v-else>{{ content.direction }}
             <select v-model="interest" name="interest">
               <option value="">请选择</option>
               <option v-for="item in interests" :key="item">{{ item }}</option>
@@ -82,7 +89,7 @@
             <strong>{{ content.process }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-              }}</span>{{ step }}</li>
+                  }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -152,16 +159,17 @@ const industry = ref(new Map([
   ["education", "教育培训"], ["local", "本地生活"], ["business", "商务服务"]
 ]).get(route.query.sector) ?? "");
 const isGeo = route.query.topic === "geo";
+const isGeoPlan = route.query.topic === "geo-plan";
 const isSolution = route.query.topic === "solutions";
 const submitLabel = content.submit + " →";
 const bookLink = { path: route.path, query: route.query, hash: "#book" };
 const solution = solutionNames.get(route.query.solution);
 const requested = interests.includes(route.query.interest) ? route.query.interest : "";
-const interest = ref(isGeo ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? solution ?? requested);
+const interest = ref(isGeo || isGeoPlan ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? solution ?? requested);
 const sector = new Map([["b2b", "B2B 企业"], ["export", "出海品牌"], ["local", "本地生活"], ["ecommerce", "跨境电商"], ["professional", "专业服务"], ["enterprise", "大型企业"]]).get(route.query.industry);
 const market = new Map([["domestic", "国内市场"], ["global", "海外市场"]]).get(route.query.market);
 const project = route.query.project;
-const initialMessage = isGeo ? [sector, market].filter(Boolean).join(" / ")
+const initialMessage = isGeo ? ""
   : typeof project === "string" && project.length <= 60 ? "想咨询与「" + project + "」类似的项目。" : "";
 const status = ref("");
 
@@ -170,10 +178,17 @@ async function submit(event) {
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form));
   const message = [
-    inquiryTopic && data.company && "公司名称：" + data.company,
-    inquiryTopic && data.email && "电子邮箱：" + data.email,
+    (inquiryTopic || isGeo || isGeoPlan || requested === "全栈 GEO 智擎") && data.company && "公司名称：" + data.company,
+    (inquiryTopic || isGeo || isGeoPlan || requested === "全栈 GEO 智擎") && data.email && "电子邮箱：" + data.email,
     isTech && "预约技术交流",
     isGeo && "申请 GEO 诊断",
+    isGeoPlan && "咨询 GEO 营销方案",
+    requested === "全栈 GEO 智擎" && route.query.intent === "demo" && "预约 GEO 平台演示",
+    isGeo && sector && "业务场景：" + sector,
+    data.brand && "品牌名称：" + data.brand,
+    data.website && "企业官网：" + data.website,
+    data.targetMarket && "目标市场：" + data.targetMarket,
+    data.offering && "核心产品或服务：" + data.offering,
     isSolution && "咨询行业解决方案",
     data.industry && `所属行业：${data.industry}`,
     data.interest && (inquiryTopic ? content.direction : "关注产品") + "：" + data.interest,

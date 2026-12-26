@@ -3,7 +3,7 @@
         <article v-for="suite in suites" :key="suite.id" class="industry reveal" :class="'reveal-delay-' + suite.order">
             <div class="scene">
                 <img :src="suite.image" loading="lazy" alt="" />
-                <span lang="en">{{ suite.en }}</span>
+                <span lang="en">{{ suite.industry }}</span>
             </div>
             <h3>{{ suite.name }}</h3>
             <p class="audience">
@@ -30,9 +30,9 @@ const suites = [
     {
         id: "global",
         order: 0,
-        en: "GLOBAL GO-TO-MARKET",
-        name: "让一次展会，成为全年的增长起点",
-        audience: "通过多语言官网、海外 GEO 营销与客户线索管理，连接展前推广、现场获客和展后跟进，让海外商机持续积累。",
+        industry: "制造业出海",
+        name: "让中国制造连接全球采购需求",
+        audience: "从海外市场洞察、多语言品牌建设到国际询盘跟进，帮助制造企业拓展海外市场。",
         action: "查看制造业出海方案",
         to: "/solutions.html#global",
         image: "/website/industry.webp",
@@ -40,9 +40,9 @@ const suites = [
     {
         id: "operator",
         order: 1,
-        en: "TELECOM TOKEN FINOPS",
-        name: "让每一份 AI 算力投入，都算得清",
-        audience: "统一管理不同模型、应用和客户的 AI 用量，帮助运营商核算项目成本、制定服务报价与开展业务结算。",
+        industry: "通信运营商",
+        name: "让 AI 资源转化为可经营的服务能力",
+        audience: "按客户、项目和模型核算调用成本，为企业服务定价、预算管理与业务运营提供依据。",
         action: "查看运营商方案",
         to: "/solutions.html#operator",
         image: "/website/business.webp",
@@ -50,9 +50,9 @@ const suites = [
     {
         id: "public",
         order: 2,
-        en: "TRUSTED COMMUNICATIONS",
-        name: "让每一次对外表达，都有据可循",
-        audience: "依托权威知识库、内容审核与引用溯源机制，让政策解读、业务宣传和公众服务更加准确、规范、可追溯。",
+        industry: "政企机构",
+        name: "让每一次信息发布都有可靠依据",
+        audience: "将政策解读、内容审核与原文追溯贯穿发布流程，保持办事指南与服务答复一致。",
         action: "查看政企传播方案",
         to: "/solutions.html#public",
         image: "/website/acquisition.webp",

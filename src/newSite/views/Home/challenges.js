@@ -3,11 +3,11 @@ export const sections = [
     label: "市场获客", accent: "#2563eb", action: "查看获客产品", to: "/products.html#cloud1",
     items: [
       {
-        title: "建站只花一次钱，为什么维护却年年花钱？",
-        cause: "域名、备案和维护要分别找人办，更新一款产品，官网、小程序和商铺还得各改一遍。",
-        solution: "通过智站通集中管理建站和维护工作，让团队在一处更新产品资料，同步到多个展示端。",
-        link: "查看智站通",
-        to: "/products.html#product-01",
+        title: "客户寻找供应商时，哪些品牌进入了候选名单？",
+        cause: "海外买家的搜索习惯因市场而异，企业难以掌握 AI 如何介绍自身产品、为何推荐同行。",
+        solution: "对比不同市场的 AI 回答与引用来源，找出同行被推荐的原因，补充产品选型依据后再复测。",
+        link: "申请 GEO 诊断",
+        to: "/contact.html?topic=geo#book",
       },
       {
         title: "短视频播放量上万，为什么一个客户都没来？",
@@ -20,7 +20,7 @@ export const sections = [
         title: "客户问 AI 选哪家，为什么推荐的全是同行？",
         cause: "AI 引用的资料里有同行的应用案例，却可能找不到您的产品适合这类采购需求的依据。",
         solution: "用全栈 GEO 智擎对比品牌与同行在不同 AI 平台的提及情况，核对引用来源，补齐产品资料后再复测。",
-        link: "申请免费 GEO 诊断",
+        link: "申请 GEO 诊断",
         to: "/contact.html?topic=geo#book",
       },
       {
@@ -43,9 +43,9 @@ export const sections = [
     label: "内容运营", accent: "#7c3aed", action: "查看内容产品", to: "/products.html#cloud2",
     items: [
       {
-        title: "点赞、收藏、转发都有了，客户去哪了？",
-        cause: "内容有热度，却没回答购买前的关键问题。客户后来咨询了，团队也说不清是哪篇内容起了作用。",
-        solution: "用智文工场把销售常见问题写成选型指南，配上咨询入口，再用增长闭环云跟进线索，查看哪些内容带来了商机。",
+        title: "企业的专业优势，如何在不同渠道准确呈现？",
+        cause: "产品参数、案例和资质分散在不同团队，内容更新慢，多语言版本的说法也难以统一。",
+        solution: "把已确认的参数、案例和资质归入企业知识库，制作各渠道的多语言内容时统一核对来源。",
         link: "查看内容产品",
         to: "/products.html#cloud2",
       },
@@ -76,9 +76,9 @@ export const sections = [
     label: "销售转化", accent: "#d97706", action: "查看销售管理产品", to: "/products.html#cloud3",
     items: [
       {
-        title: "销售离职了，客户也跟着“离职”了？",
-        cause: "联系方式在个人手机里，报价和承诺散在聊天记录里。接手的人不知道联系谁，更不知道谈到了哪一步。",
-        solution: "用智名片收集客户信息，在增长闭环云里记录报价、需求和回访安排。交接时重新分配负责人，接着上次的进度跟进。",
+        title: "从首次咨询到销售跟进，商机容易在哪一步流失？",
+        cause: "官网、展会和社交媒体的咨询分散，销售接手时往往缺少客户关注的产品和过往沟通记录。",
+        solution: "用增长闭环云汇总各渠道咨询，连同意向产品和沟通记录一起分配给销售，跟踪每次回访。",
         link: "查看增长闭环云",
         to: "/products.html#product-11",
       },
@@ -102,9 +102,9 @@ export const sections = [
     label: "经营管理", accent: "#0891b2", action: "查看经营产品", to: "/products.html#cloud3",
     items: [
       {
-        title: "营销预算准备好了，到底该往哪里投？",
-        cause: "投放前不了解企业在搜索、社交平台和 AI 回答里的表现，很难判断是曝光不足，还是有人看却没人问。",
-        solution: "先诊断品牌在 AI 搜索中的表现，再用经营驾驶舱 BI 对比各渠道的访问、询盘和成交情况，找出最值得优先改善的环节。",
+        title: "哪些营销投入带来了真正的业务机会？",
+        cause: "渠道有曝光数据，销售有成交记录，两者难以对应，下一轮预算缺少可靠依据。",
+        solution: "用经营驾驶舱 BI 对照各渠道的投入和商机进展，只在来源可追溯时关联成交记录。",
         link: "查看经营驾驶舱 BI",
         to: "/products.html#product-12",
       },

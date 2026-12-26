@@ -3,9 +3,9 @@
     <div class="container">
       <header class="sec-head center reveal">
         <div class="sec-tag">CORE CAPABILITIES</div>
-        <h2 id="geo-insights-title" class="sec-title">从被看见到被选择，<span class="mobile-line">新熙能做什么？</span></h2>
+        <h2 id="geo-insights-title" class="sec-title">打通营销与经营，让增长形成合力</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">从客户第一次搜索产品，到主动联系销售，新熙通过四大核心能力，帮助企业了解客户如何发现品牌、核实信息并做出选择。</p>
+        <p class="sec-desc">以市场洞察为起点，以企业知识为基础，以多智能体协同为执行能力，连接营销决策、内容生产、客户触达与销售转化，为企业构建可持续、可衡量的增长体系。</p>
       </header>
       <div class="benefits">
         <article v-for="item in insights" :key="item.title">
@@ -13,7 +13,6 @@
           <h3>{{ item.title }}
             <component :is="item.icon" aria-hidden="true" />
           </h3>
-          <strong>{{ item.question }}</strong>
           <p>{{ item.detail }}</p>
         </article>
       </div>
@@ -22,37 +21,15 @@
 </template>
 
 <script setup>
-import { View, List, Link, DataAnalysis } from "@element-plus/icons-vue";
+import { View, Edit, CircleCheck, Promotion, Link, DataAnalysis } from "@element-plus/icons-vue";
 
 const insights = [
-  {
-    icon: View,
-    stage: "被发现",
-    title: "全球多平台监测",
-    question: "不同市场的客户能否找到品牌？",
-    detail: "围绕同一类采购需求，对比不同市场、语种与平台的回答，找出多语言产品资料的缺口。",
-  },
-  {
-    icon: List,
-    stage: "被了解",
-    title: "企业品牌知识优化",
-    question: "AI 介绍的产品信息是否准确？",
-    detail: "以审核通过的产品资料为依据，核对官网、销售手册和 AI 回答中的参数与服务说明，保留出处和修订记录。",
-  },
-  {
-    icon: Link,
-    stage: "被信任",
-    title: "引用来源与内容分析",
-    question: "哪些资料影响了品牌呈现？",
-    detail: "沿公开引用链接核对原文，对比竞品资料，定位过期信息和缺失的选型依据。",
-  },
-  {
-    icon: DataAnalysis,
-    stage: "被选择",
-    title: "营销效果关联分析",
-    question: "品牌曝光能否带来有效询盘？",
-    detail: "对来源可追踪的访问，结合询盘、报价与跟进记录，比较各渠道带来的有效商机。",
-  },
+  { icon: View, stage: "01", title: "市场洞察", detail: "结合 AI 搜索、社交媒体讨论与竞品表现，识别客户需求与优先选题。" },
+  { icon: Edit, stage: "02", title: "内容生产", detail: "依据企业产品资料、专业知识与客户案例，制作图文、视频和直播素材。" },
+  { icon: CircleCheck, stage: "03", title: "内容质检", detail: "核对产品事实、品牌表述与发布规范，关键内容由负责人审核。" },
+  { icon: Promotion, stage: "04", title: "多渠道分发", detail: "面向不同市场和受众，在官网及授权渠道发布内容，记录发布情况与渠道表现。" },
+  { icon: Link, stage: "05", title: "客户转化", detail: "汇集咨询与询盘，识别采购需求，分配销售跟进并记录商机进展。" },
+  { icon: DataAnalysis, stage: "06", title: "效果分析", detail: "分别评估品牌表现与真实客户转化，为下一轮选题、渠道选择和预算安排提供依据。" },
 ];
 </script>
 
@@ -62,9 +39,16 @@ const insights = [
   color: #10294e;
 }
 
+footer {
+  margin-top: 28px;
+  text-align: center;
+  line-height: 2;
+  color: #245597;
+}
+
 .benefits {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(20px, 2.4vw, 52px);
   margin-top: clamp(36px, 8svh, 96px);
 }

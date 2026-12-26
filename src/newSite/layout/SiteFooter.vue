@@ -16,16 +16,14 @@
         </div>
         <div class="footer-col">
           <div class="footer-col-title">解决方案</div>
-          <RouterLink to="/solutions.html#global">制造业出海市场拓展</RouterLink>
-          <RouterLink to="/solutions.html#operator">运营商生态</RouterLink>
-          <RouterLink to="/solutions.html#public">政企可信传播</RouterLink>
+          <RouterLink to="/solutions.html#applications">客户案例</RouterLink>
+          <RouterLink to="/solutions.html#classics">经典案例</RouterLink>
           <RouterLink to="/solutions.html#industries">行业解决方案</RouterLink>
         </div>
         <div class="footer-col">
           <div class="footer-col-title">关于我们</div>
           <RouterLink to="/about.html">公司简介</RouterLink>
           <RouterLink to="/technology.html">技术实力</RouterLink>
-          <RouterLink to="/cases.html">客户案例</RouterLink>
           <RouterLink to="/news.html">新闻动态</RouterLink>
         </div>
         <div class="footer-col">

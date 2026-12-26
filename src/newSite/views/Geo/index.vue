@@ -34,19 +34,17 @@ async function exitExample() {
   trigger.value.focus({ preventScroll: true })
 }
 import { Monitor, Histogram, Connection, TrendCharts, Reading, Search } from '@element-plus/icons-vue'
-import { chapters, comparison, metrics, services, evaluationSteps, faqs } from './content'
+import { chapters, comparison, capabilities, architecture, advantages, workflow, metrics, results, faqs, closing } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
 
 const audit = '/contact.html?topic=geo#book'
-const benefits = [
-  [Connection, '全球与本土市场覆盖', '您的海外客户，也能通过 AI 找到您吗？', '覆盖国内外主流 AI 搜索平台，结合不同市场的语言和采购习惯，分析品牌表现，优化面向目标客户的产品信息。'],
-  [Reading, '企业专属品牌知识', 'AI 介绍您的产品时，说得够准确吗？', '基于真实的产品参数、技术资料与应用案例，完善企业品牌知识，减少信息缺失、描述偏差与跨渠道表述不一致。'],
-  [Search, '优化过程透明可查', '每一次优化，您都知道改了什么吗？', '从 AI 回答与引用来源，到内容调整和发布记录，通过阶段报告，让您清楚了解每一次优化的依据、进展与变化。'],
-  [TrendCharts, '从品牌曝光到商机转化', 'AI 推荐了您，客户接下来去了哪里？', '结合官网建设、内容营销与销售管理能力，关联可追踪的访问、询盘和跟进记录，帮助企业评估实际获客价值。']
-]
-const aliases = { avi: 'engines', practice: 'scenarios' }
+const icons = [Monitor, Search, TrendCharts, Reading, Connection, Histogram]
+const openAdvantage = ref(0)
+const aliases = { 'geo-hero': 'engines', practice: 'scenarios', avi: 'report' }
+const stages = workflow.filter(([stage]) => stage)
+const geoInterest = { path: '/contact.html', query: { interest: '全栈 GEO 智擎', intent: 'demo' }, hash: '#book' }
 // 首屏底部：已覆盖的 AI 引擎
 const engines = [
   { name: '豆包', icon: '/AiPlatformIcon/DouBao.png' },
@@ -63,8 +61,6 @@ const engines = [
     'brand-hero geo-hero': part.id === 'geo-hero',
     'section-light': part.id === 'search-shift'
   }">
-    <span v-if="part.id === 'avi'" id="capabilities" class="alias" aria-hidden="true"></span>
-    <span v-if="part.id === 'practice'" id="report" class="alias" aria-hidden="true"></span>
     <span v-if="aliases[part.id]" :id="aliases[part.id]" class="alias" aria-hidden="true"></span>
     <div class="container">
       <template v-if="part.id === 'geo-hero'">
@@ -81,38 +77,23 @@ const engines = [
                 :aria-expanded="expanded" @click="showExample">查看诊断报告示例</button>
             </div>
           </div>
-          <dl class="overview reveal">
-            <div>
-              <dt>品牌提及</dt>
-              <dd>客户搜索同类产品时，AI 是否提到您的品牌？</dd>
-            </div>
-            <div>
-              <dt>引用来源</dt>
-              <dd>AI 介绍您的产品时，引用了哪些公开资料？</dd>
-            </div>
-            <div>
-              <dt>信息准确性</dt>
-              <dd>回答中的产品参数与服务范围是否符合实际？</dd>
-            </div>
-          </dl>
+          <img class="brand-orbit reveal" src="/website/geo-orbit.svg" alt="">
         </div>
       </template>
       <template v-else>
         <header class="sec-head center reveal">
           <div class="sec-tag">{{ part.tag }}</div>
-          <h2 class="sec-title">{{ part.title }}<template v-if="part.highlight"><span class="brand-highlight">{{
-            part.highlight }}</span>？</template>
-          </h2>
+          <h2 class="sec-title">{{ part.title }}</h2>
           <div class="heading-rule" aria-hidden="true"></div>
           <p class="sec-desc">{{ part.desc }}</p>
         </header>
 
-        <div v-if="part.id === 'why-geo'" class="benefits">
-          <article v-for="[icon, title, question, detail] in benefits" :key="title">
-            <h3>{{ title }}
-              <component :is="icon" aria-hidden="true" />
+        <div v-if="part.id === 'capabilities'" class="benefits">
+          <article class="reveal" v-for="([keyword, title, detail], i) in capabilities" :key="title">
+            <h3>
+              <component :is="icons[i]" aria-hidden="true" />{{ keyword }}
             </h3>
-            <h4>{{ question }}</h4>
+            <h4>{{ title }}</h4>
             <p>{{ detail }}</p>
           </article>
         </div>
@@ -134,48 +115,90 @@ const engines = [
               </tr>
             </tbody>
           </table>
+          <p class="note reveal">当 AI 成为客户了解市场的重要入口，企业既要关注品牌能否被发现，也要关注品牌如何被理解、评价与选择。</p>
         </template>
 
         <template v-else-if="part.id === 'avi'">
-          <h3 class="dimensions-heading reveal">多维数据洞察，量化品牌 AI 搜索表现</h3>
+          <dl class="overview reveal">
+            <div>
+              <dt>品牌提及</dt>
+              <dd>客户搜索同类产品时，AI 是否提到您的品牌？</dd>
+            </div>
+            <div>
+              <dt>引用来源</dt>
+              <dd>AI 介绍您的产品时，引用了哪些公开资料？</dd>
+            </div>
+            <div>
+              <dt>信息准确性</dt>
+              <dd>回答中的产品参数与服务范围是否符合实际？</dd>
+            </div>
+          </dl>
           <div class="dimensions">
-            <article class="reveal" v-for="[name, en, description] in metrics" :key="name">
-              <small>{{ en }}</small>
+            <article class="reveal" v-for="[name, description] in metrics" :key="name">
               <h3>{{ name }}</h3>
               <p>{{ description }}</p>
             </article>
           </div>
           <button type="button" class="btn btn-outline report-open" aria-controls="report-example"
-            :aria-expanded="expanded" @click="showExample">查看诊断报告示例 →</button>
+            :aria-expanded="expanded" @click="showExample">查看完整报告示例 →</button>
         </template>
 
         <CustomerPractice v-else-if="part.id === 'practice'" />
 
-        <div v-else-if="part.id === 'geo-flow'" class="rows">
-          <div class="geo-list-head">
-            <span>服务阶段</span>
-            <span>工作内容</span>
-            <span>交付成果</span>
-          </div>
-          <article class="reveal" v-for="[stage, en, action, output] in services" :key="en">
-            <div><small>{{ en }}</small>
-              <h3>{{ stage }}</h3>
-            </div>
+        <div v-else-if="part.id === 'architecture'" class="rows">
+          <div class="geo-list-head"><span>业务层级</span><span>核心能力</span><span>业务产出</span></div>
+          <article class="reveal" v-for="[layer, action, output] in architecture" :key="layer">
+            <h3>{{ layer }}</h3>
             <p>{{ action }}</p>
             <p class="output">{{ output }}</p>
           </article>
+          <p class="note">↶ 效果分析与归因 → 更新市场洞察 → 调整经营目标与营销策略</p>
+        </div>
+
+        <ul v-else-if="part.id === 'why-geo'" class="faq-list advantages reveal">
+          <li v-for="([name, title, detail], i) in advantages" :key="name" :class="{ open: openAdvantage === i }"
+            @pointerleave="$event.pointerType === 'mouse' && (openAdvantage = null)">
+            <button class="row-head" type="button" :aria-expanded="openAdvantage === i" :aria-controls="'adv-' + i"
+              @pointerenter="$event.pointerType === 'mouse' && (openAdvantage = i)"
+              @click="openAdvantage = openAdvantage === i ? null : i">
+              <span class="row-title"><strong>{{ name }}</strong>{{ title }}</span>
+              <span class="row-toggle" aria-hidden="true">{{ openAdvantage === i ? '−' : '+' }}</span>
+            </button>
+            <div class="expand-panel" :inert="openAdvantage !== i">
+              <div class="expand-clip">
+                <p class="answer" :id="'adv-' + i">{{ detail }}</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div v-else-if="part.id === 'geo-flow'" class="cycle">
+          <div class="wheel reveal" aria-hidden="true">
+            <strong>GEO<br>智能营销闭环</strong>
+            <span v-for="([name], i) in stages" :key="name" :style="{ '--angle': i * 72 + 'deg' }">{{ name }}</span>
+          </div>
+          <ol>
+            <li v-for="([name], i) in stages" :key="name" class="reveal">
+              <h3>{{ name }}</h3>
+              <div>
+                <p v-for="[, step, detail] in workflow.slice(i * 2, i * 2 + 2)" :key="step">
+                  <strong>{{ step }}</strong>{{ detail }}
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
 
         <template v-else-if="part.id === 'geo-evaluation'">
+          <p class="note">品牌被发现 → 品牌被理解 → 品牌被信任 → 品牌被推荐 → 客户主动咨询 → 商机转化</p>
           <div class="evaluation-steps">
-            <article v-for="[index, title, description] in evaluationSteps" :key="index" class="reveal">
-              <div class="evaluation-head">
-                <span class="evaluation-index">{{ index }}</span>
-                <h3>{{ title }}</h3>
-              </div>
-              <p>{{ description }}</p>
+            <article v-for="[title, before, after, change] in results" :key="title" class="reveal">
+              <h3>{{ title }}</h3>
+              <p>优化前 {{ before }} → 优化后 {{ after }}</p>
+              <strong class="evaluation-index">{{ change }}</strong>
             </article>
           </div>
+          <p class="note">以上为模拟数据，不代表客户业绩或效果承诺。实际商机需结合可追踪的访问、咨询和销售记录核实。</p>
         </template>
 
         <ul v-else-if="part.id === 'geo-faq'" class="faq-list reveal" aria-label="GEO 常见问题">
@@ -226,14 +249,11 @@ const engines = [
     <ReportExample v-if="expanded" :audit="audit" />
   </section>
   <section id="geo-closing" class="geo-page geo-closing">
-    <PageContact eyebrow="GET IN TOUCH" class="geo-cta" title="开启品牌 AI 搜索增长新机遇"
-      desc="获取专属 GEO 品牌诊断，了解品牌可见度、竞品表现与内容优化方向，探索 AI 搜索时代的更多增长机会。" primary-text="申请免费 GEO 诊断" :primary-to="audit"
-      secondary-text="">
+    <PageContact :eyebrow="closing.tag" class="geo-cta" :title="closing.title" :desc="closing.desc"
+      primary-text="申请免费 GEO 诊断" :primary-to="audit" secondary-text="咨询 GEO 营销方案"
+      secondary-to="/contact.html?topic=geo-plan#book">
       <template #actions>
-        <button type="button" class="btn btn-outline-light btn-lg" aria-controls="report-example"
-          :aria-expanded="expanded" @click="showExample">
-          查看诊断报告示例
-        </button>
+        <RouterLink class="btn btn-outline-light btn-lg" :to="geoInterest">预约平台演示</RouterLink>
       </template>
     </PageContact>
     <SiteFooter />
@@ -408,7 +428,7 @@ const engines = [
 
 .benefits {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(22px, 3vw, 52px);
   margin-top: clamp(32px, calc(12dvh - 48px), 88px);
   color: #10294e;
@@ -432,7 +452,7 @@ const engines = [
 }
 
 .benefits h4 {
-  min-height: 3em;
+  min-height: 1.5em;
   font-size: clamp(17px, 1.2vw, 20px);
   line-height: 1.5;
 }
@@ -484,7 +504,7 @@ const engines = [
   margin-inline: auto;
 }
 
-#geo-flow {
+#architecture {
   background: #fff;
   grid-template-columns: minmax(0, 1fr);
   --screen-width: min(94%, 1480px);
@@ -555,7 +575,7 @@ const engines = [
 
 .overview div {
   padding: clamp(14px, 2.5vh, 32px) 0;
-  border-bottom: 1px solid #ffffff38;
+  border-bottom: 1px solid #c6d9f2;
 }
 
 dt,
@@ -567,7 +587,7 @@ h3 {
 }
 
 dd {
-  color: #cee3ff;
+  color: #48607d;
   margin: 6px 0 0;
 }
 
@@ -732,7 +752,7 @@ small {
 /* 列表屏（品牌可见度、行业优化重点、行业应用、全流程服务）共用一套略小于原服务列表的字号 */
 #avi,
 #practice,
-#geo-flow {
+#architecture {
   --list-title-size: var(--subheading-size);
   --list-body-size: clamp(15px, 0.95vw, 18px);
   --list-meta-size: clamp(12.5px, 0.85vw, 15px);
@@ -742,7 +762,7 @@ small {
 
   #avi,
   #practice,
-  #geo-flow {
+  #architecture {
     --list-body-size: 15px;
     --list-meta-size: 12.5px;
   }
@@ -757,11 +777,11 @@ small {
   padding-block: clamp(6px, 1.15vh, 16px);
 }
 
-#geo-flow .rows h3 {
+#architecture .rows h3 {
   margin: 0;
 }
 
-#geo-flow .sec-head {
+#architecture .sec-head {
   margin-bottom: clamp(12px, 2vh, 24px);
 }
 
@@ -948,7 +968,7 @@ small {
   line-height: 1.75;
 }
 
-#geo-flow .geo-list-head {
+#architecture .geo-list-head {
   grid-template-columns: 1fr 2fr 1.35fr;
 }
 
@@ -964,7 +984,7 @@ small {
   font-size: var(--list-body-size);
 }
 
-#geo-flow .rows article small {
+#architecture .rows article small {
   font-size: var(--list-meta-size);
 }
 
@@ -1008,13 +1028,13 @@ small {
 
 @media(max-width:900px) {
 
-  #geo-flow .rows article {
+  #architecture .rows article {
     gap: 6px;
     padding-block: 16px;
   }
 
   .rows .output::before {
-    content: "交付成果 · ";
+    content: "业务产出 · ";
   }
 
   .pair,
@@ -1125,6 +1145,163 @@ small {
   }
 
 
+}
+
+.brand-orbit {
+  width: 100%;
+  max-height: 54svh;
+  object-fit: contain;
+}
+
+#capabilities,
+#geo-flow {
+  background: #f5f9ff;
+}
+
+#capabilities .benefits {
+  margin-top: 20px;
+}
+
+#capabilities article {
+  padding: 0 20px 20px;
+  background: white;
+  border: 1px solid #dfe9fa;
+  border-radius: 14px;
+}
+
+.note,
+.rows .note {
+  text-align: center;
+  color: #245597;
+  margin: 22px auto 0;
+  line-height: 1.8;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.overview dt {
+  color: #165cc9;
+}
+
+.faq-list .row-head {
+  padding-block: clamp(12px, 1.8vh, 20px);
+}
+
+.advantages {
+  width: min(100%, 1120px);
+}
+
+.advantages strong {
+  display: inline-block;
+  width: 16em;
+  color: #165cc9;
+}
+
+.cycle {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  gap: 6%;
+}
+
+.wheel {
+  position: relative;
+  width: 72%;
+  max-width: 380px;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  margin: 40px auto;
+  border-radius: 50%;
+  border: 2px solid #75a6ef;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(circle, #deebff 46%, transparent 47%);
+  color: #165cc9;
+  font-size: clamp(18px, 1.6vw, 26px);
+}
+
+.wheel span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-50cqw) rotate(calc(-1 * var(--angle)));
+  background: #165cc9;
+  color: white;
+  white-space: nowrap;
+  font-size: 15px;
+  padding: 8px 13px;
+  border-radius: 32px;
+}
+
+.wheel span::after {
+  content: ' ↻';
+}
+
+.cycle ol {
+  padding: 0;
+  margin: 0;
+}
+
+.cycle li {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #cfdef2;
+}
+
+.cycle h3 {
+  font-size: 18px;
+  color: #165cc9;
+}
+
+.cycle p {
+  margin: 0;
+  line-height: 1.9;
+  font-size: 15px;
+  color: #48607d;
+}
+
+.cycle p strong {
+  color: #10294e;
+  margin-right: 12px;
+}
+
+@media (max-width: 900px) {
+  .brand-orbit {
+    display: none;
+  }
+
+  .overview,
+  .cycle {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .advantages strong {
+    display: block;
+    width: auto;
+  }
+
+  .cycle li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .wheel {
+    max-width: 250px;
+  }
+
+  .wheel span {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
 }
 </style>
 

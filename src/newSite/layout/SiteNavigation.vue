@@ -55,7 +55,6 @@ const links = [
   { label: "GEO营销", to: "/geo.html" },
   { label: "解决方案", to: "/solutions.html" },
   { label: "产品中心", to: "/products.html" },
-  { label: "客户案例", to: "/cases.html" },
   { label: "技术架构", to: "/technology.html" },
   { label: "关于我们", to: "/about.html" },
   { label: "新闻动态", to: "/news.html" },

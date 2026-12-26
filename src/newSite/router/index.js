@@ -22,7 +22,7 @@ const router = createRouter({
     {
       path: "/solutions.html",
       component: () => import("../views/Solutions/index.vue"),
-      meta: { title: "新熙科技行业解决方案｜制造业出海、运营商与政企传播", description: "从海外搜索获客、模型调用计量到政策内容溯源，查看行业工作流程、产品组合与实施方式。" },
+      meta: { title: "解决方案与客户案例 - 新熙科技", description: "查看企业如何应用 AI 拓展市场、管理客户、核算成本和审核内容，了解客户案例与行业解决方案。" },
     },
     {
       path: "/technology.html",
@@ -31,8 +31,7 @@ const router = createRouter({
     },
     {
       path: "/cases.html",
-      component: () => import("../views/Cases/index.vue"),
-      meta: { title: "客户案例 - 新熙科技", description: "新熙科技 · 客户案例｜AI 驱动的营销科技公司" },
+      redirect: { path: "/solutions.html", hash: "#applications", query: {} },
     },
     {
       path: "/about.html",

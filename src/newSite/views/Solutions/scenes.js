@@ -8,8 +8,6 @@ export const scenes = [
     "focus": "中国制造",
     "value": "拓展海外市场，持续获取有效商机",
     "consult": "获取制造业出海方案",
-    "more": "查看制造业客户案例",
-    "link": "/cases.html?solution=global#applications",
     "flowTitle": "从全球曝光到海外商机转化",
     "overview": "从海外采购商的第一次搜索，到国际展会上的面对面交流，每一次接触都可能成为新的商机。新信结合海外搜索营销、多语言官网、展会与销售管理，帮助制造企业拓展海外市场，持续获取有效询盘。",
     "pains": [
@@ -135,8 +133,6 @@ export const scenes = [
       ]
     ],
     "consult": "获取运营商解决方案",
-    "more": "查看运营商客户案例",
-    "link": "/cases.html?solution=operator#applications",
     "steps": [
       {
         "name": "AI 服务开通",
@@ -243,8 +239,6 @@ export const scenes = [
       ]
     ],
     "consult": "获取政企传播方案",
-    "more": "查看政企客户案例",
-    "link": "/cases.html?solution=public#applications",
     "steps": [
       {
         "name": "权威知识管理",

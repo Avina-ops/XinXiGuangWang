@@ -76,18 +76,35 @@ const geo = {
   ...general,
   submit: "提交诊断申请",
   label: "REQUEST A GEO AUDIT",
-  title: "申请 GEO 诊断",
-  intro: "提供品牌信息和客户常问的问题，顾问将与您确认目标市场、评估范围与监测平台。",
-  placeholder: "请填写品牌名称、目标市场和客户常问的问题",
+  title: "申请 GEO 品牌诊断",
+  intro: "了解品牌在主流 AI 搜索平台中的认知表现，发现竞争差距与信息优化机会，为下一阶段的品牌建设与营销决策提供参考。",
+  message: "客户常问的典型问题",
+  placeholder: "例如，哪些供应商能在当地提供安装和售后支持？",
   action: "填写诊断申请",
-  formTitle: "填写诊断申请",
-  lead: "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。",
-  preparation: "诊断前需要准备什么？",
+  formTitle: "申请 GEO 品牌诊断",
+  lead: "请提供品牌、目标市场和客户常问的问题，具体诊断范围由顾问与企业确认。",
+  preparation: "诊断重点",
   process: "诊断流程",
   formTag: "GEO AUDIT",
   sentText: "已收到您的诊断申请，我们将与您确认具体需求。",
-  materials: ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"],
-  steps: ["提交品牌信息", "分析 AI 搜索表现", "获取诊断报告", "顾问解读"],
+  materials: ["品牌在主流 AI 搜索平台中的基础表现", "主要竞争品牌对比", "品牌信息准确性", "AI 引用来源初步分析", "优先优化方向建议"],
+  steps: ["提交诊断申请", "确认诊断需求", "开展品牌分析", "获取诊断结果", "专业顾问解读"],
+};
+
+const geoPlan = {
+  ...general,
+  label: "GEO CONSULTATION",
+  title: "咨询 GEO 营销方案",
+  intro: "结合目标市场和品牌现状，与顾问讨论监测、内容优化和阶段复测安排。",
+  action: "填写咨询需求",
+  formTitle: "咨询 GEO 营销方案",
+  formTag: "GEO CONSULTATION",
+  lead: "请说明您的目标市场、主要产品和希望改善的品牌表现。",
+  submit: "提交咨询",
+  preparation: "咨询前可准备哪些信息？",
+  materials: ["品牌官网和产品资料", "目标市场和主要竞品", "客户常问的选型问题"],
+  process: "咨询流程",
+  steps: ["提交咨询", "确认需求", "沟通方案"],
 };
 
 const solutions = {
@@ -119,6 +136,7 @@ const quote = {
 const topics = new Map([
   ["technology", technology],
   ["geo", geo],
+  ["geo-plan", geoPlan],
   ["solutions", solutions],
   ...[partner, career].map(profile => [profile.inquiryTopic, {
     ...profile,
