@@ -1,12 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase,
   Search, Monitor, ChatDotRound, User, Calendar, Refresh, EditPen, CircleCheck,
-  Promotion, Tickets, Phone, Clock, Location, Timer, Postcard, ChatLineRound, Service
+  Promotion, Tickets, Phone, Location, Timer, Postcard, ChatLineRound, Service
 } from '@element-plus/icons-vue'
-import { clouds } from '../../data/products'
+import { catalog } from '../../data/products'
 import SiteFooter from '../../layout/SiteFooter.vue'
 import { filters as caseFilters } from '../Cases/cases'
 import { scenes, sectors } from './scenes'
@@ -32,16 +32,18 @@ const flowIcons = {
     [Phone, Tickets, CircleCheck]
   ]
 }
-const selected = ref([0, 0, 0])
+const selected = ref(scenes.map(() => 0))
 const records = computed(() => scenes.map((s, i) => s.steps[selected.value[i]]))
 
 const route = useRoute()
-const sector = ref(sectors.find(item => item.id === route.query.sector) ?? sectors[0])
+const sector = ref(sectors[0])
+watch(() => route.query.sector, id => {
+  sector.value = sectors.find(item => item.id === id) ?? sectors[0]
+}, { immediate: true })
 const hasCases = computed(() => caseFilters.some(filter => filter.sector === sector.value.id))
 const industryIcons = [OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase]
-const catalog = new Map(clouds.flatMap(cloud => cloud.products.map(product =>
-  [product.name, { ...product, cloud: cloud.id }])))
-const recommended = computed(() => sector.value.products.map(name => catalog.get(name)))
+const productsByName = new Map(catalog.map(product => [product.name, product]))
+const recommended = computed(() => sector.value.products.map(name => productsByName.get(name)))
 const expanded = ref(false)
 </script>
 

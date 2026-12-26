@@ -205,3 +205,6 @@ export const clouds = [
     ],
   },
 ];
+
+export const catalog = clouds.flatMap(cloud => cloud.products);
+export const productsById = new Map(catalog.map(product => [product.icon, product]));

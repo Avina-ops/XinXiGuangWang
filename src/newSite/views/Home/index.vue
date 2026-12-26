@@ -20,7 +20,7 @@
       </div>
     </div>
     <div class="hero-stats">
-      <HeroStats />
+      <HeroStats :stats="stats" />
     </div>
   </section>
 
@@ -266,15 +266,22 @@
 import PainPoints from "./PainPoints.vue";
 import GeoInsights from "./GeoInsights.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
-import HeroStats from "./HeroStats.vue";
+import HeroStats from "../../layout/HeroStats.vue";
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
-
 import { cases } from "../Cases/cases";
+
+const stats = [
+  { value: 14, unit: "+", label: "主流 AI ", tail: "引擎覆盖" },
+  { value: 60, unit: "+", label: "建站", tail: "语种支持" },
+  { value: 4, label: "核心", tail: "业务能力" },
+  { value: 6, label: "GEO ", tail: "服务环节" },
+  { value: 12, label: "标准化", tail: "产品" },
+];
 
 const partners = cases.filter((item, index) =>
   cases.findIndex(entry => entry.industry === item.industry) === index

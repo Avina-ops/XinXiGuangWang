@@ -1,7 +1,7 @@
 <template>
   <div class="hero-stats-inner">
     <div v-for="stat in stats" :key="stat.tail" class="hero-stat">
-      <div class="hero-stat-num"><span>{{ stat.display || countUp(stat.value) }}</span>{{ stat.unit }}</div>
+      <div class="hero-stat-num"><span>{{ stat.display ?? countUp(stat.value) }}</span>{{ stat.unit }}</div>
       <div class="hero-stat-label">{{ stat.label }}<span>{{ stat.tail }}</span></div>
     </div>
   </div>
@@ -10,12 +10,7 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
 
-const stats = [
-  { value: 3, label: "", tail: "大业务云" },
-  { value: 4, label: "", tail: "种服务版本" },
-  { value: 12, label: "", tail: "款产品" },
-  { display: "N+", label: "", tail: "个组合方案" },
-];
+defineProps({ stats: { type: Array, required: true } });
 
 const statProgress = ref(1);
 const countUp = target => Math.floor(target * statProgress.value);

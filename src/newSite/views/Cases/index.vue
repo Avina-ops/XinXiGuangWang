@@ -232,12 +232,6 @@ const reasons = [
   }
 }
 
-.browse {
-  display: inline-block;
-  color: #b3e4ff;
-  margin-top: 24px;
-  font-weight: 600;
-}
 
 .directory {
   background:

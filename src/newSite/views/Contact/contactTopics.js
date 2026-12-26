@@ -1,5 +1,5 @@
-export const partner = {
-  topic: "partner",
+const partner = {
+  inquiryTopic: "partner",
   tag: "BUSINESS PARTNERSHIPS",
   title: "商务合作",
   intro: "欢迎技术伙伴、渠道伙伴与行业服务机构联系新熙，共同探索产品集成、市场拓展与联合服务。",
@@ -17,8 +17,8 @@ export const partner = {
   steps: ["提交意向", "需求评估", "业务沟通", "商议合作方案"],
 };
 
-export const career = {
-  topic: "career",
+const career = {
+  inquiryTopic: "career",
   tag: "CAREERS",
   title: "加入我们",
   intro: "我们欢迎关注人工智能与营销科技的专业人才，与产品研发、行业咨询及数字运营团队共同成长。",
@@ -35,3 +35,101 @@ export const career = {
   process: "人才沟通流程",
   steps: ["登记意向", "岗位匹配", "意向沟通", "安排面试"],
 };
+
+const general = {
+  submit: "提交预约",
+  label: "GET IN TOUCH",
+  title: "携手同行，探索增长新可能",
+  intro: "从业务咨询、产品体验到战略合作，期待与您携手，以专业的技术能力与服务经验，共同开拓更广阔的商业空间。",
+  placeholder: "请简要描述您的业务需求或场景",
+  action: "预约产品演示",
+  formTitle: "预约产品演示",
+  lead: "填写以下信息，我们将安排专业顾问与您联系，为您定制专属方案。",
+  direction: "关注的产品 / 方案",
+  preparation: "演示前需要准备什么？",
+  process: "预约流程",
+  formTag: "BOOK A DEMO",
+  sentText: "已收到您的预约申请，顾问将在 24 小时内与您联系。",
+  materials: ["公司所属行业和主要业务", "希望了解的产品或方案", "演示中希望解决的具体问题"],
+  steps: ["提交预约信息", "确认业务需求", "约定演示时间", "产品演示与答疑"],
+};
+
+const technology = {
+  ...general,
+  options: ["企业智能体建设", "企业知识库建设", "系统集成与接口对接", "私有化部署", "AI 成本与安全治理"],
+  label: "TECHNICAL CONSULTATION",
+  title: "预约技术交流",
+  intro: "结合企业现有系统、数据管理与部署要求，与技术团队共同梳理接入方式和实施路径。",
+  placeholder: "请简述现有系统、对接需求或部署条件",
+  action: "填写技术需求",
+  formTitle: "预约技术交流",
+  lead: "请选择交流方向，并简要说明现有业务系统和希望解决的技术问题。",
+  direction: "技术交流方向",
+  preparation: "交流前需要准备什么？",
+  process: "技术交流流程",
+  formTag: "TECHNICAL CONSULTATION",
+  materials: ["现有业务系统与接入方式", "知识与数据管理要求", "部署环境及预期目标"],
+  steps: ["提交技术需求", "确认系统环境", "约定交流时间", "讨论实施路径"],
+};
+
+const geo = {
+  ...general,
+  submit: "提交诊断申请",
+  label: "REQUEST A GEO AUDIT",
+  title: "申请 GEO 诊断",
+  intro: "提供品牌信息和客户常问的问题，顾问将与您确认目标市场、评估范围与监测平台。",
+  placeholder: "请填写品牌名称、目标市场和客户常问的问题",
+  action: "填写诊断申请",
+  formTitle: "填写诊断申请",
+  lead: "请在需求描述中提供品牌名称、目标市场和一个典型问题，便于确认诊断范围。",
+  preparation: "诊断前需要准备什么？",
+  process: "诊断流程",
+  formTag: "GEO AUDIT",
+  sentText: "已收到您的诊断申请，我们将与您确认具体需求。",
+  materials: ["品牌名称与官网或产品资料", "目标市场和主要服务语言", "客户在选购时常问的问题"],
+  steps: ["提交品牌信息", "分析 AI 搜索表现", "获取诊断报告", "顾问解读"],
+};
+
+const solutions = {
+  ...general,
+  submit: "提交咨询",
+  label: "INDUSTRY SOLUTIONS",
+  title: "咨询行业解决方案",
+  intro: "介绍您所在的行业与业务目标，顾问将结合现有流程与系统环境，为您提供实施建议。",
+  action: "填写咨询需求",
+  formTitle: "咨询行业解决方案",
+  preparation: "咨询前需要准备什么？",
+  process: "咨询流程",
+  formTag: "INDUSTRY SOLUTIONS",
+  sentText: "已收到您的咨询，顾问将与您联系。",
+  materials: ["行业与主要业务", "当前流程与系统环境", "希望解决的问题与预期目标"],
+  steps: ["提交行业需求", "梳理业务流程", "沟通实施建议", "确认服务范围"],
+};
+
+const quote = {
+  ...general,
+  label: "REQUEST A QUOTE",
+  title: "咨询方案报价",
+  intro: "提交您关注的产品、版本与业务需求，便于顾问准备报价沟通。",
+  action: "填写报价需求",
+  formTitle: "提交报价需求",
+  steps: ["提交业务需求", "确认业务范围", "沟通报价内容", "确定服务方案"],
+};
+
+const topics = new Map([
+  ["technology", technology],
+  ["geo", geo],
+  ["solutions", solutions],
+  ...[partner, career].map(profile => [profile.inquiryTopic, {
+    ...profile,
+    label: profile.tag,
+    formTag: profile.tag,
+    formTitle: profile.title,
+    sentText: profile.sent,
+  }]),
+]);
+
+export function getContactContent({ topic, intent }) {
+  const content = topics.get(topic) ?? (intent === "quote" ? quote : general);
+  return { ...content, showGeneralBanner: content === general };
+}

@@ -1,21 +1,21 @@
 <template>
   <SiteNavigation />
-  <main id="site-content" ref="main" :class="{ screens: $route.meta.screens }">
-    <RouterView :key="route.path === '/contact.html' ? route.query.topic || 'contact' : route.path" />
+  <main id="site-content" ref="main" class="screens">
+    <RouterView :key="pageKey" />
   </main>
-  <SectionNav v-if="main && route.meta.screens" :root="main" />
-  <SiteFooter v-if="!route.meta.embedFooter" />
+  <SectionNav v-if="main" :root="main" />
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { computed, ref, onMounted, onUnmounted } from "vue";
 import { useRoute } from "vue-router";
 import { observeEntrances } from "./entrances";
 import SiteNavigation from "./layout/SiteNavigation.vue";
 import SectionNav from "./layout/SectionNav.vue";
-import SiteFooter from "./layout/SiteFooter.vue";
 
 const route = useRoute();
+// 查询参数决定表单初值，页内锚点跳转时保留已填写的内容。
+const pageKey = computed(() => route.path === "/contact.html" ? route.fullPath.split("#")[0] : route.path);
 const main = ref(null);
 let disconnect;
 onMounted(() => {

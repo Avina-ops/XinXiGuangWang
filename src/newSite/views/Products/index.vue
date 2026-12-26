@@ -14,7 +14,7 @@
       <ProductOrbit />
     </div>
     <div class="hero-stats">
-      <ProductStats />
+      <HeroStats :stats="stats" />
     </div>
   </section>
 
@@ -182,10 +182,18 @@ import { plans } from "../../data/plans";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import ProductOrbit from "./ProductOrbit.vue";
 import ProductGuide from "./ProductGuide.vue";
-import ProductStats from "./ProductStats.vue";
+import HeroStats from "../../layout/HeroStats.vue";
 import PageContact from "../../layout/PageContact.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 import { clouds } from "../../data/products";
+import { combinations } from "../../data/combinations";
+
+const stats = [
+  { value: 3, label: "", tail: "大业务云" },
+  { value: 4, label: "", tail: "种服务版本" },
+  { value: 12, label: "", tail: "款产品" },
+  { display: "N+", label: "", tail: "个组合方案" },
+];
 const selection = ref(null);
 const questions = [
   ["已经有官网，想提高 AI 搜索可见度，可以从哪里开始？", "先选几个买家常问的问题，用全栈 GEO 智擎查看回答中是否提到您的品牌、引用了哪些页面。再对照现有官网，判断哪些产品参数、应用案例或常见问题需要补充。"],
@@ -200,7 +208,6 @@ const planIcons = {
   global: Ship,
   enterprise: OfficeBuilding,
 };
-import { combinations } from "../../data/combinations";
 const order = ["01", "07", "06", "03", "02", "04", "05"];
 const displayClouds = clouds.map(cloud => cloud.id !== "cloud1" ? cloud : {
   ...cloud,

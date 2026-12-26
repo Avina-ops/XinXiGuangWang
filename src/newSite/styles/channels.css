@@ -15,10 +15,6 @@
   max-width: 640px;
   font-size: 16px;
 }
-.breadcrumb span {
-  color: var(--cyan-bright);
-  margin-left: 8px;
-}
 .channel-contact {
   color: white;
   background: linear-gradient(110deg, #203988, #2563eb, #079bc0);

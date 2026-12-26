@@ -36,8 +36,7 @@
 }
 @media (max-width: 720px) {
   .original-link,
-  .nav-cta svg,
-  .breadcrumb {
+  .nav-cta svg {
     display: none;
   }
   .nav-cta {

@@ -1,9 +1,8 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
-import { clouds } from "../../data/products";
+import { productsById } from "../../data/products";
 
 defineEmits(["select"]);
-const products = clouds.flatMap(cloud => cloud.products);
 const heading = "您想先解决哪个业务问题？";
 let total = heading.length;
 const rows = [
@@ -18,7 +17,7 @@ const rows = [
   const start = total;
   total += question.length;
   const links = ids.map(id => {
-    const { name } = products.find(product => product.icon === id);
+    const { name } = productsById.get(id);
     const offset = total;
     total += name.length;
     return { id, name, offset };

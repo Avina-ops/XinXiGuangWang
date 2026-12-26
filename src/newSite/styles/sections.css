@@ -121,7 +121,7 @@ section {
   color: #165cc9;
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 700;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
   line-height: 1.4;
 }
 .page-banner-title,
@@ -135,7 +135,6 @@ section {
   color: var(--cyan-bright);
   font-size: 0.68em;
 }
-.breadcrumb,
 .news-date,
 .product-en,
 .sku-sub,
@@ -143,9 +142,6 @@ section {
 .news-excerpt {
   color: var(--text-dim);
   font-size: 14px;
-}
-.breadcrumb a {
-  margin-right: 10px;
 }
 .cta-btns,
 .product-tags {
@@ -199,7 +195,6 @@ section {
 }
 .product-name,
 .sku-name,
-.suite-title,
 .news-title,
 .nm {
   font-size: 20px;
