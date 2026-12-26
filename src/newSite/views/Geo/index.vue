@@ -33,7 +33,7 @@ async function exitExample() {
   trigger.value.closest('section').scrollIntoView({ block: 'start', behavior: 'instant' })
   trigger.value.focus({ preventScroll: true })
 }
-import { Monitor, Histogram, Connection, TrendCharts, Reading, Search } from '@element-plus/icons-vue'
+import { Monitor, Histogram, Connection, TrendCharts, Reading, Search, Share, EditPen, Promotion, DataAnalysis, Warning, Tickets, DocumentAdd, DocumentChecked, DataLine, RefreshRight } from '@element-plus/icons-vue'
 import { chapters, comparison, capabilities, architecture, advantages, workflow, metrics, results, faqs, closing } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
@@ -44,6 +44,17 @@ const icons = [Monitor, Search, TrendCharts, Reading, Connection, Histogram]
 const openAdvantage = ref(0)
 const aliases = { 'geo-hero': 'engines', practice: 'scenarios', avi: 'report' }
 const stages = workflow.filter(([stage]) => stage)
+// 闭环五环：每环一个节点图标，下方卡片承载该环的两步动作
+const stageIcons = [Search, Share, EditPen, Promotion, DataAnalysis]
+const stepIcons = [Warning, Search, TrendCharts, Tickets, DocumentAdd, DocumentChecked, Promotion, DataLine, Histogram, RefreshRight]
+const flowStages = stages.map(([name], i) => ({
+  name,
+  icon: stageIcons[i],
+  steps: workflow.slice(i * 2, i * 2 + 2).map(([, step, detail], j) => {
+    const [num, ...title] = step.split(' ')
+    return { num, title: title.join(' '), detail, icon: stepIcons[i * 2 + j] }
+  }),
+}))
 const geoInterest = { path: '/contact.html', query: { interest: '全栈 GEO 智擎', intent: 'demo' }, hash: '#book' }
 // 首屏底部：已覆盖的 AI 引擎
 const engines = [
@@ -158,21 +169,36 @@ const engines = [
           </li>
         </ul>
 
-        <div v-else-if="part.id === 'geo-flow'" class="cycle">
-          <div class="wheel reveal" aria-hidden="true">
-            <strong>GEO<br>智能营销闭环</strong>
-            <span v-for="([name], i) in stages" :key="name" :style="{ '--angle': i * 72 + 'deg' }">{{ name }}</span>
+        <div v-else-if="part.id === 'geo-flow'" class="flow">
+          <div class="flow-rail reveal" aria-hidden="true">
+            <i class="flow-rail-down"></i>
+            <i class="flow-rail-up"></i>
+            <span class="flow-rail-label">持续优化</span>
           </div>
-          <ol>
-            <li v-for="([name], i) in stages" :key="name" class="reveal">
-              <h3>{{ name }}</h3>
-              <div>
-                <p v-for="[, step, detail] in workflow.slice(i * 2, i * 2 + 2)" :key="step">
-                  <strong>{{ step }}</strong>{{ detail }}
-                </p>
-              </div>
+          <ol class="flow-stages reveal">
+            <li v-for="(stage, i) in flowStages" :key="stage.name">
+              <span class="flow-tile">
+                <component :is="stage.icon" aria-hidden="true" />
+              </span>
+              <h3>{{ stage.name }}</h3>
+              <svg v-if="i < flowStages.length - 1" class="flow-arrow" viewBox="0 0 46 12" aria-hidden="true">
+                <path d="M1 6h40" />
+                <path d="m36.4 1.6 4.7 4.4-4.7 4.4" />
+              </svg>
             </li>
           </ol>
+          <div class="flow-cards">
+            <article v-for="stage in flowStages" :key="stage.name" class="reveal">
+              <div v-for="step in stage.steps" :key="step.num" class="flow-step">
+                <h4 class="flow-step-title">
+                  <span class="flow-step-num">{{ step.num }}</span>
+                  <component :is="step.icon" class="flow-step-icon" aria-hidden="true" />
+                  <span>{{ step.title }}</span>
+                </h4>
+                <p>{{ step.detail }}</p>
+              </div>
+            </article>
+          </div>
         </div>
 
         <template v-else-if="part.id === 'geo-evaluation'">
@@ -505,8 +531,9 @@ const engines = [
 }
 
 #site-content #practice {
-  height: 100dvh;
-  min-height: 0;
+  height: auto;
+  min-height: 100dvh;
+  min-height: 100svh;
   box-sizing: border-box;
   padding-block: calc(var(--header-height) + 2dvh) 2dvh;
   grid-template-rows: minmax(0, 1fr);
@@ -516,9 +543,8 @@ const engines = [
 
 #practice .container {
   display: grid;
-  grid-template-rows: auto minmax(0, auto);
+  grid-template-rows: auto auto;
   align-content: center;
-  min-height: 0;
   margin-block: 0;
 }
 
@@ -1150,9 +1176,201 @@ small {
   object-fit: contain;
 }
 
-#capabilities,
-#geo-flow {
+#capabilities {
   background: #f5f9ff;
+}
+
+/* 闭环屏：顶部回流线（持续优化）+ 五段流程节点 + 五张双步骤卡片 */
+#geo-flow {
+  background: linear-gradient(180deg, #f4f8ff 0%, #eef5ff 100%);
+}
+
+.flow {
+  --flow-gap: clamp(10px, 1.1vw, 18px);
+  --flow-bg: #f4f8ff;
+  width: 100%;
+  max-width: 1420px;
+  margin-inline: auto;
+}
+
+.flow-rail {
+  position: relative;
+  height: clamp(26px, 3.6vh, 42px);
+  margin-top: clamp(8px, 1.4vh, 14px);
+}
+
+/* 顶部长横线：从最后一环上方向左回到第一环上方 */
+.flow-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc((100% - 4 * var(--flow-gap)) / 10);
+  right: calc((100% - 4 * var(--flow-gap)) / 10);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a9c6ed, #c6dbf5);
+}
+
+.flow-rail-down,
+.flow-rail-up {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #a9c6ed, #8fb4e6);
+}
+
+/* 左侧下行支路：箭头落在第一环节点上方 */
+.flow-rail-down {
+  bottom: -2px;
+  left: calc((100% - 4 * var(--flow-gap)) / 10);
+  transform: translateX(-50%);
+}
+
+.flow-rail-down::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #86ade3;
+  border-bottom: 2px solid #86ade3;
+  transform: translate(-50%, 0) rotate(45deg);
+}
+
+/* 右侧上行支路：从最后一环节点一侧接出 */
+.flow-rail-up {
+  right: calc((100% - 4 * var(--flow-gap)) / 10);
+  height: calc(100% + 4px);
+  transform: translateX(50%);
+  background: linear-gradient(180deg, #c6dbf5, #a9c6ed);
+}
+
+.flow-rail-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding-inline: clamp(10px, 1.1vw, 18px);
+  background: var(--flow-bg);
+  color: #17376b;
+  font-size: clamp(13px, 0.95vw, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.flow-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--flow-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-stages li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 0.75vw, 13px);
+}
+
+.flow-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 3.7vw, 56px);
+  height: clamp(42px, 3.7vw, 56px);
+  border: 1px solid #e7effb;
+  border-radius: clamp(11px, 1vw, 15px);
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(31, 86, 168, 0.09);
+  color: #2b6ae0;
+}
+
+.flow-tile svg {
+  width: 50%;
+  height: 50%;
+}
+
+.flow-stages h3 {
+  margin: 0;
+  color: #0f2a52;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.flow-arrow {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--flow-gap) / 2);
+  width: clamp(26px, 3vw, 50px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: #8fb3e6;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.flow-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--flow-gap);
+  margin-top: clamp(16px, 2.6vh, 30px);
+}
+
+.flow-cards article {
+  min-width: 0;
+  padding: clamp(16px, 1.7vw, 24px) clamp(13px, 1.15vw, 19px);
+  border: 1px solid #e6eefb;
+  border-radius: clamp(12px, 1vw, 16px);
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(24, 74, 152, 0.07);
+}
+
+.flow-step+.flow-step {
+  margin-top: clamp(12px, 1.7vh, 18px);
+  padding-top: clamp(12px, 1.7vh, 18px);
+  border-top: 1px dashed #c9dbf2;
+}
+
+.flow-step-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 0.45vw, 8px);
+  margin: 0;
+  color: #10294e;
+  font-size: clamp(13.5px, 1vw, 16.5px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.flow-step-num {
+  flex: none;
+  font-family: var(--font-en);
+  letter-spacing: 0.02em;
+}
+
+.flow-step-icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  color: #2f6fe0;
+}
+
+.flow-step p {
+  margin: clamp(5px, 0.7vh, 8px) 0 0;
+  color: #66788f;
+  font-size: clamp(12.5px, 0.92vw, 15px);
+  line-height: 1.72;
+  text-wrap: pretty;
 }
 
 #capabilities .benefits {
@@ -1193,123 +1411,81 @@ small {
   color: #165cc9;
 }
 
-/* 鼠标悬停时保留说明的自然高度，避免整屏重新居中或相邻行移动。 */
-@media (any-hover: hover) {
-  .advantages .expand-panel[inert] {
-    grid-template-rows: 1fr;
-  }
 
-  .advantages .expand-panel {
-    transition-property: opacity;
-  }
-
-  .advantages .row-head {
-    padding-block: clamp(8px, 1.2dvh, 14px);
-  }
-
-  .advantages .answer {
-    line-height: 1.55;
-    padding-bottom: 10px;
-  }
-}
-
-.cycle {
-  display: grid;
-  grid-template-columns: 36% 1fr;
-  align-items: center;
-  gap: 6%;
-}
-
-.wheel {
-  position: relative;
-  width: 72%;
-  max-width: 380px;
-  aspect-ratio: 1;
-  container-type: inline-size;
-  margin: 40px auto;
-  border-radius: 50%;
-  border: 2px solid #75a6ef;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  background: radial-gradient(circle, #deebff 46%, transparent 47%);
-  color: #165cc9;
-  font-size: clamp(18px, 1.6vw, 26px);
-}
-
-.wheel span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-50cqw) rotate(calc(-1 * var(--angle)));
-  background: #165cc9;
-  color: white;
-  white-space: nowrap;
-  font-size: 15px;
-  padding: 8px 13px;
-  border-radius: 32px;
-}
-
-.wheel span::after {
-  content: ' ↻';
-}
-
-.cycle ol {
-  padding: 0;
-  margin: 0;
-}
-
-.cycle li {
-  display: grid;
-  grid-template-columns: 7em 1fr;
-  align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid #cfdef2;
-}
-
-.cycle h3 {
-  font-size: 18px;
-  color: #165cc9;
-}
-
-.cycle p {
-  margin: 0;
-  line-height: 1.9;
-  font-size: 15px;
-  color: #48607d;
-}
-
-.cycle p strong {
-  color: #10294e;
-  margin-right: 12px;
-}
 
 @media (max-width: 900px) {
   .brand-orbit {
     display: none;
   }
 
-  .cycle {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
   .advantages {
     grid-template-columns: 1fr;
   }
 
-  .cycle li {
+  /* 移动端：回流线收起，五环改为胶囊序列，卡片单列排布 */
+  .flow-rail {
+    display: none;
+  }
+
+  .flow-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 8px;
+  }
+
+  .flow-stages li {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 5px 14px 5px 5px;
+    border: 1px solid #e4eefb;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .flow-stages h3 {
+    font-size: 15px;
+  }
+
+  .flow-tile {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: #edf4ff;
+    box-shadow: none;
+  }
+
+  .flow-tile svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .flow-arrow {
+    display: none;
+  }
+
+  .flow-cards {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 12px;
+    margin-top: 16px;
   }
 
-  .wheel {
-    max-width: 250px;
+  .flow-cards article {
+    padding: 16px 18px;
   }
 
-  .wheel span {
-    font-size: 13px;
-    padding: 6px 8px;
+  .flow-step-title {
+    font-size: 15px;
+  }
+
+  .flow-step p {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .flow-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

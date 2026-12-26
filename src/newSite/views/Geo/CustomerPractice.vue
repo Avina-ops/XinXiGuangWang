@@ -15,7 +15,6 @@ import { applications } from './content'
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.6dvh, 18px);
-  overflow: auto;
   --subheading-size: clamp(17px, min(1.55vw, 2.5dvh), 24px);
 }
 
@@ -44,6 +43,8 @@ h3 {
     grid-auto-flow: column;
     grid-auto-columns: 46%;
     grid-template-rows: repeat(2, auto);
+    overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
   }
 

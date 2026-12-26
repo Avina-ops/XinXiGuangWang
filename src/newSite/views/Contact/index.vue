@@ -36,7 +36,7 @@
           <label v-if="!isCareer">所属行业
             <select v-model="industry" name="industry">
               <option value="">请选择行业</option>
-              <option v-for="item in industries" :key="item">{{ item }}</option>
+              <option v-for="item in industries" :key="item" :value="item">{{ item }}</option>
             </select>
           </label>
           <template v-if="isGeo">
@@ -49,7 +49,7 @@
           <label v-else>{{ content.direction }}
             <select v-model="interest" name="interest">
               <option value="">请选择</option>
-              <option v-for="item in interests" :key="item">{{ item }}</option>
+              <option v-for="item in interests" :key="item" :value="item">{{ item }}</option>
             </select>
           </label>
           <label class="form-full">{{ content.message || "需求描述" }}
@@ -90,7 +90,7 @@
             <strong>{{ content.process }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-              }}</span>{{ step }}</li>
+                  }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -120,7 +120,7 @@ import { plans } from "../../data/plans";
 import PageBanner from "../../layout/PageBanner.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 
-const industries = ["制造业", "消费零售", "医疗健康", "教育培训", "本地生活", "商务服务", "政企 / 央国企", "其他"];
+const industries = ["制造业", "工业制造", "消费零售", "医疗健康", "教育培训", "本地生活", "商务服务", "政企 / 央国企", "其他"];
 const solutionNames = new Map([
   ["global", "中国制造全球出海"],
   ["operator", "通信运营商 AI 经营"],
@@ -156,8 +156,8 @@ const contactInfo = [
 ];
 
 const industry = ref(new Map([
-  ["manufacturing", "制造业"], ["retail", "消费零售"], ["healthcare", "医疗健康"],
-  ["education", "教育培训"], ["local", "本地生活"], ["business", "商务服务"]
+  ["manufacturing", "工业制造"], ["retail", "消费零售"], ["healthcare", "医疗健康"],
+  ["education", "教育培训"], ["local", "本地生活"], ["business", "商务服务"], ["other", "其他"]
 ]).get(route.query.sector) ?? "");
 const isGeo = route.query.topic === "geo";
 const isGeoPlan = route.query.topic === "geo-plan";
@@ -166,16 +166,18 @@ const submitLabel = content.submit + " →";
 const bookLink = { path: route.path, query: route.query, hash: "#book" };
 const solution = solutionNames.get(route.query.solution);
 const requested = interests.includes(route.query.interest) ? route.query.interest : "";
-const interest = ref(isGeo || isGeoPlan ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? solution ?? requested);
+const interest = ref(isGeo || isGeoPlan ? "全栈 GEO 智擎" : plans.find(plan => plan.id === route.query.plan)?.name ?? (isTech ? requested : solution ?? requested));
 const sector = new Map([["b2b", "B2B 企业"], ["export", "出海品牌"], ["local", "本地生活"], ["ecommerce", "跨境电商"], ["professional", "专业服务"], ["enterprise", "大型企业"]]).get(route.query.industry);
 const market = new Map([["domestic", "国内市场"], ["global", "海外市场"]]).get(route.query.market);
 const project = route.query.project;
-const initialMessage = isGeo ? ""
-  : typeof project === "string" && project.length <= 60 ? "想咨询与「" + project + "」类似的项目。" : "";
+const initialMessage = isGeo ? "" : [
+  isTech && solution && "希望交流的方案：" + solution,
+  typeof project === "string" && project.length <= 60 && "想咨询与「" + project + "」类似的项目。",
+].filter(Boolean).join("\n");
 const status = ref("");
 const excess = ref(0);
 const geoDemo = requested === "全栈 GEO 智擎" && route.query.intent === "demo";
-const includeContact = inquiryTopic || isGeo || isGeoPlan || geoDemo;
+const includeContact = inquiryTopic || isGeo || isGeoPlan || geoDemo || isSolution || isTech || route.query.intent === "demo";
 
 async function submit(event) {
   if (status.value === "sending") return;
@@ -185,6 +187,7 @@ async function submit(event) {
     includeContact && data.company && "公司名称：" + data.company,
     includeContact && data.email && "电子邮箱：" + data.email,
     isTech && "预约技术交流",
+    !geoDemo && route.query.intent === "demo" && "预约产品演示",
     isGeo && "申请 GEO 诊断",
     isGeoPlan && "咨询 GEO 营销方案",
     geoDemo && "预约 GEO 平台演示",

@@ -6,30 +6,55 @@ import {
 } from '@element-plus/icons-vue'
 import { catalog } from '../../data/products'
 import SiteFooter from '../../layout/SiteFooter.vue'
-import { cases } from '../Cases/cases'
+import { cases, filters } from '../Cases/cases'
 import { scenes, sectors } from './scenes'
-
-const stories = [...cases].sort((a, b) => a.displayOrder - b.displayOrder)
-const active = ref(null)
-function closeScene(id) {
-  if (active.value === id) active.value = null
-}
 
 const route = useRoute()
 const sector = ref(sectors[0])
-watch(() => route.query.sector, id => {
-  sector.value = sectors.find(item => item.id === id) ?? sectors[0]
-}, { immediate: true })
+const context = ref({})
+const selection = ref(Object.fromEntries(scenes.map(scene => [scene.id, 0])))
+const combo = ref(null)
+const expanded = ref(false)
+const filter = ref(filters[0].name)
+const stories = computed(() => cases.filter(item => filter.value === filters[0].name || item.industry === filter.value))
 const industryIcons = [OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase]
 const productsByName = new Map(catalog.map(product => [product.name, product]))
 const recommended = computed(() => sector.value.products.map(name => productsByName.get(name)))
-const expanded = ref(false)
+
+function chooseSector(item) {
+  sector.value = item
+  context.value = { sector: item.id }
+}
+function chooseAbility(scene, i) {
+  selection.value[scene.id] = i
+  context.value = { solution: scene.id }
+}
+function projectContext(item) {
+  const { sector, solution } = filters.find(entry => entry.name === item.industry)
+  return { sector, solution, project: item.headline }
+}
+function contact(details, topic = 'solutions') {
+  const mode = topic === 'demo' ? { intent: 'demo' } : { topic }
+  return { path: '/contact.html', query: { ...details, ...mode }, hash: '#book' }
+}
+function productLink(product) {
+  return { path: '/products.html', query: { sector: sector.value.id }, hash: '#product-' + product.icon }
+}
+watch(() => route.fullPath, () => {
+  const scene = scenes.find(item => '#' + item.id === route.hash)
+  const item = sectors.find(entry => entry.id === route.query.sector)
+  if (scene) context.value = { solution: scene.id }
+  else if (item) chooseSector(item)
+}, { immediate: true })
 </script>
 
 <template>
   <section id="solutions-hero" class="panel night brand-hero">
     <div class="hero-photo" aria-hidden="true">
-      <div class="hero-photo-img" :style="{ backgroundImage: 'url(/website/' + scenes[2].image + '.webp)' }"></div>
+      <div class="hero-photo-img">
+        <div v-for="scene in scenes" :key="scene.id"
+          :style="{ backgroundImage: 'url(/website/' + scene.image + '.webp)' }"></div>
+      </div>
     </div>
     <svg class="hero-network" viewBox="0 0 640 440" aria-hidden="true">
       <defs>
@@ -92,31 +117,13 @@ const expanded = ref(false)
     </svg>
     <div class="wrap">
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
-      <h1 class="page-banner-title reveal">让 AI 走进业务现场<br>解决企业真正关心的问题</h1>
+      <h1 class="page-banner-title reveal">面向千行百业的<br>智能增长解决方案</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc reveal">从海外询盘跟进到门店营销，从 AI 服务计费到政策解读，看看不同团队如何用 AI 处理日常业务。</p>
+      <p class="page-banner-desc reveal">立足全球视野与本土实践，新熙融合人工智能、营销科技与行业经验，面向不同行业的经营特点与发展需求，提供从市场拓展、品牌建设到客户经营与业务管理的数智化解决方案。
+      </p>
       <div class="banner-actions">
-        <RouterLink class="btn btn-lg btn-primary" to="#applications">查看客户案例</RouterLink>
+        <RouterLink class="btn btn-lg btn-primary" to="#classics">探索行业解决方案</RouterLink>
         <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=solutions#book">咨询解决方案</RouterLink>
-      </div>
-    </div>
-  </section>
-
-  <section id="applications" class="panel stories">
-    <div class="wrap">
-      <header class="case-heading reveal">
-        <small class="sec-tag">CUSTOMER STORIES</small>
-        <h2>客户案例</h2>
-        <div class="heading-rule" aria-hidden="true"></div>
-      </header>
-      <div class="story-grid">
-        <article v-for="item in stories" :key="item.displayOrder" class="story reveal">
-          <div class="client" :style="{ color: item.color }">
-            <component :is="item.icon" aria-hidden="true" />{{ item.clientType }}
-          </div>
-          <h3>{{ item.headline }}</h3>
-          <p>{{ item.summary }}</p>
-        </article>
       </div>
     </div>
   </section>
@@ -124,26 +131,64 @@ const expanded = ref(false)
   <section id="classics" class="panel classics">
     <div class="wrap">
       <header class="case-heading reveal">
-        <small class="sec-tag">FEATURED CASES</small>
-        <h2>经典案例</h2>
+        <small class="sec-tag">INDUSTRY OVERVIEW</small>
+        <h2>多元行业需求，一体化智能解决方案</h2>
         <div class="heading-rule" aria-hidden="true"></div>
+        <p class="solution-intro">从全球市场拓展到本土业务经营，从品牌传播到客户服务，新熙将产品能力与行业专业知识相结合，为不同领域、不同发展阶段的企业提供适配业务需求的解决方案。</p>
       </header>
       <div class="classic-grid">
-        <button v-for="scene in scenes" :key="scene.id" :id="scene.id" type="button" class="classic"
-          :aria-expanded="active === scene.id" @pointerenter="$event.pointerType === 'mouse' && (active = scene.id)"
-          @pointerleave="$event.pointerType === 'mouse' && closeScene(scene.id)"
-          @click="active = active === scene.id ? null : scene.id" @blur="closeScene(scene.id)"
-          @keydown.esc="closeScene(scene.id)">
-          <img :src="'/website/' + scene.image + '.webp'" alt="" loading="lazy" />
-          <strong>{{ scene.name }}</strong>
-          <span class="brief" :aria-hidden="active === scene.id">{{ scene.value }}</span>
-          <span class="details" :aria-hidden="active !== scene.id">
-            <b>行业痛点</b>{{ scene.pains.join('；') }}。
-            <b>核心解决能力</b>{{scene.capabilities.map(([name]) => name).join(' · ')}}
-            <b>业务流程</b>{{scene.steps.map(step => step.name).join(' → ')}}
-          </span>
-          <span class="hint">{{ active === scene.id ? '收起详情 −' : '查看详情 ＋' }}</span>
-        </button>
+        <RouterLink v-for="scene in scenes" :key="scene.id" :to="'#' + scene.id" class="overview-link reveal">
+          <img :src="'/website/' + scene.image + '.webp'" alt="" loading="lazy">
+          <h3>{{ scene.name }}</h3>
+          <p>{{ scene.direction }}</p>
+          <strong>{{ scene.action }} →</strong>
+        </RouterLink>
+      </div>
+      <nav class="shortcuts" aria-label="更多行业入口">
+        <RouterLink v-for="item in sectors" :key="item.id" :to="{ query: { sector: item.id }, hash: '#industries' }"
+          @click="chooseSector(item)">{{ item.name }} ↗</RouterLink>
+      </nav>
+    </div>
+  </section>
+
+  <section v-for="scene in scenes" :key="scene.id" :id="scene.id" class="panel featured"
+    :class="{ night: scene.id === 'operator' }">
+    <div class="wrap">
+      <header class="case-heading reveal">
+        <small class="sec-tag">{{ scene.name }}</small>
+        <h2>{{ scene.title }}</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+        <p class="solution-intro">{{ scene.intro }}</p>
+      </header>
+      <div class="feature-body">
+        <div class="diagram reveal" :style="{ backgroundImage: 'url(/website/' + scene.image + '.webp)' }">
+          <div :key="selection[scene.id]" aria-live="polite">
+            <strong>{{ scene.abilities[selection[scene.id]].name }}</strong>
+            <ol>
+              <li v-for="step in scene.abilities[selection[scene.id]].flow" :key="step">{{ step }}</li>
+            </ol>
+            <p>{{ scene.abilities[selection[scene.id]].delivery }}</p>
+          </div>
+        </div>
+        <div class="abilities reveal">
+          <div v-for="(ability, i) in scene.abilities" :key="ability.name">
+            <button type="button" :aria-expanded="selection[scene.id] === i" :aria-controls="scene.id + i"
+              @click="chooseAbility(scene, i)">
+              <span>0{{ i + 1 }}</span>{{ ability.name }}
+              <span aria-hidden="true">{{ selection[scene.id] === i ? '−' : '+' }}</span>
+            </button>
+            <div class="expand-panel" :inert="selection[scene.id] !== i">
+              <div class="expand-clip" :id="scene.id + i">
+                <p><b>行业挑战</b>{{ ability.challenge }}</p>
+                <p><b>解决方式</b>{{ ability.solution }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="value-bar">
+        <div><strong>{{scene.abilities.map(item => item.name).join(' → ')}}</strong>{{ scene.value }}</div>
+        <RouterLink class="btn btn-primary" :to="contact({ solution: scene.id })">咨询{{ scene.name }}方案 →</RouterLink>
       </div>
     </div>
   </section>
@@ -152,20 +197,21 @@ const expanded = ref(false)
     <div class="wrap">
       <div class="industry-heading reveal">
         <small class="sec-tag">INDUSTRY APPLICATIONS</small>
-        <h2>更多行业，更多 AI 应用可能</h2>
+        <h2>融合行业经验，拓展 AI 应用的更多可能</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="solution-intro">从工业品销售到连锁门店运营，从健康科普到教育招生，了解 AI 如何参与获客、内容生产和客户管理。</p>
+        <p class="solution-intro">从工业制造到消费零售，从专业服务到本地生活，新熙结合不同行业的客户需求、经营模式与业务特点，灵活组合产品与技术能力，为企业提供更具针对性的智能化解决方案。</p>
       </div>
       <div class="industry-board reveal">
         <div class="industry-menu" role="group" aria-label="选择行业">
           <button v-for="(item, j) in sectors" :key="item.id" :aria-pressed="item.id === sector.id"
-            @pointerenter="$event.pointerType === 'mouse' && (sector = item)" @click="sector = item">
+            @pointerenter="$event.pointerType === 'mouse' && (sector = item)" @click="chooseSector(item)">
             <component :is="industryIcons[j]" aria-hidden="true" />{{ item.name }}
           </button>
         </div>
         <div class="industry-story" aria-live="polite">
           <h3>{{ sector.title }}</h3>
           <p>{{ sector.intro }}</p>
+          <div class="focus">{{ sector.focus }}</div>
           <div class="sector-pairs">
             <table>
               <thead>
@@ -187,38 +233,75 @@ const expanded = ref(false)
               咨询行业方案
               →
             </RouterLink>
-            <RouterLink class="btn btn-outline-light"
-              :to="'/products.html?sector=' + sector.id + '#product-' + recommended[0].icon">
-              查看相关产品</RouterLink>
+            <button class="btn btn-outline-light" type="button" @click="combo.showModal()">查看相关产品组合</button>
           </div>
         </div>
         <aside class="industry-products reveal">
           <h4>推荐产品组合</h4>
-          <RouterLink v-for="product in recommended" :key="product.code"
-            :to="'/products.html?sector=' + sector.id + '#product-' + product.icon">
+          <RouterLink v-for="product in recommended" :key="product.code" :to="productLink(product)">
             <b>{{ product.name }} ↗</b>
             <span>{{product.tags.filter(tag => !tag.includes("+")).slice(0, 2).join(' · ')}}</span>
           </RouterLink>
         </aside>
       </div>
-      <RouterLink class="next" to="#solution-contact">方案咨询 ↓</RouterLink>
+      <div class="other">
+        无论企业处于何种行业与发展阶段，新熙都愿意从您的业务需求出发，共同探索适合的 AI 应用路径。
+        <RouterLink :to="contact({ sector: 'other' })">咨询其他行业需求 →</RouterLink>
+      </div>
+      <dialog ref="combo" aria-labelledby="combo-title" @click.self="combo.close()">
+        <div>
+          <button class="close" aria-label="关闭产品组合" @click="combo.close()">×</button>
+          <h3 id="combo-title">{{ sector.name }} · 推荐产品组合</h3>
+          <RouterLink v-for="p in recommended" :key="p.code" :to="productLink(p)">
+            <strong>{{ p.name }} ↗</strong>{{ p.detail }}
+          </RouterLink>
+          <RouterLink class="btn btn-primary" :to="contact({ sector: sector.id })">咨询行业方案</RouterLink>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <section id="applications" class="panel stories">
+    <div class="wrap">
+      <header class="case-heading reveal">
+        <small class="sec-tag">CUSTOMER STORIES</small>
+        <h2>与行业同行，见证数智化实践成果</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+        <p class="solution-intro">每一次合作，都源于对行业与客户需求的深入理解。新熙以专业的产品、技术与服务，陪伴企业实现从业务创新到价值提升的持续发展。</p>
+      </header>
+      <div class="filters" role="group" aria-label="按行业筛选案例">
+        <button v-for="item in filters" :key="item.name" :aria-pressed="filter === item.name"
+          @click="filter = item.name; context = { sector: item.sector, solution: item.solution }">{{ item.name
+          }}</button>
+      </div>
+      <div class="story-grid">
+        <RouterLink v-for="item in stories" :key="item.displayOrder" class="story" :to="contact(projectContext(item))">
+          <div class="client" :style="{ color: item.color }">
+            <component :is="item.icon" aria-hidden="true" />{{ item.clientType }}
+          </div>
+          <h3>{{ item.headline }}</h3>
+          <p>{{ item.summary }}</p>
+          <strong>咨询类似项目 ↗</strong>
+        </RouterLink>
+      </div>
     </div>
   </section>
 
   <section id="solution-contact" class="panel night">
     <div class="consult reveal">
       <small class="sec-tag">SOLUTION CONSULTATION</small>
-      <h2>从您最想解决的问题开始</h2>
+      <h2>您的增长难题，我们一起解决</h2>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p>无论是拓展海外市场、优化 AI 服务经营，还是提升对外传播的可信度，我们都愿意从您的实际业务出发，结合现有系统与发展目标，共同规划适合企业的解决方案。</p>
+      <p>无论是开拓全球市场、提升品牌影响力，还是推动业务创新与智能化升级，新熙都愿与您深入交流，结合行业特点与企业实际需求，共同规划适合的发展路径。</p>
       <div class="actions">
-        <RouterLink class="btn btn-primary cta-swap" to="/contact.html?topic=solutions#book">
+        <RouterLink class="btn btn-primary cta-swap" :to="contact(context)">
           <span class="cta-label">
-            <span class="cta-idle">咨询解决方案 →</span>
+            <span class="cta-idle">咨询行业解决方案 →</span>
             <span class="cta-hover" aria-hidden="true">联系我们</span>
           </span>
         </RouterLink>
-        <RouterLink class="btn btn-ghost" to="#applications">查看客户案例 →</RouterLink>
+        <RouterLink class="btn btn-ghost" :to="contact(context, 'demo')">预约产品演示 →</RouterLink>
+        <RouterLink class="btn btn-ghost" :to="contact(context, 'technology')">预约技术交流 →</RouterLink>
       </div>
     </div>
     <div class="footer-area" @pointerleave="$event.pointerType === 'mouse' && (expanded = false)">
