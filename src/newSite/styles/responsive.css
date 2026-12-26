@@ -68,7 +68,14 @@
     font-size: clamp(24px, 7.6vw, 34px);
   }
   .hero-stats-inner {
-    gap: 12px;
+    gap: 0;
+  }
+  .hero-stat-label {
+    font-size: clamp(12px, 3vw, 14px);
+    line-height: 1.45;
+  }
+  .hero-stat-label span {
+    display: block;
   }
   .btn-lg {
     padding: 9px 12px;

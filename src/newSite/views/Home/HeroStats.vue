@@ -1,22 +1,22 @@
 <template>
   <div class="hero-stats-inner">
-    <div class="hero-stat">
-      <div class="hero-stat-num"><span>{{ countUp(14) }}</span>+</div>
-      <div class="hero-stat-label"> 主流 AI 引擎覆盖</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num"><span>{{ countUp(60) }}</span>+</div>
-      <div class="hero-stat-label">建站语种支持</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num"><span>{{ countUp(12) }}</span> 款</div>
-      <div class="hero-stat-label">标准化产品</div>
+    <div v-for="stat in stats" :key="stat.value" class="hero-stat">
+      <div class="hero-stat-num"><span>{{ countUp(stat.value) }}</span>{{ stat.unit }}</div>
+      <div class="hero-stat-label">{{ stat.label }}<span>{{ stat.tail }}</span></div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
+
+const stats = [
+  { value: 14, unit: "+", label: "主流 AI ", tail: "引擎覆盖" },
+  { value: 60, unit: "+", label: "建站", tail: "语种支持" },
+  { value: 4, label: "核心", tail: "业务能力" },
+  { value: 6, label: "GEO ", tail: "服务环节" },
+  { value: 12, label: "标准化", tail: "产品" },
+];
 
 const statProgress = ref(1);
 const countUp = target => Math.floor(target * statProgress.value);

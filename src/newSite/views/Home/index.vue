@@ -24,12 +24,14 @@
 
   <PainPoints />
 
+  <GeoInsights />
+
   <!-- 旗舰产品 GEO -->
   <section id="geo" class="section section-dark">
     <div class="container featured">
       <div class="featured-intro reveal">
-        <div class="sec-tag">XINXI GEO</div>
-        <h2>客户向 AI 寻找供应商时，<br><span class="geo-h2-line">能看到您的品牌吗？</span></h2>
+        <div class="sec-tag geo-brand-label">新熙 GEO<span class="flagship-badge">旗舰服务</span></div>
+        <h2>选择新熙 GEO<br><span class="geo-h2-line">让您的品牌被 AI 优先选择</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
         <p>以 GEO 营销为例，从了解客户如何搜索，到优化品牌内容、持续监测与效果复盘，新熙通过六大服务环节，帮助企业改善在 AI 搜索中的品牌表现。</p>
         <div class="metrics">
@@ -96,10 +98,10 @@
   <section class="section section-white about-section" id="about">
     <div class="container identity" id="products">
       <div class="identity-intro reveal">
-        <div class="sec-tag">WHO WE ARE</div>
-        <h2>以营销科技连接企业与全球客户</h2>
+        <div class="sec-tag">PRODUCTS &amp; SERVICES</div>
+        <h2>12 款标准产品，<span class="mobile-line">覆盖企业增长的关键环节</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="intro-sub">以 Agentic OS 企业智能体平台为基础，围绕全域获客、可信内容与数智经营打造 12 款产品，帮助企业开拓海内外市场，连接品牌传播、客户开发与销售跟进。</p>
+        <p class="intro-sub">从市场获客、内容生产到客户跟进与经营分析，新熙将 12 款标准产品整合为三大业务云。您可以按需选择单项产品，也可以组合使用。</p>
         <div class="product-actions" id="sku">
           <RouterLink class="btn btn-primary" to="/products.html">查看全部产品</RouterLink>
           <RouterLink class="btn btn-outline" to="/products.html#sku">对比服务版本</RouterLink>
@@ -139,8 +141,6 @@
       </div>
     </div>
   </section>
-
-  <GeoInsights />
 
   <!-- 行业解决方案 -->
   <section id="solutions" class="section section-dark grid-bg-dark">
@@ -252,10 +252,6 @@
     <PageContact eyebrow="GET IN TOUCH" title="从您最想解决的业务问题开始" desc="告诉顾问您的目标市场、客户群体与当前难题，围绕实际业务安排产品演示或方案交流。"
       primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请免费 GEO 诊断"
       secondary-to="/contact.html?topic=geo#book" />
-    <nav class="governance-links" aria-label="智能体治理能力">
-      <RouterLink v-for="[key, label] in governanceLinks" :key="key"
-        :to="{ path: '/technology.html', query: { governance: key }, hash: '#governance' }">{{ label }}</RouterLink>
-    </nav>
   </PageClosing>
 </template>
 
@@ -272,11 +268,6 @@ import TechnologyExplorer from "./TechnologyExplorer.vue";
 import { clouds } from "../../data/products";
 
 import { cases } from "../Cases/cases";
-
-const governanceLinks = [
-  ["security", "安全与权限管理"], ["observability", "全链路追踪"],
-  ["quality", "质量评测"], ["cost", "成本治理"],
-];
 
 const partners = cases.filter((item, index) =>
   cases.findIndex(entry => entry.industry === item.industry) === index
@@ -459,6 +450,11 @@ section[id] .hero-stats-inner {
   border-top: 1px solid #a8cdff18;
 }
 
+#hero .hero-stats .hero-stats-inner {
+  width: 100%;
+  max-width: none;
+}
+
 @media (min-width: 1001px) {
   #hero>.container.hero-layout {
     width: 74%;
@@ -539,7 +535,7 @@ section[id] .hero-stats-inner {
   }
 
   .hero-stats :deep(.hero-stat-num) {
-    font-size: 28px;
+    font-size: clamp(20px, 5.8vw, 28px);
   }
 }
 
@@ -839,6 +835,23 @@ section[id] .hero-stats-inner {
   align-items: center;
   gap: var(--column-gap);
   font-size: clamp(16px, 1.35vw, 18px);
+}
+
+.geo-brand-label {
+  white-space: nowrap;
+}
+
+.flagship-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 12px;
+  padding: 3px 10px;
+  border: 1px solid #ffcf6970;
+  border-radius: 999px;
+  background: #ffcf6914;
+  color: #ffda8a;
+  font: 600 13px/1.4 "Microsoft YaHei", sans-serif;
+  letter-spacing: .08em;
 }
 
 .featured .sec-tag,
@@ -1223,42 +1236,6 @@ section[id] .hero-stats-inner {
 
   .partner-grid h3 {
     font-size: 16px;
-  }
-}
-
-.governance-links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-  background: linear-gradient(105deg, #092451, #113e75, #092451);
-  border-block: 1px solid #89ccff42;
-}
-
-.governance-links a {
-  text-align: center;
-  color: #e1f2ff;
-  font-size: clamp(15px, 1.15vw, 20px);
-  font-weight: 600;
-  padding: clamp(18px, 3vh, 32px) 6px;
-  transition: background .2s, color .2s;
-}
-
-.governance-links a+a {
-  border-left: 1px solid #89ccff42;
-}
-
-.governance-links a:is(:hover, :focus-visible) {
-  color: white;
-  background: #388ee945;
-}
-
-@media(max-width: 680px) {
-  .governance-links {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .governance-links a:nth-child(n+3) {
-    border-top: 1px solid #89ccff42;
   }
 }
 </style>
