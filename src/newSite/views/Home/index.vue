@@ -7,7 +7,7 @@
           <div class="brand-line"><span>新熙</span> GEO　AGENTIC MARKETING</div>
           <h1 class="brand-title">让世界看见你<br>让增长可衡量</h1>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="geo-platform">帮助企业在 AI 搜索和互联网平台上获得更多曝光，让潜在客户找到您、了解您，并将询盘转化为可持续跟进的商机。</p>
+          <p class="geo-platform">从 AI 搜索营销、品牌内容建设到客户管理与经营分析，新熙帮助企业连接全球与本土市场，让每一次品牌曝光都有机会转化为真实商机。</p>
         </div>
       </div>
       <div class="hero-actions">
@@ -31,7 +31,7 @@
         <div class="sec-tag">XINXI GEO</div>
         <h2>客户向 AI 寻找供应商时，<br><span class="geo-h2-line">能看到您的品牌吗？</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p>从采购者常问的问题出发，了解 AI 如何介绍您的产品、引用哪些资料，以及同类品牌在哪些问题中更常出现。</p>
+        <p>以 GEO 营销为例，从了解客户如何搜索，到优化品牌内容、持续监测与效果复盘，新熙通过六大服务环节，帮助企业改善在 AI 搜索中的品牌表现。</p>
         <div class="metrics">
           <RouterLink to="/geo.html#avi">品牌可见度评估 <span>↗</span></RouterLink>
           <RouterLink to="/geo.html#why-geo">AI 引用来源分析 <span>↗</span></RouterLink>
@@ -139,6 +139,8 @@
       </div>
     </div>
   </section>
+
+  <GeoInsights />
 
   <!-- 行业解决方案 -->
   <section id="solutions" class="section section-dark grid-bg-dark">
@@ -259,6 +261,7 @@
 
 <script setup>
 import PainPoints from "./PainPoints.vue";
+import GeoInsights from "./GeoInsights.vue";
 import IndustrySuites from "../../layout/IndustrySuites.vue";
 import HeroStats from "./HeroStats.vue";
 import { ref } from "vue";

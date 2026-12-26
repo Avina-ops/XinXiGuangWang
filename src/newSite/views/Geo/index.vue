@@ -2,6 +2,7 @@
 import { defineAsyncComponent, ref, nextTick, onUnmounted } from 'vue'
 const ReportExample = defineAsyncComponent(() => import('./ReportExample.vue'))
 const expanded = ref(false)
+const openFaq = ref(0)
 const preview = ref(null)
 const trigger = ref(null)
 
@@ -32,7 +33,7 @@ async function exitExample() {
   trigger.value.closest('section').scrollIntoView({ block: 'start', behavior: 'instant' })
   trigger.value.focus({ preventScroll: true })
 }
-import { Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
+import { Monitor, Histogram, Connection, TrendCharts, Reading, Search } from '@element-plus/icons-vue'
 import { chapters, comparison, metrics, services, evaluationSteps, faqs } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
@@ -40,10 +41,10 @@ import SiteFooter from '../../layout/SiteFooter.vue'
 
 const audit = '/contact.html?topic=geo#book'
 const benefits = [
-  [View, '全球多平台监测', '不同市场的客户能否找到品牌？', '围绕同一类采购需求，对比不同市场、语种与平台的回答，找出多语言产品资料的缺口。'],
-  [List, '企业品牌知识优化', 'AI 介绍的产品信息是否准确？', '以审核通过的产品资料为依据，核对各渠道的参数与服务说明，保留出处和修订记录。'],
-  [Link, '引用来源与内容分析', '哪些资料影响了品牌呈现？', '沿公开引用链接核对原文，对比竞品资料，定位过期信息和缺失的选型依据。'],
-  [DataAnalysis, '营销效果关联分析', '品牌曝光能否带来有效询盘？', '对来源可追踪的访问，结合询盘、报价与跟进记录，比较各渠道带来的有效商机。']
+  [Connection, '全球与本土市场覆盖', '您的海外客户，也能通过 AI 找到您吗？', '覆盖国内外主流 AI 搜索平台，结合不同市场的语言和采购习惯，分析品牌表现，优化面向目标客户的产品信息。'],
+  [Reading, '企业专属品牌知识', 'AI 介绍您的产品时，说得够准确吗？', '基于真实的产品参数、技术资料与应用案例，完善企业品牌知识，减少信息缺失、描述偏差与跨渠道表述不一致。'],
+  [Search, '优化过程透明可查', '每一次优化，您都知道改了什么吗？', '从 AI 回答与引用来源，到内容调整和发布记录，通过阶段报告，让您清楚了解每一次优化的依据、进展与变化。'],
+  [TrendCharts, '从品牌曝光到商机转化', 'AI 推荐了您，客户接下来去了哪里？', '结合官网建设、内容营销与销售管理能力，关联可追踪的访问、询盘和跟进记录，帮助企业评估实际获客价值。']
 ]
 const aliases = { avi: 'engines', practice: 'scenarios' }
 // 首屏底部：已覆盖的 AI 引擎
@@ -102,20 +103,6 @@ const engines = [
           <h2 class="sec-title">{{ part.title }}<template v-if="part.highlight"><span class="brand-highlight">{{
             part.highlight }}</span>？</template>
           </h2>
-          <div v-if="part.id === 'why-geo'" class="geo-strengths">
-            <span>
-              <Monitor aria-hidden="true" />多平台监测
-            </span>
-            <span>
-              <Histogram aria-hidden="true" />竞品对比
-            </span>
-            <span>
-              <Connection aria-hidden="true" />引用溯源
-            </span>
-            <span>
-              <TrendCharts aria-hidden="true" />持续优化
-            </span>
-          </div>
           <div class="heading-rule" aria-hidden="true"></div>
           <p class="sec-desc">{{ part.desc }}</p>
         </header>
@@ -182,21 +169,47 @@ const engines = [
         <template v-else-if="part.id === 'geo-evaluation'">
           <div class="evaluation-steps">
             <article v-for="[index, title, description] in evaluationSteps" :key="index" class="reveal">
-              <span class="evaluation-index">{{ index }}</span>
-              <h3>{{ title }}</h3>
+              <div class="evaluation-head">
+                <span class="evaluation-index">{{ index }}</span>
+                <h3>{{ title }}</h3>
+              </div>
               <p>{{ description }}</p>
             </article>
           </div>
         </template>
 
-        <div v-else-if="part.id === 'geo-faq'" class="faq-list">
-          <details v-for="([question, answer], i) in faqs" :key="question" name="geo-faq" :open="i === 0">
-            <summary>{{ question }}</summary>
-            <p>{{ answer }}</p>
-          </details>
-        </div>
+        <ul v-else-if="part.id === 'geo-faq'" class="faq-list reveal" aria-label="GEO 常见问题">
+          <li v-for="([question, answer], i) in faqs" :key="question" :class="{ open: openFaq === i }"
+            @pointerleave="$event.pointerType === 'mouse' && openFaq === i && (openFaq = null)">
+            <button type="button" class="row-head" :aria-expanded="openFaq === i" :aria-controls="'faq-answer-' + i"
+              @pointerenter="$event.pointerType === 'mouse' && (openFaq = i)"
+              @click="openFaq = openFaq === i ? null : i">
+              <span class="row-title">{{ question }}</span>
+              <span class="row-toggle" aria-hidden="true">{{ openFaq === i ? '−' : '+' }}</span>
+            </button>
+            <div class="expand-panel" :inert="openFaq !== i">
+              <div class="expand-clip">
+                <p :id="'faq-answer-' + i" class="answer">{{ answer }}</p>
+              </div>
+            </div>
+          </li>
+        </ul>
 
       </template>
+    </div>
+    <div v-if="part.id === 'why-geo'" class="geo-strengths reveal">
+      <span>
+        <Monitor aria-hidden="true" />全球覆盖
+      </span>
+      <span>
+        <Histogram aria-hidden="true" />专业内容
+      </span>
+      <span>
+        <Connection aria-hidden="true" />透明可查
+      </span>
+      <span>
+        <TrendCharts aria-hidden="true" />商机转化
+      </span>
     </div>
     <div v-if="part.id === 'geo-hero'" class="ai-engines reveal">
       <span class="ai-engines-label">已覆盖 14+ 主流 AI 引擎，部分平台展示</span>
@@ -304,11 +317,19 @@ const engines = [
   white-space: nowrap;
 }
 
+/* 与首屏一致：主体垂直居中，四项标签条贴住整屏底部 */
 #why-geo {
+  display: flex;
+  flex-direction: column;
+  align-content: normal;
+  padding-block-end: 0;
   background: linear-gradient(165deg, #fff 10%, #f0f6ff);
 }
 
-#why-geo .container {
+#why-geo>.container {
+  flex: 1;
+  display: grid;
+  align-content: center;
   width: min(92%, 1680px);
   max-width: none;
 }
@@ -320,9 +341,15 @@ const engines = [
 }
 
 .geo-strengths {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin: clamp(14px, 2.4dvh, 28px) auto;
+  margin: 0;
+  padding: clamp(10px, 1.6vh, 20px) 5%;
+  border-top: 1px solid #c6d9f2;
+  background: #f4f8ff;
   color: #165cc9;
   font-size: clamp(18px, 1.55vw, 26px);
   font-weight: 600;
@@ -334,7 +361,7 @@ const engines = [
   align-items: center;
   justify-content: center;
   gap: clamp(10px, 1vw, 18px);
-  min-height: clamp(56px, 8dvh, 88px);
+  min-height: clamp(48px, 7dvh, 76px);
 }
 
 .geo-strengths svg {
@@ -366,7 +393,7 @@ const engines = [
 
 @media (min-width: 1001px) and (max-height: 800px) {
   .geo-strengths {
-    margin-block: 12px;
+    padding-block: 10px;
   }
 
   #why-geo .benefits h3 {
@@ -739,61 +766,106 @@ small {
 }
 
 #geo-evaluation {
+  grid-template-columns: minmax(0, 1fr);
   background: linear-gradient(180deg, #f4f9ff, #eaf3ff);
 }
 
 #geo-evaluation>.container {
-  width: min(90vw, 1280px);
+  width: min(92%, 1680px);
   max-width: none;
 }
 
 #geo-evaluation .sec-head {
-  margin-bottom: clamp(26px, 4vh, 48px);
+  margin-bottom: 0;
 }
 
+/* 与「为什么选择新熙 GEO」四项横排样式一致：图标位改为序号，下方补一行说明 */
 .evaluation-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.5vw, 24px);
+  grid-template-columns: repeat(4, 1fr);
+  margin: clamp(14px, 2.4dvh, 28px) auto;
+  color: #165cc9;
+  text-align: center;
 }
 
 .evaluation-steps article {
-  padding: clamp(22px, 2.4vw, 34px) clamp(18px, 1.8vw, 26px);
-  border-top: 2px solid #5897f4;
-  border-radius: 0 0 12px 12px;
-  background: #fff;
-  box-shadow: 0 12px 30px -22px #1b5ac966;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vh, 10px);
+  min-height: clamp(56px, 8dvh, 88px);
+  padding: clamp(10px, 1.6vh, 18px) 12px;
+}
+
+.evaluation-steps article+article {
+  border-left: 1px solid #bfd4f3;
+}
+
+.evaluation-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1vw, 18px);
 }
 
 .evaluation-index {
-  display: block;
-  font: 700 clamp(22px, 1.8vw, 28px) / 1 var(--font-en);
-  letter-spacing: .06em;
-  color: #2b78e8;
+  flex: none;
+  font: 700 clamp(19px, 1.35vw, 24px) / 1 var(--font-en);
+  letter-spacing: .04em;
+  color: #165cc9;
 }
 
 .evaluation-steps h3 {
-  margin: clamp(14px, 2vh, 22px) 0 8px;
-  color: var(--heading-ink, #102749);
-  font-size: clamp(19px, 1.45vw, 23px);
+  margin: 0;
+  color: #165cc9;
+  font-size: clamp(18px, 1.4vw, 24px);
+  font-weight: 600;
 }
 
 .evaluation-steps p {
   margin: 0;
   color: #526b8f;
-  font-size: clamp(15px, 1vw, 17px);
-  line-height: 1.75;
+  font-size: clamp(14px, 0.95vw, 16px);
+  line-height: 1.6;
 }
 
-@media (max-width: 1000px) {
+@media (min-width: 1001px) and (max-height: 800px) {
   .evaluation-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 12px;
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
+  .evaluation-steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 12px;
+  }
+
+  .evaluation-steps article:nth-child(3) {
+    border-left: 0;
+  }
+
+  .evaluation-head {
+    gap: 6px;
+  }
+
+  .evaluation-steps h3 {
+    font-size: 16px;
+  }
+
+  .evaluation-steps p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
   .evaluation-steps {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evaluation-steps article+article {
+    border-left: 0;
   }
 }
 
@@ -801,47 +873,79 @@ small {
   background: #f4f8ff;
 }
 
+/* 与首页第二屏右侧难题列表保持一致的折叠展开与背景色 */
 .faq-list {
+  --accent: #2563eb;
+  --gap: clamp(12px, 1.2vw, 20px);
   max-width: 960px;
-  margin-inline: auto;
-  border-top: 1px solid #ccd9ec;
-}
-
-.faq-list details {
-  border-bottom: 1px solid #ccd9ec;
-}
-
-.faq-list summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: clamp(14px, 2vh, 24px);
-  color: #102749;
-  font-size: clamp(17px, 1.35vw, 21px);
-  font-weight: 700;
-  cursor: pointer;
+  margin: 0 auto;
+  padding: 0;
   list-style: none;
+  border-top: 1px solid #dbe5f2;
 }
 
-.faq-list summary::-webkit-details-marker {
-  display: none;
+.faq-list li {
+  border-bottom: 1px solid #dbe5f2;
 }
 
-.faq-list summary::after {
-  content: "+";
-  color: #195bc4;
-  font: 24px/1 Arial, sans-serif;
+.faq-list .row-head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: var(--gap);
+  padding: clamp(17px, 2.9dvh, 30px) 4px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s;
 }
 
-.faq-list details[open] summary::after {
-  content: "−";
+.faq-list .row-head:hover {
+  background: #f0f6ff;
 }
 
-.faq-list p {
-  margin: 0 0 18px;
-  color: #435979;
-  line-height: 1.8;
+.faq-list li.open {
+  background: #eaf3ff;
+}
+
+.faq-list li.open .row-head:hover {
+  background: transparent;
+}
+
+.faq-list .row-title {
+  color: #17345f;
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.faq-list .row-toggle {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.faq-list li.open .row-toggle {
+  background: var(--accent);
+  color: #061331;
+}
+
+.faq-list .answer {
+  margin: 0;
+  padding: 0 4px 14px;
+  color: #5a7091;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.75;
 }
 
 #geo-flow .geo-list-head {
@@ -932,6 +1036,10 @@ small {
 
   .geo-page {
     padding-block: calc(var(--header-height) + 24px) 40px;
+  }
+
+  #why-geo {
+    padding-block-end: 0;
   }
 }
 
