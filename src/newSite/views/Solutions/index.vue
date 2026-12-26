@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase,
-  Monitor, ChatDotRound, User, Calendar, Refresh, EditPen, CircleCheck,
+  Search, Monitor, ChatDotRound, User, Calendar, Refresh, EditPen, CircleCheck,
   Promotion, Tickets, Phone, Clock, Location, Timer, Postcard, ChatLineRound, Service
 } from '@element-plus/icons-vue'
 import { clouds } from '../../data/products'
@@ -12,7 +12,7 @@ import { filters as caseFilters } from '../Cases/cases'
 import { scenes, sectors } from './scenes'
 
 const phaseIcons = {
-  global: [Monitor, Calendar, Location, ChatLineRound],
+  global: [Monitor, Search, Location, ChatLineRound],
   operator: [Service, Monitor, Tickets, CircleCheck, Promotion],
   public: [Calendar, EditPen, CircleCheck, ChatLineRound]
 }
@@ -113,7 +113,8 @@ const expanded = ref(false)
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
       <h1 class="page-banner-title reveal">让 AI 走进业务现场<br>解决企业真正关心的问题</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc reveal">从帮助中国制造企业寻找海外买家，到帮助通信运营商算清每一笔 AI 成本，再到守护政企机构对外发布的信息准确性。我们将 AI 融入企业每天都在发生的业务，让技术带来切实的改变。</p>
+      <p class="page-banner-desc reveal">从帮助中国制造企业寻找海外买家，到帮助通信运营商算清每一笔 AI 成本，再到守护政企机构对外发布的信息准确性。我们将 AI
+        融入企业每天都在发生的业务，让技术带来切实的改变。</p>
       <div class="banner-actions">
         <RouterLink class="btn btn-lg btn-primary" to="#global">探索行业方案</RouterLink>
         <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=solutions#book">咨询解决方案</RouterLink>
@@ -125,20 +126,20 @@ const expanded = ref(false)
     <section :id="s.id" class="panel overview" :class="{ night: s.id === 'operator' }">
       <div class="wrap">
         <div class="industry-heading reveal">
-          <small class="sec-tag">{{ s.tag }}</small>
+          <small class="sec-tag">{{ s.name }} · {{ s.tag }}</small>
           <h2>{{ s.title }}<em>{{ s.focus }}</em></h2>
           <div class="heading-rule" aria-hidden="true"></div>
           <p class="overview-copy">{{ s.overview }}</p>
         </div>
         <div class="overview-grid">
           <div class="pain-list reveal">
-            <h3>行业核心挑战</h3>
+            <h3>行业痛点</h3>
             <ul>
               <li v-for="pain in s.pains" :key="pain">{{ pain }}</li>
             </ul>
           </div>
           <div class="capabilities reveal">
-            <h3>解决方案优势</h3>
+            <h3>核心解决能力</h3>
             <dl>
               <div v-for="[name, detail] in s.capabilities" :key="name">
                 <dt>{{ name }}</dt>
@@ -147,7 +148,7 @@ const expanded = ref(false)
             </dl>
           </div>
         </div>
-        <RouterLink class="next" :to="'#' + s.id + '-flow'">查看业务流程 ↓</RouterLink>
+        <RouterLink class="next" :to="'#' + s.id + '-flow'">{{ s.next }} ↓</RouterLink>
       </div>
     </section>
     <section :id="s.id + '-flow'" class="panel" :class="{ night: s.id === 'operator', example: s.id !== 'global' }">
@@ -161,25 +162,25 @@ const expanded = ref(false)
         <div class="industry-board reveal">
           <div class="industry-menu" role="group" :aria-label="s.name + '业务环节'">
             <button v-for="(phase, j) in s.steps" :key="phase.name" :aria-pressed="selected[i] === j"
-              @pointerenter="$event.pointerType === 'mouse' && (selected[i] = j)" @click="selected[i] = j">
+              @click="selected[i] = j">
               <component :is="phaseIcons[s.id][j]" aria-hidden="true" />{{ phase.name }}
             </button>
           </div>
           <div class="industry-story" aria-live="polite">
             <h3>{{ records[i].title }}</h3>
             <p>{{ records[i].copy }}</p>
-            <dl class="phase-facts">
-              <dt>相关产品与能力</dt>
-              <dd>{{ records[i].tools }}</dd>
-              <dt>主要交付成果</dt>
-              <dd>{{ records[i].delivery }}</dd>
-            </dl>
             <ol class="industry-flow" aria-label="业务流程">
               <li v-for="(step, j) in records[i].flow" :key="step">
                 <component :is="flowIcons[s.id][selected[i]][j]" aria-hidden="true" />
                 {{ step }}
               </li>
             </ol>
+            <dl class="phase-facts">
+              <dt>相关产品与能力</dt>
+              <dd>{{ records[i].tools }}</dd>
+              <dt>主要交付成果</dt>
+              <dd>{{ records[i].delivery }}</dd>
+            </dl>
             <div class="actions">
               <RouterLink class="btn btn-primary" :to="'/contact.html?topic=solutions&solution=' + s.id + '#book'">{{
                 s.consult }} →
@@ -199,9 +200,9 @@ const expanded = ref(false)
     <div class="wrap">
       <div class="industry-heading reveal">
         <small class="sec-tag">INDUSTRY APPLICATIONS</small>
-        <h2>多元行业应用，拓展 AI 商业价值</h2>
+        <h2>更多行业，更多 AI 应用可能</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="solution-intro">结合不同行业的客户需求、经营模式与服务场景，灵活组合获客、内容与经营管理能力，为企业提供更具针对性的数字化应用方案。</p>
+        <p class="solution-intro">从工业品销售到连锁门店运营，从健康科普到教育招生，了解 AI 如何参与获客、内容生产和客户管理。</p>
       </div>
       <div class="industry-board reveal">
         <div class="industry-menu" role="group" aria-label="选择行业">
@@ -218,7 +219,7 @@ const expanded = ref(false)
               <thead>
                 <tr>
                   <th scope="col">行业需求</th>
-                  <th scope="col">解决方案优势</th>
+                  <th scope="col">解决方式</th>
                 </tr>
               </thead>
               <tbody>
@@ -257,9 +258,9 @@ const expanded = ref(false)
   <section id="solution-contact" class="panel night">
     <div class="consult reveal">
       <small class="sec-tag">SOLUTION CONSULTATION</small>
-      <h2>与您共创更具价值的行业解决方案</h2>
+      <h2>从您最想解决的问题开始</h2>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p>从业务需求洞察到产品组合与实施规划，结合您的行业特点、发展目标与现有系统环境，共同探索适合企业发展的数字化解决方案。</p>
+      <p>无论是拓展海外市场、优化 AI 服务经营，还是提升对外传播的可信度，我们都愿意从您的实际业务出发，结合现有系统与发展目标，共同规划适合企业的解决方案。</p>
       <div class="actions">
         <RouterLink class="btn btn-primary cta-swap" to="/contact.html?topic=solutions#book">
           <span class="cta-label">

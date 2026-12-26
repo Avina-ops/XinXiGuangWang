@@ -4,12 +4,12 @@
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container">
       <div class="page-banner-tag">PRODUCT PORTFOLIO</div>
-      <h1 class="page-banner-title">以 AI 连接营销与经营</h1>
+      <h1 class="page-banner-title">从找到客户，到看清增长</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc">以人工智能为核心，融合全球市场拓展、智能内容创作与数字化经营能力，构建贯穿品牌传播、客户获取、销售转化与经营决策的一体化产品体系。</p>
+      <p class="page-banner-desc">新熙的 12 款 AI 产品帮助市场团队制作内容、吸引买家，帮助销售跟进商机，也让管理者看清哪些渠道带来了成交。</p>
       <div class="banner-actions">
-        <RouterLink class="btn btn-lg btn-primary" to="#product-guide">探索产品体系</RouterLink>
-        <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html#book">预约产品演示</RouterLink>
+        <RouterLink class="btn btn-lg btn-primary" to="#product-guide">按需求找产品</RouterLink>
+        <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?intent=demo#book">预约产品演示</RouterLink>
       </div>
       <ProductOrbit />
     </div>
@@ -25,7 +25,7 @@
     :aria-labelledby="cloud.id + '-title'">
     <span v-if="i === 0" id="clouds" aria-hidden="true"></span>
     <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
-    <div class="container" v-center-catalog>
+    <div class="container">
       <div class="catalog-heading reveal">
         <div>
           <div class="sec-tag">{{ cloud.en }}</div>
@@ -35,7 +35,7 @@
         </div>
       </div>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="cloud-intro reveal">{{ cloud.desc }}</p>
+      <p class="cloud-intro reveal"><strong>{{ cloud.promise }}。</strong>{{ cloud.desc }}</p>
       <ProductGrid class="catalog-grid" :products="cloud.products" accordion :selection="selection">
         <template #related="{ product }">
           <RouterLink v-if="related[product.icon]" :to="related[product.icon].to">
@@ -53,16 +53,16 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">PRODUCT SOLUTIONS</div>
-        <h2 class="sec-title">多元产品协同，<span class="hl">释放业务增长潜力</span></h2>
+        <h2 class="sec-title">让产品之间的配合，<span class="hl">带来更多业务价值</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">围绕企业不同发展阶段与业务需求，灵活组合获客、内容与经营管理产品，为多元化营销场景提供相互协同的产品与服务支持。</p>
+        <p class="sec-desc">从推出一款新品到开拓海外市场，看看团队如何用不同产品完成每一步工作。</p>
       </div>
       <table class="combo-grid reveal">
         <thead>
           <tr>
             <th>核心业务场景</th>
             <th>推荐产品组合</th>
-            <th>核心价值</th>
+            <th>团队如何使用</th>
             <th aria-label="方案咨询"></th>
           </tr>
         </thead>
@@ -84,15 +84,6 @@
           </tr>
         </tbody>
       </table>
-      <h3 class="suite-title">行业专属解决方案</h3>
-      <div class="suite-links">
-        <RouterLink v-for="[id, name, text] in suites" :key="id" :to="'/solutions.html#' + id"
-          :class="{ previewing: preview === id }" @pointerdown="pointerType = $event.pointerType"
-          @click.capture="previewSuite($event, id)" @blur="preview = null">
-          <strong>{{ name }}</strong>
-          <span>{{ text }}</span>
-        </RouterLink>
-      </div>
     </div>
   </section>
 
@@ -101,9 +92,9 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">SERVICE PLANS</div>
-        <h2 class="sec-title">多元服务选择，<span class="hl">满足不同发展需求</span></h2>
+        <h2 class="sec-title">您的企业，<span class="hl">适合从哪个版本开始？</span></h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">从数字化营销起步到全球业务拓展，从标准化应用到企业专属部署，提供灵活的产品配置与服务模式，适应不同规模企业的业务需求。</p>
+        <p class="sec-desc">先明确团队需要哪些产品，再比较云端订阅、海外运营托管和专属部署的服务范围与计费方式。</p>
       </div>
       <div class="sku-grid">
         <article v-for="(plan, i) in plans" :key="plan.id" class="sku-card reveal"
@@ -114,7 +105,7 @@
             </span>
             <div>
               <h3 class="sku-name">{{ plan.name }}</h3>
-              <p class="sku-sub">{{ plan.subtitle }}</p>
+              <p class="sku-sub">{{ plan.selectionGuide }}</p>
             </div>
           </header>
           <div class="sku-body">
@@ -159,10 +150,26 @@
     </div>
   </section>
 
+  <section id="product-faq" class="section section-light">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">FAQ</div>
+        <h2 class="sec-title">选产品前，您可能还想了解</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+      </div>
+      <div class="selection-questions reveal">
+        <details v-for="([question, answer], i) in questions" :key="question" name="product-selection" :open="i === 0">
+          <summary>{{ question }}</summary>
+          <p>{{ answer }}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- 底部 CTA 与页脚合并为同一屏 -->
   <section id="product-demo" class="products-closing">
-    <PageContact eyebrow="PRODUCT CONSULTATION" class="products-cta" title="让合适的产品，创造更大的业务价值"
-      desc="结合您的行业特点、业务需求与系统环境，提供专业的产品演示、选型建议与实施规划，探索人工智能在企业经营中的更多应用。" primary-text="预约产品演示"
+    <PageContact eyebrow="PRODUCT CONSULTATION" class="products-cta" title="还不确定从哪款产品开始？"
+      desc="告诉我们您现在如何获客、团队在哪一步遇到了困难。我们会结合您的业务演示相关产品，说明适用范围、实施方式和费用构成。" primary-text="预约产品演示"
       primary-to="/contact.html?intent=demo#book" secondary-text="获取方案报价"
       secondary-to="/contact.html?intent=quote#book" />
     <SiteFooter />
@@ -181,6 +188,13 @@ import PageContact from "../../layout/PageContact.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 import { clouds } from "../../data/products";
 const selection = ref(null);
+const questions = [
+  ["已经有官网，想提高 AI 搜索可见度，可以从哪里开始？", "先选几个买家常问的问题，用全栈 GEO 智擎查看回答中是否提到您的品牌、引用了哪些页面。再对照现有官网，判断哪些产品参数、应用案例或常见问题需要补充。"],
+  ["三款产品都和短视频有关，怎么选？", "缺少成片，用智视工场剪辑和制作讲解视频。账号多、排期难，用矩阵通统一发布。想知道哪些视频带来咨询，用智播矩阵跟踪互动和线索。"],
+  ["已有 CRM，还需要增长闭环云吗？", "先看现有系统能否分配询盘、记录跟进任务和追踪报价进度。如果只缺渠道分析，可以重点了解经营驾驶舱 BI。能否接入现有系统，需要结合接口、数据字段和权限确认。"],
+  ["标准版已有 12 款产品，出海专业版多了哪些服务？", "标准版以云端产品订阅为主。出海专业版围绕多语言独立站建设、海外 GEO 优化和运营托管安排服务，适合需要团队协助建站和持续运营的企业。"],
+  ["只需要其中一两款产品，如何询价？", "展开目标产品，选择预约演示，并说明使用人数、预计用量和需要的服务。顾问可据此确认单独订购或套餐选项，以及建站、托管等服务的费用。"],
+];
 const planIcons = {
   starter: Promotion,
   growth: TrendCharts,
@@ -203,44 +217,7 @@ const highlights = {
   cloud2: ["企业知识驱动", "品牌表达统一", "内容来源可溯", "审核流程可控", "数字资产沉淀"],
   cloud3: ["客户资产管理", "销售过程协同", "渠道转化分析", "经营数据洞察"],
 };
-const suites = [
-  ["global", "全球出海与展会营销", "融合海外市场推广、多语言数字门户与展会商机运营，助力企业持续拓展国际市场。"],
-  ["operator", "通信运营商 AI 经营", "整合模型计量、成本治理与商业结算，推动 AI 资源向行业应用及企业服务延伸。"],
-  ["public", "政企可信传播与品牌声誉管理", "围绕权威知识、内容审核与传播监测，提升多渠道信息发布的准确性与可信度。"],
-];
-const preview = ref(null);
-let pointerType = "";
-function previewSuite(event, id) {
-  if (event.detail && pointerType === "touch" && preview.value !== id) {
-    event.preventDefault();
-    preview.value = id;
-  }
-}
 const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: planId, intent }, hash: "#book" });
-
-// 以收起状态的内容高度计算上方留白：展开详情只在下方展开，居中位置保持不变。
-const vCenterCatalog = {
-  mounted(el) {
-    const section = el.closest(".cloud-screen");
-    const measure = () => {
-      if (el.querySelector('[aria-expanded="true"]')) return;
-      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 64;
-      const bar = section.querySelector(":scope > .trust");
-      const free = window.innerHeight - el.offsetHeight - (bar?.offsetHeight ?? 0);
-      // 以导航下沿为最小留白，其余空间上下均分
-      section.style.setProperty("--cloud-pad-top", Math.max(header + 12, free / 2) + "px");
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    window.addEventListener("resize", measure);
-    el.centerCatalog = { observer, measure };
-    measure();
-  },
-  unmounted(el) {
-    el.centerCatalog?.observer.disconnect();
-    window.removeEventListener("resize", el.centerCatalog?.measure);
-  },
-};
 
 </script>
 
@@ -409,100 +386,6 @@ const vCenterCatalog = {
   border-radius: 4px;
 }
 
-.suite-title {
-  margin: 26px 0 12px;
-  color: #f1f6ff;
-  font-size: 20px;
-}
-
-.suite-links {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.suite-links a {
-  display: grid;
-  align-content: center;
-  padding: 12px 16px;
-  background: #173563;
-  color: #dbeaff;
-  font-size: 14px;
-  line-height: 1.55;
-  border-top: 2px solid #5185df;
-}
-
-.suite-links strong {
-  color: #eff7ff;
-  font-size: 16px;
-}
-
-.suite-links span {
-  display: none;
-  margin-top: 5px;
-}
-
-.suite-links a:is(:focus-visible, .previewing) span {
-  display: block;
-}
-
-@media (hover: hover) {
-  .suite-links a:hover span {
-    display: block;
-  }
-}
-
-@media (min-width: 901px) {
-
-  /* Reserve the description height without moving the surrounding cards on hover. */
-  .suite-links a {
-    align-content: stretch;
-  }
-
-  .suite-links strong,
-  .suite-links span {
-    grid-area: 1 / 1;
-  }
-
-  .suite-links strong {
-    align-self: center;
-    line-height: 1.35;
-  }
-
-  .suite-links span {
-    display: block;
-    visibility: hidden;
-    opacity: 0;
-    margin-top: 3.2em;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .suite-links span {
-      transition: visibility .4s, opacity .4s;
-    }
-  }
-
-  .suite-links a:is(:focus-visible, .previewing) strong {
-    align-self: start;
-  }
-
-  .suite-links a:is(:focus-visible, .previewing) span {
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
-@media (min-width: 901px) and (hover: hover) {
-  .suite-links a:hover strong {
-    align-self: start;
-  }
-
-  .suite-links a:hover span {
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
 .sku-consult {
   display: block;
   margin-top: 14px;
@@ -525,10 +408,6 @@ const vCenterCatalog = {
 
   .trust li:nth-child(odd) {
     border-left: none;
-  }
-
-  .suite-links {
-    grid-template-columns: 1fr;
   }
 
   .combo-grid,
@@ -850,11 +729,11 @@ const vCenterCatalog = {
 }
 
 #products-hero,
-#site-content.screens > #products-hero.brand-hero {
+#site-content.screens>#products-hero.brand-hero {
   padding-block-end: 0;
 }
 
-.products-banner > .container {
+.products-banner>.container {
   flex: 1;
   min-height: 0;
 }
@@ -1078,6 +957,33 @@ section.cloud-screen[id]>.container {
   letter-spacing: 2.2px;
 }
 
+.selection-questions {
+  max-width: 960px;
+  margin: auto;
+}
+
+.selection-questions details {
+  border-bottom: 1px solid #dbe4ef;
+}
+
+.selection-questions summary {
+  cursor: pointer;
+  padding: clamp(14px, 2.4vh, 26px) 0;
+  font-size: clamp(17px, 1.4vw, 22px);
+  font-weight: 600;
+  color: #172d50;
+}
+
+.selection-questions details[open] summary {
+  color: #1d56ba;
+}
+
+.selection-questions p {
+  margin: 0 0 20px;
+  line-height: 1.8;
+  color: #526680;
+}
+
 .catalog-heading h2 {
   display: flex;
   align-items: flex-start;
@@ -1098,19 +1004,6 @@ section.cloud-screen[id]>.container {
   margin: -8px 0 30px;
   font-size: var(--intro-size);
   color: #526680;
-}
-
-@media(min-width:1001px) and (max-height:960px) {
-  #cloud1 {
-    padding-block: 20px;
-  }
-}
-
-@media(min-width:1001px) and (max-height:820px),
-(min-width:1001px) and (max-width:1200px) and (max-height:960px) {
-  #cloud1 {
-    padding-block: 14px;
-  }
 }
 
 @media(max-width: 850px) {
@@ -1161,7 +1054,47 @@ section.cloud-screen[id]>.container {
   section.cloud-screen[id] {
     min-height: 100vh;
     min-height: 100dvh;
-    padding-block: var(--cloud-pad-top, calc(var(--header-height) + clamp(32px, 6dvh, 76px))) 32px;
+    /* 顶部位置只取决于视口，避免手风琴动画改变整屏位置。 */
+    height: 100dvh;
+    padding-block: max(calc(var(--header-height) + 16px), calc(50dvh - var(--catalog-offset, 245px))) 0;
+  }
+
+  section#cloud1.cloud-screen {
+    --catalog-offset: 320px;
+  }
+
+  section#cloud3.cloud-screen {
+    --catalog-offset: 210px;
+  }
+
+  section.cloud-screen[id]>.container {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-bottom: 12px;
+  }
+
+  .cloud-screen .trust {
+    flex-shrink: 0;
+  }
+
+  .cloud-screen :deep(.accordion-row-detail > *) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-height: 900px) {
+    .cloud-screen :deep(.accordion-row-head) {
+      padding-block: clamp(6px, 1.1dvh, 10px);
+    }
+
+    .cloud-screen :deep(.row-desc) {
+      line-height: 1.45;
+    }
+
+    .cloud-screen :deep(.product-facts) {
+      line-height: 1.45;
+      row-gap: 4px;
+    }
   }
 
   #products-hero,

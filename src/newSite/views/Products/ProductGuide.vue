@@ -4,15 +4,16 @@ import { clouds } from "../../data/products";
 
 defineEmits(["select"]);
 const products = clouds.flatMap(cloud => cloud.products);
-const heading = "我们能为您提供什么？";
+const heading = "您想先解决哪个业务问题？";
 let total = heading.length;
 const rows = [
-  ["我想建多语言官网，让海外买家在 AI 搜索中找到我", "01", "07"],
-  ["我想从 B2B 平台获取询盘，也想主动联系买家", "03", "06"],
-  ["我想更快做出符合品牌风格的文案和海报", "08", "09"],
-  ["我想持续制作短视频，吸引客户咨询", "10", "04"],
-  ["我想统一运营多个平台的账号，了解哪些渠道带来了客户", "05", "12"],
-  ["我想把展会交换的名片变成可持续跟进的商机", "02", "11"],
+  ["已有官网，怎样让更多海外买家找到我们？", "01", "07"],
+  ["想开拓新市场，去哪里找合适的采购商？", "03", "06"],
+  ["怎样用现有产品资料快速制作文案和海报？", "08", "09"],
+  ["短视频一直在发，哪些内容能带来咨询？", "10", "04"],
+  ["多个平台、多个账号，怎样统一安排发布？", "05"],
+  ["展会交换了不少名片，接下来先联系谁？", "02", "11"],
+  ["哪些推广渠道带来的客户更容易成交？", "11", "12"],
 ].map(([question, ...ids]) => {
   const start = total;
   total += question.length;
@@ -61,7 +62,7 @@ onUnmounted(() => {
           <span :class="{ typing: position < heading.length }">{{ heading.slice(0, position) }}</span><span
             class="pending">{{ heading.slice(position) }}</span>
         </h2>
-        <p class="sec-desc reveal">按您想解决的业务问题，为您匹配最合适的产品组合；也可以直接进入下方三大业务云，查看全部 12 款产品。</p>
+        <p class="sec-desc reveal">点击产品名称，查看它能做什么、适合哪些场景，以及您能拿到哪些成果。</p>
       </header>
       <div class="columns">
         <span>我想解决的问题</span>
@@ -127,7 +128,7 @@ li {
   display: grid;
   grid-template-columns: 58% 1fr;
   align-items: center;
-  padding: clamp(12px, 2.1vh, 24px) 2%;
+  padding: clamp(8px, 1.55vh, 19px) 2%;
   border-bottom: 1px solid #ffffff26;
 }
 
