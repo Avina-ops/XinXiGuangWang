@@ -34,10 +34,6 @@
                 <dd>{{ product.outputs }}</dd>
               </dl>
               <div class="detail-actions">
-                <RouterLink class="btn btn-primary"
-                  :to="{ path: '/contact.html', query: { intent: 'demo', interest: product.name }, hash: '#book' }">
-                  预约产品演示
-                </RouterLink>
                 <RouterLink v-if="product.to" :to="product.to">进入 GEO 专题 →</RouterLink>
                 <slot name="related" :product="product" />
               </div>
@@ -319,7 +315,7 @@ const iconOf = (product) =>
   gap: 6px 14px;
   margin: 0;
   color: #405a7c;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.65;
 }
 
@@ -332,12 +328,16 @@ const iconOf = (product) =>
   margin: 0;
 }
 
+.detail-actions:empty {
+  display: none;
+}
+
 .detail-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .accordion-row {

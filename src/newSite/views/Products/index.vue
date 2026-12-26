@@ -27,12 +27,11 @@
     <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
     <div class="container">
       <div class="catalog-heading reveal">
-        <div>
-          <div class="sec-tag">{{ cloud.en }}</div>
-          <h2 :id="cloud.id + '-title'">
-            <span>{{ cloud.label.split(" · ")[1] }}</span>
-          </h2>
-        </div>
+        <div class="sec-tag">{{ cloud.en }}</div>
+        <h2 :id="cloud.id + '-title'">{{ cloud.label.split(" · ")[1] }}</h2>
+        <RouterLink class="btn btn-primary catalog-demo" to="/contact.html?intent=demo#book">
+          预约产品演示
+        </RouterLink>
       </div>
       <div class="heading-rule" aria-hidden="true"></div>
       <p class="cloud-intro reveal"><strong>{{ cloud.promise }}。</strong>{{ cloud.desc }}</p>
@@ -193,7 +192,7 @@ const questions = [
   ["三款产品都和短视频有关，怎么选？", "缺少成片，用智视工场剪辑和制作讲解视频。账号多、排期难，用矩阵通统一发布。想知道哪些视频带来咨询，用智播矩阵跟踪互动和线索。"],
   ["已有 CRM，还需要增长闭环云吗？", "先看现有系统能否分配询盘、记录跟进任务和追踪报价进度。如果只缺渠道分析，可以重点了解经营驾驶舱 BI。能否接入现有系统，需要结合接口、数据字段和权限确认。"],
   ["标准版已有 12 款产品，出海专业版多了哪些服务？", "标准版以云端产品订阅为主。出海专业版围绕多语言独立站建设、海外 GEO 优化和运营托管安排服务，适合需要团队协助建站和持续运营的企业。"],
-  ["只需要其中一两款产品，如何询价？", "展开目标产品，选择预约演示，并说明使用人数、预计用量和需要的服务。顾问可据此确认单独订购或套餐选项，以及建站、托管等服务的费用。"],
+  ["只需要其中一两款产品，如何询价？", "点击产品列表右上角的“预约产品演示”，说明您关注的产品、使用人数、预计用量和需要的服务。顾问可据此确认单独订购或套餐选项，以及建站、托管等服务的费用。"],
 ];
 const planIcons = {
   starter: Promotion,
@@ -939,19 +938,15 @@ section.cloud-screen[id]>.container {
 }
 
 .catalog-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: clamp(22px, 3.6dvh, 48px);
-}
-
-.cloud-screen .catalog-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
   margin-bottom: 0;
   align-items: center;
 }
 
 .cloud-screen .sec-tag {
+  grid-column: 1 / -1;
   margin-bottom: 8px;
   font-size: 14px;
   letter-spacing: 2.2px;
@@ -1011,9 +1006,10 @@ section.cloud-screen[id]>.container {
     display: block;
   }
 
-  .catalog-heading {
-    flex-direction: column;
-    align-items: start;
+  .catalog-demo {
+    padding-inline: 10px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 }
 
@@ -1055,7 +1051,6 @@ section.cloud-screen[id]>.container {
     min-height: 100vh;
     min-height: 100dvh;
     /* 顶部位置只取决于视口，避免手风琴动画改变整屏位置。 */
-    height: 100dvh;
     padding-block: max(calc(var(--header-height) + 16px), calc(50dvh - var(--catalog-offset, 245px))) 0;
   }
 
@@ -1068,9 +1063,6 @@ section.cloud-screen[id]>.container {
   }
 
   section.cloud-screen[id]>.container {
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
     padding-bottom: 12px;
   }
 
@@ -1078,11 +1070,16 @@ section.cloud-screen[id]>.container {
     flex-shrink: 0;
   }
 
+  .cloud-screen :deep(.accordion-row-detail) {
+    padding-bottom: 12px;
+    row-gap: 6px;
+  }
+
   .cloud-screen :deep(.accordion-row-detail > *) {
     grid-column: 1 / -1;
   }
 
-  @media (max-height: 900px) {
+  @media (max-height: 1000px) {
     .cloud-screen :deep(.accordion-row-head) {
       padding-block: clamp(6px, 1.1dvh, 10px);
     }
