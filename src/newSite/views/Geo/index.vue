@@ -33,7 +33,7 @@ async function exitExample() {
   trigger.value.focus({ preventScroll: true })
 }
 import { Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
-import { chapters, comparison, metrics, services } from './content'
+import { chapters, comparison, metrics, services, faqs } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
@@ -150,6 +150,7 @@ const engines = [
         </template>
 
         <template v-else-if="part.id === 'avi'">
+          <h3 class="dimensions-heading reveal">多维数据洞察，量化品牌 AI 搜索表现</h3>
           <div class="dimensions">
             <article class="reveal" v-for="[name, en, description] in metrics" :key="name">
               <small>{{ en }}</small>
@@ -176,6 +177,13 @@ const engines = [
             <p>{{ action }}</p>
             <p class="output">{{ output }}</p>
           </article>
+        </div>
+
+        <div v-else-if="part.id === 'geo-faq'" class="faq-list">
+          <details v-for="([question, answer], i) in faqs" :key="question" name="geo-faq" :open="i === 0">
+            <summary>{{ question }}</summary>
+            <p>{{ answer }}</p>
+          </details>
         </div>
 
       </template>
@@ -658,6 +666,14 @@ small {
   margin-bottom: 2.5vh;
 }
 
+#avi .dimensions-heading {
+  margin: 0 0 clamp(10px, 1.4vh, 18px);
+  color: var(--heading-ink, #102749);
+  font-size: clamp(18px, 1.3vw, 22px);
+  font-weight: 700;
+  text-align: left;
+}
+
 #avi .dimensions article {
   padding-block: clamp(12px, 2vh, 28px);
 }
@@ -701,7 +717,62 @@ small {
   align-items: center;
   gap: var(--column-gap);
   border-top: 1px solid #ccd9ec;
-  padding-block: clamp(14px, 2.6vh, 34px);
+  padding-block: clamp(6px, 1.15vh, 16px);
+}
+
+#geo-flow .rows h3 {
+  margin: 0;
+}
+
+#geo-flow .sec-head {
+  margin-bottom: clamp(12px, 2vh, 24px);
+}
+
+#geo-faq {
+  background: #f4f8ff;
+}
+
+.faq-list {
+  max-width: 960px;
+  margin-inline: auto;
+  border-top: 1px solid #ccd9ec;
+}
+
+.faq-list details {
+  border-bottom: 1px solid #ccd9ec;
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: clamp(14px, 2vh, 24px);
+  color: #102749;
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  color: #195bc4;
+  font: 24px/1 Arial, sans-serif;
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+}
+
+.faq-list p {
+  margin: 0 0 18px;
+  color: #435979;
+  line-height: 1.8;
 }
 
 #geo-flow .geo-list-head {
@@ -763,6 +834,15 @@ small {
 
 
 @media(max-width:900px) {
+
+  #geo-flow .rows article {
+    gap: 6px;
+    padding-block: 16px;
+  }
+
+  .rows .output::before {
+    content: "交付成果 · ";
+  }
 
   .pair,
   .dimensions,

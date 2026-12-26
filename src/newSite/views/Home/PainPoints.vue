@@ -26,7 +26,8 @@
             </button>
           </div>
 
-          <ul class="challenge-list reveal" data-enter-instant :style="{ '--accent': current.accent }">
+          <ul class="challenge-list reveal" :data-enter-instant="switched ? '' : undefined"
+            :style="{ '--accent': current.accent }">
             <li v-for="(item, i) in current.items" :key="item.title" :class="{ open: expanded === i }"
               @pointerleave="$event.pointerType === 'mouse' && expanded === i && (expanded = null)">
               <button type="button" class="row-head" :aria-expanded="expanded === i" :aria-controls="'answer-' + i"
@@ -40,7 +41,8 @@
                   <div :id="'answer-' + i" class="answer">
                     <p><strong>常见原因</strong>{{ item.cause }}</p>
                     <p><strong>新熙如何解决</strong>{{ item.solution }}</p>
-                    <RouterLink class="answer-link" :to="item.to">{{ item.link }} <span aria-hidden="true">→</span></RouterLink>
+                    <RouterLink class="answer-link" :to="item.to">{{ item.link }} <span aria-hidden="true">→</span>
+                    </RouterLink>
                   </div>
                 </div>
               </div>
@@ -60,9 +62,13 @@ import { Calendar, MagicStick } from "@element-plus/icons-vue";
 import { sections } from "./challenges";
 
 const active = ref(0);
+const switched = ref(false);
 const current = computed(() => sections[active.value]);
 const expanded = ref(null);
-watch(active, () => { expanded.value = null; });
+watch(active, () => {
+  expanded.value = null;
+  switched.value = true;
+});
 const route = useRoute();
 const hashes = { "#challenges": 0, "#pain-growth": 0, "#pain-management": 3 };
 watch(() => route.hash, hash => {

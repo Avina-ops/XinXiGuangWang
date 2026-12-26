@@ -35,7 +35,8 @@ export function observeEntrances(root) {
     const delays = new Map();
     const now = performance.now();
     const rows = entries.filter(({ target }) =>
-      target.matches(rowLike) && !target.matches(".partner-grid > *, .company-stats > *")
+      target.matches(rowLike) && !target.matches(".partner-grid > *, .company-stats > *") &&
+      !target.closest("[data-enter-instant]")
     ).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     const positions = new Map();
     for (const { target, boundingClientRect } of rows) {
@@ -80,6 +81,8 @@ export function observeEntrances(root) {
     });
     const delays = rowDelays(visible);
     for (const { target } of visible) {
+      // 即时入场容器（如切换分组后重建的列表）跳过排队与淡入，内容立即可见
+      if (target.closest("[data-enter-instant]")) continue;
 
       const parent = target.parentElement;
       const index = groups.get(parent) || 0;
@@ -88,10 +91,7 @@ export function observeEntrances(root) {
       const title = target.matches("h1, h2, .catalog-heading");
       const label = target.matches(".brand-line, .sec-tag, .cta-en, .page-banner-tag, .geo-kicker");
       const subtitle = target.matches(".heading-rule + p, .page-banner-desc, .cta-sub, .sample-report > p");
-      // 标记为即时入场的容器（如切换分组后重建的列表）不再排队等待
-      const instant = target.closest("[data-enter-instant]");
-      const delay = instant ? 0
-        : target.closest("section")?.matches(".brand-hero") && target.matches(".banner-actions, .hero-actions") ? 620
+      const delay = target.closest("section")?.matches(".brand-hero") && target.matches(".banner-actions, .hero-actions") ? 620
         : label ? 0 : title ? 140 : rule ? 310 : subtitle ? 450
         : 530 + Math.min(index, 7) * 155;
       const row = delays.has(target);

@@ -42,7 +42,7 @@
           </RouterLink>
         </div>
       </div>
-      <div class="geo-flow reveal" aria-label="GEO 营销四步流程">
+      <div class="geo-flow reveal" aria-label="GEO 营销六步流程">
         <template v-for="(step, i) in geoSteps" :key="step.name">
           <div class="geo-flow-node">
             <span class="geo-flow-icon" aria-hidden="true">
@@ -53,20 +53,35 @@
               </svg>
               <svg v-else-if="i === 1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5h16" />
+                <rect x="6" y="12" width="3.2" height="7.5" rx="1" />
+                <rect x="11" y="8" width="3.2" height="11.5" rx="1" />
+                <rect x="16" y="10" width="3.2" height="9.5" rx="1" />
+              </svg>
+              <svg v-else-if="i === 2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 3.5h8.5L19 8v12.5H6z" />
                 <path d="M14.5 3.5V8H19" />
                 <path d="M9 12.5h6M9 16.5h6" />
               </svg>
-              <svg v-else-if="i === 2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              <svg v-else-if="i === 3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6.8 17.8a3.7 3.7 0 0 1 .3-7.35 5.2 5.2 0 0 1 9.9-1.1 3.75 3.75 0 0 1 .4 7.45" />
                 <path d="M12 20v-7M9.3 15.2 12 12.5l2.7 2.7" />
               </svg>
-              <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              <svg v-else-if="i === 4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19.5V5M4 19.5h16" />
                 <path d="m7.5 14.5 4-4 3 2.5 5-6" />
                 <path d="M16.5 7h3v3" />
+              </svg>
+              <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.5 12a7.5 7.5 0 0 1-13.3 4.7" />
+                <path d="M4.5 12a7.5 7.5 0 0 1 13.3-4.7" />
+                <path d="M17.5 3.8v3.5H14" />
+                <path d="M6.5 20.2v-3.5H10" />
+                <path d="m9.6 11.8 1.8 1.8 3.3-3.5" />
               </svg>
             </span>
             <strong class="geo-flow-title"><span class="geo-flow-index" aria-hidden="true">0{{ i + 1 }}</span>{{
@@ -290,10 +305,12 @@ function toggleCapability(i) {
 }
 
 const geoSteps = [
-  { name: "品牌诊断", question: "客户提出哪些问题时，AI 没有提到您的品牌？" },
-  { name: "知识优化", question: "哪些产品信息需要补充或核实？" },
-  { name: "多渠道发布", question: "哪些页面和渠道需要更新内容？" },
-  { name: "持续监测", question: "优化后，品牌提及与推荐表现有何变化？" },
+  { name: "品牌诊断", question: "客户向 AI 提问时，能找到您的品牌吗？" },
+  { name: "竞品分析", question: "AI 为什么推荐同行，他们做对了什么？" },
+  { name: "内容优化", question: "哪些产品信息需要补充、完善和核实？" },
+  { name: "多渠道发布", question: "优化后的内容应该发布到哪些渠道？" },
+  { name: "持续监测", question: "品牌提及、引用与推荐表现有何变化？" },
+  { name: "效果复盘", question: "哪些优化有效，下一步应该改进什么？" },
 ];
 </script>
 
