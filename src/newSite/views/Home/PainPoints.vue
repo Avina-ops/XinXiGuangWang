@@ -5,7 +5,7 @@
       <div class="layout">
         <div class="intro reveal">
           <div class="sec-tag">GROWTH CHALLENGES</div>
-          <h2 id="challenge-title">从发现客户到赢得订单，难点在哪里？</h2>
+          <h2 id="challenge-title">从发现客户到赢得订单，<span class="mobile-line">难点在哪里？</span></h2>
           <div class="heading-rule" aria-hidden="true"></div>
           <p class="intro-desc">从市场获客、内容运营到销售转化与经营管理，展开您关心的问题，查看常见原因和具体解决办法。</p>
           <div class="foot">
@@ -26,7 +26,7 @@
             </button>
           </div>
 
-          <ul class="challenge-list reveal" :style="{ '--accent': current.accent }">
+          <ul class="challenge-list reveal" data-enter-instant :style="{ '--accent': current.accent }">
             <li v-for="(item, i) in current.items" :key="item.title" :class="{ open: expanded === i }"
               @pointerleave="$event.pointerType === 'mouse' && expanded === i && (expanded = null)">
               <button type="button" class="row-head" :aria-expanded="expanded === i" :aria-controls="'answer-' + i"
@@ -409,7 +409,8 @@ button:hover {
   }
 
   .groups button {
-    flex: 1 0 28%;
+    flex: 1 0 42%;
+    min-height: 44px;
     padding-inline: 4px;
   }
 

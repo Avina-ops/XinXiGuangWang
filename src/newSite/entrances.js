@@ -88,7 +88,10 @@ export function observeEntrances(root) {
       const title = target.matches("h1, h2, .catalog-heading");
       const label = target.matches(".brand-line, .sec-tag, .cta-en, .page-banner-tag, .geo-kicker");
       const subtitle = target.matches(".heading-rule + p, .page-banner-desc, .cta-sub, .sample-report > p");
-      const delay = target.closest("section")?.matches(".brand-hero") && target.matches(".banner-actions, .hero-actions") ? 620
+      // 标记为即时入场的容器（如切换分组后重建的列表）不再排队等待
+      const instant = target.closest("[data-enter-instant]");
+      const delay = instant ? 0
+        : target.closest("section")?.matches(".brand-hero") && target.matches(".banner-actions, .hero-actions") ? 620
         : label ? 0 : title ? 140 : rule ? 310 : subtitle ? 450
         : 530 + Math.min(index, 7) * 155;
       const row = delays.has(target);

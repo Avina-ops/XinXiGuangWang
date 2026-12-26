@@ -1,0 +1,150 @@
+@media (max-width: 720px) {
+  /* 短屏允许内容撑高，浏览器工具栏收合时保持布局稳定。 */
+  #site-content.screens > section.brand-hero {
+    --banner-size: clamp(29px, 8vw, 36px);
+    --outline-size: clamp(15px, 4.2vw, 19px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    padding-block: calc(var(--header-height) + 32px) 32px;
+    text-align: center;
+  }
+
+  #site-content.screens > section.brand-hero > :is(.container, .wrap) {
+    width: min(90%, 34rem);
+    padding: 0;
+    margin: auto;
+    text-align: center;
+  }
+
+  #site-content.screens > section:is(#hero, #geo-hero) {
+    padding-bottom: 0;
+  }
+
+  #site-content #hero .hero-layout,
+  #site-content #geo-hero > .container {
+    padding-bottom: 32px;
+  }
+
+  #site-content #hero .geo-brand {
+    margin: 0;
+  }
+
+  #site-content .brand-hero :is(.geo-hero-content, h1, .heading-rule + p) {
+    max-width: 100%;
+    text-align: center;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+
+  #site-content .brand-hero .heading-rule {
+    width: 112px;
+    margin: 20px auto;
+    background: linear-gradient(90deg, transparent, #efc982, transparent);
+  }
+
+  #site-content.screens .brand-hero .banner-actions,
+  #site-content.screens :is(.cta-btns, .product-actions) {
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #site-content .brand-hero .banner-actions .btn {
+    width: min(158px, 42vw);
+    min-height: 46px;
+    height: auto;
+    padding: 10px 4px;
+    white-space: normal;
+  }
+
+  #site-content
+    .brand-hero
+    :is(.product-orbit, .hero-orbits, .hero-network, .tech-traces),
+  #site-content .foot .btn svg,
+  #site-content section :is(.sec-tag, .cta-en)::before {
+    display: none;
+  }
+
+  #site-content .brand-hero .tech-orbit {
+    position: static;
+    display: block;
+    transform: none;
+    width: min(72%, 28svh);
+    height: auto;
+    margin: 20px auto 0;
+  }
+
+  /* 只居中区块引言，列表、表格、表单字段保留原来的阅读顺序。 */
+  #site-content.screens
+    > section:not(.brand-hero)
+    :is(
+      h2,
+      .sec-tag,
+      .cta-en,
+      .cta-sub,
+      .sec-desc,
+      .cloud-intro,
+      .contact-lead,
+      .heading-rule + p,
+      h2 + p
+    ) {
+    text-align: center;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+
+  #site-content.screens > section:not(.brand-hero) .heading-rule {
+    margin-inline: auto;
+  }
+
+  #site-content .geo-hero .overview {
+    text-align: left;
+    margin: 0;
+  }
+
+  #site-content .geo-hero .ai-engines {
+    margin-top: 0;
+    padding-block: 14px;
+    justify-content: center;
+  }
+
+  #site-content .ai-engines-label {
+    white-space: normal;
+    text-align: center;
+  }
+
+  #site-content .ai-engines ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-basis: 100%;
+    gap: 8px;
+  }
+
+  #site-content .ai-engines li {
+    padding: 8px 2px;
+  }
+
+  #site-content .ai-engines img {
+    display: none;
+  }
+
+  #site-content #challenges #challenge-title {
+    font-size: min(var(--heading-size), calc((100vw - 56px) / 11));
+  }
+
+  .nav-menu.open {
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 355px) {
+  #site-content .brand-hero .banner-actions .btn {
+    width: 180px;
+  }
+}
