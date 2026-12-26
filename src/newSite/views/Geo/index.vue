@@ -33,7 +33,7 @@ async function exitExample() {
   trigger.value.focus({ preventScroll: true })
 }
 import { Link, DataAnalysis, View, List, Monitor, Histogram, Connection, TrendCharts } from '@element-plus/icons-vue'
-import { chapters, comparison, metrics, services, faqs } from './content'
+import { chapters, comparison, metrics, services, evaluationSteps, faqs } from './content'
 import CustomerPractice from './CustomerPractice.vue'
 import PageContact from '../../layout/PageContact.vue'
 import SiteFooter from '../../layout/SiteFooter.vue'
@@ -178,6 +178,16 @@ const engines = [
             <p class="output">{{ output }}</p>
           </article>
         </div>
+
+        <template v-else-if="part.id === 'geo-evaluation'">
+          <div class="evaluation-steps">
+            <article v-for="[index, title, description] in evaluationSteps" :key="index" class="reveal">
+              <span class="evaluation-index">{{ index }}</span>
+              <h3>{{ title }}</h3>
+              <p>{{ description }}</p>
+            </article>
+          </div>
+        </template>
 
         <div v-else-if="part.id === 'geo-faq'" class="faq-list">
           <details v-for="([question, answer], i) in faqs" :key="question" name="geo-faq" :open="i === 0">
@@ -726,6 +736,65 @@ small {
 
 #geo-flow .sec-head {
   margin-bottom: clamp(12px, 2vh, 24px);
+}
+
+#geo-evaluation {
+  background: linear-gradient(180deg, #f4f9ff, #eaf3ff);
+}
+
+#geo-evaluation>.container {
+  width: min(90vw, 1280px);
+  max-width: none;
+}
+
+#geo-evaluation .sec-head {
+  margin-bottom: clamp(26px, 4vh, 48px);
+}
+
+.evaluation-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 24px);
+}
+
+.evaluation-steps article {
+  padding: clamp(22px, 2.4vw, 34px) clamp(18px, 1.8vw, 26px);
+  border-top: 2px solid #5897f4;
+  border-radius: 0 0 12px 12px;
+  background: #fff;
+  box-shadow: 0 12px 30px -22px #1b5ac966;
+}
+
+.evaluation-index {
+  display: block;
+  font: 700 clamp(22px, 1.8vw, 28px) / 1 var(--font-en);
+  letter-spacing: .06em;
+  color: #2b78e8;
+}
+
+.evaluation-steps h3 {
+  margin: clamp(14px, 2vh, 22px) 0 8px;
+  color: var(--heading-ink, #102749);
+  font-size: clamp(19px, 1.45vw, 23px);
+}
+
+.evaluation-steps p {
+  margin: 0;
+  color: #526b8f;
+  font-size: clamp(15px, 1vw, 17px);
+  line-height: 1.75;
+}
+
+@media (max-width: 1000px) {
+  .evaluation-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .evaluation-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 #geo-faq {
