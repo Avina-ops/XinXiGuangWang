@@ -159,11 +159,6 @@
       <div class="solutions-frame">
         <IndustrySuites />
       </div>
-      <nav class="sector-links reveal" aria-label="更多行业应用">
-        <RouterLink v-for="[id, name, scene] in sectors" :key="id" :to="'/solutions.html?sector=' + id + '#industries'">
-          <strong>{{ name }} ↗</strong>{{ scene }}
-        </RouterLink>
-      </nav>
       <div class="reveal home-more">
         <RouterLink class="btn btn-outline-light" to="/solutions.html#industries">查看更多行业解决方案 →</RouterLink>
       </div>
@@ -178,7 +173,7 @@
         <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">每一次业务创新，都源于对真实需求的深入理解。新熙与客户共同探索 AI 在不同业务场景中的应用，让技术价值在实践中得到验证。</p>
       </div>
-      <p class="center">合作客户展示 · 以下名称仅为排版示例，合作名单待确认</p>
+      <p class="partner-caption">合作客户展示</p>
       <ul class="partner-grid reveal">
         <li v-for="partner in partners" :key="partner"><span>{{ partner }}</span></li>
       </ul>
@@ -288,24 +283,15 @@ const partners = [
   "某装备制造集团", "某跨境电商企业", "某消费零售集团", "某企业服务机构",
 ];
 
-const sectors = [
-  ["manufacturing", "工业制造", "采购需求识别与商机跟进"],
-  ["retail", "消费零售", "新品上市与多渠道推广"],
-  ["healthcare", "医疗健康", "专业健康知识的通俗化表达"],
-  ["education", "教育培训", "课程咨询与试听跟进"],
-  ["local", "本地生活", "本地服务曝光与到店咨询"],
-  ["business", "商务服务", "商务联系与客户持续跟进"],
-];
-
 const series = {
-  cloud1: { en: "CUSTOMER ACQUISITION", desc: "通过 AI 搜索、多语言官网与主动拓客，连接全球及本土市场的潜在客户。", names: ["全栈 GEO 智擎", "智站通", "商机引擎"] },
-  cloud2: { en: "CONTENT STUDIO", desc: "将企业知识与品牌素材转化为可持续复用的图文和视频内容。", names: ["智文工场", "智图工场", "智视工场"] },
-  cloud3: { en: "SALES & ANALYTICS", desc: "统一管理客户线索与销售进展，帮助管理者判断各渠道的业务贡献。", names: ["增长闭环云", "经营驾驶舱 BI"] },
+  cloud1: { en: "CUSTOMER ACQUISITION", desc: "通过 AI 搜索、多语言官网与主动拓客，连接全球及本土市场的潜在客户。" },
+  cloud2: { en: "CONTENT STUDIO", desc: "将企业知识与品牌素材转化为可持续复用的图文和视频内容。" },
+  cloud3: { en: "SALES & ANALYTICS", desc: "统一管理客户线索与销售进展，帮助管理者判断各渠道的业务贡献。" },
 };
 const capabilities = clouds.map(cloud => ({
   name: cloud.label.split(" · ")[1],
   ...series[cloud.id],
-  products: series[cloud.id].names.map(name => cloud.products.find(product => product.name === name)),
+  products: cloud.products,
   to: "/products.html#" + cloud.id,
   action: "查看系列产品",
 }));
@@ -335,28 +321,9 @@ const geoSteps = [
   line-height: 1.8;
 }
 
-.report strong,
-.sector-links strong {
+.report strong {
   display: block;
   color: white;
-}
-
-.sector-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 12px 24px;
-  margin-top: 28px;
-}
-
-.sector-links a {
-  border-top: 1px solid #ffffff36;
-  padding: 12px 0;
-  color: #c3d3e9;
-  line-height: 1.8;
-}
-
-.sector-links a:hover strong {
-  color: #8ceaff;
 }
 
 #solutions .btn-outline-light {
@@ -1253,10 +1220,15 @@ section[id] .hero-stats-inner {
   background: linear-gradient(180deg, #edf5ff, white 72%);
 }
 
+.partner-caption {
+  margin: calc(clamp(24px, 5vh, 64px) - 12px) 0 12px;
+  text-align: left;
+}
+
 .partner-grid {
   list-style: none;
   padding: 0;
-  margin: clamp(24px, 5vh, 64px) auto;
+  margin: 0 auto clamp(24px, 5vh, 64px);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;

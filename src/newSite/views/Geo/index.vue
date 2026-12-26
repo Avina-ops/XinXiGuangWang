@@ -119,20 +119,6 @@ const engines = [
         </template>
 
         <template v-else-if="part.id === 'avi'">
-          <dl class="overview reveal">
-            <div>
-              <dt>品牌提及</dt>
-              <dd>客户搜索同类产品时，AI 是否提到您的品牌？</dd>
-            </div>
-            <div>
-              <dt>引用来源</dt>
-              <dd>AI 介绍您的产品时，引用了哪些公开资料？</dd>
-            </div>
-            <div>
-              <dt>信息准确性</dt>
-              <dd>回答中的产品参数与服务范围是否符合实际？</dd>
-            </div>
-          </dl>
           <div class="dimensions">
             <article class="reveal" v-for="[name, description] in metrics" :key="name">
               <h3>{{ name }}</h3>
@@ -152,14 +138,14 @@ const engines = [
             <p>{{ action }}</p>
             <p class="output">{{ output }}</p>
           </article>
-          <p class="note">↶ 效果分析与归因 → 更新市场洞察 → 调整经营目标与营销策略</p>
+          <!-- <p class="note">↶ 效果分析与归因 → 更新市场洞察 → 调整经营目标与营销策略</p> -->
         </div>
 
         <ul v-else-if="part.id === 'why-geo'" class="faq-list advantages reveal">
           <li v-for="([name, title, detail], i) in advantages" :key="name" :class="{ open: openAdvantage === i }"
-            @pointerleave="$event.pointerType === 'mouse' && (openAdvantage = null)">
+            @pointerenter="$event.pointerType === 'mouse' && (openAdvantage = i)"
+            @pointerleave="$event.pointerType === 'mouse' && openAdvantage === i && (openAdvantage = null)">
             <button class="row-head" type="button" :aria-expanded="openAdvantage === i" :aria-controls="'adv-' + i"
-              @pointerenter="$event.pointerType === 'mouse' && (openAdvantage = i)"
               @click="openAdvantage = openAdvantage === i ? null : i">
               <span class="row-title"><strong>{{ name }}</strong>{{ title }}</span>
               <span class="row-toggle" aria-hidden="true">{{ openAdvantage === i ? '−' : '+' }}</span>
@@ -198,7 +184,7 @@ const engines = [
               <strong class="evaluation-index">{{ change }}</strong>
             </article>
           </div>
-          <p class="note">以上为模拟数据，不代表客户业绩或效果承诺。实际商机需结合可追踪的访问、咨询和销售记录核实。</p>
+          <!-- <p class="note">以上为模拟数据，不代表客户业绩或效果承诺。实际商机需结合可追踪的访问、咨询和销售记录核实。</p> -->
         </template>
 
         <ul v-else-if="part.id === 'geo-faq'" class="faq-list reveal" aria-label="GEO 常见问题">
@@ -499,7 +485,7 @@ const engines = [
 }
 
 #practice .container {
-  width: min(88%, 1280px);
+  width: min(88%, 1560px);
   max-width: none;
   margin-inline: auto;
 }
@@ -518,9 +504,35 @@ const engines = [
   margin-bottom: 0;
 }
 
-@media(min-width:1001px) and (max-height:900px) {
-  #practice {
-    padding-block: calc(var(--header-height) + 12px) 12px;
+#site-content #practice {
+  height: 100dvh;
+  min-height: 0;
+  box-sizing: border-box;
+  padding-block: calc(var(--header-height) + 2dvh) 2dvh;
+  grid-template-rows: minmax(0, 1fr);
+  --heading-size: clamp(24px, min(3vw, 4.7dvh), 44px);
+  --intro-size: clamp(15px, min(1.35vw, 2.2dvh), 21px);
+}
+
+#practice .container {
+  display: grid;
+  grid-template-rows: auto minmax(0, auto);
+  align-content: center;
+  min-height: 0;
+  margin-block: 0;
+}
+
+#practice .heading-rule {
+  margin-block: clamp(8px, 1.5dvh, 18px);
+}
+
+@media (max-height: 740px) {
+  #practice .sec-head {
+    margin-bottom: 12px;
+  }
+
+  #practice .sec-desc {
+    line-height: 1.4;
   }
 }
 
@@ -569,26 +581,11 @@ const engines = [
   margin-top: clamp(22px, 4vh, 44px);
 }
 
-.overview {
-  margin: 0;
-}
-
-.overview div {
-  padding: clamp(14px, 2.5vh, 32px) 0;
-  border-bottom: 1px solid #c6d9f2;
-}
-
-dt,
 h3 {
   font-size: clamp(20px, 1.5vw, 30px);
   line-height: 1.4;
   font-weight: 600;
   margin: 0;
-}
-
-dd {
-  color: #48607d;
-  margin: 6px 0 0;
 }
 
 /* 首屏底部：覆盖的主流 AI 引擎，整行铺满 */
@@ -1177,29 +1174,43 @@ small {
   line-height: 1.8;
 }
 
-.overview {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-bottom: 24px;
-}
-
-.overview dt {
-  color: #165cc9;
-}
-
 .faq-list .row-head {
   padding-block: clamp(12px, 1.8vh, 20px);
 }
 
 .advantages {
-  width: min(100%, 1120px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 4vw, 72px);
+  width: 100%;
+  max-width: 1440px;
+  margin-top: clamp(20px, 3vh, 40px);
 }
 
 .advantages strong {
-  display: inline-block;
-  width: 16em;
+  display: block;
+  margin-bottom: 6px;
   color: #165cc9;
+}
+
+/* 鼠标悬停时保留说明的自然高度，避免整屏重新居中或相邻行移动。 */
+@media (any-hover: hover) {
+  .advantages .expand-panel[inert] {
+    grid-template-rows: 1fr;
+  }
+
+  .advantages .expand-panel {
+    transition-property: opacity;
+  }
+
+  .advantages .row-head {
+    padding-block: clamp(8px, 1.2dvh, 14px);
+  }
+
+  .advantages .answer {
+    line-height: 1.55;
+    padding-bottom: 10px;
+  }
 }
 
 .cycle {
@@ -1278,15 +1289,13 @@ small {
     display: none;
   }
 
-  .overview,
   .cycle {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 
-  .advantages strong {
-    display: block;
-    width: auto;
+  .advantages {
+    grid-template-columns: 1fr;
   }
 
   .cycle li {

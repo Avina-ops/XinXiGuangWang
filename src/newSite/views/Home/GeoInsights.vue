@@ -9,8 +9,9 @@
       </header>
       <div class="benefits">
         <article v-for="item in insights" :key="item.title">
-          <span class="stage">{{ item.stage }}</span>
-          <h3>{{ item.title }}
+          <h3>
+            <span class="stage">{{ item.stage }}</span>
+            {{ item.title }}
             <component :is="item.icon" aria-hidden="true" />
           </h3>
           <p>{{ item.detail }}</p>
@@ -57,7 +58,7 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 12px;
+  flex-shrink: 0;
   padding: 5px 14px;
   border: 1px solid #a9c9f7;
   border-radius: 999px;

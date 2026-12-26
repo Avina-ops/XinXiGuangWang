@@ -21,9 +21,7 @@
   content: none;
 }
 @supports (-webkit-text-stroke: 1px white) {
-  #site-content
-    .brand-hero
-    :is(.brand-line, .page-banner-tag, .geo-kicker, .sec-tag) {
+  #site-content .brand-hero :is(.brand-line, .page-banner-tag, .sec-tag) {
     color: transparent;
     -webkit-text-stroke: 1px var(--banner-gold);
   }
