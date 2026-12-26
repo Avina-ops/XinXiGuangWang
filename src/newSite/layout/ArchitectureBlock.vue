@@ -41,37 +41,6 @@
         <h2 class="sec-title">{{ mechTitle }}<span class="hl">{{ mechHl }}</span></h2>
         <div v-if="mechDesc" class="heading-rule" aria-hidden="true"></div>
         <p v-if="mechDesc" class="sec-desc">{{ mechDesc }}</p>
-        <svg class="core-orbit" viewBox="0 0 420 248" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="core-glass" x2="1" y2="1">
-              <stop stop-color="#79f2ff" />
-              <stop offset=".55" stop-color="#348cff" />
-              <stop offset="1" stop-color="#2445dc" />
-            </linearGradient>
-            <path id="core-plate" d="M210 61 278 96 210 131 142 96Z" />
-          </defs>
-          <g stroke="#548ee4">
-            <ellipse cx="210" cy="124" rx="202" ry="111" stroke-dasharray="2 6" />
-            <ellipse cx="210" cy="124" rx="177" ry="92" stroke-width="1.6" />
-            <ellipse cx="210" cy="124" rx="148" ry="74" opacity=".5" />
-          </g>
-          <g v-for="(point, i) in orbitPoints" :key="i" :class="{ lit: expanded === i }">
-            <path :d="'M210 124L' + point.join(' ')" stroke="currentColor" stroke-dasharray="4 4" />
-            <g :transform="'translate(' + point.join(' ') + ')'">
-              <circle r="22" fill="currentColor" opacity=".15" />
-              <circle r="15" fill="white" stroke="currentColor" stroke-width="2" />
-              <text y="5" text-anchor="middle" fill="currentColor">0{{ i + 1 }}</text>
-            </g>
-          </g>
-          <g class="plates" stroke="#dcfaff" stroke-width="1.6" fill="url(#core-glass)">
-            <use href="#core-plate" y="58" />
-            <use href="#core-plate" y="39" />
-            <use href="#core-plate" y="20" />
-            <use href="#core-plate" />
-            <path d="M210 78 245 96 210 114 175 96Z" fill="#efffff" />
-            <path d="M210 86 229 96 210 106 191 96Z" stroke="none" />
-          </g>
-        </svg>
       </div>
       <ul class="mechanism-list reveal">
         <li v-for="(item, i) in mechanisms" :key="item.title"
@@ -80,7 +49,7 @@
             @pointerenter="$event.pointerType === 'mouse' && (expanded = i)"
             @click="expanded = $event.detail && $event.pointerType === 'mouse' ? i : expanded === i ? null : i">
             <span class="name"><span class="mechanism-index" aria-hidden="true">0{{ i + 1 }}</span>{{ item.title
-              }}<small lang="en">{{ item.en }}</small></span>
+            }}<small lang="en">{{ item.en }}</small></span>
             <span class="summary">{{ item.summary }}</span>
             <span class="toggle" aria-hidden="true">{{ expanded === i ? '−' : '+' }}</span>
           </button>
@@ -127,7 +96,6 @@ const layerIcons = [
 
 const activeLayer = ref(null);
 const expanded = ref(null);
-const orbitPoints = [[122, 44], [298, 44], [387, 124], [298, 204], [122, 204], [33, 124]];
 
 defineProps({
   tag: {
@@ -200,39 +168,6 @@ defineProps({
   background: radial-gradient(circle, #3886db66 1px, transparent 1.4px) 0 0 / 18px 18px;
   mask-image: radial-gradient(ellipse 36% 50% at left bottom, black, transparent),
     radial-gradient(ellipse 24% 26% at right top, black, transparent);
-}
-
-.core-orbit {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 30dvh;
-  margin: clamp(16px, 3dvh, 36px) auto 0;
-  color: #3065bf;
-  font: 700 14px var(--font-en);
-}
-
-.plates {
-  filter: drop-shadow(0 10px 10px #155acd55)
-}
-
-.core-orbit .lit {
-  color: #004df5;
-  filter: drop-shadow(0 0 6px #23afff)
-}
-
-.lit circle:nth-of-type(2) {
-  fill: currentColor
-}
-
-.lit text {
-  fill: white
-}
-
-@media (max-width: 1000px) {
-  .core-orbit {
-    max-width: 340px
-  }
 }
 
 .layer-stack {
@@ -426,8 +361,8 @@ defineProps({
 
 .mechanisms {
   display: grid;
-  grid-template-columns: 32% minmax(0, 1fr);
-  gap: 32px 6%;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 32px 5%;
   align-items: center;
 }
 

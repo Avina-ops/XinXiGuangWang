@@ -7,7 +7,9 @@
           <div class="brand-line"><span>新熙</span> GEO　AGENTIC MARKETING</div>
           <h1 class="brand-title">让世界看见你<br>让增长可衡量</h1>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="geo-platform">从 AI 搜索营销、品牌内容建设到客户管理与经营分析，新熙帮助企业连接全球与本土市场，让每一次品牌曝光都有机会转化为真实商机。</p>
+          <p class="geo-platform">新熙科技是一家 AI 驱动的营销科技公司。我们以 AI
+            智能体打通企业经营全链路，面向通信运营商、制造业等出海企业与政企机构，提供渠道拓客、品牌管理、出海推广、质量溯源等合规可控、效果可归因的智能增长服务。从市场洞察、内容生产到客户触达与商机成交，我们把行业知识、业务流程与智能体工程能力沉淀为可复用的能力资产，让
+            AI 不只是一套工具，而是长进业务流程的增长引擎。</p>
         </div>
       </div>
       <div class="hero-actions">
@@ -47,52 +49,52 @@
       <div class="geo-panel">
         <p class="panel-label">GEO 营销六步流程</p>
         <div class="geo-flow reveal" aria-label="GEO 营销六步流程">
-        <template v-for="(step, i) in geoSteps" :key="step.name">
-          <div class="geo-flow-node">
-            <span class="geo-flow-icon" aria-hidden="true">
-              <svg v-if="i === 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="10.5" cy="10.5" r="6.5" />
-                <path d="M15.4 15.4 21 21" />
-              </svg>
-              <svg v-else-if="i === 1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5h16" />
-                <rect x="6" y="12" width="3.2" height="7.5" rx="1" />
-                <rect x="11" y="8" width="3.2" height="11.5" rx="1" />
-                <rect x="16" y="10" width="3.2" height="9.5" rx="1" />
-              </svg>
-              <svg v-else-if="i === 2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 3.5h8.5L19 8v12.5H6z" />
-                <path d="M14.5 3.5V8H19" />
-                <path d="M9 12.5h6M9 16.5h6" />
-              </svg>
-              <svg v-else-if="i === 3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6.8 17.8a3.7 3.7 0 0 1 .3-7.35 5.2 5.2 0 0 1 9.9-1.1 3.75 3.75 0 0 1 .4 7.45" />
-                <path d="M12 20v-7M9.3 15.2 12 12.5l2.7 2.7" />
-              </svg>
-              <svg v-else-if="i === 4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5V5M4 19.5h16" />
-                <path d="m7.5 14.5 4-4 3 2.5 5-6" />
-                <path d="M16.5 7h3v3" />
-              </svg>
-              <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19.5 12a7.5 7.5 0 0 1-13.3 4.7" />
-                <path d="M4.5 12a7.5 7.5 0 0 1 13.3-4.7" />
-                <path d="M17.5 3.8v3.5H14" />
-                <path d="M6.5 20.2v-3.5H10" />
-                <path d="m9.6 11.8 1.8 1.8 3.3-3.5" />
-              </svg>
-            </span>
-            <strong class="geo-flow-title"><span class="geo-flow-index" aria-hidden="true">0{{ i + 1 }}</span>{{
-              step.name }}</strong>
-            <span class="geo-flow-desc">{{ step.question }}</span>
-          </div>
-        </template>
+          <template v-for="(step, i) in geoSteps" :key="step.name">
+            <div class="geo-flow-node">
+              <span class="geo-flow-icon" aria-hidden="true">
+                <svg v-if="i === 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="M15.4 15.4 21 21" />
+                </svg>
+                <svg v-else-if="i === 1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5h16" />
+                  <rect x="6" y="12" width="3.2" height="7.5" rx="1" />
+                  <rect x="11" y="8" width="3.2" height="11.5" rx="1" />
+                  <rect x="16" y="10" width="3.2" height="9.5" rx="1" />
+                </svg>
+                <svg v-else-if="i === 2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3.5h8.5L19 8v12.5H6z" />
+                  <path d="M14.5 3.5V8H19" />
+                  <path d="M9 12.5h6M9 16.5h6" />
+                </svg>
+                <svg v-else-if="i === 3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.8 17.8a3.7 3.7 0 0 1 .3-7.35 5.2 5.2 0 0 1 9.9-1.1 3.75 3.75 0 0 1 .4 7.45" />
+                  <path d="M12 20v-7M9.3 15.2 12 12.5l2.7 2.7" />
+                </svg>
+                <svg v-else-if="i === 4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5V5M4 19.5h16" />
+                  <path d="m7.5 14.5 4-4 3 2.5 5-6" />
+                  <path d="M16.5 7h3v3" />
+                </svg>
+                <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19.5 12a7.5 7.5 0 0 1-13.3 4.7" />
+                  <path d="M4.5 12a7.5 7.5 0 0 1 13.3-4.7" />
+                  <path d="M17.5 3.8v3.5H14" />
+                  <path d="M6.5 20.2v-3.5H10" />
+                  <path d="m9.6 11.8 1.8 1.8 3.3-3.5" />
+                </svg>
+              </span>
+              <strong class="geo-flow-title"><span class="geo-flow-index" aria-hidden="true">0{{ i + 1 }}</span>{{
+                step.name }}</strong>
+              <span class="geo-flow-desc">{{ step.question }}</span>
+            </div>
+          </template>
         </div>
       </div>
     </div>
@@ -151,7 +153,7 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">INDUSTRY SOLUTIONS</div>
-        <h2 class="sec-title">不同行业，都有适合自己的 AI 解决方案</h2>
+        <h2 class="sec-title">不同行业，都能找到适合自己的 AI 解决方案</h2>
         <div class="heading-rule" aria-hidden="true"></div>
         <p class="sec-desc">从制造业海外获客、运营商 AI 成本管理到政企可信传播，新熙根据不同的业务场景，组合适合您的产品与服务，让 AI 真正融入日常经营。</p>
       </div>

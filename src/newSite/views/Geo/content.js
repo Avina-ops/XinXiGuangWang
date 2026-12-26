@@ -1,6 +1,6 @@
 export const chapters = [
   {"id":"geo-hero","tag":"GENERATIVE ENGINE OPTIMIZATION","title":"让品牌在 AI 搜索中\n被看见、被推荐、被选择","desc":"面向全球主流 AI 搜索平台，提供品牌洞察、竞争分析、内容优化与持续监测服务，帮助企业提升品牌在智能搜索时代的可见度与影响力。"},
-  {"id":"search-shift","tag":"SEO & GEO","title":"从搜索排名到 AI 推荐，品牌营销迎来新机遇","desc":"随着生成式人工智能改变用户获取信息与消费决策的方式，品牌的数字影响力正从传统搜索排名延伸至 AI 回答中的品牌提及、内容引用与推荐表现。"},
+  {"id":"search-shift","tag":"SEO & GEO","title":"AI 正在改变客户寻找品牌的方式","desc":"过去，客户通过 SEO 搜索结果逐个了解供应商。如今，越来越多的客户直接向 AI 提问、比较产品、筛选品牌。企业需要更加关注 AI 如何理解、介绍和推荐自己。"},
   {"id":"geo-flow","tag":"GEO SERVICES","title":"做 GEO，我们具体为您做什么？","desc":"从首次诊断到效果复盘，六个环节让您看清每一步的工作内容和交付成果。"},
   {"id":"geo-evaluation","tag":"MEASURING STAGE RESULTS","title":"我们如何衡量阶段性效果？","desc":"AI 搜索结果会受到模型更新、提问方式、时间和地区等因素影响，我们通过多次采样与阶段性对比评估整体趋势，避免以单次回答判断优化效果。"},
   {"id":"avi","tag":"BRAND VISIBILITY & ANALYTICS","title":"做了 GEO，怎么看有没有效果？","desc":"持续监测品牌在主流 AI 搜索中的提及、引用与推荐表现，对比优化前后数据，用六项核心指标量化可见度、竞争表现与信息准确性的改善。"},
