@@ -61,6 +61,7 @@
           {{ status === "sending" ? "正在提交…" : submitLabel }}
         </button>
         <p class="contact-note">提交即表示您同意我们按照隐私政策处理您的信息，我们将仅在业务范围内使用您的联系方式。</p>
+        <p v-if="excess > 0" class="contact-status is-error" role="alert">填写内容超出提交上限，请精简 {{ excess }} 个字符后重试。</p>
         <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
           {{ status === "sent" ? sentText : "提交失败，请检查信息后重试。" }}
         </p>
@@ -89,7 +90,7 @@
             <strong>{{ content.process }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step"><span>0{{ i + 1
-                  }}</span>{{ step }}</li>
+              }}</span>{{ step }}</li>
             </ol>
           </div>
         </div>
@@ -172,18 +173,21 @@ const project = route.query.project;
 const initialMessage = isGeo ? ""
   : typeof project === "string" && project.length <= 60 ? "想咨询与「" + project + "」类似的项目。" : "";
 const status = ref("");
+const excess = ref(0);
+const geoDemo = requested === "全栈 GEO 智擎" && route.query.intent === "demo";
+const includeContact = inquiryTopic || isGeo || isGeoPlan || geoDemo;
 
 async function submit(event) {
   if (status.value === "sending") return;
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form));
   const message = [
-    (inquiryTopic || isGeo || isGeoPlan || requested === "全栈 GEO 智擎") && data.company && "公司名称：" + data.company,
-    (inquiryTopic || isGeo || isGeoPlan || requested === "全栈 GEO 智擎") && data.email && "电子邮箱：" + data.email,
+    includeContact && data.company && "公司名称：" + data.company,
+    includeContact && data.email && "电子邮箱：" + data.email,
     isTech && "预约技术交流",
     isGeo && "申请 GEO 诊断",
     isGeoPlan && "咨询 GEO 营销方案",
-    requested === "全栈 GEO 智擎" && route.query.intent === "demo" && "预约 GEO 平台演示",
+    geoDemo && "预约 GEO 平台演示",
     isGeo && sector && "业务场景：" + sector,
     data.brand && "品牌名称：" + data.brand,
     data.website && "企业官网：" + data.website,
@@ -194,12 +198,17 @@ async function submit(event) {
     data.interest && (inquiryTopic ? content.direction : "关注产品") + "：" + data.interest,
     data.message && (content.message || "需求描述") + "：" + data.message,
   ].filter(Boolean).join("\n");
+  excess.value = message.length - 600;
+  if (excess.value > 0) {
+    status.value = "";
+    return;
+  }
   status.value = "sending";
   try {
     const response = await fetch(API_BASE + "/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: data.name, phone: data.phone, topic: inquiryTopic || "consult", message }),
+      body: JSON.stringify({ name: data.name, phone: data.phone, topic: isGeo ? "geo" : inquiryTopic || "consult", message }),
     });
     if (response.status !== 201) throw new Error();
     form.reset();
