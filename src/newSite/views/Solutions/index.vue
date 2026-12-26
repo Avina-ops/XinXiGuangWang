@@ -12,6 +12,9 @@ import { scenes, sectors } from './scenes'
 const route = useRoute()
 const sector = ref(sectors[0])
 const context = ref({})
+const selectedName = computed(() => context.value.project
+  || scenes.find(s => s.id === context.value.solution)?.name
+  || sectors.find(s => s.id === context.value.sector)?.name)
 const selection = ref(Object.fromEntries(scenes.map(scene => [scene.id, 0])))
 const combo = ref(null)
 const expanded = ref(false)
@@ -43,18 +46,18 @@ function productLink(product) {
 watch(() => route.fullPath, () => {
   const scene = scenes.find(item => '#' + item.id === route.hash)
   const item = sectors.find(entry => entry.id === route.query.sector)
-  if (scene) context.value = { solution: scene.id }
-  else if (item) chooseSector(item)
+  const project = cases.find(entry => entry.headline === route.query.project)
+  if (route.hash === '#solution-contact' && project) context.value = projectContext(project)
+  else if (scene) context.value = { solution: scene.id }
+  else if (item && route.hash === '#industries') chooseSector(item)
+  else context.value = {}
 }, { immediate: true })
 </script>
 
 <template>
   <section id="solutions-hero" class="panel night brand-hero">
     <div class="hero-photo" aria-hidden="true">
-      <div class="hero-photo-img">
-        <div v-for="scene in scenes" :key="scene.id"
-          :style="{ backgroundImage: 'url(/website/' + scene.image + '.webp)' }"></div>
-      </div>
+      <img class="hero-photo-img" src="./industry-scenes.svg" alt="">
     </div>
     <svg class="hero-network" viewBox="0 0 640 440" aria-hidden="true">
       <defs>
@@ -204,7 +207,7 @@ watch(() => route.fullPath, () => {
       <div class="industry-board reveal">
         <div class="industry-menu" role="group" aria-label="选择行业">
           <button v-for="(item, j) in sectors" :key="item.id" :aria-pressed="item.id === sector.id"
-            @pointerenter="$event.pointerType === 'mouse' && (sector = item)" @click="chooseSector(item)">
+            @pointerenter="$event.pointerType === 'mouse' && chooseSector(item)" @click="chooseSector(item)">
             <component :is="industryIcons[j]" aria-hidden="true" />{{ item.name }}
           </button>
         </div>
@@ -229,7 +232,7 @@ watch(() => route.fullPath, () => {
             </table>
           </div>
           <div class="actions">
-            <RouterLink class="btn btn-primary" :to="'/contact.html?topic=solutions&sector=' + sector.id + '#book'">
+            <RouterLink class="btn btn-primary" :to="contact({ sector: sector.id })">
               咨询行业方案
               →
             </RouterLink>
@@ -275,7 +278,9 @@ watch(() => route.fullPath, () => {
           }}</button>
       </div>
       <div class="story-grid">
-        <RouterLink v-for="item in stories" :key="item.displayOrder" class="story" :to="contact(projectContext(item))">
+        <RouterLink v-for="item in stories" :key="item.displayOrder" class="story"
+          :to="{ query: { project: item.headline }, hash: '#solution-contact' }"
+          @click="context = projectContext(item)">
           <div class="client" :style="{ color: item.color }">
             <component :is="item.icon" aria-hidden="true" />{{ item.clientType }}
           </div>
@@ -293,6 +298,10 @@ watch(() => route.fullPath, () => {
       <h2>您的增长难题，我们一起解决</h2>
       <div class="heading-rule" aria-hidden="true"></div>
       <p>无论是开拓全球市场、提升品牌影响力，还是推动业务创新与智能化升级，新熙都愿与您深入交流，结合行业特点与企业实际需求，共同规划适合的发展路径。</p>
+      <div v-if="selectedName" class="intent">
+        已选 · {{ selectedName }}
+        <button type="button" @click="context = {}">清除</button>
+      </div>
       <div class="actions">
         <RouterLink class="btn btn-primary cta-swap" :to="contact(context)">
           <span class="cta-label">

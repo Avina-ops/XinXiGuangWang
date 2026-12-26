@@ -1187,16 +1187,17 @@ small {
 
 .flow {
   --flow-gap: clamp(10px, 1.1vw, 18px);
+  --flow-w: min(96vw, 1520px);
   --flow-bg: #f4f8ff;
-  width: 100%;
-  max-width: 1420px;
-  margin-inline: auto;
+  width: var(--flow-w);
+  max-width: none;
+  margin-inline: calc((100% - var(--flow-w)) / 2);
 }
 
 .flow-rail {
   position: relative;
   height: clamp(26px, 3.6vh, 42px);
-  margin-top: clamp(8px, 1.4vh, 14px);
+  margin-top: clamp(30px, 4.4vh, 48px);
 }
 
 /* 顶部长横线：从最后一环上方向左回到第一环上方 */
@@ -1416,6 +1417,11 @@ small {
 @media (max-width: 900px) {
   .brand-orbit {
     display: none;
+  }
+
+  .flow {
+    width: 100%;
+    margin-inline: 0;
   }
 
   .advantages {
