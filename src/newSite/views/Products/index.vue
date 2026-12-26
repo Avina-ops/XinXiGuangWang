@@ -1,16 +1,22 @@
 <template>
-  <PageBanner id="products-hero" class="products-banner" label="PRODUCT PORTFOLIO" title="以 AI 连接营销与经营"
-    intro="以人工智能为核心，融合全球市场拓展、智能内容创作与数字化经营能力，构建贯穿品牌传播、客户获取、销售转化与经营决策的一体化产品体系。">
-    <template #backdrop>
-      <div class="product-spotlight" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
-    </template>
-    <div class="banner-actions">
-      <RouterLink class="btn btn-lg btn-primary" to="#product-guide">探索产品体系</RouterLink>
-      <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html#book">预约产品演示</RouterLink>
+  <section id="products-hero" class="page-banner channel-banner brand-hero products-banner">
+    <div class="product-spotlight" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-banner-tag">PRODUCT PORTFOLIO</div>
+      <h1 class="page-banner-title">以 AI 连接营销与经营</h1>
+      <div class="heading-rule" aria-hidden="true"></div>
+      <p class="page-banner-desc">以人工智能为核心，融合全球市场拓展、智能内容创作与数字化经营能力，构建贯穿品牌传播、客户获取、销售转化与经营决策的一体化产品体系。</p>
+      <div class="banner-actions">
+        <RouterLink class="btn btn-lg btn-primary" to="#product-guide">探索产品体系</RouterLink>
+        <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html#book">预约产品演示</RouterLink>
+      </div>
+      <ProductOrbit />
     </div>
-    <ProductOrbit />
-  </PageBanner>
+    <div class="hero-stats">
+      <ProductStats />
+    </div>
+  </section>
 
   <ProductGuide @select="selection = { id: $event }" />
 
@@ -170,7 +176,7 @@ import { plans } from "../../data/plans";
 import ProductGrid from "../../layout/ProductGrid.vue";
 import ProductOrbit from "./ProductOrbit.vue";
 import ProductGuide from "./ProductGuide.vue";
-import PageBanner from "../../layout/PageBanner.vue";
+import ProductStats from "./ProductStats.vue";
 import PageContact from "../../layout/PageContact.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 import { clouds } from "../../data/products";
@@ -835,12 +841,39 @@ const vCenterCatalog = {
   overflow: hidden;
   min-height: calc(100vh - var(--header-height));
   min-height: calc(100dvh - var(--header-height));
-  padding-block: clamp(32px, 6dvh, 72px);
+  padding-block: clamp(32px, 6dvh, 72px) 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   background: radial-gradient(ellipse at 54% 78%, #142849, #070e20 57%, #030712);
   color: #fff;
+}
+
+#products-hero,
+#site-content.screens > #products-hero.brand-hero {
+  padding-block-end: 0;
+}
+
+.products-banner > .container {
+  flex: 1;
+  min-height: 0;
+}
+
+#products-hero .hero-stats {
+  background: linear-gradient(#03091933, #03091988);
+  border-top: 1px solid #a8cdff18;
+}
+
+#products-hero .hero-stats .hero-stats-inner {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 540px) {
+  #products-hero .hero-stats .hero-stats-inner {
+    padding-right: 44px;
+  }
 }
 
 .product-spotlight {
@@ -1093,7 +1126,7 @@ section.cloud-screen[id]>.container {
 
 @media(max-width: 560px) {
   .products-banner {
-    padding-block: 44px;
+    padding-block: 44px 0;
   }
 }
 
@@ -1136,6 +1169,10 @@ section.cloud-screen[id]>.container {
     min-height: 100vh;
     min-height: 100dvh;
     padding-block: calc(var(--header-height) + 2dvh) 2dvh;
+  }
+
+  #products-hero {
+    padding-block-end: 0;
   }
 
 }

@@ -347,11 +347,11 @@ const engines = [
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin: 0;
-  padding: clamp(10px, 1.6vh, 20px) 5%;
+  padding: clamp(8px, 1.1vh, 14px) 5%;
   border-top: 1px solid #c6d9f2;
   background: #f4f8ff;
   color: #165cc9;
-  font-size: clamp(18px, 1.55vw, 26px);
+  font-size: clamp(14px, 1.05vw, 17px);
   font-weight: 600;
   text-align: center;
 }
@@ -360,13 +360,13 @@ const engines = [
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(10px, 1vw, 18px);
-  min-height: clamp(48px, 7dvh, 76px);
+  gap: clamp(6px, .7vw, 12px);
+  min-height: clamp(36px, 4.8dvh, 52px);
 }
 
 .geo-strengths svg {
-  width: 1.55em;
-  height: 1.55em;
+  width: 1.2em;
+  height: 1.2em;
   flex: none;
 }
 
@@ -377,12 +377,12 @@ const engines = [
 @media (max-width: 760px) {
   .geo-strengths {
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 12px;
+    row-gap: 8px;
   }
 
   .geo-strengths span {
-    min-height: 44px;
-    font-size: 16px;
+    min-height: 38px;
+    font-size: 14px;
     gap: 6px;
   }
 

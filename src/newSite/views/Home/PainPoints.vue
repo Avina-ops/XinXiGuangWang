@@ -19,6 +19,7 @@
         </div>
 
         <div class="panel">
+          <p class="panel-label">常见增长难题</p>
           <div class="groups reveal" role="group" aria-label="难题分组">
             <button v-for="(section, i) in sections" :key="section.label" :aria-pressed="active === i"
               @click="active = i">

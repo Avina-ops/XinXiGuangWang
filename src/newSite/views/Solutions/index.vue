@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase,
@@ -32,9 +32,6 @@ const flowIcons = {
     [Phone, Tickets, CircleCheck]
   ]
 }
-const pages = [['solutions-hero', '行业总览'], ...scenes.flatMap(s => [
-  [s.id, s.name], [s.id + '-flow', s.flowTitle]
-]), ['industries', '更多行业'], ['solution-contact', '方案咨询']]
 const selected = ref([0, 0, 0])
 const records = computed(() => scenes.map((s, i) => s.steps[selected.value[i]]))
 
@@ -45,50 +42,10 @@ const industryIcons = [OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, 
 const catalog = new Map(clouds.flatMap(cloud => cloud.products.map(product =>
   [product.name, { ...product, cloud: cloud.id }])))
 const recommended = computed(() => sector.value.products.map(name => catalog.get(name)))
-const current = ref(0)
-const menu = ref(false)
 const expanded = ref(false)
-let offsets = []
-let observer
-function updatePage() {
-  const middle = window.scrollY + window.innerHeight / 2
-  current.value = offsets.reduce((active, top, i) => top <= middle ? i : active, 0)
-}
-onMounted(() => {
-  const panels = pages.map(([id]) => document.getElementById(id))
-  function measure() {
-    const scroll = window.scrollY
-    offsets = panels.map(panel => panel ? panel.getBoundingClientRect().top + scroll : Infinity)
-    updatePage()
-  }
-  measure()
-  if (window.ResizeObserver) {
-    observer = new ResizeObserver(measure)
-    panels.forEach(panel => panel && observer.observe(panel, { box: 'border-box' }))
-  }
-  const onScroll = observer ? updatePage : measure
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', measure)
-  cleanup = () => {
-    observer?.disconnect()
-    window.removeEventListener('scroll', onScroll)
-    window.removeEventListener('resize', measure)
-  }
-})
-let cleanup
-onUnmounted(() => cleanup?.())
 </script>
 
 <template>
-  <nav v-show="current > 0" class="progress-sol" @pointerleave="$event.pointerType === 'mouse' && (menu = false)"
-    aria-label="本页目录" :class="{ open: menu }">
-    <button :aria-expanded="menu" @pointerenter="$event.pointerType === 'mouse' && (menu = true)"
-      @click="menu = !menu">本页目录</button>
-    <RouterLink v-for="([id, name], i) in pages" :key="id" :to="'#' + id"
-      :aria-current="current === i ? 'location' : undefined" @click="menu = false">
-      <span>{{ name }}</span> 0{{ i + 1 }}
-    </RouterLink>
-  </nav>
   <section id="solutions-hero" class="panel night brand-hero">
     <div class="hero-photo" aria-hidden="true">
       <div class="hero-photo-img" :style="{ backgroundImage: 'url(/website/' + scenes[2].image + '.webp)' }"></div>
@@ -154,9 +111,9 @@ onUnmounted(() => cleanup?.())
     </svg>
     <div class="wrap">
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
-      <h1 class="page-banner-title reveal">深入行业场景<br>释放 AI 商业价值</h1>
+      <h1 class="page-banner-title reveal">让 AI 走进业务现场<br>解决企业真正关心的问题</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc reveal">基于对不同行业发展趋势与业务需求的深入洞察，融合人工智能、营销科技与数字化运营能力，为企业和机构提供从方案规划到落地实施的行业解决方案。</p>
+      <p class="page-banner-desc reveal">从帮助中国制造企业寻找海外买家，到帮助通信运营商算清每一笔 AI 成本，再到守护政企机构对外发布的信息准确性。我们将 AI 融入企业每天都在发生的业务，让技术带来切实的改变。</p>
       <div class="banner-actions">
         <RouterLink class="btn btn-lg btn-primary" to="#global">探索行业方案</RouterLink>
         <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=solutions#book">咨询解决方案</RouterLink>
@@ -232,7 +189,9 @@ onUnmounted(() => cleanup?.())
           </div>
         </div>
       </div>
-      <RouterLink class="next wrap" :to="'#' + pages[2 * i + 3][0]">{{ pages[2 * i + 3][1] }} ↓</RouterLink>
+      <RouterLink class="next wrap" :to="'#' + (scenes[i + 1]?.id ?? 'industries')">
+        {{ scenes[i + 1]?.name ?? '更多行业' }} ↓
+      </RouterLink>
     </section>
   </template>
 

@@ -91,7 +91,9 @@ export function observeEntrances(root) {
       const title = target.matches("h1, h2, .catalog-heading");
       const label = target.matches(".brand-line, .sec-tag, .cta-en, .page-banner-tag, .geo-kicker");
       const subtitle = target.matches(".heading-rule + p, .page-banner-desc, .cta-sub, .sample-report > p");
-      const delay = target.closest("section")?.matches(".brand-hero") && target.matches(".banner-actions, .hero-actions") ? 620
+      const heroVisual = target.matches(".tech-orbit");
+      const delay = heroVisual ? 100
+        : target.closest("section")?.matches(".brand-hero") && target.matches(".banner-actions, .hero-actions") ? 620
         : label ? 0 : title ? 140 : rule ? 310 : subtitle ? 450
         : 530 + Math.min(index, 7) * 155;
       const row = delays.has(target);
@@ -103,7 +105,7 @@ export function observeEntrances(root) {
         { opacity: 0, translate: row ? "-18px -8px" : title || label || subtitle ? "0 12px" : "0 22px" },
         { opacity: 1, translate: "0 0" },
       ], {
-        duration: rule ? 800 : row ? 950 : 1100,
+        duration: heroVisual ? 700 : rule ? 800 : row ? 950 : 1100,
         delay: delays.get(target) ?? delay,
         easing: "cubic-bezier(.22,.61,.36,1)",
         fill: "backwards",

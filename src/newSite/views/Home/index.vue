@@ -44,7 +44,9 @@
           </RouterLink>
         </div>
       </div>
-      <div class="geo-flow reveal" aria-label="GEO 营销六步流程">
+      <div class="geo-panel">
+        <p class="panel-label">GEO 营销六步流程</p>
+        <div class="geo-flow reveal" aria-label="GEO 营销六步流程">
         <template v-for="(step, i) in geoSteps" :key="step.name">
           <div class="geo-flow-node">
             <span class="geo-flow-icon" aria-hidden="true">
@@ -91,6 +93,7 @@
             <span class="geo-flow-desc">{{ step.question }}</span>
           </div>
         </template>
+        </div>
       </div>
     </div>
   </section>
@@ -109,6 +112,7 @@
       </div>
 
       <div class="capabilities">
+        <p class="panel-label">我们的产品与平台</p>
         <div class="capability-list" role="group" aria-label="产品与平台能力">
           <div v-for="(item, i) in capabilities" :key="item.name" class="capability-row reveal"
             :class="{ open: openIndex === i }"
@@ -147,9 +151,9 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">INDUSTRY SOLUTIONS</div>
-        <h2 class="sec-title">让 AI 走进具体的行业流程</h2>
+        <h2 class="sec-title">不同行业，都有适合自己的 AI 解决方案</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">从制造企业拓展海外市场，到运营商核算 AI 服务成本、政企机构审核发布内容，按行业查看工作流程与产品组合。</p>
+        <p class="sec-desc">从制造业海外获客、运营商 AI 成本管理到政企可信传播，新熙根据不同的业务场景，组合适合您的产品与服务，让 AI 真正融入日常经营。</p>
       </div>
       <div class="solutions-frame">
         <IndustrySuites />
@@ -164,8 +168,9 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">CUSTOMER STORIES</div>
-        <h2 id="partners-title" class="sec-title">不同的业务难题，客户如何解决？</h2>
+        <h2 id="partners-title" class="sec-title">从行业方案到客户实践，见证增长</h2>
         <div class="heading-rule" aria-hidden="true"></div>
+        <p class="sec-desc">从海外获客、内容生产到销售管理与经营分析，看看不同行业的企业，如何将 AI 融入实际业务，解决增长过程中遇到的难题。</p>
       </div>
       <ul class="partner-grid reveal">
         <li v-for="partner in partners" :key="partner.industry">
@@ -181,14 +186,14 @@
 
   <TechnologyExplorer />
 
-  <!-- 新闻动态与行业洞察 -->
+  <!-- 洞察 AI 新趋势，发现增长新机会 -->
   <section class="section section-light" id="news">
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">NEWS &amp; INSIGHTS</div>
-        <h2 class="sec-title">新闻动态与行业洞察</h2>
+        <h2 class="sec-title">洞察 AI 新趋势，发现增长新机会</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">了解最新产品进展，以及 AI 搜索、内容运营与海外获客的行业观察。</p>
+        <p class="sec-desc">关注 AI 搜索、全球营销与企业智能化应用，分享新熙的产品进展、行业观察与实践经验。</p>
       </div>
       <div id="news-list" class="news-index">
         <RouterLink class="news-row reveal" to="/news.html#post1">
@@ -249,7 +254,7 @@
 
   <!-- H11 预约咨询与页脚合并为同一屏 -->
   <PageClosing>
-    <PageContact eyebrow="GET IN TOUCH" title="从您最想解决的业务问题开始" desc="告诉顾问您的目标市场、客户群体与当前难题，围绕实际业务安排产品演示或方案交流。"
+    <PageContact eyebrow="GET IN TOUCH" title="您的增长难题，我们一起解决" desc="告诉顾问您的目标市场、客户群体与当前难题，围绕实际业务安排产品演示或方案交流。"
       primary-text="预约产品演示" primary-to="/contact.html#book" secondary-text="申请免费 GEO 诊断"
       secondary-to="/contact.html?topic=geo#book" />
   </PageClosing>
@@ -829,6 +834,15 @@ section[id] .hero-stats-inner {
   color: white;
 }
 
+.geo-panel {
+  min-width: 0;
+  width: 100%;
+}
+
+#geo .panel-label {
+  color: #83d8ff;
+}
+
 .featured {
   display: grid;
   grid-template-columns: var(--intro-columns);
@@ -1213,8 +1227,9 @@ section[id] .hero-stats-inner {
 }
 
 .partner-grid span {
-  color: #285ca7;
-  font-size: 14px;
+  color: #165cc9;
+  font-size: var(--subheading-size);
+  font-weight: 700;
   letter-spacing: .1em;
 }
 
@@ -1222,6 +1237,7 @@ section[id] .hero-stats-inner {
   margin: 12px 0 0;
   color: #122c52;
   font-size: clamp(18px, 1.6vw, 28px);
+  font-weight: 400;
   text-wrap: balance;
 }
 
@@ -1234,8 +1250,5 @@ section[id] .hero-stats-inner {
     padding: 24px 6px;
   }
 
-  .partner-grid h3 {
-    font-size: 16px;
-  }
 }
 </style>

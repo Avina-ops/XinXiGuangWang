@@ -3,9 +3,9 @@
     <div class="tech-wrap">
       <div class="os-intro reveal">
         <div class="sec-tag">AGENTIC OS</div>
-        <h2 id="os-title">让智能体协同工作，让关键环节由人把关</h2>
+        <h2 id="os-title">一个智能体平台，支撑企业多种业务场景</h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p>连接企业知识与业务系统，让智能体按分工处理任务。团队可以核对依据、复核关键结果，并回看执行记录。</p>
+        <p>新熙 Agentic OS 企业智能体平台，为获客、内容、销售与经营分析提供统一的技术支撑。让 AI 处理重复工作，让团队掌握关键决策与执行过程。</p>
         <RouterLink to="/technology.html" class="os-link">
           深入了解技术架构
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -86,25 +86,25 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
 const agents = [
   {
-    name: "获客", task: "识别商机",
+    name: "获客", task: "发现潜在客户",
     responsibility: "归集官网、展会与社交平台的客户需求，识别意向产品与商机来源。",
     x: "15%", y: "22%", path: "M108 88 H171 C240 88 244 200 360 200",
     icon: "M18 10a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-4 4V2m0 3h4m-3 11 6 6",
   },
   {
-    name: "内容", task: "内容编制",
+    name: "内容", task: "生成专业内容",
     responsibility: "调用经审核的企业知识，生成产品介绍、销售问答与推广文案，并保留资料出处。",
     x: "85%", y: "22%", path: "M360 200 C476 200 480 88 549 88 H612",
     icon: "M13 3H5v18h14v-8M8 8h4m-4 4h2m3-1 7-7 2 2-7 7-3 1zM8 17h8",
   },
   {
-    name: "销售", task: "安排跟进",
+    name: "销售", task: "推进销售机会",
     responsibility: "依据客户需求与销售进度安排跟进，涉及报价和交付承诺时提交负责人审核。",
     x: "85%", y: "78%", path: "M360 200 C476 200 480 312 549 312 H612",
     icon: "M3 4h18v13H10l-6 4v-4H3zM8 10l3 3 5-6",
   },
   {
-    name: "分析", task: "经营分析",
+    name: "分析", task: "分析经营成效",
     responsibility: "关联营销投入、客户线索与成交记录，比较各渠道的获客成本与转化表现。",
     x: "15%", y: "78%", path: "M108 312 H171 C240 312 244 200 360 200",
     icon: "M3 3v18h18M7 16v-3m5 3V9m5 7v-5M6 9l6-5 4 2 5-4",

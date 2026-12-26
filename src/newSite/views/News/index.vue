@@ -9,7 +9,7 @@
   </PageBanner>
   <section class="section section-white news-overview">
     <div class="container">
-      <h2 class="sec-title news-title reveal">新闻动态与行业洞察</h2>
+      <h2 class="sec-title news-title reveal">洞察 AI 新趋势，发现增长新机会</h2>
       <div class="news-columns">
         <div v-for="(group, gi) in groups" :key="group.label" :id="gi ? 'insights' : 'latest'"
           class="news-column reveal" :class="gi ? 'reveal-delay-1' : ''">
