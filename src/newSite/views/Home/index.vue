@@ -7,7 +7,7 @@
           <div class="brand-line"><span>新熙</span> GEO　AGENTIC MARKETING</div>
           <h1 class="brand-title">让世界看见你<br>让增长可衡量</h1>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="geo-platform">面向全球与本土市场，将 AI 搜索营销、内容创作与销售管理融为一体，帮助企业拓展客户来源，衡量从品牌曝光到商机转化的成效。</p>
+          <p class="geo-platform">帮助企业在 AI 搜索和互联网平台上获得更多曝光，让潜在客户找到您、了解您，并将询盘转化为可持续跟进的商机。</p>
         </div>
       </div>
       <div class="hero-actions">

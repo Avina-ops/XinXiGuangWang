@@ -5,9 +5,9 @@
       <div class="layout">
         <div class="intro reveal">
           <div class="sec-tag">GROWTH CHALLENGES</div>
-          <h2 id="challenge-title">从发现客户到赢得订单，<span class="mobile-line">难点在哪里？</span></h2>
+          <h2 id="challenge-title">困扰企业增长的难题，<span class="mobile-line">您是否也正在经历？</span></h2>
           <div class="heading-rule" aria-hidden="true"></div>
-          <p class="intro-desc">从市场获客、内容运营到销售转化与经营管理，展开您关心的问题，查看常见原因和具体解决办法。</p>
+          <p class="intro-desc">短视频有播放却没询盘，展会收了名片却没人跟进，销售一离职客户也跟着流失。我们梳理了 16 个企业增长难题，看看哪些也让您头疼。</p>
           <div class="foot">
             <RouterLink class="btn btn-lg cta-primary" :to="current.to">
               <component :is="MagicStick" />{{ current.action }}
@@ -39,7 +39,8 @@
                 <div class="expand-clip">
                   <div :id="'answer-' + i" class="answer">
                     <p><strong>常见原因</strong>{{ item.cause }}</p>
-                    <p><strong>怎么解决</strong>{{ item.solution }}</p>
+                    <p><strong>新熙如何解决</strong>{{ item.solution }}</p>
+                    <RouterLink class="answer-link" :to="item.to">{{ item.link }} <span aria-hidden="true">→</span></RouterLink>
                   </div>
                 </div>
               </div>
@@ -296,6 +297,19 @@ button:hover {
 .answer {
   padding: 0 4px 14px 4px;
   color: #5a7091;
+}
+
+.answer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #1854b5;
+  font-weight: 600;
+}
+
+.answer-link:hover {
+  text-decoration: underline;
 }
 
 .answer p {

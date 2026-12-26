@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none">
 <style>
-.cluster { transform: scaleY(.8); opacity:.42 }
-.c2 { opacity:.3 }
+.cluster { transform: scaleY(.8); opacity:.28 }
+.c2 { opacity:.2 }
 @media (prefers-reduced-motion: no-preference) {
-  .c0 { animation: shimmer 9s ease-in-out infinite }
-  .c1 { animation: shimmer 12s ease-in-out -5s infinite }
-  .c2 { animation: shimmer 15s ease-in-out -9s infinite }
+  /* 三组同周期，间隔 2.8s 轮流点亮，前一组的余晖还没散尽下一组已经亮起 */
+  /* 负延迟让页面打开时第一组已经处在最亮，不必等一个周期 */
+  .c0 { animation: shimmer 8.4s ease-in-out -2.8s infinite }
+  .c1 { animation: shimmer 8.4s ease-in-out -5.6s infinite }
+  .c2 { animation: shimmer 8.4s ease-in-out -8.4s infinite }
 }
-@keyframes shimmer { 0%,100% { opacity:.07 } 48% { opacity:.52 } }
+/* 亮起约 0.7s，之后用大半个周期缓缓退回最暗，形成前后衔接 */
+@keyframes shimmer { 0%, 25% { opacity:.02 } 33% { opacity:.3 } 100% { opacity:.02 } }
 </style>
 <defs>
   <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#030716"/><stop offset=".55" stop-color="#0b1731"/><stop offset="1" stop-color="#23375d"/></linearGradient>
