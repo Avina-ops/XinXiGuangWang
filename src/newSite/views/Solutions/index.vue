@@ -147,10 +147,9 @@ watch(() => route.fullPath, () => {
           <strong>{{ scene.action }} →</strong>
         </RouterLink>
       </div>
-      <nav class="shortcuts" aria-label="更多行业入口">
-        <RouterLink v-for="item in sectors" :key="item.id" :to="{ query: { sector: item.id }, hash: '#industries' }"
-          @click="chooseSector(item)">{{ item.name }} ↗</RouterLink>
-      </nav>
+      <div class="classic-more reveal">
+        <RouterLink class="btn btn-outline" to="#industries">查看更多行业 →</RouterLink>
+      </div>
     </div>
   </section>
 

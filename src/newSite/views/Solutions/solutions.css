@@ -688,21 +688,16 @@ button {
 .story strong {
   color: #195cd7;
 }
-.shortcuts,
 .filters {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
 }
-.shortcuts {
-  margin-top: 3dvh;
-}
-.shortcuts a {
-  flex: 1 0 8em;
-  text-align: center;
-  padding: 14px 0;
-  border-top: 1px solid #c6d9f2;
+.classic-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(20px, 3dvh, 34px);
 }
 .featured .wrap {
   width: min(88%, 1380px);
