@@ -1,7 +1,6 @@
 @media (max-width: 720px) {
   /* 短屏允许内容撑高，浏览器工具栏收合时保持布局稳定。 */
   #site-content.screens > section.brand-hero {
-    --banner-size: clamp(29px, 8vw, 36px);
     --outline-size: clamp(15px, 4.2vw, 19px);
     display: flex;
     flex-direction: column;

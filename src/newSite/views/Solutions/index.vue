@@ -56,9 +56,6 @@ watch(() => route.fullPath, () => {
 
 <template>
   <section id="solutions-hero" class="panel night brand-hero">
-    <div class="hero-photo" aria-hidden="true">
-      <img class="hero-photo-img" src="./industry-scenes.svg" alt="">
-    </div>
     <svg class="hero-network" viewBox="0 0 640 440" aria-hidden="true">
       <defs>
         <radialGradient id="hero-node-glow">
@@ -141,7 +138,7 @@ watch(() => route.fullPath, () => {
       </header>
       <div class="classic-grid">
         <RouterLink v-for="scene in scenes" :key="scene.id" :to="'#' + scene.id" class="overview-link reveal">
-          <img :src="'/website/' + scene.image + '.webp'" alt="" loading="lazy">
+          <img :src="scene.illustration" alt="" loading="lazy">
           <h3>{{ scene.name }}</h3>
           <p>{{ scene.direction }}</p>
           <strong>{{ scene.action }} →</strong>

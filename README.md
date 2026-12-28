@@ -19,7 +19,7 @@ npm run dev
 - `src/views/Home/styles/index.css` 按层叠顺序引入首页样式。首页与演示页通过根元素的 data-page 隔离。
 - `src/views/BusinessFlow/` 管理八步演示，`steps.js` 保存步骤文案，`StepPreview.vue` 展示各步内容。
 - `src/hooks/` 管理展开和返回、动画、轮播、键盘及滚轮事件。
-- `public/website/` 保存图片，archive 存放历史素材，Logo 在 `public/logo.png`。
+- `public/website/` 保存图片，archive 存放历史素材，Logo 在 `public/logo-site.webp`。
 
 | 首页目录   | 内容       | 常用编辑位置                            |
 | ---------- | ---------- | --------------------------------------- |

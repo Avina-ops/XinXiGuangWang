@@ -1,22 +1,35 @@
 <template>
   <section id="hero" class="brand-hero section-dark">
     <div class="container hero-layout">
-      <HomeHeading label="AGENTIC MARKETING" title="让世界看见你|让增长可衡量" hero
-        intro="新熙科技是一家 AI 驱动的营销科技公司。我们以 AI 智能体打通企业经营全链路，面向通信运营商、制造业等出海企业与政企机构，提供渠道拓客、品牌管理、出海推广、质量溯源等合规可控、效果可归因的智能增长服务。从市场洞察、内容生产到客户触达与商机成交，我们把行业知识、业务流程与智能体工程能力沉淀为可复用的能力资产，让 AI 不只是一套工具，而是长进业务流程的增长引擎。" />
+      <HomeHeading
+        label="AGENTIC MARKETING"
+        title="让世界看见你|让增长可衡量"
+        hero
+        intro="新熙科技是一家 AI 驱动的营销科技公司。我们以 AI 智能体打通企业经营全链路，面向通信运营商、制造业等出海企业与政企机构，提供渠道拓客、品牌管理、出海推广、质量溯源等合规可控、效果可归因的智能增长服务。从市场洞察、内容生产到客户触达与商机成交，我们把行业知识、业务流程与智能体工程能力沉淀为可复用的能力资产，让 AI 不只是一套工具，而是长进业务流程的增长引擎。"
+      />
       <div class="banner-actions">
-        <RouterLink class="btn btn-primary" to="/contact.html?topic=geo#book">申请 GEO 诊断 ↗</RouterLink>
+        <RouterLink class="btn btn-primary" to="/contact.html?topic=geo#book">
+          申请 GEO 诊断 ↗
+        </RouterLink>
       </div>
     </div>
   </section>
 
   <section id="challenges" class="section-light">
     <div class="container center">
-      <HomeHeading label="GROWTH CHALLENGES" title="时代在变|增长的方式也在改变"
-        intro="人工智能正在改变人们获取信息、认识品牌与做出选择的方式，也在重新定义企业连接市场与客户的路径。" />
+      <HomeHeading
+        label="GROWTH CHALLENGES"
+        title="时代在变|增长的方式也在改变"
+        intro="人工智能正在改变人们获取信息、认识品牌与做出选择的方式，也在重新定义企业连接市场与客户的路径。"
+      />
       <h3 class="guide">增长的挑战，始于这些关键命题</h3>
       <div class="cards four">
-        <article v-for="[name, question, image] in challenges" :key="name" class="scene">
-          <img :src="'/website/' + image" alt="" loading="lazy">
+        <article
+          v-for="[name, question, image] in challenges"
+          :key="name"
+          class="scene"
+        >
+          <img :src="'/website/' + image" alt="" loading="lazy" />
           <h4>{{ name }}</h4>
           <p>{{ question }}</p>
         </article>
@@ -26,27 +39,43 @@
 
   <section id="products">
     <div class="container center">
-      <HomeHeading label="AI GROWTH PLATFORM" title="一个 AI 增长平台|连接企业经营全链路"
-        intro="从市场洞察到内容生产，从客户触达到商机成交，我们以 AI 智能体为驱动，打通企业增长的每一个关键环节，让 AI 成为增长的内生引擎。" />
+      <HomeHeading
+        label="AI GROWTH PLATFORM"
+        title="一个 AI 增长平台|连接企业经营全链路"
+        intro="从市场洞察到内容生产，从客户触达到商机成交，我们以 AI 智能体为驱动，打通企业增长的每一个关键环节，让 AI 成为增长的内生引擎。"
+      />
       <h3 class="guide">三大核心业务体系</h3>
       <div class="cards">
-        <button v-for="([name, value, image], i) in clouds" :key="name" class="scene" :aria-pressed="activeCloud === i"
-          @click="activeCloud = i" @mouseenter="activeCloud = i">
-          <img :src="'/website/' + image" alt="" loading="lazy">
+        <button
+          v-for="([name, value, image], i) in clouds"
+          :key="name"
+          class="scene"
+          :aria-pressed="activeCloud === i"
+          @click="activeCloud = i"
+          @mouseenter="activeCloud = i"
+        >
+          <img :src="'/website/' + image" alt="" loading="lazy" />
           <strong>{{ name }}</strong>
           <span>{{ value }}</span>
         </button>
       </div>
-      <RouterLink class="btn btn-primary" to="/products.html">探索产品体系 ↗</RouterLink>
+      <RouterLink class="btn btn-primary" to="/products.html">
+        探索产品体系 ↗
+      </RouterLink>
     </div>
   </section>
 
   <section id="geo" class="section-dark">
     <div class="container split">
       <div>
-        <HomeHeading label="XINXI GEO" title="让品牌价值|在 AI 时代被世界看见"
-          intro="新熙 GEO 融合 AI 搜索洞察、企业知识与智能营销，从品牌认知到内容传播，从客户信任到商业转化，让品牌影响力成为企业增长的力量。" />
-        <RouterLink class="btn btn-primary" to="/geo.html">探索新熙 GEO ↗</RouterLink>
+        <HomeHeading
+          label="XINXI GEO"
+          title="让品牌价值|在 AI 时代被世界看见"
+          intro="新熙 GEO 融合 AI 搜索洞察、企业知识与智能营销，从品牌认知到内容传播，从客户信任到商业转化，让品牌影响力成为企业增长的力量。"
+        />
+        <RouterLink class="btn btn-primary" to="/geo.html">
+          探索新熙 GEO ↗
+        </RouterLink>
       </div>
     </div>
     <div class="geo-wordmark" aria-hidden="true">新熙 <span>GEO</span></div>
@@ -54,28 +83,42 @@
 
   <section id="solutions" class="section-light">
     <div class="container center">
-      <HomeHeading label="INDUSTRY SOLUTIONS" title="让智能技术|真正走进产业与经营"
-        intro="面向全球与本土市场，我们将人工智能与行业知识、业务流程相结合，让技术创新在不同产业中创造切实的商业价值。" />
+      <HomeHeading
+        label="INDUSTRY SOLUTIONS"
+        title="让智能技术|真正走进产业与经营"
+        intro="面向全球与本土市场，我们将人工智能与行业知识、业务流程相结合，让技术创新在不同产业中创造切实的商业价值。"
+      />
       <h3 class="guide">重点行业解决方案</h3>
       <div class="cards">
-        <RouterLink v-for="[name, value, image, id] in industries" :key="id" class="scene"
-          :to="'/solutions.html#' + id">
-          <img :src="'/website/' + image" alt="" loading="lazy">
+        <RouterLink
+          v-for="[name, value, image, id] in industries"
+          :key="id"
+          class="scene"
+          :to="'/solutions.html#' + id"
+        >
+          <img :src="'/website/' + image" alt="" loading="lazy" />
           <strong>{{ name }}</strong>
           <span>{{ value }}</span>
           <span>查看行业详情 ↗</span>
         </RouterLink>
       </div>
-      <RouterLink class="btn btn-primary" to="/solutions.html">探索更多行业解决方案 ↗</RouterLink>
+      <RouterLink class="btn btn-primary" to="/solutions.html">
+        探索更多行业解决方案 ↗
+      </RouterLink>
     </div>
   </section>
 
   <section id="technology" class="section-dark">
     <div class="container split">
       <div>
-        <HomeHeading label="TECHNOLOGY INNOVATION" title="AI 不止于生成|更要走进企业的业务流程"
-          intro="以 Agentic OS 为技术底座，连接多元 AI 能力与企业知识、数据和业务系统，让人工智能从单一工具走向跨部门、跨场景的业务协作。" />
-        <RouterLink class="btn btn-primary" to="/technology.html">探索技术创新 ↗</RouterLink>
+        <HomeHeading
+          label="TECHNOLOGY INNOVATION"
+          title="AI 不止于生成|更要走进企业的业务流程"
+          intro="以 Agentic OS 为技术底座，连接多元 AI 能力与企业知识、数据和业务系统，让人工智能从单一工具走向跨部门、跨场景的业务协作。"
+        />
+        <RouterLink class="btn btn-primary" to="/technology.html">
+          探索技术创新 ↗
+        </RouterLink>
       </div>
       <WorkflowDiagram />
     </div>
@@ -83,10 +126,15 @@
 
   <section id="partners">
     <div class="container center">
-      <HomeHeading label="CLIENTS &amp; PARTNERS" title="每一份信任|都是共同成长的力量" />
+      <HomeHeading
+        label="CLIENTS &amp; PARTNERS"
+        title="每一份信任|都是共同成长的力量"
+      />
       <h3 class="guide">客户与合作伙伴</h3>
       <div class="cards four">
-        <strong v-for="name in partners" :key="name" class="partner">{{ name }}</strong>
+        <strong v-for="name in partners" :key="name" class="partner">
+          {{ name }}
+        </strong>
       </div>
     </div>
   </section>
@@ -94,10 +142,24 @@
   <PageClosing>
     <div class="channel-contact section-dark center">
       <div class="container">
-        <HomeHeading label="GET IN TOUCH" title="下一次增长|从连接开始" intro="与我们一起，探索 AI 如何真正走进你的业务。" />
+        <HomeHeading
+          label="GET IN TOUCH"
+          title="下一次增长|从连接开始"
+          intro="与我们一起，探索 AI 如何真正走进你的业务。"
+        />
         <div class="choices">
-          <RouterLink class="btn btn-primary" to="/contact.html?intent=demo#book">预约演示 ↗</RouterLink>
-          <RouterLink class="btn btn-outline-light" to="/contact.html?topic=solutions#book">咨询解决方案 ↗</RouterLink>
+          <RouterLink
+            class="btn btn-primary"
+            to="/contact.html?intent=demo#book"
+          >
+            预约演示 ↗
+          </RouterLink>
+          <RouterLink
+            class="btn btn-outline-light"
+            to="/contact.html?topic=solutions#book"
+          >
+            咨询解决方案 ↗
+          </RouterLink>
         </div>
       </div>
     </div>
@@ -111,9 +173,9 @@ import WorkflowDiagram from "./WorkflowDiagram.vue";
 import HomeHeading from "./HomeHeading.vue";
 
 const challenges = [
-  ["品牌认知", "如何让品牌被更多客户发现与信任？", "geo-skyline.jpg"],
-  ["内容营销", "如何将企业知识转化为有价值的品牌内容？", "team-content.jpg"],
-  ["客户增长", "如何将品牌影响力转化为真实的商业机会？", "team-sales.jpg"],
+  ["品牌认知", "如何让品牌被更多客户发现与信任？", "geo-skyline-small.webp"],
+  ["内容营销", "如何将企业知识转化为有价值的品牌内容？", "team-content.webp"],
+  ["客户增长", "如何将品牌影响力转化为真实的商业机会？", "team-sales.webp"],
   ["经营决策", "如何衡量投入与业务增长之间的关系？", "business.webp"],
 ];
 const clouds = [
@@ -124,7 +186,12 @@ const clouds = [
 const industries = [
   ["制造业全球出海", "让中国制造，连接全球市场", "industry.webp", "global"],
   ["通信运营商", "让智能算力，创造商业价值", "network-bg.svg", "operator"],
-  ["政企可信传播", "让每一次信息发布，都有可靠依据", "geo-skyline.jpg", "public"],
+  [
+    "政企可信传播",
+    "让每一次信息发布，都有可靠依据",
+    "geo-skyline-small.webp",
+    "public",
+  ],
 ];
 const partners = ["中国电信", "中国联通", "文鼎数字科技", "金熙文化传媒"];
 const activeCloud = ref(0);
@@ -132,17 +199,28 @@ const activeCloud = ref(0);
 
 <style scoped>
 #technology {
-  background: radial-gradient(ellipse at 74% 48%, #102d60, transparent 55%), #060e21;
+  background:
+    radial-gradient(ellipse at 74% 48%, #102d60, transparent 55%), #060e21;
 }
 
-#technology .split>div {
+#technology .split > div {
   position: relative;
   z-index: 1;
 }
 
 #hero {
-  background: linear-gradient(90deg, #04122c 5%, #04122c99 55%, transparent),
-    url("/website/hero-constellation.svg") center / cover, #04122c;
+  background:
+    linear-gradient(90deg, #06265799 5%, #06265755 50%, transparent 75%),
+    var(--hero-image) center / cover,
+    #062657;
+}
+
+/* 宽屏首屏高度跟随背景图 16:9 比例，宽度多宽高度就多高，整张图完整显示不裁切 */
+@media (min-width: 1001px) {
+  #hero {
+    min-height: min-content;
+    aspect-ratio: 2275 / 1280;
+  }
 }
 
 .hero-layout {
@@ -162,7 +240,9 @@ const activeCloud = ref(0);
     margin-top: clamp(20px, 3vh, 36px);
     padding: 9px 18px;
     border-radius: 6px;
-    font: bold 16px/1.7 "Microsoft YaHei", sans-serif;
+    font:
+      bold 16px/1.7 "Microsoft YaHei",
+      sans-serif;
     background: var(--grad-blue);
   }
 }
@@ -211,8 +291,8 @@ const activeCloud = ref(0);
   font-weight: 600;
 }
 
-.guide+.cards,
-.guide+.choices {
+.guide + .cards,
+.guide + .choices {
   margin-top: 18px;
 }
 
@@ -251,8 +331,8 @@ const activeCloud = ref(0);
   height: 100%;
   object-fit: cover;
   z-index: -2;
-  opacity: .65;
-  transition: .35s ease;
+  opacity: 0.65;
+  transition: 0.35s ease;
 }
 
 .scene::after {
@@ -262,7 +342,7 @@ const activeCloud = ref(0);
   background: linear-gradient(transparent, #03142ee8 90%);
 }
 
-.scene:is(:hover, :focus-visible, [aria-pressed=true]) img {
+.scene:is(:hover, :focus-visible, [aria-pressed="true"]) img {
   transform: scale(1.05);
   opacity: 1;
 }
@@ -283,12 +363,12 @@ button {
   cursor: pointer;
 }
 
-button.scene[aria-pressed=true] {
+button.scene[aria-pressed="true"] {
   box-shadow: 0 0 0 3px #2484ef;
 }
 
 @media (hover: hover) and (min-width: 901px) {
-  button.scene[aria-pressed=false] span {
+  button.scene[aria-pressed="false"] span {
     display: none;
   }
 }
@@ -300,7 +380,7 @@ button.scene[aria-pressed=true] {
 
 .geo-wordmark {
   position: absolute;
-  opacity: .7;
+  opacity: 0.7;
   left: 71.5%;
   top: 34%;
   transform: translate(-50%, -50%);
@@ -315,10 +395,13 @@ button.scene[aria-pressed=true] {
 
 .geo-wordmark span {
   display: inline-block;
-  font: italic 800 1.25em/1.2 Arial, sans-serif;
-  padding-right: .1em;
-  letter-spacing: -.045em;
-  background: linear-gradient(110deg, #a3d8ff 35%, white 48%, #99ceff 60%) 100% 0 / 300% 100%;
+  font:
+    italic 800 1.25em/1.2 Arial,
+    sans-serif;
+  padding-right: 0.1em;
+  letter-spacing: -0.045em;
+  background: linear-gradient(110deg, #a3d8ff 35%, white 48%, #99ceff 60%) 100%
+    0 / 300% 100%;
   background-clip: text;
   color: transparent;
 }
@@ -330,7 +413,6 @@ button.scene[aria-pressed=true] {
 }
 
 @keyframes geo-shine {
-
   0%,
   25% {
     background-position: 100% 0;

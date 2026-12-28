@@ -1,7 +1,39 @@
+#hero {
+  --hero-image: url("/website/hero-home-sky.webp");
+}
+#tech-hero {
+  --hero-image: url("/website/hero-technology.webp");
+}
+#solutions-hero {
+  --hero-image: url("/website/hero-solutions.webp");
+}
+#geo-hero {
+  --hero-image: url("/website/hero-geo.webp");
+}
+.about-hero {
+  --hero-image: url("/website/global.webp");
+}
+@media (max-width: 1000px) {
+  #hero {
+    --hero-image: url("/website/hero-home-sky-small.webp");
+  }
+  #tech-hero {
+    --hero-image: url("/website/hero-technology-small.webp");
+  }
+  #solutions-hero {
+    --hero-image: url("/website/hero-solutions-small.webp");
+  }
+  #geo-hero {
+    --hero-image: url("/website/hero-geo-small.webp");
+  }
+  .about-hero {
+    --hero-image: url("/website/global-small.webp");
+  }
+}
+
 /* Only the opening panels share these treatments. */
 #site-content .brand-hero {
   --banner-gold: #efc982;
-  --banner-size: clamp(34px, 3.28125vw, 48px);
   --outline-size: clamp(20px, 1.875vw, 28px);
   color: white;
 }
@@ -42,8 +74,6 @@
   h1:is(.brand-title, .page-banner-title, .geo-hero-title, .sec-title) {
   color: #fff;
   margin: 0;
-  font-size: var(--banner-size);
-  font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.02em;
   white-space: pre-line;
@@ -109,10 +139,15 @@
   outline: 2px solid #efc982;
   outline-offset: 4px;
 }
-#site-content .news-banner {
-  background:
-    linear-gradient(90deg, #031630fa, #061938bf 55%, #04193355),
-    url(/website/geo-skyline.jpg) center / cover;
+#site-content :is(.news-banner, .products-banner) {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 54% 78%,
+    #142849,
+    #070e20 57%,
+    #030712
+  );
 }
 
 #site-content .geo-hero .overview {
@@ -151,7 +186,6 @@
 }
 @media (max-width: 800px) {
   #site-content .brand-hero {
-    --banner-size: clamp(25px, 6.8vw, 34px);
     --outline-size: clamp(15px, 3.8vw, 20px);
   }
   #site-content .brand-hero .banner-actions {

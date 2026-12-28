@@ -1,6 +1,10 @@
 <template>
-  <section id="contact" data-lazy-bg="/website/contact-horizon.webp"
-    data-lazy-bg-mobile="/website/contact-horizon-mobile.webp" class="dark">
+  <section
+    id="contact"
+    data-lazy-bg="/website/contact-horizon.webp"
+    data-lazy-bg-mobile="/website/contact-horizon-mobile.webp"
+    class="dark"
+  >
     <div class="invitation section-intro">
       <h2>
         下一次增长
@@ -10,18 +14,26 @@
       <div class="label">BUILD THE NEXT GROWTH</div>
       <p>与我们一起，探索 AI 如何真正走进你的业务。</p>
       <div class="contact-actions">
-        <RouterLink class="cta" to="/business.html">
-          预约演示 ↗
-        </RouterLink>
-        <button class="cta" :aria-expanded="showQuestions" aria-controls="consult-options"
-          @pointerenter="$event.pointerType === 'mouse' && (showQuestions = true)"
-          @click="showQuestions = !showQuestions">
+        <RouterLink class="cta" to="/business.html"> 预约演示 ↗ </RouterLink>
+        <button
+          class="cta"
+          :aria-expanded="showQuestions"
+          aria-controls="consult-options"
+          @pointerenter="
+            $event.pointerType === 'mouse' && (showQuestions = true)
+          "
+          @click="showQuestions = !showQuestions"
+        >
           咨询解决方案
         </button>
       </div>
       <div class="diagnosis">
         <h3>你的企业，在 AI 时代被看见了吗？</h3>
-        <input type="url" aria-label="企业官网地址" :placeholder="placeholder" />
+        <input
+          type="url"
+          aria-label="企业官网地址"
+          :placeholder="placeholder"
+        />
         <ul class="diagnosis-checks">
           <li>官网健康度</li>
           <li>搜索可见性</li>
@@ -29,36 +41,67 @@
           <li>转化路径</li>
         </ul>
         <div class="diagnosis-actions">
-          <button type="button" class="cta" :aria-expanded="showQuestions" aria-controls="consult-options"
-            @pointerenter="$event.pointerType === 'mouse' && (showQuestions = true)"
-            @click="showQuestions = !showQuestions">
+          <button
+            type="button"
+            class="cta"
+            :aria-expanded="showQuestions"
+            aria-controls="consult-options"
+            @pointerenter="
+              $event.pointerType === 'mouse' && (showQuestions = true)
+            "
+            @click="showQuestions = !showQuestions"
+          >
             开始诊断 ↗
           </button>
         </div>
       </div>
       <div v-show="showQuestions" id="consult-options" class="consult-options">
         <h3 id="question">你希望解决什么问题？</h3>
-        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
+        <details
+          @pointerenter="
+            $event.pointerType === 'mouse' && ($event.currentTarget.open = true)
+          "
+        >
           <summary>获取更多客户</summary>
           <p>从全域获客云开始，结合官网、AI 搜索优化与短视频获客。</p>
         </details>
-        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
+        <details
+          @pointerenter="
+            $event.pointerType === 'mouse' && ($event.currentTarget.open = true)
+          "
+        >
           <summary>开拓海外市场</summary>
           <p>建设多语种门户，配合海外搜索优化与展会跟进。</p>
         </details>
-        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
+        <details
+          @pointerenter="
+            $event.pointerType === 'mouse' && ($event.currentTarget.open = true)
+          "
+        >
           <summary>降低营销成本</summary>
           <p>通过可信内容工场复用素材，结合经营分析追踪渠道投入。</p>
         </details>
-        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
+        <details
+          @pointerenter="
+            $event.pointerType === 'mouse' && ($event.currentTarget.open = true)
+          "
+        >
           <summary>建设企业智能体</summary>
           <p>整理企业知识，编排工作流，再按业务场景评估效果。</p>
         </details>
-        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
+        <details
+          @pointerenter="
+            $event.pointerType === 'mouse' && ($event.currentTarget.open = true)
+          "
+        >
           <summary>运营商业务</summary>
           <p>将模型调用按场景封装，接入计费和对账系统。</p>
         </details>
-        <details @pointerenter="$event.pointerType === 'mouse' && ($event.currentTarget.open = true)">
+        <details
+          @pointerenter="
+            $event.pointerType === 'mouse' && ($event.currentTarget.open = true)
+          "
+        >
           <summary>政企传播</summary>
           <p>建立权威知识库，接入内容溯源与审签流程。</p>
         </details>
@@ -150,14 +193,13 @@
       </address>
     </footer>
   </section>
-
 </template>
 
 <script setup>
 import { ref, watch } from "vue";
 import { useMedia } from "../../../hooks/usePlayback";
 
-const logoUrl = import.meta.env.BASE_URL + "logo.png";
+const logoUrl = import.meta.env.BASE_URL + "logo-site.webp";
 const showQuestions = ref(false);
 const hint = "输入企业官网，开启 AI 营销诊断。";
 const placeholder = ref(hint);

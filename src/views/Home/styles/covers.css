@@ -156,14 +156,25 @@
   margin-top: clamp(18px, 3svh, 28px);
   background: linear-gradient(90deg, #9cdfff, transparent);
 }
-:where([data-page="home"]) :is(#top, #clouds, #pain-points, #contact) .label::after {
+:where([data-page="home"])
+  :is(#top, #clouds, #pain-points, #contact)
+  .label::after {
   margin-inline: auto;
   background: linear-gradient(90deg, transparent, #9cdfff, transparent);
 }
 /* 首页英文副标题：镂空描边 */
 @supports (-webkit-text-stroke: 1px #000) {
   :where([data-page="home"])
-    :is(#top, #platform, #clouds, #solutions, #os, #services, #pain-points, #contact)
+    :is(
+      #top,
+      #platform,
+      #clouds,
+      #solutions,
+      #os,
+      #services,
+      #pain-points,
+      #contact
+    )
     .label {
     color: transparent;
     -webkit-text-stroke: 1px #9ed2ff;
@@ -320,10 +331,5 @@
   }
 }
 :root:where([data-page="home"]) {
-  --wave: url("/website/wave.webp");
-}
-@media (max-width: 640px) and (orientation: portrait) {
-  :root:where([data-page="home"]) {
-    --wave: url("/website/wave-mobile.webp");
-  }
+  --wave: url("/website/hero-home.webp");
 }

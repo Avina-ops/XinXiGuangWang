@@ -61,7 +61,7 @@ export const clouds = [
         tags: ["GEO 优化", "14+ 引擎", "探针监测"],
       },
     ],
-    image: "website/acquisition.png",
+    image: "website/acquisition.webp",
     subtitle: "GLOBAL ACQUISITION CLOUD",
     summary: "全球获客　·　搜索营销　·　GEO　·　短视频　·　B2B 商机",
     intro:
@@ -76,7 +76,7 @@ export const clouds = [
       { name: "智图工场", description: "统一品牌视觉，沉淀企业设计资产" },
       { name: "智视工场", description: "从真实素材到多语种视频表达" },
     ],
-    image: "website/content.png",
+    image: "website/content.webp",
     subtitle: "TRUSTED CONTENT STUDIO",
     summary: "智能文案　·　品牌视觉　·　多语种视频",
     intro:
@@ -96,7 +96,7 @@ export const clouds = [
         description: "追踪渠道价值、经营效率与商机成本",
       },
     ],
-    image: "website/business.png",
+    image: "website/business.webp",
     subtitle: "INTELLIGENT OPERATIONS CLOUD",
     summary: "客户管理　·　增长闭环　·　经营分析",
     intro:

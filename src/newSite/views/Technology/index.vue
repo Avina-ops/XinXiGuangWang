@@ -29,7 +29,6 @@
       <RouterLink class="btn btn-lg btn-primary" to="#technology">探索技术架构</RouterLink>
       <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=technology#book">预约技术交流</RouterLink>
     </div>
-    <img class="tech-orbit" src="./orbit.svg" width="680" height="500" alt="Agentic OS 连接企业知识、模型调度与业务应用，统一管理安全、监测与成本" />
   </PageBanner>
 
   <ArchitectureBlock tag="PLATFORM ARCHITECTURE" title="六层技术架构，" hl="构建企业智能化基石"
@@ -97,8 +96,8 @@ const strengths = [
 }
 
 .tech-banner {
-  background: radial-gradient(ellipse at 73% 55%, #193e74, transparent 53%),
-    linear-gradient(145deg, #090f20, #122444);
+  background: linear-gradient(90deg, #090f20e6, #090f2077 50%, transparent),
+    var(--hero-image) center / cover no-repeat #0c1730;
 }
 
 .tech-traces,
@@ -121,30 +120,15 @@ const strengths = [
   mask-image: radial-gradient(ellipse, transparent 45%, #000 95%);
 }
 
-.tech-orbit {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 24px;
-}
-
 @media (min-width: 801px) {
   .tech-banner :deep(.container) {
     display: grid;
-    grid-template-columns: 56% 44%;
+    grid-template-columns: 56%;
     grid-template-rows: repeat(5, auto);
   }
 
   .tech-banner :deep(.page-banner-tag) {
     align-self: end;
-  }
-
-  .tech-orbit {
-    grid-area: 1 / 2 / 6 / 3;
-    align-self: center;
-    margin: 0;
-    /* 用 transform 而非 translate，避免与首屏入场动画的 translate 位移冲突 */
-    transform: translateX(clamp(6px, 1.2vw, 20px));
   }
 }
 
@@ -154,7 +138,7 @@ const strengths = [
   }
 
   .tech-banner {
-    background: radial-gradient(ellipse at 50% 75%, #193e74, transparent 54%), #0c1730;
+    background-image: linear-gradient(#0c173066, #0c173099), var(--hero-image);
     padding-bottom: 24px;
   }
 }

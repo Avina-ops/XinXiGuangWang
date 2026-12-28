@@ -132,11 +132,6 @@ main:not(.screens)::before {
     padding-inline: 8px;
   }
 }
-@media (max-width: 1350px) {
-  .cta-prefix {
-    display: none;
-  }
-}
 @media (max-width: 1240px) {
   body:has(.nav-menu.open) {
     overflow: hidden;

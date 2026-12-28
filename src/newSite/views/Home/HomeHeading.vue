@@ -20,7 +20,6 @@ defineProps({ label: String, title: String, intro: String, hero: Boolean });
 
 @media (max-width: 1000px) {
   #hero h1.sec-title {
-    font-size: clamp(36px, 5vw, 76px);
     line-height: 1.2;
     letter-spacing: normal;
   }
@@ -31,7 +30,7 @@ defineProps({ label: String, title: String, intro: String, hero: Boolean });
   margin-bottom: 0;
 }
 
-h1~.sec-desc {
+h1 ~ .sec-desc {
   max-width: 40em;
   color: #deebff;
 }

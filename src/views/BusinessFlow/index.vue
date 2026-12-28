@@ -4,7 +4,12 @@
       <img :src="logoUrl" alt="新熙科技首页" />
     </RouterLink>
     <nav aria-label="官网导航">
-      <RouterLink v-for="page in channels" :key="page.id" :to="'/' + page.id + '.html'">{{ page.title }}</RouterLink>
+      <RouterLink
+        v-for="page in channels"
+        :key="page.id"
+        :to="'/' + page.id + '.html'"
+        >{{ page.title }}</RouterLink
+      >
       <button type="button" class="workspace-login" disabled>
         <Compass class="workspace-icon" aria-hidden="true" />
         <span>GEO 工作台</span>
@@ -19,16 +24,19 @@
         <small id="counter">海外获客演示　0{{ current + 1 }} / 08</small>
         <h1>{{ step.title }}</h1>
         <p v-if="step.description">{{ step.description }}</p>
-        <div v-if="step.result" class="result">
-          ◆　{{ step.result }}
-        </div>
+        <div v-if="step.result" class="result">◆　{{ step.result }}</div>
       </div>
       <StepPreview :current="current" :step="step" />
     </div>
     <nav class="pipeline" aria-label="业务流程步骤">
-      <button v-for="(item, i) in steps" :key="item.label" :class="{ lit: i <= current }"
-        :aria-current="i === current ? 'step' : null" @pointerenter="$event.pointerType === 'mouse' && (showStep(i))"
-        @click="showStep(i)">
+      <button
+        v-for="(item, i) in steps"
+        :key="item.label"
+        :class="{ lit: i <= current }"
+        :aria-current="i === current ? 'step' : null"
+        @pointerenter="$event.pointerType === 'mouse' && showStep(i)"
+        @click="showStep(i)"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path :d="item.icon" />
         </svg>
@@ -132,7 +140,7 @@ const steps = [
 ];
 
 const booking = ref(null);
-const logoUrl = import.meta.env.BASE_URL + "logo.png";
+const logoUrl = import.meta.env.BASE_URL + "logo-site.webp";
 const router = useRouter();
 const route = useRoute();
 const current = computed(() => {
@@ -161,7 +169,9 @@ button.workspace-login {
   font-weight: 600;
   white-space: nowrap;
   cursor: default;
-  box-shadow: inset 0 1px 0 #ffffff26, 0 4px 14px #0a4fa826;
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    0 4px 14px #0a4fa826;
 }
 
 button.workspace-login:hover,

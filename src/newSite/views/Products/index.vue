@@ -1,15 +1,27 @@
 <template>
-  <section id="products-hero" class="page-banner channel-banner brand-hero products-banner">
+  <section
+    id="products-hero"
+    class="page-banner channel-banner brand-hero products-banner"
+  >
     <div class="product-spotlight" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container">
       <div class="page-banner-tag">PRODUCT PORTFOLIO</div>
       <h1 class="page-banner-title">企业智能营销与客户增长产品中心</h1>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="page-banner-desc">新熙的 12 款 AI 产品帮助市场团队制作内容、吸引买家，帮助销售跟进商机，也让管理者看清哪些渠道带来了成交。</p>
+      <p class="page-banner-desc">
+        新熙的 12 款 AI
+        产品帮助市场团队制作内容、吸引买家，帮助销售跟进商机，也让管理者看清哪些渠道带来了成交。
+      </p>
       <div class="banner-actions">
-        <RouterLink class="btn btn-lg btn-primary" to="#product-guide">按需求找产品</RouterLink>
-        <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?intent=demo#book">预约产品演示</RouterLink>
+        <RouterLink class="btn btn-lg btn-primary" to="#product-guide"
+          >按需求找产品</RouterLink
+        >
+        <RouterLink
+          class="btn btn-lg btn-outline-light"
+          to="/contact.html?intent=demo#book"
+          >预约产品演示</RouterLink
+        >
       </div>
       <ProductOrbit />
     </div>
@@ -20,30 +32,53 @@
 
   <ProductGuide @select="selection = { id: $event }" />
 
-  <section v-for="(cloud, i) in displayClouds" :key="cloud.id" :id="cloud.id" class="cloud-screen"
-    :class="i === 1 ? 'section-dark' : 'section-light'" :style="{ '--cloud-color': cloud.accent }"
-    :aria-labelledby="cloud.id + '-title'">
+  <section
+    v-for="(cloud, i) in displayClouds"
+    :key="cloud.id"
+    :id="cloud.id"
+    class="cloud-screen"
+    :class="i === 1 ? 'section-dark' : 'section-light'"
+    :style="{ '--cloud-color': cloud.accent }"
+    :aria-labelledby="cloud.id + '-title'"
+  >
     <span v-if="i === 0" id="clouds" aria-hidden="true"></span>
     <span v-if="i === 0" id="catalog" aria-hidden="true"></span>
     <div class="container">
       <div class="catalog-heading reveal">
         <div class="sec-tag">{{ cloud.en }}</div>
         <h2 :id="cloud.id + '-title'">{{ cloud.label.split(" · ")[1] }}</h2>
-        <RouterLink class="btn btn-primary catalog-demo" to="/contact.html?intent=demo#book">
+        <RouterLink
+          class="btn btn-primary catalog-demo"
+          to="/contact.html?intent=demo#book"
+        >
           预约产品演示
         </RouterLink>
       </div>
       <div class="heading-rule" aria-hidden="true"></div>
-      <p class="cloud-intro reveal"><strong>{{ cloud.promise }}。</strong>{{ cloud.desc }}</p>
-      <ProductGrid class="catalog-grid" :products="cloud.products" accordion :selection="selection">
+      <p class="cloud-intro reveal">
+        <strong>{{ cloud.promise }}。</strong>{{ cloud.desc }}
+      </p>
+      <ProductGrid
+        class="catalog-grid"
+        :products="cloud.products"
+        accordion
+        :selection="selection"
+      >
         <template #related="{ product }">
-          <RouterLink v-if="related[product.icon]" :to="related[product.icon].to">
+          <RouterLink
+            v-if="related[product.icon]"
+            :to="related[product.icon].to"
+          >
             {{ related[product.icon].label }} →
           </RouterLink>
         </template>
       </ProductGrid>
     </div>
-    <ul v-if="highlights[cloud.id]" class="trust" :aria-label="cloud.label + '能力'">
+    <ul
+      v-if="highlights[cloud.id]"
+      class="trust"
+      :aria-label="cloud.label + '能力'"
+    >
       <li v-for="item in highlights[cloud.id]" :key="item">{{ item }}</li>
     </ul>
   </section>
@@ -52,9 +87,13 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">PRODUCT SOLUTIONS</div>
-        <h2 class="sec-title">让产品之间的配合，<span class="hl">带来更多业务价值</span></h2>
+        <h2 class="sec-title">
+          让产品之间的配合，<span class="hl">带来更多业务价值</span>
+        </h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">从推出一款新品到开拓海外市场，看看团队如何用不同产品完成每一步工作。</p>
+        <p class="sec-desc">
+          从推出一款新品到开拓海外市场，看看团队如何用不同产品完成每一步工作。
+        </p>
       </div>
       <table class="combo-grid reveal">
         <thead>
@@ -70,15 +109,26 @@
             <th scope="row">{{ combo.title }}</th>
             <td>
               <div class="combo-products">
-                <RouterLink v-for="p in combo.products" :key="p.icon" :to="'#product-' + p.icon"
-                  @click.exact="selection = { id: p.icon }">{{ p.name }}</RouterLink>
+                <RouterLink
+                  v-for="p in combo.products"
+                  :key="p.icon"
+                  :to="'#product-' + p.icon"
+                  @click.exact="selection = { id: p.icon }"
+                  >{{ p.name }}</RouterLink
+                >
               </div>
             </td>
             <td>{{ combo.desc }}</td>
             <td>
               <RouterLink
-                :to="{ path: '/contact.html', query: { intent: 'quote', interest: combo.title + '组合' }, hash: '#book' }">
-                咨询产品组合 →</RouterLink>
+                :to="{
+                  path: '/contact.html',
+                  query: { intent: 'quote', interest: combo.title + '组合' },
+                  hash: '#book',
+                }"
+              >
+                咨询产品组合 →</RouterLink
+              >
             </td>
           </tr>
         </tbody>
@@ -91,13 +141,24 @@
     <div class="container">
       <div class="sec-head center reveal">
         <div class="sec-tag">SERVICE PLANS</div>
-        <h2 class="sec-title">您的企业，<span class="hl">适合从哪个版本开始？</span></h2>
+        <h2 class="sec-title">
+          您的企业，<span class="hl">适合从哪个版本开始？</span>
+        </h2>
         <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">先明确团队需要哪些产品，再比较云端订阅、海外运营托管和专属部署的服务范围与计费方式。</p>
+        <p class="sec-desc">
+          先明确团队需要哪些产品，再比较云端订阅、海外运营托管和专属部署的服务范围与计费方式。
+        </p>
       </div>
       <div class="sku-grid">
-        <article v-for="(plan, i) in plans" :key="plan.id" class="sku-card reveal"
-          :class="[{ 'is-featured': plan.id === 'growth' }, i && 'reveal-delay-' + i]">
+        <article
+          v-for="(plan, i) in plans"
+          :key="plan.id"
+          class="sku-card reveal"
+          :class="[
+            { 'is-featured': plan.id === 'growth' },
+            i && 'reveal-delay-' + i,
+          ]"
+        >
           <header class="sku-head">
             <span class="sku-icon" aria-hidden="true">
               <component :is="planIcons[plan.id]" />
@@ -134,14 +195,24 @@
                 <p>{{ plan.price }}</p>
               </div>
             </div>
-            <RouterLink class="sku-consult" :to="planLink(plan.id, 'quote')">咨询此版本 →</RouterLink>
+            <RouterLink class="sku-consult" :to="planLink(plan.id, 'quote')"
+              >咨询此版本 →</RouterLink
+            >
           </div>
         </article>
       </div>
       <div class="reveal plan-actions">
-        <RouterLink class="btn btn-outline" to="/solutions.html">查看行业解决方案 →</RouterLink>
-        <RouterLink class="btn btn-primary" to="/contact.html?intent=quote#book">获取方案报价
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <RouterLink class="btn btn-outline" to="/solutions.html"
+          >查看行业解决方案 →</RouterLink
+        >
+        <RouterLink class="btn btn-primary" to="/contact.html?intent=quote#book"
+          >获取方案报价
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </RouterLink>
@@ -157,7 +228,12 @@
         <div class="heading-rule" aria-hidden="true"></div>
       </div>
       <div class="selection-questions reveal">
-        <details v-for="([question, answer], i) in questions" :key="question" name="product-selection" :open="i === 0">
+        <details
+          v-for="([question, answer], i) in questions"
+          :key="question"
+          name="product-selection"
+          :open="i === 0"
+        >
           <summary>{{ question }}</summary>
           <p>{{ answer }}</p>
         </details>
@@ -167,16 +243,27 @@
 
   <!-- 底部 CTA 与页脚合并为同一屏 -->
   <section id="product-demo" class="products-closing">
-    <PageContact eyebrow="PRODUCT CONSULTATION" class="products-cta" title="还不确定从哪款产品开始？"
-      desc="告诉我们您现在如何获客、团队在哪一步遇到了困难。我们会结合您的业务演示相关产品，说明适用范围、实施方式和费用构成。" primary-text="预约产品演示"
-      primary-to="/contact.html?intent=demo#book" secondary-text="获取方案报价"
-      secondary-to="/contact.html?intent=quote#book" />
+    <PageContact
+      eyebrow="PRODUCT CONSULTATION"
+      class="products-cta"
+      title="还不确定从哪款产品开始？"
+      desc="告诉我们您现在如何获客、团队在哪一步遇到了困难。我们会结合您的业务演示相关产品，说明适用范围、实施方式和费用构成。"
+      primary-text="预约产品演示"
+      primary-to="/contact.html?intent=demo#book"
+      secondary-text="获取方案报价"
+      secondary-to="/contact.html?intent=quote#book"
+    />
     <SiteFooter />
   </section>
 </template>
 
 <script setup>
-import { Promotion, TrendCharts, Ship, OfficeBuilding } from "@element-plus/icons-vue";
+import {
+  Promotion,
+  TrendCharts,
+  Ship,
+  OfficeBuilding,
+} from "@element-plus/icons-vue";
 import { ref } from "vue";
 import { plans } from "../../data/plans";
 import ProductGrid from "../../layout/ProductGrid.vue";
@@ -196,11 +283,26 @@ const stats = [
 ];
 const selection = ref(null);
 const questions = [
-  ["已经有官网，想提高 AI 搜索可见度，可以从哪里开始？", "先选几个买家常问的问题，用全栈 GEO 智擎查看回答中是否提到您的品牌、引用了哪些页面。再对照现有官网，判断哪些产品参数、应用案例或常见问题需要补充。"],
-  ["三款产品都和短视频有关，怎么选？", "缺少成片，用智视工场剪辑和制作讲解视频。账号多、排期难，用矩阵通统一发布。想知道哪些视频带来咨询，用智播矩阵跟踪互动和线索。"],
-  ["已有 CRM，还需要增长闭环云吗？", "先看现有系统能否分配询盘、记录跟进任务和追踪报价进度。如果只缺渠道分析，可以重点了解经营驾驶舱 BI。能否接入现有系统，需要结合接口、数据字段和权限确认。"],
-  ["标准版已有 12 款产品，出海专业版多了哪些服务？", "标准版以云端产品订阅为主。出海专业版围绕多语言独立站建设、海外 GEO 优化和运营托管安排服务，适合需要团队协助建站和持续运营的企业。"],
-  ["只需要其中一两款产品，如何询价？", "点击产品列表右上角的“预约产品演示”，说明您关注的产品、使用人数、预计用量和需要的服务。顾问可据此确认单独订购或套餐选项，以及建站、托管等服务的费用。"],
+  [
+    "已经有官网，想提高 AI 搜索可见度，可以从哪里开始？",
+    "先选几个买家常问的问题，用全栈 GEO 智擎查看回答中是否提到您的品牌、引用了哪些页面。再对照现有官网，判断哪些产品参数、应用案例或常见问题需要补充。",
+  ],
+  [
+    "三款产品都和短视频有关，怎么选？",
+    "缺少成片，用智视工场剪辑和制作讲解视频。账号多、排期难，用矩阵通统一发布。想知道哪些视频带来咨询，用智播矩阵跟踪互动和线索。",
+  ],
+  [
+    "已有 CRM，还需要增长闭环云吗？",
+    "先看现有系统能否分配询盘、记录跟进任务和追踪报价进度。如果只缺渠道分析，可以重点了解经营驾驶舱 BI。能否接入现有系统，需要结合接口、数据字段和权限确认。",
+  ],
+  [
+    "标准版已有 12 款产品，出海专业版多了哪些服务？",
+    "标准版以云端产品订阅为主。出海专业版围绕多语言独立站建设、海外 GEO 优化和运营托管安排服务，适合需要团队协助建站和持续运营的企业。",
+  ],
+  [
+    "只需要其中一两款产品，如何询价？",
+    "点击产品列表右上角的“预约产品演示”，说明您关注的产品、使用人数、预计用量和需要的服务。顾问可据此确认单独订购或套餐选项，以及建站、托管等服务的费用。",
+  ],
 ];
 const planIcons = {
   starter: Promotion,
@@ -209,22 +311,37 @@ const planIcons = {
   enterprise: OfficeBuilding,
 };
 const order = ["01", "07", "06", "03", "02", "04", "05"];
-const displayClouds = clouds.map(cloud => cloud.id !== "cloud1" ? cloud : {
-  ...cloud,
-  products: [...cloud.products].sort((a, b) => order.indexOf(a.icon) - order.indexOf(b.icon)),
-});
+const displayClouds = clouds.map((cloud) =>
+  cloud.id !== "cloud1"
+    ? cloud
+    : {
+        ...cloud,
+        products: [...cloud.products].sort(
+          (a, b) => order.indexOf(a.icon) - order.indexOf(b.icon),
+        ),
+      },
+);
 const related = {
   "01": { to: "/solutions.html#global", label: "制造业出海方案" },
   "08": { to: "/solutions.html#public", label: "政企可信传播方案" },
-  "11": { to: "/solutions.html#applications", label: "客户案例" },
-  "12": { to: "#product-combinations", label: "查看产品组合" },
+  11: { to: "/solutions.html#applications", label: "客户案例" },
+  12: { to: "#product-combinations", label: "查看产品组合" },
 };
 const highlights = {
-  cloud2: ["企业知识驱动", "品牌表达统一", "内容来源可溯", "审核流程可控", "数字资产沉淀"],
+  cloud2: [
+    "企业知识驱动",
+    "品牌表达统一",
+    "内容来源可溯",
+    "审核流程可控",
+    "数字资产沉淀",
+  ],
   cloud3: ["客户资产管理", "销售过程协同", "渠道转化分析", "经营数据洞察"],
 };
-const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: planId, intent }, hash: "#book" });
-
+const planLink = (planId, intent) => ({
+  path: "/contact.html",
+  query: { plan: planId, intent },
+  hash: "#book",
+});
 </script>
 
 <style scoped>
@@ -309,7 +426,7 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   padding-inline: clamp(8px, 1vw, 16px);
   color: #d8ecff;
   font-size: clamp(14px, 1.05vw, 16px);
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
   text-shadow: 0 0 16px #46b6ff66;
 }
 
@@ -321,11 +438,13 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   margin-right: 10px;
   border-radius: 50%;
   background: #7ee7ff;
-  box-shadow: 0 0 10px #4fb9ff, 0 0 22px #2f8bff80;
+  box-shadow:
+    0 0 10px #4fb9ff,
+    0 0 22px #2f8bff80;
   vertical-align: middle;
 }
 
-.trust li+li {
+.trust li + li {
   border-left: 1px solid #86bdff2e;
 }
 
@@ -402,7 +521,7 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   color: white;
 }
 
-@media(max-width: 900px) {
+@media (max-width: 900px) {
   .trust {
     grid-template-columns: repeat(2, 1fr);
     row-gap: 16px;
@@ -486,7 +605,7 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   box-shadow: 0 8px 26px #1438780a;
 }
 
-#sku .sku-card>* {
+#sku .sku-card > * {
   position: relative;
   z-index: 1;
 }
@@ -541,7 +660,7 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   flex-direction: column;
 }
 
-#sku .sku-group+.sku-group {
+#sku .sku-group + .sku-group {
   margin-top: 16px;
 }
 
@@ -549,7 +668,7 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   margin-bottom: 6px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: .02em;
+  letter-spacing: 0.02em;
   color: #8b9ab0;
 }
 
@@ -615,7 +734,7 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   gap: 9px;
 }
 
-#sku .sku-scenario+.sku-meta {
+#sku .sku-scenario + .sku-meta {
   margin-top: 16px;
 }
 
@@ -625,19 +744,19 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   gap: 2px;
 }
 
-#sku .sku-meta-row>span {
+#sku .sku-meta-row > span {
   font-size: 12px;
   font-weight: 600;
   color: #8b9ab0;
 }
 
-#sku .sku-meta-row>strong {
+#sku .sku-meta-row > strong {
   font-size: 13px;
   font-weight: 600;
   color: #0e1d36;
 }
 
-#sku .sku-meta-row>p {
+#sku .sku-meta-row > p {
   margin: 0;
   font-size: 12px;
   line-height: 1.55;
@@ -685,14 +804,14 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
 }
 
 #sku .is-featured .sku-label,
-#sku .is-featured .sku-meta-row>span {
+#sku .is-featured .sku-meta-row > span {
   color: #ffffffb8;
 }
 
 #sku .is-featured .sku-audience,
 #sku .is-featured .sku-list li,
-#sku .is-featured .sku-meta-row>strong,
-#sku .is-featured .sku-meta-row>p {
+#sku .is-featured .sku-meta-row > strong,
+#sku .is-featured .sku-meta-row > p {
   color: #fff;
 }
 
@@ -721,8 +840,6 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
 }
 
 .products-banner {
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
   min-height: calc(100vh - var(--header-height));
   min-height: calc(100dvh - var(--header-height));
@@ -730,16 +847,15 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: radial-gradient(ellipse at 54% 78%, #142849, #070e20 57%, #030712);
   color: #fff;
 }
 
 #products-hero,
-#site-content.screens>#products-hero.brand-hero {
+#site-content.screens > #products-hero.brand-hero {
   padding-block-end: 0;
 }
 
-.products-banner>.container {
+.products-banner > .container {
   flex: 1;
   min-height: 0;
 }
@@ -767,9 +883,11 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   pointer-events: none;
   z-index: -1;
   background: url("./spotlight.svg") center / 100% 100% no-repeat;
-  mask-image: linear-gradient(to bottom,
-      transparent calc(var(--header-height) + 6px),
-      #000 calc(var(--header-height) + clamp(60px, 10vh, 110px)));
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--header-height) + 6px),
+    #000 calc(var(--header-height) + clamp(60px, 10vh, 110px))
+  );
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -783,13 +901,28 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 6% 24%, #e5faff 1px, #65adff66 2px, transparent 9px),
+    radial-gradient(
+      circle at 6% 24%,
+      #e5faff 1px,
+      #65adff66 2px,
+      transparent 9px
+    ),
     radial-gradient(circle at 32% 16%, #92cfff 1px, transparent 2px),
     radial-gradient(circle at 57% 21%, #abdfff 1px, transparent 3px),
-    radial-gradient(circle at 94% 19%, #e5faff 1px, #65adff66 2px, transparent 10px),
+    radial-gradient(
+      circle at 94% 19%,
+      #e5faff 1px,
+      #65adff66 2px,
+      transparent 10px
+    ),
     radial-gradient(circle at 97% 72%, #abdfff 1px, transparent 3px),
     radial-gradient(circle at 83% 89%, #bddeff 1px, transparent 2px),
-    radial-gradient(circle at 48% 85%, #e5faff 1px, #65adff55 2px, transparent 8px),
+    radial-gradient(
+      circle at 48% 85%,
+      #e5faff 1px,
+      #65adff55 2px,
+      transparent 8px
+    ),
     radial-gradient(circle at 9% 82%, #92cfff 1px, transparent 3px),
     radial-gradient(ellipse 24% 32% at 100% 17%, #417fff20, transparent),
     radial-gradient(ellipse 18% 30% at 0 80%, #458fff17, transparent);
@@ -797,7 +930,7 @@ const planLink = (planId, intent) => ({ path: "/contact.html", query: { plan: pl
 
 @keyframes spotlight-fade {
   from {
-    opacity: .76;
+    opacity: 0.76;
   }
 
   to {
@@ -841,7 +974,7 @@ section.cloud-screen[id] {
   overflow-anchor: none;
 }
 
-section.cloud-screen[id]>.container {
+section.cloud-screen[id] > .container {
   margin-block: 0;
 }
 
@@ -857,8 +990,7 @@ section.cloud-screen[id]>.container {
   --corner-art: url("./reach.svg");
   background:
     radial-gradient(ellipse 40% 52% at 0 0, #dfebff, transparent),
-    radial-gradient(ellipse 36% 54% at 100% 100%, #dceeff, transparent),
-    #f6f9ff;
+    radial-gradient(ellipse 36% 54% at 100% 100%, #dceeff, transparent), #f6f9ff;
 }
 
 #cloud2 {
@@ -870,8 +1002,6 @@ section.cloud-screen[id]>.container {
     linear-gradient(90deg, #72b8ff09 1px, transparent 1px) center / 44px 44px,
     linear-gradient(205deg, #050a1a, #091532 46%, #050c1f);
 }
-
-
 
 #cloud2 .cloud-intro,
 #cloud2 :deep(.product-facts),
@@ -927,10 +1057,9 @@ section.cloud-screen[id]>.container {
 }
 
 @media (max-width: 760px) {
-
   :is(#cloud1, #cloud2)::before {
     width: 65%;
-    opacity: .65;
+    opacity: 0.65;
   }
 
   #cloud3 {
@@ -995,8 +1124,6 @@ section.cloud-screen[id]>.container {
   margin: 0;
 }
 
-
-
 .cloud-screen .cloud-intro {
   margin-top: 0;
   margin-bottom: clamp(16px, 2.5vh, 30px);
@@ -1008,7 +1135,7 @@ section.cloud-screen[id]>.container {
   color: #526680;
 }
 
-@media(max-width: 850px) {
+@media (max-width: 850px) {
   .products-banner :deep(.container) {
     display: block;
   }
@@ -1020,7 +1147,7 @@ section.cloud-screen[id]>.container {
   }
 }
 
-@media(max-width: 560px) {
+@media (max-width: 560px) {
   .products-banner {
     padding-block: 44px 0;
   }
@@ -1040,7 +1167,8 @@ section.cloud-screen[id]>.container {
   flex: 1 0 auto;
   display: grid;
   align-content: center;
-  padding: calc(var(--header-height) + clamp(22px, 4dvh, 52px)) 0 clamp(26px, 4.5dvh, 56px);
+  padding: calc(var(--header-height) + clamp(22px, 4dvh, 52px)) 0
+    clamp(26px, 4.5dvh, 56px);
 }
 
 .products-closing :deep(.footer) {
@@ -1053,12 +1181,15 @@ section.cloud-screen[id]>.container {
 }
 
 @media (min-width: 1001px) {
-
   section.cloud-screen[id] {
     min-height: 100vh;
     min-height: 100dvh;
     /* 顶部位置只取决于视口，避免手风琴动画改变整屏位置。 */
-    padding-block: max(calc(var(--header-height) + 16px), calc(50dvh - var(--catalog-offset, 245px))) 0;
+    padding-block: max(
+        calc(var(--header-height) + 16px),
+        calc(50dvh - var(--catalog-offset, 245px))
+      )
+      0;
   }
 
   section#cloud1.cloud-screen {
@@ -1069,7 +1200,7 @@ section.cloud-screen[id]>.container {
     --catalog-offset: 210px;
   }
 
-  section.cloud-screen[id]>.container {
+  section.cloud-screen[id] > .container {
     padding-bottom: 12px;
   }
 
@@ -1111,7 +1242,6 @@ section.cloud-screen[id]>.container {
   #products-hero {
     padding-block-end: 0;
   }
-
 }
 
 @media (max-width: 1000px) {
@@ -1121,7 +1251,7 @@ section.cloud-screen[id]>.container {
 }
 
 /* Compact the comparison, keeping every feature and the shared heading scale. */
-@media (min-width:1001px) and (max-height:960px) {
+@media (min-width: 1001px) and (max-height: 960px) {
   #sku .sec-desc {
     max-width: 52em;
   }
@@ -1146,7 +1276,7 @@ section.cloud-screen[id]>.container {
     gap: 4px;
   }
 
-  #sku .sku-group+.sku-group {
+  #sku .sku-group + .sku-group {
     margin-top: 8px;
   }
 
@@ -1160,7 +1290,7 @@ section.cloud-screen[id]>.container {
   }
 }
 
-@media (min-width:1001px) and (max-height:820px) {
+@media (min-width: 1001px) and (max-height: 820px) {
   #sku.sku-section {
     padding-block: calc(var(--header-height) + 8px) 8px;
   }
@@ -1197,11 +1327,11 @@ section.cloud-screen[id]>.container {
     display: block;
   }
 
-  #sku .sku-meta-row> :is(p, strong) {
+  #sku .sku-meta-row > :is(p, strong) {
     display: inline;
   }
 
-  #sku .sku-meta-row>span {
+  #sku .sku-meta-row > span {
     margin-right: 8px;
   }
 
