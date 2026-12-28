@@ -300,6 +300,7 @@ button.scene[aria-pressed=true] {
 
 .geo-wordmark {
   position: absolute;
+  opacity: .7;
   left: 71.5%;
   top: 34%;
   transform: translate(-50%, -50%);
