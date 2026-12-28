@@ -47,13 +47,18 @@ const staticEntries = {
     for (const file of ["index.html", ...homePages]) {
       const page = file.replace(".html", "");
       const route = routes.get(({ index: "home", demo: "contact" })[page] || page);
-      const hints = [];
-      if (page === "index") {
-        hints.push('<link rel="preload" as="image" href="/website/hero-constellation.svg">');
-      } else if (page === "about") {
-        hints.push('<link rel="preload" as="image" href="/website/global.webp">');
-      } else if (page === "cases" || page === "solutions") {
-        hints.push('<link rel="preload" as="image" href="/website/industry.webp">');
+      const hints = ['<link rel="preload" as="image" href="/logo-site.webp">'];
+      const hero = {
+        index: "hero-home-sky",
+        technology: "hero-technology",
+        solutions: "hero-solutions",
+        geo: "hero-geo",
+        cases: "hero-solutions",
+        about: "global",
+      }[page];
+      if (hero) {
+        hints.push(`<link rel="preload" as="image" fetchpriority="high" media="(max-width: 1000px)" href="/website/${hero}-small.webp">`);
+        hints.push(`<link rel="preload" as="image" fetchpriority="high" media="not all and (max-width: 1000px)" href="/website/${hero}.webp">`);
       }
       if (route) {
         hints.push(`<link rel="modulepreload" crossorigin href="../${route.fileName}">`);

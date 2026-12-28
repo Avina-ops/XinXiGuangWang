@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 366 221" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="glass" x2=".95" y2="1">
+      <stop stop-color="#1e65ad"/>
+      <stop offset="1" stop-color="#041e49"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".3" y2="1">
+      <stop stop-color="#d6f4ff"/>
+      <stop offset=".55" stop-color="#62c7ff"/>
+      <stop offset="1" stop-color="#1863c2"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" stroke="#64bdff" opacity=".18"/>
+    </pattern>
+    <g id="person" fill="url(#metal)" stroke="#a1ecff">
+      <circle cy="-32" r="13"/>
+      <path d="M-23 23v-21q0-16 23-16T23 2v21Z"/>
+    </g>
+        <g id="base">
+      <rect width="360" height="215" rx="20" fill="url(#glass)" stroke="#58a7f8"/>
+      <rect width="360" height="215" rx="20" fill="url(#grid)"/>
+      <path d="M22 22h42" stroke="#79edff" stroke-width="4"/>
+      <path d="M310 22h24" stroke="#90cbff" stroke-width="4" stroke-dasharray="1 10"/>
+    </g>
+    </defs>
+  <use href="#base"/>
+  <path d="M42 184V44h276v140M42 73h276M180 73v76" stroke="#a4e2ff" stroke-width="3"/>
+  <path d="M86 58h45m97 0h45" stroke="#ffdb77" stroke-width="5"/>
+  <use href="#person" x="111" y="126"/><use href="#person" x="249" y="126"/>
+  <path d="M30 149h300v13H30zM45 162v24h270v-24" fill="url(#glass)" stroke="#7ddfff"/>
+  <use href="#person" transform="translate(160 168) scale(1.23)"/>
+  <path d="M194 112h23v32h-23zM199 121h12m-12 6h12m-12 6h6" stroke="#fff"/>
+</svg>
