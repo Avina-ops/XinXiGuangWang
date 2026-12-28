@@ -1,10 +1,3 @@
-<script setup>
-defineProps({ audit: { type: String, required: true } })
-const platforms = [['豆包', 16], ['DeepSeek', 14], ['通义千问', 10], ['ChatGPT', 8]]
-const comparisons = [['示例品牌', 60], ['竞品 A', 75], ['竞品 B', 45]]
-const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15], ['其他', 10]]
-</script>
-
 <template>
   <div class="sample-report">
     <header>
@@ -19,7 +12,7 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
       <article class="summary">
         <h3>品牌可见度 · 提及率</h3>
         <strong>60%</strong>
-        <p>80 条回答中，48 条提及品牌，其中 16 条将品牌列为首选。</p>
+        <p>80 条回答中，48 条提及品牌，其中 16 条将品牌列为首选。按情感倾向划分，30 条正面、15 条中性、3 条负面。</p>
       </article>
       <article>
         <h3>各平台品牌提及次数</h3>
@@ -32,7 +25,7 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
         <div class="bar" v-for="[name, rate] in comparisons" :key="name">
           {{ name }}<div><i :style="{ width: rate + '%' }"></i></div>{{ rate }}%
         </div>
-        <p>比竞品 A 低 15 个百分点。</p>
+        <p>比竞品 A 低 15 个百分点。按三家品牌各自被提及的回答数计算，示例品牌声量占 33.3%，竞品 A 占 41.7%，竞品 B 占 25%。</p>
       </article>
       <article>
         <h3>AI 引用来源分布</h3>
@@ -42,7 +35,7 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
         <div class="legend">
           <span v-for="[name, rate] in sources" :key="name"><i></i>{{ name }} {{ rate }}%</span>
         </div>
-        <p>按回答中出现的 100 次引用统计。</p>
+        <p>按 100 次引用统计来源。80 条回答中有 40 条引用品牌相关资料，品牌相关引用率为 50%。</p>
       </article>
       <article>
         <h3>信息准确率</h3>
@@ -58,9 +51,16 @@ const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15
         </ol>
       </article>
     </div>
-    <RouterLink class="btn btn-primary" :to="audit">申请免费 GEO 诊断 →</RouterLink>
+    <RouterLink class="btn btn-primary" :to="audit">申请 GEO 诊断 ↗</RouterLink>
   </div>
 </template>
+
+<script setup>
+defineProps({ audit: { type: String, required: true } })
+const platforms = [['豆包', 16], ['DeepSeek', 14], ['通义千问', 10], ['ChatGPT', 8]]
+const comparisons = [['示例品牌', 60], ['竞品 A', 75], ['竞品 B', 45]]
+const sources = [['品牌官网', 45], ['行业媒体', 30], ['电商平台', 15], ['其他', 10]]
+</script>
 
 <style scoped>
 .sample-report {
