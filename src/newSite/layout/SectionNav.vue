@@ -43,6 +43,11 @@ watch(() => active.value > 0, (visible, _, onCleanup) => {
   });
 });
 const items = shallowRef([]);
+const emit = defineEmits(["middle-change"]);
+watch(
+  () => active.value > 0 && active.value < items.value.length - 1,
+  middle => emit("middle-change", middle),
+);
 const number = index => String(index + 1).padStart(2, "0");
 
 function jump(section) {

@@ -6,6 +6,10 @@
   .screens {
     --screen-width: min(91%, 1280px);
   }
+  /* 中间屏不显示固定导航，分屏和内部布局都无需预留导航高度。 */
+  .screens > section:not(:first-of-type, :last-of-type) {
+    --header-height: 0px;
+  }
   .screens > section {
     display: flex;
     flex-direction: column;

@@ -9,9 +9,26 @@ const tasks = [
 ];
 const tracks = tasks.map((task, i) => {
   const y = 48 + i * 84;
-  const end = 216 + (i - 2) * 12;
-  return { task, y, path: `M76 ${y} C178 ${y} 156 ${end} 248 ${end}` };
+  const x = [181, 153, 174, 147, 194][i];
+  const bend = [123, 177, 239, 286, 328][i];
+  const end = 220 + i * 10;
+  return { task, y, x, bend, path: `M76 ${y} L${x} ${bend} L${end} 244` };
 });
+
+// Expand the grid toward the viewer, staggering adjacent rows.
+const rows = [38, 52, 71, 98, 135, 186, 254, 347, 478].map((y, row) => {
+  const step = 44 + y * .38;
+  return Array.from({ length: 25 }, (_, col) => [
+    300 + (col - 12 + (row % 2) * .5) * step,
+    y + Math.sin(col * 4 + row) * step * .13,
+  ]);
+});
+const mesh = rows.slice(1).map((row, i) => ({
+  lines: row.slice(1).map((point, j) =>
+    `M${row[j]}L${point}L${rows[i][j + 1]}M${point}L${rows[i][j + (i % 2 ? 0 : 2)] || rows[i][j + 1]}`
+  ).join(''),
+  lights: row.filter(([x], j) => x > -200 && x < 800 && (j + i) % 3 === 0),
+}));
 </script>
 
 <template>
@@ -25,12 +42,38 @@ const tracks = tasks.map((task, i) => {
         <stop stop-color="#268aff" stop-opacity=".48" />
         <stop offset="1" stop-color="#268aff" stop-opacity="0" />
       </radialGradient>
+      <radialGradient id="network-fade">
+        <stop offset=".32" stop-color="white" />
+        <stop offset="1" stop-color="white" stop-opacity="0" />
+      </radialGradient>
+      <mask id="network-mask" maskUnits="userSpaceOnUse" x="-300" y="0" width="1200" height="460">
+        <ellipse cx="300" cy="230" rx="600" ry="230" fill="url(#network-fade)" />
+      </mask>
+      <radialGradient id="spark-light">
+        <stop stop-color="white" />
+        <stop offset=".15" stop-color="#76dfff" />
+        <stop offset=".42" stop-color="#298bff" stop-opacity=".54" />
+        <stop offset="1" stop-color="#167aff" stop-opacity="0" />
+      </radialGradient>
+      <g id="workflow-spark">
+        <circle r="13" fill="url(#spark-light)" />
+        <ellipse rx="19" ry="1.4" fill="url(#spark-light)" />
+        <circle r="1.45" fill="white" />
+      </g>
     </defs>
+    <g mask="url(#network-mask)">
+      <g v-for="({ lines, lights }, i) in mesh" :key="i" :opacity="i < 3 ? .32 : .68">
+        <path :d="lines" fill="none" stroke="#3989ff" stroke-opacity=".48" :stroke-width=".45 + i ** 3 * .006" />
+        <use v-for="([x, y], j) in lights" :key="j" href="#workflow-spark"
+          :transform="`translate(${x} ${y}) scale(${.24 + i * .1})`" />
+      </g>
+    </g>
     <circle cx="300" cy="216" r="155" fill="url(#core-light)" />
-    <g v-for="({ task, y, path }, i) in tracks" :key="task.name">
+    <g v-for="({ task, y, path, x, bend }, i) in tracks" :key="task.name">
       <g v-for="side in [1, -1]" :key="side" fill="none"
         :transform="side === 1 ? undefined : 'translate(600 0) scale(-1 1)'">
-        <path :d="path" stroke="#659cdb" stroke-opacity=".65" stroke-width="1.5" />
+        <path :d="path" stroke="#67baff" stroke-opacity=".84" stroke-width=".95" />
+        <use href="#workflow-spark" :x="x" :y="bend" />
         <path v-if="i % 2 === 0" class="pulse" :d="path" pathLength="100" stroke="#9aeaff" stroke-width="2"
           stroke-linecap="round" :style="{ animationDelay: -i * .64 + 's' }" />
       </g>
@@ -47,8 +90,9 @@ const tracks = tasks.map((task, i) => {
           stroke-linecap="round" stroke-linejoin="round" />
       </g>
     </g>
-    <rect x="208" y="167" width="184" height="98" rx="22" fill="#0e2952" stroke="#72baff" />
-    <text class="core" x="300" y="225">Agentic OS</text>
+    <path d="M220 244H380" stroke="#97dfff" />
+    <use v-for="x in [220, 260, 300, 340, 380]" :key="x" href="#workflow-spark" :x="x" y="244" />
+    <text class="core" x="300" y="219">Agentic OS</text>
   </svg>
 </template>
 
@@ -57,17 +101,14 @@ const tracks = tasks.map((task, i) => {
   width: 100%;
   height: auto;
   min-width: 0;
-}
-
-text {
-  text-anchor: middle;
-  fill: #e3efff;
-  font-size: 19px;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .core {
-  font: 700 26px Arial, sans-serif;
-  font-weight: 700;
+  text-anchor: middle;
+  font: 700 36px Arial, sans-serif;
+  text-shadow: 0 0 10px #04122d, 0 0 24px #04122d;
   fill: white;
 }
 

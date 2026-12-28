@@ -15,9 +15,25 @@
   background: #06152eb8;
 }
 .brand-hero#geo-hero {
+  position: relative;
+  overflow: hidden;
   background:
-    linear-gradient(90deg, #040918ac, transparent 58%),
-    url("/website/geo-night.svg") center / 100% 100% no-repeat #060c1c;
+    linear-gradient(90deg, #162348ec 8%, #16234899 36%, transparent 68%),
+    url("/website/geo-network.svg") center / cover no-repeat,
+    url("/website/geo-nebula.jpg") center / cover no-repeat #162348;
+}
+@media (min-width: 1001px) {
+  #geo-hero .geo-hero-content {
+    max-width: 52%;
+  }
+}
+@media (max-width: 1000px) {
+  .brand-hero#geo-hero {
+    background-image:
+      linear-gradient(#16234866, #162348aa), url("/website/geo-network.svg"),
+      url("/website/geo-nebula.jpg");
+    background-position: 72% center;
+  }
 }
 .hero-grid {
   position: absolute;

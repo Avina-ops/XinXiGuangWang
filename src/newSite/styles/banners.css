@@ -21,6 +21,12 @@
   content: none;
 }
 @supports (-webkit-text-stroke: 1px white) {
+  @media (min-width: 1001px) {
+    #site-content .brand-hero .geo-kicker {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--banner-gold);
+    }
+  }
   #site-content .brand-hero :is(.brand-line, .page-banner-tag, .sec-tag) {
     color: transparent;
     -webkit-text-stroke: 1px var(--banner-gold);
@@ -33,7 +39,7 @@
 }
 #site-content
   .brand-hero
-  h1:is(.brand-title, .page-banner-title, .geo-hero-title) {
+  h1:is(.brand-title, .page-banner-title, .geo-hero-title, .sec-title) {
   color: #fff;
   margin: 0;
   font-size: var(--banner-size);

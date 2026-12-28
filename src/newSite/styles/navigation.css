@@ -16,6 +16,12 @@
   border-bottom: 1px solid #ffffff2e;
   backdrop-filter: blur(18px);
 }
+@media (min-width: 1001px) {
+  .navbar.navbar-hidden {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
 .navbar.scrolled {
   background: linear-gradient(#ffffff3d, #ffffff3d), #04102bf5;
   border-color: #ffffff3d;

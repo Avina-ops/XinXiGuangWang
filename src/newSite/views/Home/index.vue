@@ -48,8 +48,8 @@
           intro="新熙 GEO 融合 AI 搜索洞察、企业知识与智能营销，从品牌认知到内容传播，从客户信任到商业转化，让品牌影响力成为企业增长的力量。" />
         <RouterLink class="btn btn-primary" to="/geo.html">探索新熙 GEO ↗</RouterLink>
       </div>
-      <div class="orbit" aria-hidden="true">GEO</div>
     </div>
+    <div class="geo-wordmark" aria-hidden="true">新熙 <span>GEO</span></div>
   </section>
 
   <section id="solutions" class="section-light">
@@ -131,6 +131,15 @@ const activeCloud = ref(0);
 </script>
 
 <style scoped>
+#technology {
+  background: radial-gradient(ellipse at 74% 48%, #102d60, transparent 55%), #060e21;
+}
+
+#technology .split>div {
+  position: relative;
+  z-index: 1;
+}
+
 #hero {
   background: linear-gradient(90deg, #04122c 5%, #04122c99 55%, transparent),
     url("/website/hero-constellation.svg") center / cover, #04122c;
@@ -284,17 +293,64 @@ button.scene[aria-pressed=true] {
   }
 }
 
-.orbit {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  min-height: clamp(300px, 37vw, 550px);
-  background: url("/website/geo-orbit.svg") center / contain no-repeat;
+#geo {
+  background: url("/website/geo-field.svg") center / 100% 100% no-repeat #101c34;
+  --text-dim: #e1e9f7;
 }
 
-.orbit {
-  font: 800 clamp(66px, 8vw, 120px) Arial;
-  text-shadow: 0 0 34px #19aaff;
+.geo-wordmark {
+  position: absolute;
+  left: 71.5%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: clamp(42px, 3.8vw, 76px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f1f7ff;
+  filter: drop-shadow(0 4px 16px #619aff55);
+  pointer-events: none;
+}
+
+.geo-wordmark span {
+  display: inline-block;
+  font: italic 800 1.25em/1.2 Arial, sans-serif;
+  padding-right: .1em;
+  letter-spacing: -.045em;
+  background: linear-gradient(110deg, #a3d8ff 35%, white 48%, #99ceff 60%) 100% 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .geo-wordmark span {
+    animation: geo-shine 6s ease-in-out infinite;
+  }
+}
+
+@keyframes geo-shine {
+
+  0%,
+  25% {
+    background-position: 100% 0;
+  }
+
+  65%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .geo-wordmark {
+    display: none;
+  }
+
+  #geo {
+    background-size: auto 100%;
+    background-position: 68% center;
+    padding-bottom: max(180px, 35vh);
+  }
 }
 
 .choices {

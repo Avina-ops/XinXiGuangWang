@@ -412,6 +412,12 @@ const strengths = [
   padding-block: calc(var(--header-height) + clamp(24px, 6dvh, 72px)) clamp(18px, 2.6dvh, 32px);
 }
 
+@media (min-width: 1001px) {
+  .company-intro-inner {
+    padding-block: clamp(18px, 2.6dvh, 32px);
+  }
+}
+
 .company-copy {
   margin-block: auto;
   display: flex;

@@ -1,9 +1,9 @@
 <template>
-  <SiteNavigation />
+  <SiteNavigation :class="{ 'navbar-hidden': isMiddleSection }" />
   <main id="site-content" ref="main" class="screens">
     <RouterView :key="pageKey" />
   </main>
-  <SectionNav v-if="main" :root="main" />
+  <SectionNav v-if="main" :root="main" @middle-change="isMiddleSection = $event" />
 </template>
 
 <script setup>
@@ -17,6 +17,7 @@ const route = useRoute();
 // 查询参数决定表单初值，页内锚点跳转时保留已填写的内容。
 const pageKey = computed(() => route.path === "/contact.html" ? route.fullPath.split("#")[0] : route.path);
 const main = ref(null);
+const isMiddleSection = ref(false);
 let disconnect;
 onMounted(() => {
   disconnect = observeEntrances(main.value);
