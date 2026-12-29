@@ -70,50 +70,7 @@ import PageBanner from "../../layout/PageBanner.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import PageContact from "../../layout/PageContact.vue";
 
-const groups = [
-  {
-    label: "LATEST NEWS",
-    title: "最新动态",
-    posts: [
-      {
-        date: "2026.11.25",
-        title: "新熙科技发布《面向全球与本土的 AI 全域增长平台完整解决方案》",
-        text: "方案介绍 Agentic OS、三大核心业务云与标准产品体系，呈现面向全球与本土市场的全域增长实践。",
-      },
-      {
-        date: "2026.10.18",
-        title: "全栈 GEO 智擎升级：覆盖海内外 14+ 主流 AI 引擎",
-        text: "支持跨平台观察品牌在 AI 搜索中的提及与引用表现，为内容优化提供参考。",
-      },
-      {
-        date: "2026.09.12",
-        title: "三大战略行业套件发布，深耕出海、运营商与政企场景",
-        text: "面向运营商、出海制造企业与政企机构，围绕费用管理、线索跟进和信息发布等场景提供支持。",
-      },
-    ],
-  },
-  {
-    label: "INSIGHTS",
-    title: "行业洞察",
-    posts: [
-      {
-        date: "2026.08.30",
-        title: "Agentic MarTech：营销科技的下一站",
-        text: "从营销自动化走向智能体协同，观察 AI 如何融入企业营销流程与日常运营。",
-      },
-      {
-        date: "2026.07.22",
-        title: "GEO 时代：让品牌在 AI 搜索中被看见",
-        text: "围绕 AI 搜索中的品牌呈现，探讨内容建设与搜索策略的协同方式。",
-      },
-      {
-        date: "2026.06.15",
-        title: "全球与本土双轮驱动：企业出海增长新范式",
-        text: "从多语种网站、海外搜索营销与展会获客出发，梳理企业开拓海外市场的关键环节。",
-      },
-    ],
-  },
-];
+import { groups } from "../../data/news";
 </script>
 
 <style scoped>

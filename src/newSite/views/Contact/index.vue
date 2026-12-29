@@ -1,22 +1,11 @@
 <template>
-  <PageBanner
-    id="audit-intro"
-    :label="content.label"
-    :title="content.title"
-    :intro="content.intro"
-  >
-    <template v-if="content.showGeneralBanner" #headline
-      >携手同行<br />探索增长新可能</template
-    >
+  <PageBanner id="audit-intro" :label="content.label" :title="content.title" :intro="content.intro">
+    <template v-if="content.showGeneralBanner" #headline>携手同行<br />探索增长新可能</template>
     <div class="banner-actions">
-      <RouterLink class="btn btn-primary btn-lg" :to="bookLink"
-        >{{ content.action }}
+      <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ content.action }}
       </RouterLink>
-      <RouterLink
-        v-if="content.showGeneralBanner"
-        class="btn btn-outline-light btn-lg"
-        to="/contact.html?topic=partner#book"
-        >咨询合作
+      <RouterLink v-if="content.showGeneralBanner" class="btn btn-outline-light btn-lg"
+        to="/contact.html?topic=partner#book">咨询合作
       </RouterLink>
     </div>
   </PageBanner>
@@ -30,49 +19,20 @@
         <div class="heading-rule" aria-hidden="true"></div>
         <p class="contact-lead">{{ content.lead }}</p>
         <div class="form-grid">
-          <label
-            >您的姓名 <em>*</em>
-            <input
-              name="name"
-              required
-              maxlength="50"
-              autocomplete="name"
-              placeholder="请输入姓名"
-            />
+          <label>您的姓名 <em>*</em>
+            <input name="name" required maxlength="50" autocomplete="name" placeholder="请输入姓名" />
           </label>
-          <label v-if="!isCareer"
-            >公司名称 <em>*</em>
-            <input
-              name="company"
-              required
-              maxlength="100"
-              autocomplete="organization"
-              placeholder="请输入公司名称"
-            />
+          <label v-if="!isCareer">公司名称 <em>*</em>
+            <input name="company" required maxlength="100" autocomplete="organization" placeholder="请输入公司名称" />
           </label>
-          <label
-            >联系电话 <em>*</em>
-            <input
-              name="phone"
-              type="tel"
-              required
-              pattern="[+]?[0-9]{7,15}"
-              autocomplete="tel"
-              placeholder="请输入联系电话"
-            />
+          <label>联系电话 <em>*</em>
+            <input name="phone" type="tel" required pattern="[+]?[0-9]{7,15}" autocomplete="tel"
+              placeholder="请输入联系电话" />
           </label>
-          <label
-            >电子邮箱
-            <input
-              name="email"
-              type="email"
-              maxlength="100"
-              autocomplete="email"
-              placeholder="请输入邮箱"
-            />
+          <label>电子邮箱
+            <input name="email" type="email" maxlength="100" autocomplete="email" placeholder="请输入邮箱" />
           </label>
-          <label v-if="!isCareer"
-            >所属行业
+          <label v-if="!isCareer">所属行业
             <select v-model="industry" name="industry">
               <option value="">请选择行业</option>
               <option v-for="item in industries" :key="item" :value="item">
@@ -81,34 +41,13 @@
             </select>
           </label>
           <template v-if="isGeo">
-            <label
-              >品牌名称<input
-                name="brand"
-                maxlength="60"
-                placeholder="请输入品牌名称"
-            /></label>
-            <label
-              >企业官网<input
-                name="website"
-                maxlength="120"
-                placeholder="请输入官网地址"
-            /></label>
-            <label
-              >目标市场<input
-                name="targetMarket"
-                :value="market"
-                maxlength="50"
-                placeholder="国家或地区"
-            /></label>
-            <label class="form-full"
-              >核心产品或服务<input
-                name="offering"
-                maxlength="80"
-                placeholder="希望了解哪款产品或服务的表现"
-            /></label>
+            <label>品牌名称<input name="brand" maxlength="60" placeholder="请输入品牌名称" /></label>
+            <label>企业官网<input name="website" maxlength="120" placeholder="请输入官网地址" /></label>
+            <label>目标市场<input name="targetMarket" :value="market" maxlength="50" placeholder="国家或地区" /></label>
+            <label class="form-full">核心产品或服务<input name="offering" maxlength="80"
+                placeholder="希望了解哪款产品或服务的表现" /></label>
           </template>
-          <label v-else
-            >{{ content.direction }}
+          <label v-else>{{ content.direction }}
             <select v-model="interest" name="interest">
               <option value="">请选择</option>
               <option v-for="item in interests" :key="item" :value="item">
@@ -116,21 +55,12 @@
               </option>
             </select>
           </label>
-          <label class="form-full"
-            >{{ content.message || "需求描述" }}
-            <textarea
-              :value="initialMessage"
-              name="message"
-              rows="2"
-              :maxlength="inquiryTopic ? 300 : 600"
-              :placeholder="content.placeholder"
-            ></textarea>
+          <label class="form-full">{{ content.message || "需求描述" }}
+            <textarea :value="initialMessage" name="message" rows="2" :maxlength="inquiryTopic ? 300 : 600"
+              :placeholder="content.placeholder"></textarea>
           </label>
         </div>
-        <button
-          class="btn btn-primary contact-submit"
-          :disabled="status === 'sending'"
-        >
+        <button class="btn btn-primary contact-submit" :disabled="status === 'sending'">
           {{ status === "sending" ? "正在提交…" : submitLabel }}
         </button>
         <p class="contact-note">
@@ -139,12 +69,7 @@
         <p v-if="excess > 0" class="contact-status is-error" role="alert">
           填写内容超出提交上限，请精简 {{ excess }} 个字符后重试。
         </p>
-        <p
-          v-if="status === 'sent' || status === 'error'"
-          class="contact-status"
-          :class="'is-' + status"
-          role="status"
-        >
+        <p v-if="status === 'sent' || status === 'error'" class="contact-status" :class="'is-' + status" role="status">
           {{ status === "sent" ? sentText : "提交失败，请检查信息后重试。" }}
         </p>
       </form>
@@ -153,20 +78,10 @@
       <aside class="contact-aside">
         <div class="contact-info reveal">
           <h3>联系信息</h3>
-          <div
-            v-for="item in contactInfo"
-            :key="item.label"
-            class="contact-row"
-          >
-            <span class="contact-ico"
-              ><svg
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                viewBox="0 0 24 24"
-              >
-                <path v-for="d in item.icon" :key="d" :d="d" /></svg
-            ></span>
+          <div v-for="item in contactInfo" :key="item.label" class="contact-row">
+            <span class="contact-ico"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path v-for="d in item.icon" :key="d" :d="d" />
+              </svg></span>
             <div>
               <small>{{ item.label }}</small>
               <strong>{{ item.value }}</strong>
@@ -177,16 +92,14 @@
           <h3>{{ content.preparation }}</h3>
           <ol>
             <li v-for="(text, i) in materials" :key="text">
-              <span>0{{ i + 1 }}</span
-              >{{ text }}
+              <span>0{{ i + 1 }}</span>{{ text }}
             </li>
           </ol>
           <div class="audit-process">
             <strong>{{ content.process }}</strong>
             <ol>
               <li v-for="(step, i) in steps" :key="step">
-                <span>0{{ i + 1 }}</span
-                >{{ step }}
+                <span>0{{ i + 1 }}</span>{{ step }}
               </li>
             </ol>
           </div>
@@ -227,7 +140,7 @@ const industries = [
   "医疗健康",
   "教育培训",
   "本地生活",
-  "商务服务",
+  "企业服务",
   "政企 / 央国企",
   "其他",
 ];
@@ -292,7 +205,7 @@ const industry = ref(
     ["healthcare", "医疗健康"],
     ["education", "教育培训"],
     ["local", "本地生活"],
-    ["business", "商务服务"],
+    ["business", "企业服务"],
     ["other", "其他"],
   ]).get(route.query.sector) ?? "",
 );
@@ -309,7 +222,7 @@ const interest = ref(
   isGeo || isGeoPlan
     ? "全栈 GEO 智擎"
     : (plans.find((plan) => plan.id === route.query.plan)?.name ??
-        (isTech ? requested : (solution ?? requested))),
+      (isTech ? requested : (solution ?? requested))),
 );
 const sector = new Map([
   ["b2b", "B2B 企业"],
@@ -327,13 +240,13 @@ const project = route.query.project;
 const initialMessage = isGeo
   ? ""
   : [
-      isTech && solution && "希望交流的方案：" + solution,
-      typeof project === "string" &&
-        project.length <= 60 &&
-        "想咨询与「" + project + "」类似的项目。",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    isTech && solution && "希望交流的方案：" + solution,
+    typeof project === "string" &&
+    project.length <= 60 &&
+    "想咨询与「" + project + "」类似的项目。",
+  ]
+    .filter(Boolean)
+    .join("\n");
 const status = ref("");
 const excess = ref(0);
 const geoDemo = requested === "全栈 GEO 智擎" && route.query.intent === "demo";
@@ -366,7 +279,7 @@ async function submit(event) {
     isSolution && "咨询行业解决方案",
     data.industry && `所属行业：${data.industry}`,
     data.interest &&
-      (inquiryTopic ? content.direction : "关注产品") + "：" + data.interest,
+    (inquiryTopic ? content.direction : "关注产品") + "：" + data.interest,
     data.message && (content.message || "需求描述") + "：" + data.message,
   ]
     .filter(Boolean)
@@ -439,11 +352,11 @@ async function submit(event) {
   font-size: clamp(20px, 1.6vw, 26px);
 }
 
-.audit-book .contact-why > ol {
+.audit-book .contact-why>ol {
   gap: 0;
 }
 
-.audit-book .contact-why > ol li {
+.audit-book .contact-why>ol li {
   font-size: 16px;
   color: white;
   padding-block: clamp(7px, 1.2vh, 14px);
@@ -587,6 +500,7 @@ async function submit(event) {
 }
 
 @media (max-width: 560px) {
+
   .audit-book .contact-info,
   .audit-book .audit-process ol {
     grid-template-columns: 1fr;
@@ -803,6 +717,7 @@ async function submit(event) {
 }
 
 @media (max-width: 1000px) {
+
   #audit-intro,
   #book.audit-book,
   #audit-contact {

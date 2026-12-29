@@ -46,6 +46,65 @@
   </section>
 
   <section id="geo" class="section-dark">
+    <svg class="geo-network" viewBox="0 0 640 440" aria-hidden="true">
+      <defs>
+        <radialGradient id="geo-node-glow">
+          <stop offset="0" stop-color="#e6f4ff" stop-opacity=".9" />
+          <stop offset=".38" stop-color="#8fc2ff" stop-opacity=".32" />
+          <stop offset="1" stop-color="#5f9dff" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g fill="none" stroke="#b7d5ff" stroke-opacity=".2">
+        <path
+          d="M96 236 38 152M96 236 152 132M96 236 214 64M96 236 268 176M96 236 198 302M96 236 122 358M96 236 300 268M38 152 28 64M152 132 214 64M118 38 214 64M214 64 330 96M330 96 392 46M392 46 470 116M470 116 596 74M268 176 420 212M420 212 540 190M420 212 438 300M438 300 596 286M300 268 420 212M300 268 352 348M352 348 500 382M500 382 596 286M198 302 250 392M250 392 352 348M122 358 250 392" />
+      </g>
+      <g class="geo-node-halo" fill="url(#geo-node-glow)">
+        <circle cx="96" cy="236" r="16" />
+        <circle cx="28" cy="64" r="9" />
+        <circle cx="118" cy="38" r="8" />
+        <circle cx="214" cy="64" r="10" />
+        <circle cx="330" cy="96" r="10" />
+        <circle cx="392" cy="46" r="9" />
+        <circle cx="470" cy="116" r="9" />
+        <circle cx="596" cy="74" r="8" />
+        <circle cx="38" cy="152" r="11" />
+        <circle cx="152" cy="132" r="12" />
+        <circle cx="268" cy="176" r="11" />
+        <circle cx="420" cy="212" r="10" />
+        <circle cx="540" cy="190" r="8" />
+        <circle cx="198" cy="302" r="11" />
+        <circle cx="300" cy="268" r="10" />
+        <circle cx="438" cy="300" r="9" />
+        <circle cx="596" cy="286" r="8" />
+        <circle cx="122" cy="358" r="12" />
+        <circle cx="250" cy="392" r="9" />
+        <circle cx="352" cy="348" r="10" />
+        <circle cx="500" cy="382" r="9" />
+      </g>
+      <g fill="#e9f5ff">
+        <circle cx="96" cy="236" r="3" />
+        <circle cx="28" cy="64" r="1.6" />
+        <circle cx="118" cy="38" r="1.4" />
+        <circle cx="214" cy="64" r="1.8" />
+        <circle cx="330" cy="96" r="1.8" />
+        <circle cx="392" cy="46" r="1.6" />
+        <circle cx="470" cy="116" r="1.6" />
+        <circle cx="596" cy="74" r="1.4" />
+        <circle cx="38" cy="152" r="2" />
+        <circle cx="152" cy="132" r="2.2" />
+        <circle cx="268" cy="176" r="2" />
+        <circle cx="420" cy="212" r="1.8" />
+        <circle cx="540" cy="190" r="1.4" />
+        <circle cx="198" cy="302" r="2" />
+        <circle cx="300" cy="268" r="1.8" />
+        <circle cx="438" cy="300" r="1.6" />
+        <circle cx="596" cy="286" r="1.4" />
+        <circle cx="122" cy="358" r="2.2" />
+        <circle cx="250" cy="392" r="1.6" />
+        <circle cx="352" cy="348" r="1.8" />
+        <circle cx="500" cy="382" r="1.6" />
+      </g>
+    </svg>
     <div class="container split">
       <div>
         <HomeHeading label="XINXI GEO" title="让品牌价值|在 AI 时代被世界看见"
@@ -423,8 +482,61 @@ button.scene[aria-pressed="true"] {
   }
 }
 
+/* 第四屏左下角：网络星图，呼应“连接与数据”的视觉语言 */
+.geo-network {
+  position: absolute;
+  z-index: -1;
+  left: -1%;
+  bottom: 3%;
+  width: min(50vw, 700px);
+  height: auto;
+  opacity: 0.65;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 30% 62%,
+    #000 36%,
+    transparent 84%
+  );
+  mask-image: radial-gradient(ellipse at 30% 62%, #000 36%, transparent 84%);
+}
+
+.geo-node-halo circle {
+  animation: geo-node-pulse 5.6s ease-in-out infinite;
+}
+
+.geo-node-halo circle:nth-child(2n) {
+  animation-duration: 7.2s;
+  animation-delay: -1.8s;
+}
+
+.geo-node-halo circle:nth-child(3n) {
+  animation-duration: 6.4s;
+  animation-delay: -3.2s;
+}
+
+@keyframes geo-node-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 1000px) {
+  .geo-network {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geo-node-halo circle {
+    animation: none;
+  }
+}
+
 #geo {
-  background: url("/original-assets/website/geo-field.svg") center / 100% 100% no-repeat #101c34;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 72% 50%, #18437a, transparent 52%), #101c34;
   --text-dim: #e1e9f7;
 }
 
@@ -432,7 +544,7 @@ button.scene[aria-pressed="true"] {
   position: absolute;
   opacity: 0.7;
   left: 71.5%;
-  top: 34%;
+  top: 50%;
   transform: translate(-50%, -50%);
   white-space: nowrap;
   font-size: clamp(42px, 3.8vw, 76px);
@@ -479,11 +591,6 @@ button.scene[aria-pressed="true"] {
     display: none;
   }
 
-  #geo {
-    background-size: auto 100%;
-    background-position: 68% center;
-    padding-bottom: max(180px, 35vh);
-  }
 }
 
 .choices {

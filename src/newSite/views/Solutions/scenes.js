@@ -204,7 +204,7 @@ export const sectors = [
   },
   {
     id: "business",
-    name: "商务服务",
+    name: "企业服务",
     title: "以专业价值赢得客户信任",
     focus: "专业内容建设、商务拓客、客户关系管理、商机转化",
     intro:
