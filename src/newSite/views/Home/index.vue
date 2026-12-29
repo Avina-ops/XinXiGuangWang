@@ -1,5 +1,5 @@
 <template>
-  <section id="hero" class="brand-hero section-dark">
+  <section id="hero" class="brand-hero section-dark" data-enter-instant>
     <div class="container hero-layout">
       <HomeHeading label="AGENTIC MARKETING" title="让世界看见你|让增长可衡量" hero
         intro="新熙科技是一家 AI 驱动的营销科技公司。我们以 AI 智能体打通企业经营全链路，面向通信运营商、制造业等出海企业与政企机构，提供渠道拓客、品牌管理、出海推广、质量溯源等合规可控、效果可归因的智能增长服务。从市场洞察、内容生产到客户触达与商机成交，我们把行业知识、业务流程与智能体工程能力沉淀为可复用的能力资产，让 AI 不只是一套工具，而是长进业务流程的增长引擎。" />
@@ -163,10 +163,98 @@ const activeCloud = ref(0);
 }
 
 #hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #062657;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform-origin: 78% 43%;
   background:
     linear-gradient(90deg, #06265799 5%, #06265755 50%, transparent 75%),
-    var(--hero-image) center / cover,
-    #062657;
+    var(--hero-image) center / cover no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #hero::before {
+    animation: hero-pullback var(--hero-duration, 4.6s) cubic-bezier(.35, 0, .55, 1),
+      hero-focus 3s ease-out;
+  }
+
+  #hero :deep(.sec-tag) {
+    animation: hero-fade .7s .5s backwards;
+  }
+
+  #hero :deep(h1) {
+    animation: hero-rise .9s .7s ease-out backwards;
+  }
+
+  #hero :deep(.heading-rule) {
+    animation: hero-line .7s 1s ease-out backwards;
+  }
+
+  #hero :deep(.sec-desc) {
+    animation: hero-rise .8s 1.2s ease-out backwards;
+  }
+
+  #hero .banner-actions .btn {
+    animation: hero-fade .8s 1.5s backwards;
+  }
+
+  #hero .banner-actions .btn:focus {
+    opacity: 1 !important;
+  }
+}
+
+@keyframes hero-pullback {
+  from {
+    transform: scale(var(--hero-zoom, 1.8));
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-focus {
+  from {
+    filter: blur(var(--hero-blur, 14px)) brightness(.8);
+  }
+
+  /* 2.5 秒时亮度恢复，最后 0.5 秒完成对焦 */
+  83.333333% {
+    filter: blur(1px) brightness(1);
+  }
+
+  to {
+    filter: none;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes hero-line {
+  from {
+    opacity: 0;
+    scale: 0 1;
+  }
 }
 
 /* 宽屏首屏高度跟随背景图 16:9 比例，宽度多宽高度就多高，整张图完整显示不裁切 */
@@ -185,6 +273,13 @@ const activeCloud = ref(0);
 }
 
 @media (max-width: 1000px) {
+  #hero::before {
+    --hero-zoom: 1.12;
+    --hero-duration: 2.5s;
+    --hero-blur: 6px;
+    transform-origin: center;
+  }
+
   #hero .hero-layout .banner-actions {
     display: contents;
   }
