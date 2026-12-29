@@ -28,7 +28,6 @@
           </div>
           <RouterLink v-else :to="item.to">{{ item.label }}</RouterLink>
         </template>
-        <a class="mobile-original" href="../original/index.html">查看原版</a>
         <RouterLink class="mobile-contact" :to="contactTo">
           {{ isGeo ? "申请 GEO 诊断" : "联系我们 / 预约演示" }}
         </RouterLink>
@@ -44,7 +43,6 @@
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </RouterLink>
-        <a class="original-link" href="../original/index.html">查看原版</a>
         <button class="menu-toggle" aria-label="切换导航" aria-controls="site-menu" :aria-expanded="open"
           @click="open = !open">
           <span></span><span></span><span></span>

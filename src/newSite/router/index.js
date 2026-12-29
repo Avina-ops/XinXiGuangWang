@@ -61,6 +61,10 @@ const router = createRouter({
     if (!anchor) return { top: 0 };
     const fullScreen = window.matchMedia("(min-width: 1001px)").matches;
     const headerHeight = document.querySelector(".navbar")?.offsetHeight ?? 0;
+    if (to.path === "/geo.html") {
+      const subnav = document.querySelector(".geo-sections");
+      return { el: anchor, top: headerHeight + (subnav?.offsetHeight ?? 0) };
+    }
     if (to.path === "/contact.html" && anchor === "#book") {
       return { el: anchor, top: fullScreen ? 0 : headerHeight, behavior: "instant" };
     }
