@@ -279,6 +279,7 @@ button:hover {
 }
 
 .answer {
+  padding: 0 4px 14px;
   color: #5a7091;
   font-size: clamp(15px, 1.1vw, 18px);
   line-height: 1.75;
@@ -299,11 +300,6 @@ button:hover {
 .open .row-toggle {
   background: var(--accent);
   color: #061331
-}
-
-.answer {
-  padding: 0 4px 14px 4px;
-  color: #5a7091;
 }
 
 .answer-link {

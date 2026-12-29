@@ -83,10 +83,30 @@
 
 <script setup>
 const nodes = [
-  { name: "品牌传播", desc: "扩大品牌影响力", position: "translate(0 -180)", icon: "M3 9h5l12-5v16L8 15H3z M8 9v6l2 6H6l-2-6 M23 10v4" },
-  { name: "客户获取", desc: "触达目标客户", position: "translate(220 0)", icon: "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M5 21a7 7 0 0 1 14 0z M18 5a3 3 0 0 1 0 6 M19 14q4 1 4 6 M6 5a3 3 0 0 0 0 6 M5 14q-4 1-4 6" },
-  { name: "销售转化", desc: "推进商机成交", position: "translate(0 180)", icon: "M2 3h3l3 13h11l3-10H6 M11 20a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0 M20 20a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" },
-  { name: "经营决策", desc: "用数据洞察增长", position: "translate(-220 0)", icon: "M2 21h20 M5 17v-4 M11 17v-7 M17 17v-5 M3 10l7-6 5 4 6-6 M16 2h5v5" },
+  {
+    name: "品牌传播",
+    desc: "扩大品牌影响力",
+    position: "translate(0 -180)",
+    icon: "M3 9h5l12-5v16L8 15H3z M8 9v6l2 6H6l-2-6 M23 10v4"
+  },
+  {
+    name: "客户获取",
+    desc: "触达目标客户",
+    position: "translate(220 0)",
+    icon: "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M5 21a7 7 0 0 1 14 0z M18 5a3 3 0 0 1 0 6 M19 14q4 1 4 6 M6 5a3 3 0 0 0 0 6 M5 14q-4 1-4 6"
+  },
+  {
+    name: "销售转化",
+    desc: "推进商机成交",
+    position: "translate(0 180)",
+    icon: "M2 3h3l3 13h11l3-10H6 M11 20a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0 M20 20a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"
+  },
+  {
+    name: "经营决策",
+    desc: "用数据洞察增长",
+    position: "translate(-220 0)",
+    icon: "M2 21h20 M5 17v-4 M11 17v-7 M17 17v-5 M3 10l7-6 5 4 6-6 M16 2h5v5"
+  }
 ];
 </script>
 

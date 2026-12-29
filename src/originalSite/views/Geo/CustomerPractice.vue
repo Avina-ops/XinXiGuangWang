@@ -1,7 +1,3 @@
-<script setup>
-import { applications } from './content'
-</script>
-
 <template>
   <div class="examples" role="region" aria-label="GEO 行业应用示例">
     <article v-for="industry in applications" :key="industry" class="reveal">
@@ -9,6 +5,10 @@ import { applications } from './content'
     </article>
   </div>
 </template>
+
+<script setup>
+import { applications } from "./content";
+</script>
 
 <style scoped>
 .examples {
@@ -30,9 +30,6 @@ article {
 
 h3 {
   margin: 0;
-}
-
-h3 {
   color: #165cc9;
 }
 

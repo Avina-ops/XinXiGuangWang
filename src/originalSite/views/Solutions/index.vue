@@ -1,64 +1,8 @@
-<script setup>
-import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import {
-  OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase,
-} from '@element-plus/icons-vue'
-import { catalog } from '../../data/products'
-import SiteFooter from '../../layout/SiteFooter.vue'
-import { cases, filters } from '../Cases/cases'
-import { scenes, sectors } from './scenes'
-
-const route = useRoute()
-const sector = ref(sectors[0])
-const context = ref({})
-const selectedName = computed(() => context.value.project
-  || scenes.find(s => s.id === context.value.solution)?.name
-  || sectors.find(s => s.id === context.value.sector)?.name)
-const selection = ref(Object.fromEntries(scenes.map(scene => [scene.id, 0])))
-const combo = ref(null)
-const expanded = ref(false)
-const filter = ref(filters[0].name)
-const stories = computed(() => cases.filter(item => filter.value === filters[0].name || item.industry === filter.value))
-const industryIcons = [OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase]
-const productsByName = new Map(catalog.map(product => [product.name, product]))
-const recommended = computed(() => sector.value.products.map(name => productsByName.get(name)))
-
-function chooseSector(item) {
-  sector.value = item
-  context.value = { sector: item.id }
-}
-function chooseAbility(scene, i) {
-  selection.value[scene.id] = i
-  context.value = { solution: scene.id }
-}
-function projectContext(item) {
-  const { sector, solution } = filters.find(entry => entry.name === item.industry)
-  return { sector, solution, project: item.headline }
-}
-function contact(details, topic = 'solutions') {
-  const mode = topic === 'demo' ? { intent: 'demo' } : { topic }
-  return { path: '/contact.html', query: { ...details, ...mode }, hash: '#book' }
-}
-function productLink(product) {
-  return { path: '/products.html', query: { sector: sector.value.id }, hash: '#product-' + product.icon }
-}
-watch(() => route.fullPath, () => {
-  const scene = scenes.find(item => '#' + item.id === route.hash)
-  const item = sectors.find(entry => entry.id === route.query.sector)
-  const project = cases.find(entry => entry.headline === route.query.project)
-  if (route.hash === '#solution-contact' && project) context.value = projectContext(project)
-  else if (scene) context.value = { solution: scene.id }
-  else if (item && route.hash === '#industries') chooseSector(item)
-  else context.value = {}
-}, { immediate: true })
-</script>
-
 <template>
   <section id="solutions-hero" class="panel night brand-hero">
     <div class="wrap">
       <small class="sec-tag reveal">INDUSTRY SOLUTIONS</small>
-      <h1 class="page-banner-title reveal">面向千行百业的<br>智能增长解决方案</h1>
+      <h1 class="page-banner-title reveal">面向千行百业的<br />智能增长解决方案</h1>
       <div class="heading-rule" aria-hidden="true"></div>
       <p class="page-banner-desc reveal">立足全球视野与本土实践，新熙融合人工智能、营销科技与行业经验，面向不同行业的经营特点与发展需求，提供从市场拓展、品牌建设到客户经营与业务管理的数智化解决方案。
       </p>
@@ -79,7 +23,7 @@ watch(() => route.fullPath, () => {
       </header>
       <div class="classic-grid">
         <RouterLink v-for="scene in scenes" :key="scene.id" :to="'#' + scene.id" class="overview-link reveal">
-          <img :src="scene.illustration" alt="" loading="lazy">
+          <img :src="scene.illustration" alt="" loading="lazy" />
           <h3>{{ scene.name }}</h3>
           <p>{{ scene.direction }}</p>
           <strong>{{ scene.action }} →</strong>
@@ -101,7 +45,8 @@ watch(() => route.fullPath, () => {
         <p class="solution-intro">{{ scene.intro }}</p>
       </header>
       <div class="feature-body">
-        <div class="diagram reveal" :style="{ backgroundImage: 'url(/original-assets/website/' + scene.image + '.webp)' }">
+        <div class="diagram reveal"
+          :style="{ backgroundImage: 'url(/original-assets/website/' + scene.image + '.webp)' }">
           <div :key="selection[scene.id]" aria-live="polite">
             <strong>{{ scene.abilities[selection[scene.id]].name }}</strong>
             <ol>
@@ -118,7 +63,7 @@ watch(() => route.fullPath, () => {
               <span aria-hidden="true">{{ selection[scene.id] === i ? '−' : '+' }}</span>
             </button>
             <div class="expand-panel" :inert="selection[scene.id] !== i">
-              <div class="expand-clip" :id="scene.id + i">
+              <div :id="scene.id + i" class="expand-clip">
                 <p><b>行业挑战</b>{{ ability.challenge }}</p>
                 <p><b>解决方式</b>{{ ability.solution }}</p>
               </div>
@@ -127,7 +72,7 @@ watch(() => route.fullPath, () => {
         </div>
       </div>
       <div class="value-bar">
-        <div><strong>{{scene.abilities.map(item => item.name).join(' → ')}}</strong>{{ scene.value }}</div>
+        <div><strong>{{ scene.abilities.map((item) => item.name).join(' → ') }}</strong>{{ scene.value }}</div>
         <RouterLink class="btn btn-primary" :to="contact({ solution: scene.id })">咨询{{ scene.name }}方案 →</RouterLink>
       </div>
     </div>
@@ -169,10 +114,7 @@ watch(() => route.fullPath, () => {
             </table>
           </div>
           <div class="actions">
-            <RouterLink class="btn btn-primary" :to="contact({ sector: sector.id })">
-              咨询行业方案
-              →
-            </RouterLink>
+            <RouterLink class="btn btn-primary" :to="contact({ sector: sector.id })">咨询行业方案 →</RouterLink>
             <button class="btn btn-outline-light" type="button" @click="combo.showModal()">查看相关产品组合</button>
           </div>
         </div>
@@ -180,7 +122,7 @@ watch(() => route.fullPath, () => {
           <h4>推荐产品组合</h4>
           <RouterLink v-for="product in recommended" :key="product.code" :to="productLink(product)">
             <b>{{ product.name }} ↗</b>
-            <span>{{product.tags.filter(tag => !tag.includes("+")).slice(0, 2).join(' · ')}}</span>
+            <span>{{ product.tags.filter((tag) => !tag.includes('+')).slice(0, 2).join(' · ') }}</span>
           </RouterLink>
         </aside>
       </div>
@@ -211,8 +153,9 @@ watch(() => route.fullPath, () => {
       </header>
       <div class="filters" role="group" aria-label="按行业筛选案例">
         <button v-for="item in filters" :key="item.name" :aria-pressed="filter === item.name"
-          @click="filter = item.name; context = { sector: item.sector, solution: item.solution }">{{ item.name
-          }}</button>
+          @click="chooseFilter(item)">
+          {{ item.name }}
+        </button>
       </div>
       <div class="story-grid">
         <RouterLink v-for="item in stories" :key="item.displayOrder" class="story"
@@ -259,5 +202,73 @@ watch(() => route.fullPath, () => {
     </div>
   </section>
 </template>
+
+<script setup>
+import { computed, ref, watch } from "vue";
+import { useRoute } from "vue-router";
+import {
+  FirstAidKit, OfficeBuilding, Reading, Shop, ShoppingBag, Suitcase
+} from "@element-plus/icons-vue";
+import { catalog } from "../../data/products";
+import SiteFooter from "../../layout/SiteFooter.vue";
+import { cases, filters } from "../Cases/cases";
+import { scenes, sectors } from "./scenes";
+
+const route = useRoute();
+const sector = ref(sectors[0]);
+const context = ref({});
+const selection = ref(Object.fromEntries(scenes.map((scene) => [scene.id, 0])));
+const combo = ref(null);
+const expanded = ref(false);
+const filter = ref(filters[0].name);
+const industryIcons = [OfficeBuilding, ShoppingBag, FirstAidKit, Reading, Shop, Suitcase];
+const productsByName = new Map(catalog.map((product) => [product.name, product]));
+const selectedName = computed(() => context.value.project
+  || scenes.find((scene) => scene.id === context.value.solution)?.name
+  || sectors.find((item) => item.id === context.value.sector)?.name);
+const stories = computed(() =>
+  cases.filter((item) => filter.value === filters[0].name || item.industry === filter.value)
+);
+const recommended = computed(() => sector.value.products.map((name) => productsByName.get(name)));
+
+function chooseSector(item) {
+  sector.value = item;
+  context.value = { sector: item.id };
+}
+
+function chooseFilter(item) {
+  filter.value = item.name;
+  context.value = { sector: item.sector, solution: item.solution };
+}
+
+function chooseAbility(scene, index) {
+  selection.value[scene.id] = index;
+  context.value = { solution: scene.id };
+}
+
+function projectContext(item) {
+  const { sector, solution } = filters.find((entry) => entry.name === item.industry);
+  return { sector, solution, project: item.headline };
+}
+
+function contact(details, topic = "solutions") {
+  const mode = topic === "demo" ? { intent: "demo" } : { topic };
+  return { path: "/contact.html", query: { ...details, ...mode }, hash: "#book" };
+}
+
+function productLink(product) {
+  return { path: "/products.html", query: { sector: sector.value.id }, hash: "#product-" + product.icon };
+}
+
+watch(() => route.fullPath, () => {
+  const scene = scenes.find((item) => "#" + item.id === route.hash);
+  const item = sectors.find((entry) => entry.id === route.query.sector);
+  const project = cases.find((entry) => entry.headline === route.query.project);
+  if (route.hash === "#solution-contact" && project) context.value = projectContext(project);
+  else if (scene) context.value = { solution: scene.id };
+  else if (item && route.hash === "#industries") chooseSector(item);
+  else context.value = {};
+}, { immediate: true });
+</script>
 
 <style scoped src="./solutions.css"></style>

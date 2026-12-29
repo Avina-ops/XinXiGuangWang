@@ -1,26 +1,13 @@
 <template>
-  <header
-    class="navbar"
-    :class="{ scrolled: scrolled || open }"
-    @keydown.esc="open = false"
-  >
+  <header class="navbar" :class="{ scrolled: scrolled || open }" @keydown.esc="open = false">
     <div class="nav-inner">
       <RouterLink class="nav-brand" to="/index.html" @click="open = false">
         <img src="/original-assets/logo-site.webp" alt="新熙科技" />
       </RouterLink>
-      <nav
-        id="site-menu"
-        class="nav-menu"
-        :class="{ open }"
-        @click="open = false"
-      >
-        <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{
-          item.label
-        }}</RouterLink>
+      <nav id="site-menu" class="nav-menu" :class="{ open }" @click="open = false">
+        <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{ item.label }}</RouterLink>
         <a class="mobile-original" href="../home/index.html">查看新版</a>
-        <RouterLink class="mobile-contact" :to="contactTo"
-          >联系我们 / 预约演示</RouterLink
-        >
+        <RouterLink class="mobile-contact" :to="contactTo">联系我们 / 预约演示</RouterLink>
         <button type="button" class="workspace-login" disabled>
           <Compass class="workspace-icon" aria-hidden="true" />
           <span>GEO 工作台</span>
@@ -29,23 +16,13 @@
       <div class="nav-actions">
         <RouterLink class="nav-cta" :to="contactTo">
           预约演示
-          <svg
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </RouterLink>
         <a class="original-link" href="../home/index.html">查看新版</a>
-        <button
-          class="menu-toggle"
-          aria-label="切换导航"
-          aria-controls="site-menu"
-          :aria-expanded="open"
-          @click="open = !open"
-        >
+        <button class="menu-toggle" aria-label="切换导航" aria-controls="site-menu" :aria-expanded="open"
+          @click="open = !open">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -58,26 +35,10 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { Compass } from "@element-plus/icons-vue";
 
-const open = ref(false);
-const scrolled = ref(false);
-function updateHeader() {
-  scrolled.value = window.scrollY > 24;
-}
-onMounted(() => {
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-});
-onUnmounted(() => window.removeEventListener("scroll", updateHeader));
 const route = useRoute();
 const isGeo = computed(() => route.path === "/geo.html");
 const contactTo = computed(() =>
-  isGeo.value ? "/contact.html?topic=geo#book" : "/contact.html#book",
-);
-watch(
-  () => route.fullPath,
-  () => {
-    open.value = false;
-  },
+  isGeo.value ? "/contact.html?topic=geo#book" : "/contact.html#book"
 );
 const links = [
   { label: "首页", to: "/index.html" },
@@ -86,8 +47,24 @@ const links = [
   { label: "产品中心", to: "/products.html" },
   { label: "技术架构", to: "/technology.html" },
   { label: "关于我们", to: "/about.html" },
-  { label: "新闻动态", to: "/news.html" },
+  { label: "新闻动态", to: "/news.html" }
 ];
+const open = ref(false);
+const scrolled = ref(false);
+
+function updateHeader() {
+  scrolled.value = window.scrollY > 24;
+}
+
+onMounted(() => {
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+});
+onUnmounted(() => window.removeEventListener("scroll", updateHeader));
+
+watch(() => route.fullPath, () => {
+  open.value = false;
+});
 </script>
 
 <style scoped>

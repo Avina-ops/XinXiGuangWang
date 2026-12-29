@@ -40,13 +40,6 @@ const insights = [
   color: #10294e;
 }
 
-footer {
-  margin-top: 28px;
-  text-align: center;
-  line-height: 2;
-  color: #245597;
-}
-
 .benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -87,13 +80,6 @@ footer {
   color: #2165da;
 }
 
-.benefits strong {
-  display: block;
-  min-height: 3em;
-  font-size: clamp(17px, 1.2vw, 20px);
-  line-height: 1.5;
-}
-
 .benefits p {
   margin: 16px 0 0;
   color: #48607d;
@@ -106,10 +92,6 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 32px;
     gap: 30px;
-  }
-
-  .benefits strong {
-    min-height: 0;
   }
 
   .benefits h3 {

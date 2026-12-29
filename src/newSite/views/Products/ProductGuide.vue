@@ -1,57 +1,3 @@
-<script setup>
-import { onMounted, onUnmounted, ref } from "vue";
-import { productsById } from "../../data/products";
-
-defineEmits(["select"]);
-const heading = "您想先解决哪个业务问题？";
-let total = heading.length;
-const rows = [
-  ["已有官网，怎样让更多海外买家找到我们？", "01", "07"],
-  ["想开拓新市场，去哪里找合适的采购商？", "03", "06"],
-  ["怎样用现有产品资料快速制作文案和海报？", "08", "09"],
-  ["短视频一直在发，哪些内容能带来咨询？", "10", "04"],
-  ["多个平台、多个账号，怎样统一安排发布？", "05"],
-  ["展会交换了不少名片，接下来先联系谁？", "02", "11"],
-  ["哪些推广渠道带来的客户更容易成交？", "11", "12"],
-].map(([question, ...ids]) => {
-  const start = total;
-  total += question.length;
-  const links = ids.map(id => {
-    const { name } = productsById.get(id);
-    const offset = total;
-    total += name.length;
-    return { id, name, offset };
-  });
-  return { question, start, links };
-});
-
-const panel = ref(null);
-const position = ref(0);
-let observer;
-let timer;
-function showAll() {
-  clearInterval(timer);
-  observer?.disconnect();
-  position.value = total;
-}
-onMounted(() => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !("IntersectionObserver" in window)) return showAll();
-  observer = new IntersectionObserver(([entry]) => {
-    clearInterval(timer);
-    if (!entry.isIntersecting || position.value === total) return;
-    timer = setInterval(() => {
-      if (++position.value >= total) showAll();
-    }, 42);
-  }, { threshold: 0.15 });
-  observer.observe(panel.value);
-});
-onUnmounted(() => {
-  observer?.disconnect();
-  clearInterval(timer);
-});
-</script>
-
 <template>
   <section id="product-guide" ref="panel" class="section section-dark" aria-labelledby="guide-title">
     <div class="container">
@@ -70,18 +16,18 @@ onUnmounted(() => {
       <ol>
         <li v-for="row in rows" :key="row.start" :class="{ waiting: position < row.start }">
           <div>
-            <span :class="{ typing: position < row.links[0].offset }">{{ row.question.slice(0, Math.max(0, position -
-              row.start)) }}</span><span class="pending">{{ row.question.slice(Math.max(0, position - row.start))
-              }}</span>
+            <span
+              :class="{ typing: position < row.links[0].offset }">{{ row.question.slice(0, typedLength(row.start)) }}</span><span
+              class="pending">{{ row.question.slice(typedLength(row.start)) }}</span>
           </div>
           <div class="links">
             <template v-for="(link, i) in row.links" :key="link.id">
               <span v-if="i" :class="{ waiting: position < link.offset }">+</span>
               <RouterLink :to="'#product-' + link.id" :class="{ waiting: position < link.offset }"
                 :aria-label="link.name" @click.exact="$emit('select', link.id)">
-                <span :class="{ typing: position < link.offset + link.name.length }">{{ link.name.slice(0, Math.max(0,
-                  position - link.offset)) }}</span><span class="pending">{{ link.name.slice(Math.max(0, position -
-                    link.offset)) }}</span>
+                <span
+                  :class="{ typing: position < link.offset + link.name.length }">{{ link.name.slice(0, typedLength(link.offset)) }}</span><span
+                  class="pending">{{ link.name.slice(typedLength(link.offset)) }}</span>
               </RouterLink>
             </template>
           </div>
@@ -94,6 +40,69 @@ onUnmounted(() => {
     </div>
   </section>
 </template>
+
+<script setup>
+import { onMounted, onUnmounted, ref } from "vue";
+import { productsById } from "../../data/products";
+
+defineEmits(["select"]);
+const heading = "您想先解决哪个业务问题？";
+let total = heading.length;
+const rows = [
+  ["已有官网，怎样让更多海外买家找到我们？", "01", "07"],
+  ["想开拓新市场，去哪里找合适的采购商？", "03", "06"],
+  ["怎样用现有产品资料快速制作文案和海报？", "08", "09"],
+  ["短视频一直在发，哪些内容能带来咨询？", "10", "04"],
+  ["多个平台、多个账号，怎样统一安排发布？", "05"],
+  ["展会交换了不少名片，接下来先联系谁？", "02", "11"],
+  ["哪些推广渠道带来的客户更容易成交？", "11", "12"]
+].map(([question, ...ids]) => {
+  const start = total;
+  total += question.length;
+  const links = ids.map((id) => {
+    const { name } = productsById.get(id);
+    const offset = total;
+    total += name.length;
+    return { id, name, offset };
+  });
+  return { question, start, links };
+});
+
+const panel = ref(null);
+const position = ref(0);
+let observer;
+let timer;
+
+// 打字机效果按偏移量计算已显示的字符数
+const typedLength = (offset) => Math.max(0, position.value - offset);
+
+function showAll() {
+  clearInterval(timer);
+  observer?.disconnect();
+  position.value = total;
+}
+
+onMounted(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) {
+    showAll();
+    return;
+  }
+  observer = new IntersectionObserver(([entry]) => {
+    clearInterval(timer);
+    if (!entry.isIntersecting || position.value === total) return;
+    timer = setInterval(() => {
+      if (++position.value >= total) showAll();
+    }, 42);
+  }, { threshold: 0.15 });
+  observer.observe(panel.value);
+});
+
+onUnmounted(() => {
+  observer?.disconnect();
+  clearInterval(timer);
+});
+</script>
 
 <style scoped>
 #product-guide {
@@ -132,7 +141,6 @@ li {
 }
 
 .columns {
-  grid-template-columns: 58% 1fr;
   font-size: 14px;
   color: #9db4d4;
 }

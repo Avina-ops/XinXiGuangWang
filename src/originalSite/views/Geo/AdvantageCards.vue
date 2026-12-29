@@ -1,16 +1,3 @@
-<script setup>
-defineProps({ items: { type: Array, required: true } })
-
-const icons = [
-  'M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M7 13v-3m4 3V6m4 7V9',
-  'M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6',
-  'M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5',
-  'M3 21V4m0 17h18M6 15l5-6 4 3 6-8m-6 0h6v6',
-  'M14 4H4q-2 0-2 2v14q0 2 2 2h14q2 0 2-2v-8M8 16l1-4L19 2l3 3-10 10z',
-  'M2 4h20l-8 10v6l-4 2v-8zM7 9h10',
-]
-</script>
-
 <template>
   <div class="advantages">
     <article v-for="([name, summary, detail], index) in items" :key="name" tabindex="0">
@@ -29,6 +16,19 @@ const icons = [
     </article>
   </div>
 </template>
+
+<script setup>
+defineProps({ items: { type: Array, required: true } });
+
+const icons = [
+  "M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M7 13v-3m4 3V6m4 7V9",
+  "M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6",
+  "M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5",
+  "M3 21V4m0 17h18M6 15l5-6 4 3 6-8m-6 0h6v6",
+  "M14 4H4q-2 0-2 2v14q0 2 2 2h14q2 0 2-2v-8M8 16l1-4L19 2l3 3-10 10z",
+  "M2 4h20l-8 10v6l-4 2v-8zM7 9h10"
+];
+</script>
 
 <style scoped>
 .advantages {

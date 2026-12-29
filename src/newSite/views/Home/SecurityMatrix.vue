@@ -1,15 +1,3 @@
-<script setup>
-import { computed, ref } from 'vue'
-import {
-  Files, Key, Hide, Lock, Cpu, DocumentChecked, Refresh, Connection
-} from '@element-plus/icons-vue'
-
-const props = defineProps({ content: { type: Object, required: true } })
-const icons = [Files, Key, Hide, Lock, Cpu, DocumentChecked, Refresh, Connection]
-const count = computed(() => new Set(props.content.rows.flatMap(row => row.requirements)).size)
-const active = ref(null)
-</script>
-
 <template>
   <div class="security" @keydown.esc="active = null">
     <aside>
@@ -27,13 +15,23 @@ const active = ref(null)
           <component :is="icons[i]" />
         </span>
         <span class="label">{{ row.name }}</span>
-        <span class="description" :id="'security-detail-' + i" :aria-hidden="active !== i">
-          {{ row.description }}
-        </span>
+        <span :id="'security-detail-' + i" class="description" :aria-hidden="active !== i">{{ row.description }}</span>
       </button>
     </div>
   </div>
 </template>
+
+<script setup>
+import { computed, ref } from "vue";
+import {
+  Files, Key, Hide, Lock, Cpu, DocumentChecked, Refresh, Connection
+} from "@element-plus/icons-vue";
+
+const props = defineProps({ content: { type: Object, required: true } });
+const icons = [Files, Key, Hide, Lock, Cpu, DocumentChecked, Refresh, Connection];
+const count = computed(() => new Set(props.content.rows.flatMap((row) => row.requirements)).size);
+const active = ref(null);
+</script>
 
 <style scoped>
 .security {
@@ -56,23 +54,23 @@ aside {
 h3 {
   margin: 0;
   font-size: 21px;
-  font-weight: 600
+  font-weight: 600;
 }
 
 aside strong {
-  font: 500 46px/1.1 Arial
+  font: 500 46px/1.1 Arial;
 }
 
 aside span {
   display: block;
   font-size: 14px;
-  margin-top: 5px
+  margin-top: 5px;
 }
 
 .dimensions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px
+  gap: 1px;
 }
 
 button {
@@ -85,18 +83,18 @@ button {
   cursor: pointer;
 }
 
-button:nth-child(4n+1),
-button:nth-child(4n+3) {
-  background: #ffffff15
+button:nth-child(4n + 1),
+button:nth-child(4n + 3) {
+  background: #ffffff15;
 }
 
-button:nth-child(n+5) {
-  box-shadow: inset 0 0 0 300px #050e191f
+button:nth-child(n + 5) {
+  box-shadow: inset 0 0 0 300px #050e191f;
 }
 
 button:focus-visible {
   outline: 2px solid #77dcff;
-  outline-offset: -3px
+  outline-offset: -3px;
 }
 
 .symbol {
@@ -130,12 +128,12 @@ button:focus-visible {
 .symbol svg {
   width: 25px;
   height: 25px;
-  transform: translate(4px, 4px)
+  transform: translate(4px, 4px);
 }
 
 .label {
   display: block;
-  font-weight: 500
+  font-weight: 500;
 }
 
 .description {
@@ -149,77 +147,77 @@ button:focus-visible {
 }
 
 button[aria-expanded=true] {
-  background: #144b8f
+  background: #144b8f;
 }
 
 button[aria-expanded=true] .symbol {
-  transform: translateY(-37px) scale(.7)
+  transform: translateY(-37px) scale(.7);
 }
 
 button[aria-expanded=true] .label {
-  transform: translateY(-48px)
+  transform: translateY(-48px);
 }
 
 button[aria-expanded=true] .description {
   visibility: visible;
-  opacity: 1
+  opacity: 1;
 }
 
-@media(prefers-reduced-motion:no-preference) {
+@media (prefers-reduced-motion: no-preference) {
 
   button,
   .symbol,
   .label,
   .description {
-    transition: transform .24s, opacity .2s, background-color .24s
+    transition: transform .24s, opacity .2s, background-color .24s;
   }
 }
 
-@media(max-width:1050px) {
+@media (max-width: 1050px) {
   .security {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   aside {
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     padding: 24px;
-    text-align: center
+    text-align: center;
   }
 }
 
-@media(max-width:820px) {
+@media (max-width: 820px) {
   .dimensions {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   aside {
     grid-template-columns: 1fr 1fr;
     gap: 16px 4px;
-    padding: 20px 8px
+    padding: 20px 8px;
   }
 
   h3 {
-    grid-column: 1/-1;
-    font-size: 19px
+    grid-column: 1 / -1;
+    font-size: 19px;
   }
 
   aside strong {
-    font-size: 36px
+    font-size: 36px;
   }
 
   aside span {
-    font-size: 12px
+    font-size: 12px;
   }
 
   button {
     min-height: 212px;
-    font-size: 15px
+    font-size: 15px;
   }
 
   .description {
     inset: 47% 9px auto;
-    font-size: 13px
+    font-size: 13px;
   }
 }
 </style>

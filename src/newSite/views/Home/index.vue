@@ -1,67 +1,6 @@
-<script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { CircleCheck, Document, Right, Search, Picture, DataAnalysis, Monitor, Postcard, Connection, VideoCamera, Share, Aim, EditPen, VideoPlay, User, ChatDotRound } from '@element-plus/icons-vue'
-import SiteFooter from '../../layout/SiteFooter.vue'
-import ReportExample from '../Geo/ReportExample.vue'
-import { clouds, productsById } from '../../data/products'
-import { groups } from '../../data/news'
-import copy from './content.json'
-import SecurityMatrix from './SecurityMatrix.vue'
-import AgentMatrix from './AgentMatrix.vue'
-
-const audit = '/contact.html?topic=geo#book'
-const demo = '/contact.html?intent=demo#book'
-const slide = ref(0), paused = ref(false), banner = ref()
-const slides = copy[2].rows
-const current = computed(() => slides[slide.value])
-const industry = ref(0), cloud = ref(0), phase = ref(null)
-const dialog = ref()
-const selectedIndustry = computed(() => copy[6].rows[industry.value])
-const industryQuery = computed(() => {
-  const { id } = selectedIndustry.value
-  return ['operator', 'public'].includes(id) ? { solution: id } : { sector: id }
-})
-const productIcons = {
-  '01': Monitor, '02': Postcard, '04': VideoCamera, '05': Share, '06': Aim,
-  '07': Search, '08': EditPen, '09': Picture, '10': VideoPlay, '11': User, '12': DataAnalysis
-}
-const industryProducts = computed(() => selectedIndustry.value.products.map(id => productsById.get(id)))
-const stepIcons = [Search, Document, Connection, ChatDotRound, DataAnalysis]
-const applicationIcons = {
-  brand: Aim, global: Monitor, prospecting: Search, content: EditPen,
-  video: VideoCamera, channels: Share, customers: User, analytics: DataAnalysis
-}
-const ids = ['', '', 'hero', 'questions', 'platform', 'products', 'industries', 'geo', 'tasks', 'partners', 'world', 'technology', 'review', 'rights', 'news', 'contact']
-const sections = ids.map((_, index) => index).slice(4)
-const products = computed(() => copy[5].rows.map(([code, text]) => ({
-  ...productsById.get(code), text
-})).filter(p => clouds[cloud.value].products.some(item => item.icon === p.icon)))
-const detail = p => p.icon === '07' ? '/geo.html#avi' : '/products.html#product-' + p.icon
-function show() {
-  dialog.value.showModal()
-  dialog.value.scrollTop = 0
-}
-function jump(id, index) {
-  if (id === 'products') cloud.value = index
-  if (id === 'geo') phase.value = null
-  const target = document.getElementById(id)
-  target.focus({ preventScroll: true })
-  target.scrollIntoView()
-}
-let timer
-onMounted(() => {
-  paused.value = matchMedia('(prefers-reduced-motion: reduce)').matches
-  timer = setInterval(() => {
-    if (!paused.value && !document.hidden && !banner.value.matches(':hover,:focus-within'))
-      slide.value = (slide.value + 1) % slides.length
-  }, 3000)
-})
-onUnmounted(() => clearInterval(timer))
-</script>
-
 <template>
   <div class="portal">
-    <div class="mast" ref="banner" id="hero">
+    <div id="hero" ref="banner" class="mast">
       <div class="wrap">
         <div class="pitch">
           <b class="topic">{{ current.title }}</b>
@@ -129,7 +68,7 @@ onUnmounted(() => clearInterval(timer))
             </div>
           </div>
           <div v-for="(name, i) in current.tiles" :key="name" :class="'tile t' + i">
-            <component :is="[Search, Picture, DataAnalysis][i]" />{{ name }}
+            <component :is="suiteIcons[i]" />{{ name }}
             <div v-if="i === 2" class="bars"><i v-for="h in [18, 26, 20, 32, 38, 30, 46]" :key="h"
                 :style="{ height: h + 'px' }"></i></div>
             <div v-else class="lines"></div>
@@ -147,7 +86,7 @@ onUnmounted(() => clearInterval(timer))
         <span v-for="[q] in copy[3].rows" :key="q">{{ q }}</span>
       </div>
     </div>
-    <section v-for="n in sections" :key="n" :id="ids[n]" tabindex="-1"
+    <section v-for="{ id, n } in sections" :key="id" :id="id" tabindex="-1"
       :class="{ pale: [5, 8, 10, 13].includes(n), night: [6, 12].includes(n) }"
       :style="n === 6 ? { '--photo': 'url(/website/' + selectedIndustry.photo + '.webp)' } : {}">
       <div class="wrap">
@@ -156,7 +95,7 @@ onUnmounted(() => clearInterval(timer))
         <div v-if="n === 4" class="grid suites">
           <button v-for="([name, value, text], i) in copy[4].rows" :key="name" @click="jump('products', i)">
             <h3>
-              <component :is="[Search, Picture, DataAnalysis][i]" />{{ name }}
+              <component :is="suiteIcons[i]" />{{ name }}
               <small>{{ ['获客', '内容', '经营'][i] }}</small>
             </h3><b>{{ value }}</b>
             <p>{{ text }}</p><span class="reveal-action">查看产品 →</span>
@@ -307,5 +246,86 @@ onUnmounted(() => clearInterval(timer))
   </div>
   <SiteFooter />
 </template>
+
+<script setup>
+import { computed, onMounted, onUnmounted, ref } from "vue";
+import {
+  Aim, ChatDotRound, CircleCheck, Connection, DataAnalysis, Document, EditPen,
+  Monitor, Picture, Postcard, Right, Search, Share, User, VideoCamera, VideoPlay
+} from "@element-plus/icons-vue";
+import SiteFooter from "../../layout/SiteFooter.vue";
+import ReportExample from "../Geo/ReportExample.vue";
+import SecurityMatrix from "./SecurityMatrix.vue";
+import AgentMatrix from "./AgentMatrix.vue";
+import { clouds, productsById } from "../../data/products";
+import { groups } from "../../data/news";
+import copy from "./content.json";
+
+const audit = "/contact.html?topic=geo#book";
+const demo = "/contact.html?intent=demo#book";
+const slides = copy[2].rows;
+const slide = ref(0);
+const paused = ref(false);
+const banner = ref();
+const current = computed(() => slides[slide.value]);
+const industry = ref(0);
+const cloud = ref(0);
+const phase = ref(null);
+const dialog = ref();
+const selectedIndustry = computed(() => copy[6].rows[industry.value]);
+const industryQuery = computed(() => {
+  const { id } = selectedIndustry.value;
+  return ["operator", "public"].includes(id) ? { solution: id } : { sector: id };
+});
+// 首屏图块与业务套件卡片复用同一组图标
+const suiteIcons = [Search, Picture, DataAnalysis];
+const stepIcons = [Search, Document, Connection, ChatDotRound, DataAnalysis];
+const productIcons = {
+  "01": Monitor, "02": Postcard, "04": VideoCamera, "05": Share, "06": Aim,
+  "07": Search, "08": EditPen, "09": Picture, "10": VideoPlay, "11": User, "12": DataAnalysis
+};
+const applicationIcons = {
+  brand: Aim, global: Monitor, prospecting: Search, content: EditPen,
+  video: VideoCamera, channels: Share, customers: User, analytics: DataAnalysis
+};
+// 区块编号与 content.json 的章节序号保持一致
+const sections = [
+  "platform", "products", "industries", "geo", "tasks", "partners",
+  "world", "technology", "review", "rights", "news", "contact"
+].map((id, index) => ({ id, n: index + 4 }));
+const products = computed(() =>
+  copy[5].rows
+    .map(([code, text]) => ({ ...productsById.get(code), text }))
+    .filter((p) => clouds[cloud.value].products.some((item) => item.icon === p.icon))
+);
+const industryProducts = computed(() =>
+  selectedIndustry.value.products.map((id) => productsById.get(id))
+);
+const detail = (product) =>
+  product.icon === "07" ? "/geo.html#avi" : "/products.html#product-" + product.icon;
+
+function show() {
+  dialog.value.showModal();
+  dialog.value.scrollTop = 0;
+}
+
+function jump(id, index) {
+  if (id === "products") cloud.value = index;
+  if (id === "geo") phase.value = null;
+  const target = document.getElementById(id);
+  target.focus({ preventScroll: true });
+  target.scrollIntoView();
+}
+
+let timer;
+onMounted(() => {
+  paused.value = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  timer = setInterval(() => {
+    if (!paused.value && !document.hidden && !banner.value.matches(":hover,:focus-within"))
+      slide.value = (slide.value + 1) % slides.length;
+  }, 3000);
+});
+onUnmounted(() => clearInterval(timer));
+</script>
 
 <style scoped src="./home.css"></style>

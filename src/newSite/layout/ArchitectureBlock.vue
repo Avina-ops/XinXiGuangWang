@@ -356,7 +356,8 @@ defineProps({
 
 .arch-more {
   margin-top: 50px;
-  text-align: center
+  text-align: center;
+  grid-column: 1 / -1;
 }
 
 .mechanisms {
@@ -368,10 +369,6 @@ defineProps({
 
 .mechanism-intro .sec-desc {
   margin-inline: 0
-}
-
-.arch-more {
-  grid-column: 1 / -1
 }
 
 .mechanism-list {
