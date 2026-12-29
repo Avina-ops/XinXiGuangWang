@@ -417,6 +417,7 @@ section {
   margin-right: 12px;
 }
 .grid h3 small {
+  margin-left: 10px;
   font-size: 12px;
   font-weight: 400;
   border: 1px solid #78acff;
@@ -475,6 +476,7 @@ section {
   color: white;
 }
 .product.flag h3 small {
+  margin-left: 0;
   border-color: #ffd166;
   color: #ffd166;
   background: #ffd16626;
@@ -913,6 +915,8 @@ section {
   padding: 16px 0;
 }
 .news small {
+  flex: none;
+  white-space: nowrap;
   color: #748499;
 }
 #contact {
@@ -1404,6 +1408,36 @@ dialog::backdrop {
   padding: 5px 0;
   color: #526078;
   font-size: 14px;
+}
+@media (hover: hover) and (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .application-grid article {
+    position: relative;
+    transition:
+      transform 0.28s,
+      box-shadow 0.28s,
+      background-color 0.28s;
+  }
+  .application-grid article:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1.5px #78acff,
+      0 10px 26px #154b9d24;
+    background: #f4f9ff;
+    z-index: 1;
+  }
+  .application-grid h3,
+  .application-grid h3 svg {
+    transition:
+      color 0.28s,
+      transform 0.28s,
+      background-color 0.28s;
+  }
+  .application-grid article:hover h3 {
+    color: var(--blue);
+  }
+  .application-grid article:hover h3 svg {
+    transform: scale(1.08);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .applications a {

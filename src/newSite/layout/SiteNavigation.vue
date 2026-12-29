@@ -1,13 +1,12 @@
 <template>
-  <header class="navbar" :class="{ corporate: home, scrolled: scrolled || open }" @keydown.esc="closeMenu">
+  <header class="navbar corporate" :class="{ scrolled: !home || scrolled || open }" @keydown.esc="closeMenu">
     <div class="nav-inner">
       <RouterLink class="nav-brand" to="/index.html" @click="closeMenu">
-        <img src="/logo-site.webp" alt="新熙科技" /><strong v-if="home">新熙科技</strong>
+        <img src="/logo-site.webp" alt="新熙科技" /><strong>新熙科技</strong>
       </RouterLink>
-      <RouterLink v-if="isGeo" to="/geo.html">｜ GEO</RouterLink>
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="closeMenu">
         <template v-for="item in links" :key="item.label">
-          <div v-if="home && menus[item.to]" class="nav-group" @pointerenter="showMenu($event, item.to)"
+          <div v-if="menus[item.to]" class="nav-group" @pointerenter="showMenu($event, item.to)"
             @pointerleave="activeMenu = ''"
             @focusout="!$event.currentTarget.contains($event.relatedTarget) && (activeMenu = '')"
             @keydown.esc="closeFlyout">
@@ -18,9 +17,12 @@
             <div v-if="activeMenu === item.to" class="flyout">
               <div v-for="group in menus[item.to]" :key="group.title">
                 <strong>{{ group.title }}</strong>
-                <RouterLink v-for="[label, url, desc] in group.items" :key="label" :to="url">
-                  {{ label }}<small v-if="desc">{{ desc }}</small>
-                </RouterLink>
+                <template v-for="[label, url, desc] in group.items" :key="label">
+                  <RouterLink v-if="url" :to="url">
+                    {{ label }}<small v-if="desc">{{ desc }}</small>
+                  </RouterLink>
+                  <span v-else aria-disabled="true" title="暂未开放">{{ label }}</span>
+                </template>
               </div>
             </div>
           </div>
@@ -36,7 +38,6 @@
         </button>
       </nav>
       <div class="nav-actions">
-        <RouterLink v-if="isGeo" to="/index.html">新熙官网</RouterLink>
         <RouterLink class="nav-cta" :to="contactTo">
           {{ isGeo ? "申请 GEO 诊断" : "预约演示" }}
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -58,6 +59,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { Compass } from "@element-plus/icons-vue";
 import { clouds } from "../data/products";
+import { geoLinks } from "../data/geoNavigation";
 
 const route = useRoute();
 const isGeo = computed(() => route.path === "/geo.html");
@@ -65,19 +67,17 @@ const home = computed(() => ["/", "/index.html"].includes(route.path));
 const contactTo = computed(() =>
   isGeo.value ? "/contact.html?topic=geo#book" : "/contact.html#book"
 );
-const links = computed(() => (isGeo.value ? [
-  ["GEO 首页", "/geo.html"], ["产品功能", "#avi"], ["运营服务", "#geo-flow"]
-] : [
+const links = [
   ["首页", "/index.html"], ["GEO 营销", "/geo.html"], ["产品与服务", "/products.html"],
   ["解决方案", "/solutions.html"], ["客户案例", "/cases.html"],
   ["技术架构", "/technology.html"], ["关于新熙", "/about.html"]
-]).map(([label, to]) => ({ label, to })));
+].map(([label, to]) => ({ label, to }));
 const menus = {
   "/products.html": clouds.map((group) => ({
     title: group.label.split(" · ")[1],
     items: group.products.map((p) => [
       p.name,
-      p.icon === "07" ? "/geo.html#avi" : "/products.html#product-" + p.icon,
+      p.icon === "07" ? "/geo.html#why-geo" : "/products.html#product-" + p.icon,
       p.position
     ])
   })),
@@ -86,7 +86,7 @@ const menus = {
     { title: "更多场景", items: [["行业方案全景", "/solutions.html#classics"], ["客户案例", "/solutions.html#applications"]] }
   ],
   "/geo.html": [
-    { title: "新熙 GEO", items: [["产品功能", "/geo.html#avi"], ["运营服务", "/geo.html#geo-flow"], ["申请 GEO 诊断", "/contact.html?topic=geo#book"]] }
+    { title: "新熙 GEO", items: geoLinks }
   ],
   "/about.html": [
     { title: "关于新熙", items: [["公司简介", "/about.html#company"], ["新闻动态", "/news.html"], ["联系我们", "/contact.html"]] }
@@ -238,6 +238,13 @@ button.workspace-login:focus-visible {
 
 .corporate .nav-menu.open {
   background: white;
+  color: #19243a;
+}
+
+.flyout [aria-disabled] {
+  color: #78859a;
+  font-size: 14px;
+  cursor: not-allowed;
 }
 
 .corporate .nav-cta svg {

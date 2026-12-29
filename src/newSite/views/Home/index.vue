@@ -302,7 +302,7 @@ const industryProducts = computed(() =>
   selectedIndustry.value.products.map((id) => productsById.get(id))
 );
 const detail = (product) =>
-  product.icon === "07" ? "/geo.html#avi" : "/products.html#product-" + product.icon;
+  product.icon === "07" ? "/geo.html#why-geo" : "/products.html#product-" + product.icon;
 
 function show() {
   dialog.value.showModal();

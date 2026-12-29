@@ -1,21 +1,13 @@
 <template>
-  <PageBanner
-    class="news-banner"
-    label="NEWS &amp; INSIGHTS"
-    title="洞察趋势，连接增长新机遇"
-    intro="关注新熙业务进展与行业变化，分享人工智能、营销科技和企业全球化实践中的新思考。"
-  >
+  <PageBanner class="news-banner" label="NEWS &amp; INSIGHTS" title="洞察趋势，连接增长新机遇"
+    intro="关注新熙业务进展与行业变化，分享人工智能、营销科技和企业全球化实践中的新思考。">
     <template #backdrop>
       <div class="hero-grid" aria-hidden="true"></div>
     </template>
     <template #headline>洞察趋势<br />连接增长新机遇</template>
     <div class="banner-actions">
-      <RouterLink class="btn btn-lg btn-primary" to="#latest"
-        >浏览最新动态</RouterLink
-      >
-      <RouterLink class="btn btn-lg btn-outline-light" to="#insights"
-        >查看行业洞察</RouterLink
-      >
+      <RouterLink class="btn btn-lg btn-primary" to="#latest">浏览最新动态</RouterLink>
+      <RouterLink class="btn btn-lg btn-outline-light" to="#insights">查看行业洞察</RouterLink>
     </div>
   </PageBanner>
   <section class="section section-white news-overview">
@@ -24,24 +16,15 @@
         洞察 AI 新趋势，发现增长新机会
       </h2>
       <div class="news-columns">
-        <div
-          v-for="(group, gi) in groups"
-          :key="group.label"
-          :id="gi ? 'insights' : 'latest'"
-          class="news-column reveal"
-          :class="gi ? 'reveal-delay-1' : ''"
-        >
+        <div v-for="(group, gi) in groups" :key="group.label" :id="gi ? 'insights' : 'latest'"
+          class="news-column reveal" :class="gi ? 'reveal-delay-1' : ''">
           <div class="news-column-head">
             <div class="sec-tag">{{ group.label }}</div>
             <h2 class="sec-title">{{ group.title }}</h2>
           </div>
           <div class="news-rows">
-            <article
-              v-for="(post, i) in group.posts"
-              :id="'post' + (gi * 3 + i + 1)"
-              :key="post.title"
-              class="news-row"
-            >
+            <article v-for="(post, i) in group.posts" :id="'post' + (gi * 3 + i + 1)" :key="post.title"
+              class="news-row">
               <span class="news-row-main">
                 <span class="news-row-title">{{ post.title }}</span>
                 <small class="news-row-meta">{{ post.date }}</small>
@@ -55,13 +38,8 @@
   </section>
 
   <PageClosing>
-    <PageContact
-      title="保持关注，与增长同行"
-      desc="订阅我们的动态，第一时间获取 Agentic MarTech 的最新洞察与产品进展。"
-      primary-text="联系我们"
-      primary-to="/contact.html"
-      secondary-text=""
-    />
+    <PageContact title="保持关注，与增长同行" desc="订阅我们的动态，第一时间获取 Agentic MarTech 的最新洞察与产品进展。" primary-text="联系我们"
+      primary-to="/contact.html" secondary-text="" />
   </PageClosing>
 </template>
 
@@ -146,6 +124,7 @@ import { groups } from "../../data/news";
 
 .news-row-meta {
   display: block;
+  white-space: nowrap;
   margin-top: 5px;
   font-size: 12px;
   letter-spacing: 0.04em;

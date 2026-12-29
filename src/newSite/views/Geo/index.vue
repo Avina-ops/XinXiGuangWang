@@ -22,6 +22,16 @@
     </div>
   </section>
 
+  <nav class="geo-sections" aria-label="GEO 营销专题">
+    <template v-for="[label, url] in geoLinks" :key="label">
+      <RouterLink v-if="url" :to="url" :class="{ selected: featuresVisible === url.includes('#') }"
+        :aria-current="featuresVisible === url.includes('#') ? 'location' : null" aria-current-value="false">
+        {{ label }}
+      </RouterLink>
+      <span v-else aria-disabled="true" title="暂未开放">{{ label }}</span>
+    </template>
+  </nav>
+
   <section v-for="(group, i) in groups" :key="headings[i + 1].id" :id="headings[i + 1].id" class="geo-block"
     :class="{ 'section-light': i % 2 === 0 }">
     <div class="container geo-columns" :class="{ 'geo-columns-reverse': i % 2 === 0 }">
@@ -144,7 +154,17 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
+import { geoLinks } from "../../data/geoNavigation";
+const featuresVisible = ref(false);
+let heroObserver;
+onMounted(() => {
+  heroObserver = new IntersectionObserver(([entry]) => {
+    featuresVisible.value = entry.intersectionRatio < 0.5;
+  }, { threshold: 0.5 });
+  heroObserver.observe(document.getElementById("geo-hero"));
+});
+onUnmounted(() => heroObserver?.disconnect());
 import HomeHeading from "../Home/HomeHeading.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import ReportExample from "./ReportExample.vue";
@@ -223,6 +243,45 @@ const engines = [
 </script>
 
 <style scoped>
+.geo-sections {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 4vw, 64px);
+  background: white;
+  box-shadow: 0 3px 12px #142c5814;
+  font-size: clamp(12px, 3.4vw, 16px);
+  line-height: 50px;
+  white-space: nowrap;
+}
+
+.geo-sections a {
+  color: #26364d;
+}
+
+.geo-sections a:hover,
+.geo-sections .selected {
+  color: #006be8;
+  box-shadow: inset 0 -3px #0073f5;
+}
+
+.geo-sections span {
+  color: #78859a;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+  .geo-sections {
+    top: 64px;
+  }
+
+  #why-geo {
+    scroll-margin-top: 50px;
+  }
+}
+
 .geo-wave {
   position: absolute;
   pointer-events: none;
