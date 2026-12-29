@@ -25,20 +25,19 @@
   <section v-for="(group, i) in groups" :key="headings[i + 1].id" :id="headings[i + 1].id" class="geo-block"
     :class="{ 'section-light': i % 2 === 0 }">
     <div class="container geo-columns" :class="{ 'geo-columns-reverse': i % 2 === 0 }">
-      <HomeHeading v-bind="headings[i + 1]" />
-      <div class="geo-panel">
+      <div v-if="i === 0" class="advantages-intro">
+        <HomeHeading v-bind="headings[1]" />
+        <RouterLink class="btn btn-primary" to="/products.html">探索更多产品能力 ↗</RouterLink>
+      </div>
+      <HomeHeading v-else v-bind="headings[i + 1]" />
+      <AdvantageCards v-if="i === 0" :items="advantages" />
+      <div v-else class="geo-panel">
         <div class="geo-options">
-          <button v-for="([name], j) in group" :key="name" :aria-pressed="selected[i] === j" @click="selected[i] = j"
-            @mouseenter="i === 0 && (selected[i] = j)">
+          <button v-for="([name], j) in group" :key="name" :aria-pressed="selected[i] === j" @click="selected[i] = j">
             {{ name }}
           </button>
         </div>
-        <template v-if="i === 0">
-          <h3>{{ advantages[selected[i]][1] }}</h3>
-          <p>{{ advantages[selected[i]][2] }}</p>
-          <RouterLink class="btn btn-primary" to="/products.html">探索更多产品能力 ↗</RouterLink>
-        </template>
-        <template v-else-if="i === 2">
+        <template v-if="i === 2">
           <h3>{{ dimensions[selected[i]][0] }}</h3>
           <p>{{ dimensions[selected[i]][1] }}</p>
           <p id="report">示例数据 · {{ samples[selected[i]] }}</p>
@@ -55,20 +54,7 @@
             <p>{{ detail }}</p>
           </div>
           <RouterLink v-if="i === 1" class="btn btn-primary" to="/technology.html">了解技术架构 ↗</RouterLink>
-          <template v-else>
-            <p v-if="selected[i] === 1">
-              可能的转化路径：AI 更准确地理解品牌 → 更多相关提及与推荐 →
-              客户了解企业 → 访问与咨询 → 可跟进的销售商机。
-            </p>
-            <p>
-              {{
-                selected[i] === 0
-                  ? "对比优化前后同一组问题在相同 AI 平台的回答与引用记录。"
-                  : "对比优化前后等长周期的网站分析、咨询与销售记录。实际贡献以可追踪数据为准。"
-              }}
-            </p>
-            <RouterLink class="btn btn-primary" :to="plan">咨询 GEO 营销方案 ↗</RouterLink>
-          </template>
+          <RouterLink v-else class="btn btn-primary" :to="plan">咨询 GEO 营销方案 ↗</RouterLink>
         </template>
       </div>
     </div>
@@ -110,6 +96,7 @@ import { ref } from "vue";
 import HomeHeading from "../Home/HomeHeading.vue";
 import PageClosing from "../../layout/PageClosing.vue";
 import ReportExample from "./ReportExample.vue";
+import AdvantageCards from "./AdvantageCards.vue";
 import { headings, advantages, workflow, dimensions, faqs } from "./content";
 
 const audit = "/contact.html?topic=geo#book";
@@ -153,19 +140,19 @@ const impact = [
   [
     "品牌影响力",
     [
-      ["品牌提及率", "提及品牌的回答占全部回答的比例"],
-      ["品牌相关引用率", "引用品牌相关资料的回答占全部回答的比例"],
-      ["品牌推荐表现", "对比品牌被推荐及列为首选的次数"],
-      ["信息准确率", "与企业资料一致的信息占核查总数的比例"],
+      ["品牌提及率", "AI 回答中提到品牌的比例有何变化？"],
+      ["品牌相关引用率", "有多少比例的 AI 回答引用了品牌相关资料？"],
+      ["品牌推荐表现", "AI 推荐品牌的次数有何变化？其中有多少次列为首选？"],
+      ["信息准确率", "AI 对产品和服务的描述有多少与企业资料一致？"],
     ],
   ],
   [
     "商业价值",
     [
-      ["有效客户访问", "按来源追踪并排除异常流量，统计有效访问"],
-      ["客户咨询", "汇总表单、电话等渠道的去重咨询记录"],
-      ["有效销售线索", "统计销售确认有明确需求且可跟进的线索"],
-      ["销售商机", "统计销售系统中由有效线索转入的商机"],
+      ["有效客户访问", "来自 AI 搜索的有效访问量有何变化？"],
+      ["客户咨询", "通过表单或电话咨询的客户有多少？"],
+      ["有效销售线索", "有多少客户提出了明确需求，值得销售团队跟进？"],
+      ["销售商机", "有多少条有效线索已转为销售商机？"],
     ],
   ],
 ];
@@ -324,7 +311,8 @@ const engines = [
     grid-template-columns: 51% 44%;
   }
 
-  .geo-columns-reverse>.home-heading {
+  .geo-columns-reverse>.home-heading,
+  .geo-columns-reverse>.advantages-intro {
     order: 1;
   }
 }
@@ -375,6 +363,7 @@ const engines = [
   color: #506482;
 }
 
+.advantages-intro>.btn,
 .geo-panel>.btn {
   margin-top: 24px;
 }
