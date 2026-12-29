@@ -1,3 +1,110 @@
+<template>
+  <section id="geo-hero" class="brand-hero geo-hero section-dark" @click="lightUp">
+    <span ref="ripple" class="geo-wave" aria-hidden="true"></span>
+    <div class="container">
+      <div class="geo-hero-content">
+        <HomeHeading v-bind="headings[0]" hero />
+        <div class="banner-actions">
+          <RouterLink class="btn btn-primary" :to="audit">申请 GEO 诊断 ↗</RouterLink>
+          <a class="btn btn-outline-light" href="#avi">查看诊断报告示例 ↓</a>
+        </div>
+        <div id="engines" aria-hidden="true">
+          <div class="engine-orbit">
+            <span v-for="(engine, i) in engines" :key="engine.name" class="engine-node"
+              :style="{ '--angle': i * 60 + 'deg', '--i': i }">
+              <span class="engine-face">
+                <img :src="engine.icon" :alt="engine.name" width="34" height="34" />
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section v-for="(group, i) in groups" :key="headings[i + 1].id" :id="headings[i + 1].id" class="geo-block"
+    :class="{ 'section-light': i % 2 === 0 }">
+    <div class="container geo-columns" :class="{ 'geo-columns-reverse': i % 2 === 0 }">
+      <HomeHeading v-bind="headings[i + 1]" />
+      <div class="geo-panel">
+        <div class="geo-options">
+          <button v-for="([name], j) in group" :key="name" :aria-pressed="selected[i] === j" @click="selected[i] = j"
+            @mouseenter="i === 0 && (selected[i] = j)">
+            {{ name }}
+          </button>
+        </div>
+        <template v-if="i === 0">
+          <h3>{{ advantages[selected[i]][1] }}</h3>
+          <p>{{ advantages[selected[i]][2] }}</p>
+          <RouterLink class="btn btn-primary" to="/products.html">探索更多产品能力 ↗</RouterLink>
+        </template>
+        <template v-else-if="i === 2">
+          <h3>{{ dimensions[selected[i]][0] }}</h3>
+          <p>{{ dimensions[selected[i]][1] }}</p>
+          <p id="report">示例数据 · {{ samples[selected[i]] }}</p>
+          <div class="geo-actions">
+            <button class="btn btn-outline" @click="report.showModal()">
+              查看完整诊断报告示例 ↗
+            </button>
+            <RouterLink class="btn btn-primary" :to="audit">申请 GEO 诊断 ↗</RouterLink>
+          </div>
+        </template>
+        <template v-else>
+          <div v-for="[name, detail] in group[selected[i]][1]" :key="name" class="geo-row">
+            <strong>{{ name }}</strong>
+            <p>{{ detail }}</p>
+          </div>
+          <RouterLink v-if="i === 1" class="btn btn-primary" to="/technology.html">了解技术架构 ↗</RouterLink>
+          <template v-else>
+            <p v-if="selected[i] === 1">
+              可能的转化路径：AI 更准确地理解品牌 → 更多相关提及与推荐 →
+              客户了解企业 → 访问与咨询 → 可跟进的销售商机。
+            </p>
+            <p>
+              {{
+                selected[i] === 0
+                  ? "对比优化前后同一组问题在相同 AI 平台的回答与引用记录。"
+                  : "对比优化前后等长周期的网站分析、咨询与销售记录。实际贡献以可追踪数据为准。"
+              }}
+            </p>
+            <RouterLink class="btn btn-primary" :to="plan">咨询 GEO 营销方案 ↗</RouterLink>
+          </template>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <section id="geo-faq" class="geo-block section-light">
+    <div class="container geo-columns" :class="{ 'geo-columns-reverse': groups.length % 2 === 0 }">
+      <HomeHeading v-bind="headings[5]" />
+      <div>
+        <div v-for="([question, answer], i) in faqs" :key="question" class="geo-row">
+          <button :aria-expanded="openFaq === i" @click="openFaq = openFaq === i ? -1 : i">
+            {{ question }}<span>{{ openFaq === i ? "−" : "+" }}</span>
+          </button>
+          <p v-show="openFaq === i">{{ answer }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PageClosing id="geo-closing">
+    <div class="channel-contact section-dark center">
+      <div class="container">
+        <HomeHeading v-bind="headings[6]" />
+        <div class="choices">
+          <RouterLink class="btn btn-primary" :to="audit">申请 GEO 诊断 ↗</RouterLink>
+          <RouterLink class="btn btn-outline-light" :to="plan">咨询营销方案 ↗</RouterLink>
+        </div>
+      </div>
+    </div>
+  </PageClosing>
+  <dialog ref="report" aria-label="品牌诊断报告示例">
+    <button class="btn btn-outline" @click="report.close()">关闭报告 ×</button>
+    <ReportExample :audit="audit" />
+  </dialog>
+</template>
+
 <script setup>
 import { ref } from "vue";
 import HomeHeading from "../Home/HomeHeading.vue";
@@ -73,164 +180,6 @@ const engines = [
 ];
 </script>
 
-<template>
-  <section
-    id="geo-hero"
-    class="brand-hero geo-hero section-dark"
-    @click="lightUp"
-  >
-    <span ref="ripple" class="geo-wave" aria-hidden="true"></span>
-    <div class="container">
-      <div class="geo-hero-content">
-        <HomeHeading v-bind="headings[0]" hero />
-        <div class="banner-actions">
-          <RouterLink class="btn btn-primary" :to="audit"
-            >申请 GEO 诊断 ↗</RouterLink
-          >
-          <a class="btn btn-outline-light" href="#avi">查看诊断报告示例 ↓</a>
-        </div>
-        <div id="engines" aria-hidden="true">
-          <div class="engine-orbit">
-            <span
-              v-for="(engine, i) in engines"
-              :key="engine.name"
-              class="engine-node"
-              :style="{ '--angle': i * 60 + 'deg', '--i': i }"
-            >
-              <span class="engine-face">
-                <img
-                  :src="engine.icon"
-                  :alt="engine.name"
-                  width="34"
-                  height="34"
-                />
-              </span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section
-    v-for="(group, i) in groups"
-    :key="headings[i + 1].id"
-    :id="headings[i + 1].id"
-    class="geo-block"
-    :class="{ 'section-light': i % 2 === 0 }"
-  >
-    <div class="container geo-columns">
-      <HomeHeading v-bind="headings[i + 1]" />
-      <div class="geo-panel">
-        <div class="geo-options">
-          <button
-            v-for="([name], j) in group"
-            :key="name"
-            :aria-pressed="selected[i] === j"
-            @click="selected[i] = j"
-            @mouseenter="i === 0 && (selected[i] = j)"
-          >
-            {{ name }}
-          </button>
-        </div>
-        <template v-if="i === 0">
-          <h3>{{ advantages[selected[i]][1] }}</h3>
-          <p>{{ advantages[selected[i]][2] }}</p>
-          <RouterLink class="btn btn-primary" to="/products.html"
-            >探索更多产品能力 ↗</RouterLink
-          >
-        </template>
-        <template v-else-if="i === 2">
-          <h3>{{ dimensions[selected[i]][0] }}</h3>
-          <p>{{ dimensions[selected[i]][1] }}</p>
-          <p id="report">示例数据 · {{ samples[selected[i]] }}</p>
-          <div class="geo-actions">
-            <button class="btn btn-outline" @click="report.showModal()">
-              查看完整诊断报告示例 ↗
-            </button>
-            <RouterLink class="btn btn-primary" :to="audit"
-              >申请 GEO 诊断 ↗</RouterLink
-            >
-          </div>
-        </template>
-        <template v-else>
-          <div
-            v-for="[name, detail] in group[selected[i]][1]"
-            :key="name"
-            class="geo-row"
-          >
-            <strong>{{ name }}</strong>
-            <p>{{ detail }}</p>
-          </div>
-          <RouterLink
-            v-if="i === 1"
-            class="btn btn-primary"
-            to="/technology.html"
-            >了解技术架构 ↗</RouterLink
-          >
-          <template v-else>
-            <p v-if="selected[i] === 1">
-              可能的转化路径：AI 更准确地理解品牌 → 更多相关提及与推荐 →
-              客户了解企业 → 访问与咨询 → 可跟进的销售商机。
-            </p>
-            <p>
-              {{
-                selected[i] === 0
-                  ? "对比优化前后同一组问题在相同 AI 平台的回答与引用记录。"
-                  : "对比优化前后等长周期的网站分析、咨询与销售记录。实际贡献以可追踪数据为准。"
-              }}
-            </p>
-            <RouterLink class="btn btn-primary" :to="plan"
-              >咨询 GEO 营销方案 ↗</RouterLink
-            >
-          </template>
-        </template>
-      </div>
-    </div>
-  </section>
-
-  <section id="geo-faq" class="geo-block section-light">
-    <div class="container geo-columns">
-      <HomeHeading v-bind="headings[5]" />
-      <div>
-        <div
-          v-for="([question, answer], i) in faqs"
-          :key="question"
-          class="geo-row"
-        >
-          <button
-            :aria-expanded="openFaq === i"
-            @click="openFaq = openFaq === i ? -1 : i"
-          >
-            {{ question }}<span>{{ openFaq === i ? "−" : "+" }}</span>
-          </button>
-          <p v-show="openFaq === i">{{ answer }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <PageClosing id="geo-closing">
-    <div class="channel-contact section-dark center">
-      <div class="container">
-        <HomeHeading v-bind="headings[6]" />
-        <div class="choices">
-          <RouterLink class="btn btn-primary" :to="audit"
-            >申请 GEO 诊断 ↗</RouterLink
-          >
-          <RouterLink class="btn btn-outline-light" :to="plan"
-            >咨询营销方案 ↗</RouterLink
-          >
-        </div>
-      </div>
-    </div>
-  </PageClosing>
-  <dialog ref="report" aria-label="品牌诊断报告示例">
-    <button class="btn btn-outline" @click="report.close()">关闭报告 ×</button>
-    <ReportExample :audit="audit" />
-  </dialog>
-</template>
-
 <style scoped>
 .geo-wave {
   position: absolute;
@@ -290,8 +239,7 @@ const engines = [
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  transform: rotate(var(--angle)) translateY(-80px)
-    rotate(calc(-1 * var(--angle)));
+  transform: rotate(var(--angle)) translateY(-80px) rotate(calc(-1 * var(--angle)));
 }
 
 .engine-face {
@@ -328,21 +276,25 @@ const engines = [
     opacity: 1;
     transform: scale(1.15);
   }
+
   25% {
     filter: blur(1.4px);
     opacity: 0.85;
     transform: scale(1);
   }
+
   50% {
     filter: blur(3px);
     opacity: 0.45;
     transform: scale(0.78);
   }
+
   75% {
     filter: blur(1.4px);
     opacity: 0.85;
     transform: scale(1);
   }
+
   100% {
     filter: blur(0);
     opacity: 1;
@@ -365,6 +317,16 @@ const engines = [
   grid-template-columns: 44% 51%;
   gap: 5%;
   align-items: center;
+}
+
+@media (width > 1000px) {
+  .geo-columns-reverse {
+    grid-template-columns: 51% 44%;
+  }
+
+  .geo-columns-reverse>.home-heading {
+    order: 1;
+  }
 }
 
 .geo-panel {
@@ -413,7 +375,7 @@ const engines = [
   color: #506482;
 }
 
-.geo-panel > .btn {
+.geo-panel>.btn {
   margin-top: 24px;
 }
 
@@ -431,7 +393,7 @@ dialog::backdrop {
   background: #001533aa;
 }
 
-dialog > button {
+dialog>button {
   position: sticky;
   top: 0;
   background: white;
