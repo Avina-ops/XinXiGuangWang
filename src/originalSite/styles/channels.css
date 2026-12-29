@@ -1,0 +1,30 @@
+.channel-banner {
+  padding: clamp(80px, 10vw, 140px) 0;
+  background:
+    radial-gradient(ellipse at 80% 0%, #142f63, transparent 54%),
+    linear-gradient(#080f21, #101c3a);
+}
+.channel-banner .page-banner-title {
+  font-size: clamp(36px, 4vw, 54px);
+}
+.channel-banner .page-banner-tag {
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+.channel-banner .page-banner-desc {
+  max-width: 640px;
+  font-size: 16px;
+}
+.channel-contact {
+  color: white;
+  background: linear-gradient(110deg, #203988, #2563eb, #079bc0);
+}
+.channel-contact .btn:first-child {
+  background: white;
+  color: #235acf;
+  border-color: white;
+}
+.channel-contact .btn-outline-light {
+  background: #ffffff12;
+  border-color: #ffffff60;
+}

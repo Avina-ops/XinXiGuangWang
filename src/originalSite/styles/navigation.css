@@ -1,0 +1,150 @@
+.nav-menu.open,
+.footer {
+  background: #080f21;
+  color: white;
+}
+:root {
+  --header-height: 82px;
+}
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header-height);
+  z-index: 20;
+  color: white;
+  background: #ffffff24;
+  border-bottom: 1px solid #ffffff2e;
+  backdrop-filter: blur(18px);
+}
+@media (min-width: 1001px) {
+  .navbar.navbar-hidden {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.navbar.scrolled {
+  background: linear-gradient(#ffffff3d, #ffffff3d), #04102bf5;
+  border-color: #ffffff3d;
+}
+.nav-brand img {
+  display: block;
+  width: auto;
+  height: 50px;
+}
+main:not(.screens)::before {
+  content: "";
+  display: block;
+  height: var(--header-height);
+  background: #04102b;
+}
+.nav-inner,
+.nav-menu,
+.nav-actions,
+.btn,
+.nav-cta,
+.original-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.nav-inner {
+  width: 88%;
+  margin: auto;
+  height: 100%;
+  justify-content: space-between;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.nav-menu {
+  gap: clamp(2px, 2vw - 24px, 32px);
+  font-size: 15px;
+}
+.active {
+  color: #20deff;
+}
+.btn,
+.nav-cta,
+.original-link {
+  display: inline-flex;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  gap: 8px;
+  border: 1px solid #8596ac;
+}
+.nav-cta,
+.btn-primary {
+  background: linear-gradient(120deg, #2462f0, #20caed);
+  color: white;
+  border-color: transparent;
+}
+.original-link {
+  color: #83eaff;
+  border-color: #379cbd;
+}
+.original-link:hover,
+.original-link:focus-visible {
+  background: #134671;
+  color: white;
+}
+.menu-toggle {
+  display: none;
+}
+.mobile-contact,
+.mobile-original {
+  display: none;
+}
+.menu-toggle {
+  border: 0;
+  background: none;
+  padding: 8px;
+}
+.nav-menu a {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    text-shadow 0.2s;
+}
+.nav-menu a:is(:hover, :focus-visible, .router-link-exact-active) {
+  color: #e0c483;
+  background: #d9bc6f1f;
+  border-color: #d9bc6f66;
+  text-shadow: 0 0 12px #d9bc6f80;
+}
+.nav-cta {
+  font-size: 14px;
+  padding: 8px 18px;
+  box-shadow: 0 4px 18px #226bea40;
+}
+.nav-cta svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 1540px) {
+  .nav-inner {
+    width: 95%;
+  }
+  .nav-menu a {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 1240px) {
+  body:has(.nav-menu.open) {
+    overflow: hidden;
+  }
+  .navbar {
+    background: #0d203ff5;
+  }
+  .nav-menu.open {
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
+  }
+}
+
+.navbar:has(+ main .news-overview) {
+  background: #0d203f;
+}

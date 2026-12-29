@@ -1,0 +1,296 @@
+:root {
+  --cyan: #06b6d4;
+  --cyan-bright: #48e3ff;
+  --primary: #215ddb;
+  --grad-blue: linear-gradient(120deg, #2462f0, #09bddf);
+  --font-en: Arial, sans-serif;
+  --text-dim: #526680;
+}
+html {
+  scroll-padding-top: var(--header-height);
+}
+section,
+.footer {
+  padding: clamp(48px, 6vw, 90px) 0;
+}
+section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+.section-light {
+  background: #f4f8ff;
+}
+.section-dark,
+.geo-hero,
+.page-banner {
+  background:
+    radial-gradient(ellipse at 85% 35%, #173976, transparent 65%), #09132b;
+  color: white;
+  --text-dim: #b5c7e2;
+  --primary: #5ddaff;
+}
+.channel-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(141, 190, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(141, 190, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 85% at 50% 45%,
+    #000 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 85% at 50% 45%,
+    #000 35%,
+    transparent 100%
+  );
+}
+.sec-head {
+  margin-bottom: 36px;
+}
+.center {
+  text-align: center;
+}
+
+/* 原版官网沿用：主标题与简介之间的一条细分隔线。 */
+.heading-rule {
+  width: min(100%, 760px);
+  height: 1px;
+  margin: clamp(14px, 1.8vw, 22px) 0;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+  pointer-events: none;
+}
+#site-content section:not(.brand-hero, #hero, .geo-hero) .heading-rule {
+  width: clamp(96px, 12vw, 168px);
+  height: 2px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #dfaa42, #efc982 50%, #efc98233);
+}
+.center .heading-rule {
+  margin-inline: auto;
+}
+:is(h1, h2, p, .catalog-heading):has(+ .heading-rule) {
+  margin-bottom: 0;
+}
+.heading-rule + p {
+  margin-top: 0;
+}
+.sec-tag,
+.page-banner-tag,
+.geo-kicker,
+.link-arrow,
+.hl {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.hl {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+.sec-title,
+.cta-title {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.35;
+  margin: 10px 0 16px;
+}
+.sec-desc,
+.cta-sub,
+.page-banner-desc,
+.geo-hero-sub {
+  max-width: 760px;
+  font-size: 17px;
+  color: var(--text-dim);
+}
+.center .sec-desc,
+.cta-sub {
+  margin-inline: auto;
+}
+
+/* 左右分栏屏右侧具体展示区的小标题，与列表/卡片左对齐 */
+.panel-label {
+  margin: 0 0 clamp(12px, 1.6vh, 18px);
+  color: #165cc9;
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+.page-banner-title,
+.geo-hero-title {
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+.geo-hero-title .en {
+  display: block;
+  color: var(--cyan-bright);
+  font-size: 0.68em;
+}
+.news-date,
+.product-en,
+.sku-sub,
+.product-desc,
+.news-excerpt {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.cta-btns,
+.product-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cta-btns {
+  justify-content: center;
+  margin-top: 28px;
+}
+.product-grid,
+.sku-grid,
+.geo-flow,
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.sku-grid,
+.geo-flow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.product-card,
+.sku-card {
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid #dce6f5;
+  border-radius: 14px;
+  background: white;
+  min-width: 0;
+}
+.product-card-head,
+#news .sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.product-icon {
+  display: grid;
+  place-items: center;
+  background: #e8f3ff;
+  color: #195de2;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 20px;
+}
+.product-name,
+.sku-name,
+.news-title,
+.nm {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 14px 0 6px;
+}
+.product-desc,
+.product-tags {
+  margin-top: 18px;
+}
+.product-tag {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--primary);
+  background: #388fff16;
+  border-radius: 6px;
+}
+.footer-col-title {
+  font-weight: bold;
+}
+.sku-head {
+  margin-bottom: 18px;
+}
+.ds {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.footer-top {
+  grid-template-columns: 2fr repeat(4, 1fr);
+}
+.footer-col a,
+.footer-brand-desc,
+.footer-slogan,
+.footer-bottom {
+  display: block;
+  font-size: 14px;
+  color: #aabbd5;
+  padding: 5px 0;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff20;
+  margin-top: 36px;
+  padding-top: 20px;
+}
+.footer a:hover {
+  color: var(--cyan-bright);
+}
+.product-grid:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1001px) {
+  .product-grid:has(> :nth-child(7):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .product-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The hero keeps its own measure. Let subsequent sections grow more slowly
+   than the viewport on wide displays, without setting side margins. */
+@media (min-width: 1001px) {
+  #site-content > section ~ section {
+    --screen-width: min(90%, 52vw + 512px, 1760px);
+  }
+  #site-content .split-layout {
+    grid-template-columns: var(--equal-columns);
+    column-gap: var(--column-gap);
+  }
+  #site-content .contact-grid.split-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.expand-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.expand-panel[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.expand-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .expand-panel {
+    transition:
+      grid-template-rows 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.36s ease;
+  }
+}

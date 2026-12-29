@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" fill="none">
+  <defs>
+    <linearGradient id="wire" x1="0" x2="1">
+      <stop stop-color="#347bf2" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#wire)" stroke-width="1.4">
+    <path d="M30 0l32 32h175l52 52h122l46 46h43"/>
+    <path d="M130 0l18 18h110l48 48h117l39 39h38"/>
+    <path d="M310 0l46 46h104l40 40"/>
+    <path d="M452 0v17l48 48M352 104h46l54 54v74l48 48"/>
+    <path d="M500 180l-24 24v20l24 24"/>
+  </g>
+  <g fill="#f6fdff" stroke="#39b9dd" stroke-width="1.6" opacity=".65">
+    <circle cx="237" cy="32" r="3"/>
+    <circle cx="356" cy="46" r="4"/>
+    <circle cx="411" cy="84" r="4"/>
+    <circle cx="352" cy="104" r="3"/>
+    <circle cx="452" cy="232" r="4"/>
+  </g>
+</svg>

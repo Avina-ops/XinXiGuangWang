@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#dbfaff"/>
+      <stop offset=".08" stop-color="#65caff" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#278aff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#1774ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line">
+      <stop stop-color="#328dff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#aff4ff"/>
+      <stop offset="1" stop-color="#328dff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="rays" d="M685 170 612 240M650 170 504 240M615 170 396 240M580 170 288 240M545 170 180 240M510 170 72 240M475 170-36 240M440 170-144 240M405 170-252 240M370 170-360 240M335 170-468 240M300 170-576 240M265 170-684 240M230 170-792 240M195 170-900 240M160 170-1008 240M125 170-1116 240M90 170-1224 240M55 170-1332 240M20 170-1440 240"/>
+  </defs>
+  <ellipse cx="720" cy="170" rx="900" ry="69" fill="url(#light)" opacity=".52"/>
+  <g stroke="#569eff" stroke-opacity=".32" fill="none">
+    <use href="#rays"/>
+    <use href="#rays" transform="translate(1440) scale(-1 1)"/>
+    <path d="M720 170V240M0 174H1440M0 180H1440M0 190H1440M0 205H1440M0 229H1440"/>
+  </g>
+  <ellipse cx="720" cy="170" rx="720" ry="14" fill="url(#light)"/>
+  <ellipse cx="720" cy="170" rx="26" ry="115" fill="url(#light)" opacity=".36"/>
+  <path d="M0 170H1440" stroke="url(#line)" stroke-width="2"/>
+</svg>

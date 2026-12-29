@@ -17,7 +17,7 @@
         <RouterLink v-for="item in links" :key="item.label" :to="item.to">{{
           item.label
         }}</RouterLink>
-        <a class="mobile-original" href="../original.html">查看原版</a>
+        <a class="mobile-original" href="../original/index.html">查看原版</a>
         <RouterLink class="mobile-contact" :to="contactTo"
           >联系我们 / 预约演示</RouterLink
         >
@@ -38,7 +38,7 @@
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </RouterLink>
-        <a class="original-link" href="../original.html">查看原版</a>
+        <a class="original-link" href="../original/index.html">查看原版</a>
         <button
           class="menu-toggle"
           aria-label="切换导航"

@@ -1,0 +1,170 @@
+/* 首屏和后续各屏共用标题字号，矮屏同时受可用高度限制。 */
+#site-content {
+  --eyebrow-size: clamp(15px, 1.35vw, 19px);
+  --heading-size: clamp(22px, 18px + 1.2vw, 42px);
+  --heading-weight: 600;
+  --subheading-size: clamp(19px, 1.65vw, 24px);
+  --intro-size: clamp(17px, 1.45vw, 21px);
+  --title-before: clamp(9px, 1.3dvh, 14px);
+  --title-after: clamp(12px, 1.7dvh, 18px);
+  --heading-ink: #102749;
+  --intro-ink: #506480;
+  --brand-gold: #946700;
+}
+
+#site-content
+  :is(
+    .section-dark,
+    .night,
+    .page-banner,
+    .geo-hero,
+    .challenges,
+    .technology,
+    .channel-contact
+  ) {
+  --heading-ink: #fff;
+  --intro-ink: #e2e4e8;
+  --brand-gold: #ffcf69;
+}
+
+#site-content .channel-contact {
+  background: linear-gradient(115deg, #142e69, #1648a7 58%, #07567f);
+}
+
+#site-content section :is(.sec-tag, .page-banner-tag, .geo-kicker, .cta-en) {
+  display: block;
+  margin: 0;
+  color: var(--brand-gold);
+  font: 700 var(--eyebrow-size)/1.45 var(--font-en);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#site-content
+  section
+  :is(.sec-tag, .page-banner-tag, .geo-kicker, .cta-en)::before {
+  content: "";
+  display: inline-block;
+  width: 1.65em;
+  height: 3px;
+  margin-right: 0.75em;
+  vertical-align: 0.27em;
+  border-radius: 2px;
+  background: var(--brand-gold);
+}
+
+@media (min-width: 1001px) {
+  #site-content {
+    --heading-size: clamp(28px, min(18px + 1.2vw, 14px + 2.6dvh), 42px);
+  }
+}
+
+#site-content.screens > section :is(h1, h2) {
+  font-size: var(--heading-size);
+  font-weight: var(--heading-weight);
+}
+
+#site-content section h2 :is(.hl, em, .geo-h2-line) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+#site-content section :is(h1, h2) + p,
+#site-content section .cloud-intro,
+#site-content section .heading-rule + p {
+  margin-top: 0;
+}
+
+#site-content section :is(h1, h2, p, .catalog-heading):has(+ .heading-rule) {
+  margin-bottom: 0;
+}
+
+#site-content section :is(.industry-heading, .consult) .heading-rule {
+  margin-inline: auto;
+}
+
+#site-content .center :is(.sec-desc, .cta-sub, h2 + p) {
+  max-width: 46em;
+  margin-inline: auto;
+}
+
+#site-content.screens > section:not(.brand-hero) h2 {
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+#site-content.screens > section:not(.brand-hero) h3 {
+  font-size: var(--subheading-size);
+  line-height: 1.4;
+}
+
+#site-content.screens
+  > section:not(.brand-hero)
+  :is(.sec-tag, .geo-kicker, .cta-en) {
+  font-size: var(--eyebrow-size);
+}
+
+#site-content.screens
+  > section:not(.brand-hero)
+  :is(
+    h2 + p,
+    .heading-rule + p,
+    .sec-desc,
+    .about-text,
+    .cloud-intro,
+    .contact-lead,
+    .cta-sub
+  ) {
+  font-size: var(--intro-size);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+#site-content > section ~ section {
+  --copy-size: clamp(16px, 1vw, 21px);
+}
+
+@media (min-width: 1001px) {
+  #site-content
+    > :where(section ~ section)
+    :is(.scenario, .news-excerpt, .product-desc, .contact-info p) {
+    font-size: var(--copy-size);
+  }
+  #site-content
+    > :where(section ~ section)
+    :is(.groups button, .product-list small) {
+    font-size: clamp(14px, 0.95vw, 19px);
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 820px) {
+  #site-content > section ~ section {
+    --copy-size: 14px;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 980px) {
+  #site-content #challenges .foot {
+    margin-top: 18px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 820px) {
+  #site-content #challenges h3 {
+    font-size: 15px;
+  }
+  #site-content #sku .sec-head {
+    margin-bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-content.screens
+    :is(section, section *, section::before, section::after) {
+    animation: none !important;
+    transition: none !important;
+  }
+  html:has(#site-content.screens) {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="glass" x2=".95" y2="1">
+      <stop stop-color="#1e65ad"/>
+      <stop offset="1" stop-color="#041e49"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".3" y2="1">
+      <stop stop-color="#d6f4ff"/>
+      <stop offset=".55" stop-color="#62c7ff"/>
+      <stop offset="1" stop-color="#1863c2"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" stroke="#64bdff" opacity=".18"/>
+    </pattern>
+    <g id="person" fill="url(#metal)" stroke="#a1ecff">
+      <circle cy="-32" r="13"/>
+      <path d="M-23 23v-21q0-16 23-16T23 2v21Z"/>
+    </g>
+    <g id="box" stroke="#bceeff" fill="url(#glass)">
+      <path d="M0 0h42v34H0zM16 0v12h10V0M6 27h12"/>
+    </g>
+    <g id="screen" stroke="#75dfff" fill="url(#glass)">
+      <rect width="94" height="55" rx="4"/>
+      <path d="M8 35l15-11 14 6 19-19 14 9 14-12" stroke="#61ffe4" stroke-width="2"/>
+      <path d="M9 44h29m9 0h21" stroke-width="3"/>
+    </g>
+    <g id="base">
+      <rect width="360" height="215" rx="20" fill="url(#glass)" stroke="#58a7f8"/>
+      <rect width="360" height="215" rx="20" fill="url(#grid)"/>
+      <path d="M22 22h42" stroke="#79edff" stroke-width="4"/>
+      <path d="M310 22h24" stroke="#90cbff" stroke-width="4" stroke-dasharray="1 10"/>
+    </g>
+  </defs>
+  <g stroke="#67cffc">
+    <circle cx="345" cy="303" r="255" opacity=".35"/>
+    <circle cx="345" cy="303" r="286" opacity=".45" stroke-dasharray="2 10"/>
+    <path d="M308 116h202q30 0 30 30v298q0 44-44 44H320" stroke-width="3" stroke-dasharray="4 8"/>
+  </g>
+  <!-- 生产线与机械臂 -->
+  <g transform="translate(60 26) rotate(-5 180 108)">
+    <use href="#base"/>
+    <g stroke="#a1e9ff" stroke-width="2">
+      <path d="M24 170h305v17H24zM46 187v15m260-15v15" fill="#0b3877"/>
+      <path d="M36 178h286" stroke-dasharray="1 18" stroke-width="8"/>
+      <path d="M64 167v-20h70v20M86 147l-20-48 70-45 62 43" stroke="#60a9fa" stroke-width="22"/>
+      <path d="M86 147l-20-48 70-45 62 43" stroke-width="5"/>
+      <g fill="#0b3877"><circle cx="66" cy="99" r="15"/><circle cx="136" cy="54" r="15"/></g>
+      <path d="M198 97v15m-17 13v-13h34v13" stroke="#ffdb77" stroke-width="5"/>
+    </g>
+    <use href="#box" x="177" y="135"/><use href="#box" x="242" y="135"/>
+  </g>
+  <!-- 运营监测中心 -->
+  <g transform="translate(330 202) rotate(4 180 108)">
+    <use href="#base"/>
+    <use href="#screen" x="26" y="40"/><use href="#screen" x="240" y="40"/>
+    <g stroke="#7ddfff" stroke-width="3">
+      <path d="M181 51l-20 60m20-60 20 60m-31-25h22l-27 17h32l-27-17"/>
+      <path d="M160 33q-20 20 0 40m42-40q20 20 0 40M151 23q-30 30 0 60m60-60q30 30 0 60"/>
+      <path d="M23 160H337m-280 0v29m247-29v29"/>
+    </g>
+    <circle cx="181" cy="53" r="6" fill="#ffdb77"/>
+    <use href="#screen" transform="translate(47 116) scale(.75)"/>
+    <use href="#screen" transform="translate(246 116) scale(.75)"/>
+    <use href="#person" x="112" y="168"/><use href="#person" x="208" y="168"/>
+  </g>
+  <!-- 政企服务窗口 -->
+  <g transform="translate(88 374) rotate(-4 180 108)">
+    <use href="#base"/>
+    <path d="M42 184V44h276v140M42 73h276M180 73v76" stroke="#a4e2ff" stroke-width="3"/>
+    <path d="M86 58h45m97 0h45" stroke="#ffdb77" stroke-width="5"/>
+    <use href="#person" x="111" y="126"/><use href="#person" x="249" y="126"/>
+    <path d="M30 149h300v13H30zM45 162v24h270v-24" fill="url(#glass)" stroke="#7ddfff"/>
+    <use href="#person" transform="translate(160 168) scale(1.23)"/>
+    <path d="M194 112h23v32h-23zM199 121h12m-12 6h12m-12 6h6" stroke="#fff"/>
+  </g>
+</svg>

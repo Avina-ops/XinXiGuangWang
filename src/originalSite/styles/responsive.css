@@ -1,0 +1,128 @@
+@media (max-width: 1240px) {
+  .nav-menu {
+    display: none;
+  }
+  .nav-menu.open a {
+    display: block;
+    padding: 10px 4px;
+    font-size: 14px;
+  }
+  .menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    width: 22px;
+    height: 2px;
+    background: white;
+  }
+  .nav-menu.open {
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    text-align: center;
+    overscroll-behavior: contain;
+    position: fixed;
+    top: var(--header-height);
+    width: 100%;
+    padding: 16px;
+    z-index: 19;
+  }
+}
+@media (max-width: 720px) {
+  .original-link,
+  .nav-cta svg {
+    display: none;
+  }
+  .nav-cta {
+    padding: 0 12px;
+    min-height: 44px;
+    align-items: center;
+  }
+  .nav-inner {
+    width: 92%;
+    gap: 8px;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  .channel-banner {
+    padding-bottom: 36px;
+  }
+  .mobile-line {
+    display: block;
+  }
+  #site-content section h1:has(.mobile-line) {
+    font-size: clamp(24px, 7.6vw, 34px);
+  }
+  .hero-stats-inner {
+    gap: 0;
+  }
+  .hero-stat-label {
+    font-size: clamp(12px, 3vw, 14px);
+    line-height: 1.45;
+  }
+  .hero-stat-label span {
+    display: block;
+  }
+  .btn-lg {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  :root {
+    --header-height: 64px;
+  }
+  .nav-brand {
+    min-width: 0;
+  }
+  .nav-brand img {
+    max-width: 100%;
+    height: 40px;
+    object-fit: contain;
+  }
+  .sec-head {
+    margin-bottom: 24px;
+  }
+  .cta-btns .btn {
+    min-height: 44px;
+    justify-content: center;
+  }
+  .footer {
+    overflow-wrap: anywhere;
+  }
+  .nav-actions {
+    gap: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  .sku-grid,
+  .geo-flow,
+  .product-grid,
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 560px) {
+  .sku-grid,
+  .geo-flow,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-btns .btn {
+    width: 100%;
+  }
+}
