@@ -1,4 +1,11 @@
 @media (min-width: 1001px) {
+  html:has(main.screens > #hero) {
+    scrollbar-width: none;
+  }
+  html:has(main.screens > #hero)::-webkit-scrollbar {
+    display: none;
+  }
+
   html:has(main.screens) {
     scroll-snap-type: y mandatory;
     scroll-padding-top: 0;

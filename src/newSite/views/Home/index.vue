@@ -164,6 +164,8 @@ const activeCloud = ref(0);
 
 #hero {
   position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
   isolation: isolate;
   overflow: hidden;
   background: #062657;
@@ -178,7 +180,7 @@ const activeCloud = ref(0);
   transform-origin: 78% 43%;
   background:
     linear-gradient(90deg, #06265799 5%, #06265755 50%, transparent 75%),
-    var(--hero-image) center / cover no-repeat;
+    var(--hero-image) center / 100% 100% no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -257,11 +259,8 @@ const activeCloud = ref(0);
   }
 }
 
-/* 宽屏首屏高度跟随背景图 16:9 比例，宽度多宽高度就多高，整张图完整显示不裁切 */
 @media (min-width: 1001px) {
   #hero {
-    min-height: min-content;
-    aspect-ratio: 2275 / 1280;
     /* 导航悬浮在背景图之上，不再额外预留导航高度，文案才能相对整屏垂直居中 */
     padding-block: 0;
   }
