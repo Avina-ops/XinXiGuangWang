@@ -206,7 +206,7 @@ const industries = [
     "public",
   ],
 ];
-const partners = ["中国电信", "中国联通", "文鼎数字科技", "金熙文化传媒"];
+const partners = ["中国电信", "中国联通", "中国移动", "某某文化传媒"];
 const activeCloud = ref(0);
 </script>
 
@@ -492,11 +492,9 @@ button.scene[aria-pressed="true"] {
   height: auto;
   opacity: 0.65;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(
-    ellipse at 30% 62%,
-    #000 36%,
-    transparent 84%
-  );
+  -webkit-mask-image: radial-gradient(ellipse at 30% 62%,
+      #000 36%,
+      transparent 84%);
   mask-image: radial-gradient(ellipse at 30% 62%, #000 36%, transparent 84%);
 }
 

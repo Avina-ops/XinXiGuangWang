@@ -7,7 +7,7 @@
 </template>
 
 <script setup>
-import { computed, watch, ref, onMounted, onUnmounted } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { observeEntrances } from "./entrances";
 import SiteNavigation from "./layout/SiteNavigation.vue";
@@ -15,11 +15,15 @@ import SectionNav from "./layout/SectionNav.vue";
 
 const route = useRoute();
 // 查询参数决定表单初值，页内锚点跳转时保留已填写的内容。
-const continuous = computed(() => ["/", "/index.html", "/geo.html"].includes(route.path));
-const pageKey = computed(() => route.path === "/contact.html" ? route.fullPath.split("#")[0] : route.path);
+const continuous = computed(() => ["/", "/index.html", "/geo.html", "/geo-functions.html"].includes(route.path));
+const pageKey = computed(() => (route.path === "/contact.html" ? route.fullPath.split("#")[0] : route.path));
 const main = ref(null);
 const isMiddleSection = ref(false);
-watch(continuous, () => { isMiddleSection.value = false; });
+
+watch(continuous, () => {
+  isMiddleSection.value = false;
+});
+
 let disconnect;
 onMounted(() => {
   disconnect = observeEntrances(main.value);

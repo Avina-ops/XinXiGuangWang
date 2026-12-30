@@ -17,7 +17,8 @@
       <article>
         <h3>各平台品牌提及次数</h3>
         <div v-for="[name, count] in platforms" :key="name" class="bar">
-          {{ name }}<div><i :style="{ width: count * 5 + '%' }"></i></div>{{ count }}/20
+          <img :src="platformIcons[name]" :alt="name" :title="name" width="26" height="26" />
+          <div><i :style="{ width: count * 5 + '%' }"></i></div>{{ count }}/20
         </div>
       </article>
       <article>
@@ -56,6 +57,7 @@
 </template>
 
 <script setup>
+import { platformIcons } from "../../data/aiPlatforms";
 defineProps({ audit: { type: String, required: true } });
 
 const platforms = [["豆包", 16], ["DeepSeek", 14], ["通义千问", 10], ["ChatGPT", 8]];

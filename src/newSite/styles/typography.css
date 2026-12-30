@@ -1,9 +1,11 @@
-/* 首屏和后续各屏共用标题字号，矮屏同时受可用高度限制。 */
+/* 首页与 GEO 轮播保留独立字号。 */
 #site-content {
   --eyebrow-size: clamp(15px, 1.35vw, 19px);
-  --heading-size: clamp(22px, 18px + 1.2vw, 42px);
+  --page-title-size: clamp(22px, 3vw, 32px);
+  --heading-size: clamp(20px, 2.2vw, 24px);
+  --feature-title-size: clamp(19px, 2vw, 22px);
   --heading-weight: 600;
-  --subheading-size: clamp(19px, 1.65vw, 24px);
+  --subheading-size: var(--feature-title-size);
   --intro-size: clamp(17px, 1.45vw, 21px);
   --title-before: clamp(9px, 1.3dvh, 14px);
   --title-after: clamp(12px, 1.7dvh, 18px);
@@ -53,13 +55,16 @@
   background: var(--brand-gold);
 }
 
-@media (min-width: 1001px) {
-  #site-content {
-    --heading-size: clamp(28px, min(18px + 1.2vw, 14px + 2.6dvh), 42px);
-  }
+#site-content.screens > section h1 {
+  font-size: var(--page-title-size);
+  font-weight: var(--heading-weight);
 }
 
-#site-content.screens > section :is(h1, h2) {
+#site-content.front .portal h2 {
+  font-size: var(--heading-size);
+}
+
+#site-content.screens > section h2 {
   font-size: var(--heading-size);
   font-weight: var(--heading-weight);
 }

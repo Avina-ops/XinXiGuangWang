@@ -6,17 +6,22 @@
       </RouterLink>
       <nav id="site-menu" class="nav-menu" :class="{ open }" @click="closeMenu">
         <template v-for="item in links" :key="item.label">
-          <div v-if="menus[item.to]" class="nav-group" @pointerenter="showMenu($event, item.to)"
-            @pointerleave="activeMenu = ''"
+          <div v-if="menus[item.to]" class="nav-group" :class="{ apps: item.to === 'ai' }"
+            @pointerenter="showMenu($event, item.to)" @pointerleave="activeMenu = ''"
             @focusout="!$event.currentTarget.contains($event.relatedTarget) && (activeMenu = '')"
             @keydown.esc="closeFlyout">
-            <RouterLink :to="item.to" :aria-expanded="activeMenu === item.to"
+            <button v-if="item.to === 'ai'" type="button" class="apps-trigger" :class="{ selected: isGeo }"
+              :aria-expanded="activeMenu === 'ai'" @keydown.down.prevent="activeMenu = 'ai'"
+              @click.stop="activeMenu = activeMenu === 'ai' && ($event.pointerType !== 'mouse' || open) ? '' : 'ai'">
+              {{ item.label }}<i />
+            </button>
+            <RouterLink v-else :to="item.to" :aria-expanded="activeMenu === item.to"
               @keydown.down.prevent="activeMenu = item.to">
               {{ item.label }}<i />
             </RouterLink>
             <div v-if="activeMenu === item.to" class="flyout">
               <div v-for="group in menus[item.to]" :key="group.title">
-                <strong>{{ group.title }}</strong>
+                <strong v-if="group.title">{{ group.title }}</strong>
                 <template v-for="[label, url, desc] in group.items" :key="label">
                   <RouterLink v-if="url" :to="url">
                     {{ label }}<small v-if="desc">{{ desc }}</small>
@@ -28,6 +33,7 @@
           </div>
           <RouterLink v-else :to="item.to">{{ item.label }}</RouterLink>
         </template>
+        <a class="mobile-original" href="../original/index.html">查看原版</a>
         <RouterLink class="mobile-contact" :to="contactTo">
           {{ isGeo ? "申请 GEO 诊断" : "联系我们 / 预约演示" }}
         </RouterLink>
@@ -43,6 +49,7 @@
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </RouterLink>
+        <a class="original-link" href="../original/index.html">查看原版</a>
         <button class="menu-toggle" aria-label="切换导航" aria-controls="site-menu" :aria-expanded="open"
           @click="open = !open">
           <span></span><span></span><span></span>
@@ -57,16 +64,16 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { Compass } from "@element-plus/icons-vue";
 import { clouds } from "../data/products";
-import { geoLinks } from "../data/geoNavigation";
+
 
 const route = useRoute();
-const isGeo = computed(() => route.path === "/geo.html");
+const isGeo = computed(() => ["/geo.html", "/geo-functions.html"].includes(route.path));
 const home = computed(() => ["/", "/index.html"].includes(route.path));
 const contactTo = computed(() =>
   isGeo.value ? "/contact.html?topic=geo#book" : "/contact.html#book"
 );
 const links = [
-  ["首页", "/index.html"], ["GEO 营销", "/geo.html"], ["产品与服务", "/products.html"],
+  ["首页", "/index.html"], ["AI 应用", "ai"], ["产品与服务", "/products.html"],
   ["解决方案", "/solutions.html"], ["客户案例", "/cases.html"],
   ["技术架构", "/technology.html"], ["关于新熙", "/about.html"]
 ].map(([label, to]) => ({ label, to }));
@@ -75,7 +82,7 @@ const menus = {
     title: group.label.split(" · ")[1],
     items: group.products.map((p) => [
       p.name,
-      p.icon === "07" ? "/geo.html#why-geo" : "/products.html#product-" + p.icon,
+      p.icon === "07" ? "/geo-functions.html" : "/products.html#product-" + p.icon,
       p.position
     ])
   })),
@@ -83,8 +90,8 @@ const menus = {
     { title: "行业解决方案", items: [["制造业全球出海", "/solutions.html#global"], ["通信运营商", "/solutions.html#operator"], ["政企可信传播", "/solutions.html#public"]] },
     { title: "更多场景", items: [["行业方案全景", "/solutions.html#classics"], ["客户案例", "/solutions.html#applications"]] }
   ],
-  "/geo.html": [
-    { title: "新熙 GEO", items: geoLinks }
+  ai: [
+    { title: "", items: [["全栈GEO智擎", "/geo.html"]] }
   ],
   "/about.html": [
     { title: "关于新熙", items: [["公司简介", "/about.html#company"], ["新闻动态", "/news.html"], ["联系我们", "/contact.html"]] }
@@ -106,7 +113,7 @@ function closeMenu() {
 
 function closeFlyout(event) {
   activeMenu.value = "";
-  event.currentTarget.querySelector("a").focus();
+  event.currentTarget.querySelector("button, a").focus();
 }
 
 function updateHeader() {
@@ -123,6 +130,54 @@ watch(() => route.fullPath, closeMenu);
 </script>
 
 <style scoped>
+.apps-trigger {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.apps-trigger:is(.selected, :hover, [aria-expanded=true]) {
+  color: #0073f5;
+}
+
+@media (min-width: 1241px) {
+  .nav-group.apps {
+    position: relative;
+  }
+
+  .apps .flyout {
+    width: 178px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .apps .flyout>div:only-child {
+    justify-content: center;
+    padding: 12px;
+    background: white;
+  }
+}
+
+@media (max-width: 1240px) {
+  .apps-trigger {
+    text-align: left;
+    padding: 8px;
+  }
+
+  .apps-trigger i::after {
+    content: " ▾";
+    font-style: normal;
+  }
+
+  .apps .flyout {
+    display: block;
+    padding: 10px 16px;
+    background: #eff6ff;
+  }
+}
+
 button.workspace-login {
   display: inline-flex;
   align-items: center;
@@ -373,7 +428,7 @@ button.workspace-login:focus-visible {
     color: #0073f5;
   }
 
-  .nav-group a[aria-expanded=true] i {
+  .nav-group [aria-expanded=true] i {
     transform: rotate(225deg);
     margin-bottom: 0;
   }
@@ -427,13 +482,13 @@ button.workspace-login:focus-visible {
 
 @media (prefers-reduced-motion: no-preference) {
   .flyout {
-    animation: menu-in .2s ease-out;
+    animation: menu-in 0.2s ease-out;
   }
 
   .nav-group i,
   .corporate,
   .corporate .nav-cta {
-    transition: background-color .2s, transform .2s;
+    transition: background-color 0.2s, transform 0.2s;
   }
 
   .corporate .nav-cta:hover {

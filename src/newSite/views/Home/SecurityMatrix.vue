@@ -2,19 +2,19 @@
   <div class="security" @keydown.esc="active = null">
     <aside>
       <h3>{{ content.heading }}</h3>
-      <div><strong>{{ count }}</strong> 项<span>数据安全与隐私保护要求</span></div>
+      <div><strong>{{ content.requirementCount }}</strong> 项<span>数据安全与隐私保护要求</span></div>
       <div><strong>{{ content.rows.length }}</strong> 大<span>核心安全保障维度</span></div>
     </aside>
     <div class="dimensions">
       <button v-for="(row, i) in content.rows" :key="row.name" :aria-expanded="active === i"
-        :aria-controls="'security-detail-' + i" @pointerenter="$event.pointerType === 'mouse' && (active = i)"
-        @pointerleave="$event.pointerType === 'mouse' && (active = null)"
-        @click="active = $event.pointerType === 'mouse' || active !== i ? i : null"
-        @blur="active === i && (active = null)">
+        :aria-controls="'security-detail-' + i" @pointerenter="canHover($event) && (active = i)"
+        @pointerleave="canHover($event) && (active = null)"
+        @click="active = canHover($event) || active !== i ? i : null" @blur="active === i && (active = null)">
         <span class="symbol" aria-hidden="true">
           <component :is="icons[i]" />
         </span>
         <span class="label">{{ row.name }}</span>
+        <span class="value" :aria-hidden="active === i">{{ row.value }}</span>
         <span :id="'security-detail-' + i" class="description" :aria-hidden="active !== i">{{ row.description }}</span>
       </button>
     </div>
@@ -22,15 +22,17 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+import { ref } from "vue";
 import {
-  Files, Key, Hide, Lock, Cpu, DocumentChecked, Refresh, Connection
+  Files, Key, CircleCheck, User, Lock, DocumentChecked, Cpu, Connection
 } from "@element-plus/icons-vue";
 
-const props = defineProps({ content: { type: Object, required: true } });
-const icons = [Files, Key, Hide, Lock, Cpu, DocumentChecked, Refresh, Connection];
-const count = computed(() => new Set(props.content.rows.flatMap((row) => row.requirements)).size);
+defineProps({ content: { type: Object, required: true } });
+const icons = [Files, Key, CircleCheck, User, Lock, DocumentChecked, Cpu, Connection];
 const active = ref(null);
+function canHover(event) {
+  return event.pointerType === "mouse" && matchMedia("(hover: hover)").matches;
+}
 </script>
 
 <style scoped>
@@ -74,7 +76,10 @@ aside span {
 }
 
 button {
-  position: relative;
+  display: grid;
+  align-content: center;
+  grid-template-rows: 58px auto auto;
+  padding: 18px 14px;
   min-height: 202px;
   background: #ffffff0c;
   border: none;
@@ -101,7 +106,7 @@ button:focus-visible {
   display: grid;
   place-items: center;
   position: relative;
-  margin: 0 auto 18px;
+  margin: 4px auto 0;
   width: 44px;
   height: 44px;
   isolation: isolate;
@@ -136,12 +141,22 @@ button:focus-visible {
   font-weight: 500;
 }
 
+.value,
 .description {
-  position: absolute;
-  inset: 50% 14px auto;
+  grid-area: 3 / 1;
+  align-self: start;
+  margin-top: 8px;
   font-size: 14px;
   line-height: 1.6;
   color: #e1efff;
+  text-wrap: balance;
+}
+
+.value {
+  padding-top: 4px;
+}
+
+:is(.value, .description)[aria-hidden="true"] {
   visibility: hidden;
   opacity: 0;
 }
@@ -151,23 +166,14 @@ button[aria-expanded=true] {
 }
 
 button[aria-expanded=true] .symbol {
-  transform: translateY(-37px) scale(.7);
-}
-
-button[aria-expanded=true] .label {
-  transform: translateY(-48px);
-}
-
-button[aria-expanded=true] .description {
-  visibility: visible;
-  opacity: 1;
+  transform: scale(.82);
 }
 
 @media (prefers-reduced-motion: no-preference) {
 
   button,
   .symbol,
-  .label,
+  .value,
   .description {
     transition: transform .24s, opacity .2s, background-color .24s;
   }
@@ -212,11 +218,12 @@ button[aria-expanded=true] .description {
 
   button {
     min-height: 212px;
+    padding: 16px 9px;
     font-size: 15px;
   }
 
+  .value,
   .description {
-    inset: 47% 9px auto;
     font-size: 13px;
   }
 }
