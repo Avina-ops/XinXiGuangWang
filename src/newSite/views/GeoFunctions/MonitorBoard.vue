@@ -47,8 +47,8 @@
       </div>
       <div class="analysis">✦　AI 分析　↓</div>
       <div class="opportunity">
-        <div><small>高价值营销机会</small><b>企业 CRM 私有化部署方案</b></div>
-        <span>待优化</span>
+        <div><small>高价值营销机会</small><b>CRM 私有化部署选型指南</b></div>
+        <span>优先优化</span>
       </div>
     </template>
     <template v-else-if="id === 'sources'">
@@ -101,15 +101,15 @@ const metrics = [
 ];
 const questions = [
   "制造业适合哪些 CRM 系统？",
-  "企业 CRM 如何私有化部署？",
+  "哪些 CRM 支持私有化部署？",
   "CRM 选型有哪些注意事项？"
 ];
 const titles = {
-  visibility: "品牌可见度分析",
-  competition: "竞品推荐排行榜",
-  questions: "用户问题与营销机会",
+  visibility: "品牌曝光与推荐趋势",
+  competition: "品牌与竞品排名",
+  questions: "高价值选型问题",
   sources: "品牌引用关系图谱",
-  reputation: "品牌口碑与信息准确性"
+  reputation: "口碑监测与事实核验"
 };
 const rankings = [
   {

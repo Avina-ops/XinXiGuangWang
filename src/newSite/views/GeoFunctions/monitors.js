@@ -1,9 +1,9 @@
 export const monitors = [
   {
     id: "visibility",
-    label: "AI 品牌可见度监测",
-    title: "实时掌握品牌在 AI 搜索中的曝光与推荐表现",
-    description: "把握 AI 搜索流量新入口，让品牌在客户每一次关键决策中获得更多关注。",
+    label: "品牌可见度监测",
+    title: "掌握品牌曝光与推荐趋势，发现增长机会",
+    description: "跟踪主流 AI 平台的品牌提及率、推荐率和推荐位置，找出客户选型时更容易看到您产品的平台。",
     points: [
       {
         name: "品牌提及与推荐监测",
@@ -21,9 +21,9 @@ export const monitors = [
   },
   {
     id: "competition",
-    label: "竞品排名与竞争情报分析",
-    title: "精准洞察竞争差距，抢占 AI 推荐先机",
-    description: "看清竞争对手的推荐优势与内容布局，找到提升品牌竞争力的关键突破口。",
+    label: "竞品排名分析",
+    title: "看清同行推荐优势，精准定位竞争差距",
+    description: "对比同一选型问题下的品牌排名与推荐理由，了解同行凭哪些产品优势和案例进入客户候选名单。",
     points: [
       {
         name: "竞品排名与声量对比",
@@ -41,9 +41,9 @@ export const monitors = [
   },
   {
     id: "questions",
-    label: "AI 问题监测与营销机会挖掘",
-    title: "精准捕捉客户需求，挖掘高价值营销机会",
-    description: "覆盖从需求认知到购买决策的关键场景，让品牌更早进入客户的选择范围。",
+    label: "高价值问题监测",
+    title: "捕捉客户选型需求，抢占高价值搜索场景",
+    description: "从客户咨询和社媒讨论中提炼采购问题，优先关注购买意向强、AI 却很少推荐您品牌的场景。",
     points: [
       {
         name: "智能问题挖掘",
@@ -51,7 +51,7 @@ export const monitors = [
       },
       {
         name: "全决策场景监测",
-        text: "按五类用户意图查看品牌覆盖，定位客户决策中的薄弱环节。"
+        text: "按客户提问意图查看品牌覆盖，定位客户决策中的薄弱环节。"
       },
       {
         name: "营销机会智能识别",
@@ -61,9 +61,9 @@ export const monitors = [
   },
   {
     id: "sources",
-    label: "AI 引用来源分析",
-    title: "追踪 AI 引用来源，布局高价值内容渠道",
-    description: "洞察 AI 采信的内容与传播路径，让品牌的专业信息更容易被发现、被引用、被信任。",
+    label: "AI 引用信源分析",
+    title: "追踪 AI 引用来源，找到内容优化突破口",
+    description: "从 AI 回答追溯到官网、技术文档和行业媒体，识别哪些资料支撑了品牌推荐，明确下一步该补充的内容。",
     points: [
       {
         name: "AI 引用来源追踪",
@@ -82,8 +82,8 @@ export const monitors = [
   {
     id: "reputation",
     label: "品牌舆情与认知纠偏",
-    title: "洞察品牌口碑变化，守护 AI 时代的品牌形象",
-    description: "及时发现负面评价与品牌认知偏差，让客户获得更加准确、可信的品牌信息。",
+    title: "发现错误信息，维护品牌专业形象",
+    description: "对照企业官方资料核验 AI 回答，及时发现过期参数、错误描述和负面评价，减少客户选型时的误解。",
     points: [
       {
         name: "品牌情感分析",

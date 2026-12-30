@@ -33,7 +33,7 @@
     <GeoNav />
     <section id="avi">
       <div class="bound">
-        <h2>您的品牌，在 AI 搜索中表现如何？</h2>
+        <h2>洞察品牌 AI 搜索表现，精准定位优化方向    </h2>
         <p>全面了解品牌在主流 AI 平台中的曝光、推荐与竞争表现，快速发现影响客户选择的关键问题。</p>
         <div class="pair">
           <article class="radar">
@@ -69,16 +69,15 @@
     <div id="why-geo">
       <section class="tools">
         <div class="bound">
-          <h2>全方位提升品牌在 AI 搜索中的竞争力</h2>
-          <p>融合 AI 搜索洞察、品牌知识管理与智能内容营销，助力企业获取更多高意向客户。</p>
+          <h2>全方位提升品牌 AI 搜索竞争力</h2>
+          <p>从发现客户需求到追踪销售商机，新熙 GEO 帮您提升品牌推荐机会，看清内容带来的获客价值。</p>
           <div class="pair">
-            <article v-for="([title, desc, items], i) in features" :key="title">
+            <article v-for="[title, desc, mode] in features" :key="title">
               <div>
                 <h3>{{ title }}</h3>
                 <p>{{ desc }}</p>
-                <RouterLink class="more" :to="'/geo-functions.html#' + targets[i]">查看功能 →</RouterLink>
               </div>
-              <FeatureVisual :mode="i" :items="items" />
+              <FeatureVisual :mode="mode" />
             </article>
           </div>
         </div>
@@ -89,8 +88,8 @@
           <p>围绕获客目标制定策略，发布后对照 AI 推荐变化与客户反馈，持续优化下一轮内容。</p>
           <div class="steps">
             <article v-for="([name, desc, output], i) in stages" :key="name">
-              <component :is="abilities[i][0]" /><small>0{{ i + 1 }}</small>
-              <h3>{{ name }}</h3>{{ desc }}
+              <StepPreview :step="i" /><small>0{{ i + 1 }}</small>
+              <h3>{{ name }}</h3><p>{{ desc }}</p>
               <div class="output">{{ output }}</div>
             </article>
           </div>
@@ -101,6 +100,7 @@
         </div>
       </section>
     </div>
+    <MarketingResults />
     <section id="markets" class="markets">
       <div class="bound">
         <h2>深耕行业场景，打造专属 GEO 营销方案</h2>
@@ -129,13 +129,21 @@
         <h2>自主研发与全链路服务保障</h2>
         <p>从知识核验到发布复盘，让品牌信息有出处、营销过程可追溯。</p>
         <div class="pair">
-          <article v-for="([title, labels], i) in credentials" :key="title">
-            <h3>{{ title }}</h3>
+          <article>
+            <h3>18 项软件著作权</h3>
             <div>
-              <span v-for="(label, j) in labels" :key="label">
-                <component :is="abilities[j + i][0]" />{{ label }}
+              <span v-for="(label, j) in copyrights" :key="label">
+                <component :is="abilities[j][0]" />{{ label }}
               </span>
             </div>
+          </article>
+          <article class="engines">
+            <h3>七大 AI 核心引擎</h3>
+            <ul>
+              <li v-for="[icon, name] in engines" :key="name">
+                <component :is="icon" aria-hidden="true" />{{ name }}
+              </li>
+            </ul>
           </article>
         </div>
       </div>
@@ -149,16 +157,29 @@
         </details>
       </div>
     </section>
+    <section class="geo-closing">
+      <div class="bound">
+        <h2>让下一次 AI 搜索，成为您的获客机会</h2>
+        <p>立即了解品牌在 AI 搜索中的表现，获取专属 GEO 优化建议。</p>
+        <div>
+          <RouterLink class="primary" :to="audit">申请品牌诊断</RouterLink>
+          <RouterLink class="demo" to="/contact.html?intent=demo#book">预约产品演示</RouterLink>
+        </div>
+      </div>
+    </section>
   </div>
   <SiteFooter />
 </template>
 
 <script setup>
+import { View, Link, Search, Collection, Aim, Files, TrendCharts } from "@element-plus/icons-vue";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 import HeroPreview from "./HeroPreview.vue";
 import GeoNav from "./GeoNav.vue";
 import DiagnosisPreview from "./DiagnosisPreview.vue";
+import StepPreview from "./StepPreview.vue";
+import MarketingResults from "./MarketingResults.vue";
 import FeatureVisual from "./FeatureVisual.vue";
 import Panel from "./Panel.vue";
 import { slides, metrics, abilities, features, stages, industries, faq } from "./overview";
@@ -219,10 +240,15 @@ const radarPoints = metrics.map(({ score }, i) => {
 const slide = ref(0);
 const current = computed(() => slides[slide.value]);
 const industry = ref(industries[0]);
-const targets = ["visibility", "sources", "knowledge", "questions", "creation", "results"];
-const credentials = [
-  ["18 项软件著作权", ["GEO 分析", "渠道运营", "内容创作", "客户经营", "智能体开发"]],
-  ["全流程质量管理", ["知识核验", "内容质检", "发布审核", "效果复测"]]
+const copyrights = ["GEO 分析", "渠道运营", "内容创作", "客户经营", "智能体开发"];
+const engines = [
+  [View, "AI 品牌认知引擎"],
+  [Link, "AI 引用信源引擎"],
+  [Search, "用户需求洞察引擎"],
+  [Collection, "企业品牌事实引擎"],
+  [Aim, "智能营销决策引擎"],
+  [Files, "多模态内容编排引擎"],
+  [TrendCharts, "营销效果归因引擎"]
 ];
 const paused = ref(false);
 let timer;

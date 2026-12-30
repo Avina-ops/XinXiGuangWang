@@ -3,8 +3,8 @@
     <div class="function-banner">
       <div class="wrap split">
         <div><strong>新熙 GEO</strong>
-          <h1>品牌 AI 诊断与<br>智能营销优化</h1>
-          <p>从品牌监测、竞争洞察到内容创作与效果验证，让每一次营销优化都有依据。</p>
+          <h1>看清 AI 推荐表现<br>精准提升品牌获客能力</h1>
+          <p>从多平台品牌监测、竞争情报分析，到 AI 内容创作、全域传播与商机追踪，新熙 GEO 为企业提供一站式智能营销工具。</p>
           <RouterLink class="cta" :to="audit">申请 GEO 诊断</RouterLink>
           <RouterLink to="#visibility">了解产品功能 →</RouterLink>
         </div>
@@ -14,8 +14,8 @@
     <GeoNav />
     <section class="monitoring">
       <div class="wrap">
-        <h2>全方位洞察品牌在 AI 搜索中的表现</h2>
-        <p>从品牌可见度、竞争格局到用户需求与品牌口碑，发现值得优化的机会</p>
+        <h2>全面掌握品牌在 AI 搜索中的表现</h2>
+        <p>看清 AI 在哪些场景推荐您的品牌、为何推荐同行，以及哪些信息影响客户选择。</p>
       </div>
       <div v-for="({ id, label, title, description, points }, index) in monitors" :key="id"
         :class="{ tinted: index % 2 === 1 }">
@@ -34,11 +34,31 @@
     <div class="execution">
       <section class="tinted">
         <div class="wrap">
-          <h2>从品牌知识构建到全域内容传播，一站式 GEO 智能营销</h2>
-          <p>以企业真实知识为基础，连接内容创作、渠道传播与营销效果验证</p>
+          <h2>从发现问题到制定策略，让 AI 找到营销突破口</h2>
+          <p>从客户需求和竞争差距出发，确定优先优化的内容，用企业知识库为每一项营销行动提供依据。</p>
+          <article id="strategy" class="split monitor">
+            <div>
+              <strong>06　GEO 智能诊断与策略生成</strong>
+              <h3>精准识别营销机会，自动生成优化方案</h3>
+              <p>从品牌推荐不足的原因入手，AI 为营销团队列出优先任务，明确先改哪个页面、补充哪些资料。</p>
+              <div class="check">
+                <b>自动诊断推荐不足的原因</b>
+                <span>对比 AI 回答与竞品信源，定位影响品牌推荐的内容缺口。</span>
+              </div>
+              <div class="check">
+                <b>智能评估营销优先级</b>
+                <span>结合客户需求、竞争差距与内容覆盖情况，优先解决影响采购决策的问题。</span>
+              </div>
+              <div class="check">
+                <b>生成营销任务与执行计划</b>
+                <span>把诊断建议拆解为官网更新、选型指南编写和案例补充等具体任务。</span>
+              </div>
+            </div>
+            <StrategyBoard />
+          </article>
           <article id="knowledge">
-            <h3>06　品牌知识库</h3>
-            <p>汇集企业资料，核对产品信息，让 AI 创作的每一份内容都有据可查。</p>
+            <h3>07　企业品牌知识库</h3>
+            <p>让 AI 准确理解您的品牌与产品。</p>
             <KnowledgeFlow />
           </article>
         </div>
@@ -87,6 +107,7 @@ import {
   VideoCamera
 } from "@element-plus/icons-vue";
 import CampaignDemo from "./CampaignDemo.vue";
+import StrategyBoard from "./StrategyBoard.vue";
 import KnowledgeFlow from "./KnowledgeFlow.vue";
 import MonitorBoard from "./MonitorBoard.vue";
 import { monitors } from "./monitors";
@@ -98,9 +119,9 @@ const audit = "/contact.html?topic=geo#book";
 const campaigns = [
   {
     id: "creation",
-    number: "07",
+    number: "08",
     name: "AI 多模态内容创作与优化",
-    introduction: "一次选题，生成官网文章、社媒图文、短视频脚本和直播话术。",
+    introduction: "一次选题，生成多渠道营销内容。",
     points: [
       [Document, "图文创作", "将产品资料写成官网指南和社媒图解"],
       [VideoCamera, "影音脚本", "为短视频安排分镜，为直播撰写话术"],
@@ -109,9 +130,9 @@ const campaigns = [
   },
   {
     id: "publish",
-    number: "08",
+    number: "09",
     name: "全渠道内容分发与管理",
-    introduction: "统一管理授权账号，按渠道安排发布时间，跟踪内容的曝光、互动与观看表现。",
+    introduction: "统一管理营销渠道，提升内容传播效率",
     points: [
       [User, "账号管理", "按授权范围选择发布账号"],
       [Promotion, "发布排期", "查看各渠道已发布和待发布的任务"],
@@ -120,9 +141,9 @@ const campaigns = [
   },
   {
     id: "results",
-    number: "09",
+    number: "10",
     name: "营销效果分析与持续优化",
-    introduction: "用相同问题复测 AI 回答，对比不同策略的效果。再通过访问与留资记录，单独核对客户来源。",
+    introduction: "提升内容专业性，降低品牌传播风险",
     points: [
       [Refresh, "同题复测", "固定问题和平台，对比优化前后的回答"],
       [DataAnalysis, "效果分析", "查看品牌提及、推荐与官网引用的变化"],
