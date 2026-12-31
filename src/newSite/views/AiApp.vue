@@ -15,7 +15,7 @@
           </div>
         </div>
         <div class="hero-art">
-          <AiHeroMockup :label="app.name" />
+          <AiHeroMockup :label="app.name" :variant="app.hero" />
         </div>
       </div>
     </section>
