@@ -4,7 +4,11 @@
     <div class="floor"></div>
     <Transition name="swap">
       <div :key="scene" class="object" role="img" :aria-label="labels[scene]">
-        <div class="sprite" :class="{ growth: scene >= 9 }" :style="{ backgroundPosition: positions[scene] }"></div>
+        <div
+          class="sprite"
+          :class="{ growth: scene >= 9 }"
+          :style="{ backgroundPosition: positions[scene] }"
+        ></div>
       </div>
     </Transition>
     <i class="spark"></i><i class="bubble"></i><i class="gem"></i>
@@ -27,7 +31,7 @@ import { useCarousel } from "../../layout/useCarousel";
 
 const props = defineProps({
   slide: { type: Number, default: 0 },
-  scenes: { type: Array, default: () => [] }
+  scenes: { type: Array, default: () => [] },
 });
 const labels = [
   "AI 搜索助手",
@@ -42,7 +46,7 @@ const labels = [
   "客户与销售商机增长",
   "AI 营销策略与优先任务",
   "智能助手创作图文与视频",
-  "多渠道内容发布与排期"
+  "多渠道内容发布与排期",
 ];
 const positions = [
   "0% 0%",
@@ -57,7 +61,7 @@ const positions = [
   "0% 0%",
   "100% 0%",
   "0% 100%",
-  "100% 100%"
+  "100% 100%",
 ];
 const { slide: index, paused, progress } = useCarousel(() => props.scenes);
 const scene = computed(() => props.scenes[index.value] ?? props.slide);
@@ -84,7 +88,12 @@ const scene = computed(() => props.scenes[index.value] ?? props.slide);
 
 .halo {
   inset: -12% -4%;
-  background: radial-gradient(ellipse, #ffffffef 0%, #eefaff80 45%, transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    #ffffffef 0%,
+    #eefaff80 45%,
+    transparent 70%
+  );
 }
 
 .floor {
@@ -101,7 +110,7 @@ const scene = computed(() => props.scenes[index.value] ?? props.slide);
   margin: auto;
   height: 100%;
   aspect-ratio: 1;
-  background: url(/website/geo-hero-atlas.png) no-repeat;
+  background: url(/website/geo-hero-atlas.webp) no-repeat;
   background-size: 300% 300%;
   mask-image:
     linear-gradient(transparent, #000 4%, #000 95%, transparent),
@@ -111,7 +120,7 @@ const scene = computed(() => props.scenes[index.value] ?? props.slide);
 }
 
 .sprite.growth {
-  background-image: url(/website/geo-growth-atlas.png);
+  background-image: url(/website/geo-growth-atlas.webp);
   background-size: 200% 200%;
 }
 
@@ -120,14 +129,16 @@ const scene = computed(() => props.scenes[index.value] ?? props.slide);
   width: 6%;
   aspect-ratio: 1;
   background: linear-gradient(145deg, white 10%, #ffd353 58%, #fca144);
-  clip-path: polygon(50% 0,
-      64% 35%,
-      100% 50%,
-      64% 64%,
-      50% 100%,
-      35% 64%,
-      0 50%,
-      35% 35%);
+  clip-path: polygon(
+    50% 0,
+    64% 35%,
+    100% 50%,
+    64% 64%,
+    50% 100%,
+    35% 64%,
+    0 50%,
+    35% 35%
+  );
 }
 
 .spark {
@@ -148,7 +159,13 @@ const scene = computed(() => props.scenes[index.value] ?? props.slide);
   right: 9%;
   top: 25%;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 24%, white, #a5ccff 34%, #6791f8 70%, #d9edff);
+  background: radial-gradient(
+    circle at 32% 24%,
+    white,
+    #a5ccff 34%,
+    #6791f8 70%,
+    #d9edff
+  );
 }
 
 .switches {
@@ -161,7 +178,9 @@ const scene = computed(() => props.scenes[index.value] ?? props.slide);
 
 .swap-enter-active,
 .swap-leave-active {
-  transition: opacity 0.4s, transform 0.4s;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
 }
 
 .swap-enter-from {

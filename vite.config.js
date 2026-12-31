@@ -7,25 +7,41 @@ import { appointments } from "./appointments.js";
 import { aiApps } from "./src/newSite/data/aiApps.js";
 
 const homePages = [
-  "products.html", "geo.html", "solutions.html", "technology.html",
-  "cases.html", "about.html", "news.html", "contact.html", "demo.html"
+  "products.html",
+  "geo.html",
+  "solutions.html",
+  "technology.html",
+  "cases.html",
+  "about.html",
+  "news.html",
+  "contact.html",
+  "demo.html",
 ];
 const sites = { home: "newSite", original: "originalSite" };
-const pagesFor = (site) => site === "home"
-  ? [
-      ...homePages,
-      ...aiApps.map((app) => app.path.slice(1)),
-      "geo-new.html", "geo-old.html", "geo-functions.html",
-      "geo-service.html", "geo-overseas.html", "geo-report.html"
-    ]
-  : homePages;
+const pagesFor = (site) =>
+  site === "home"
+    ? [
+        ...homePages,
+        ...aiApps.map((app) => app.path.slice(1)),
+        "geo-new.html",
+        "geo-old.html",
+        "geo-functions.html",
+        "geo-service.html",
+        "geo-overseas.html",
+        "geo-report.html",
+      ]
+    : homePages;
 
 function redirectLegacy(req, res, next) {
   const [path, query] = req.url.split(/\?(.*)/);
-  const match = path.match(/^\/(?:new-GuangWang\/(?:home\/)*|(?:home\/){2,})(index|products|geo)?(?:\.html)?$/);
+  const match = path.match(
+    /^\/(?:new-GuangWang\/(?:home\/)*|(?:home\/){2,})(index|products|geo)?(?:\.html)?$/,
+  );
   if (!match && path !== "/" && path !== "/index.html") return next();
   const target = match?.[1] || "index";
-  res.writeHead(302, { Location: "/home/" + target + ".html" + (query ? "?" + query : "") });
+  res.writeHead(302, {
+    Location: "/home/" + target + ".html" + (query ? "?" + query : ""),
+  });
   res.end();
 }
 
@@ -58,45 +74,82 @@ const staticEntries = {
       const routes = new Map();
       for (const chunk of Object.values(bundle)) {
         if (!chunk.facadeModuleId?.includes("/" + source + "/")) continue;
-        const view = chunk.facadeModuleId.match(/\/views\/(\w+)\/index\.vue$/)?.[1];
+        const view = chunk.facadeModuleId.match(
+          /\/views\/(\w+)\/index\.vue$/,
+        )?.[1];
         if (view) routes.set(view.toLowerCase(), chunk);
       }
       for (const file of ["index.html", ...pagesFor(site)]) {
         const page = file.replace(".html", "");
-        const route = routes.get(({ index: "home", "geo-new": "geo", "geo-functions": "geofunctions", demo: "contact" })[page] || page);
-        const hints = [`<link rel="preload" as="image" href="${assets}/logo-site.webp">`];
-        const hero = {
-          index: "hero-home-sky",
-          technology: "hero-technology",
-          solutions: "hero-solutions",
-          geo: site === "original" ? "hero-geo" : null,
-          cases: "hero-solutions",
-          about: "global"
-        }[page];
+        const route = routes.get(
+          {
+            index: "home",
+            "geo-new": "geo",
+            "geo-functions": "geofunctions",
+            demo: "contact",
+          }[page] || page,
+        );
+        const hints = [
+          `<link rel="preload" as="image" href="${assets}/logo-site.webp">`,
+        ];
+        // 新版首页各页面首屏均为渐变/CSS 图形，只有关于我们页使用横幅底图
+        const hero =
+          site === "original"
+            ? {
+                index: "hero-home-sky",
+                technology: "hero-technology",
+                solutions: "hero-solutions",
+                geo: "hero-geo",
+                cases: "hero-solutions",
+                about: "global",
+              }[page]
+            : page === "about"
+              ? "global"
+              : null;
         if (site === "home" && (page === "geo" || page.startsWith("geo-"))) {
-          hints.push('<link rel="preload" as="image" href="/website/geo-hero-atlas.png" fetchpriority="high">');
+          hints.push(
+            '<link rel="preload" as="image" href="/website/geo-hero-atlas.webp" fetchpriority="high">',
+          );
         }
         if (hero) {
-          hints.push(`<link rel="preload" as="image" fetchpriority="high" media="(max-width: 1000px)" href="${assets}/website/${hero}-small.webp">`);
-          hints.push(`<link rel="preload" as="image" fetchpriority="high" media="not all and (max-width: 1000px)" href="${assets}/website/${hero}.webp">`);
+          hints.push(
+            `<link rel="preload" as="image" fetchpriority="high" media="(max-width: 1000px)" href="${assets}/website/${hero}-small.webp">`,
+          );
+          hints.push(
+            `<link rel="preload" as="image" fetchpriority="high" media="not all and (max-width: 1000px)" href="${assets}/website/${hero}.webp">`,
+          );
         }
         if (route) {
-          hints.push(`<link rel="modulepreload" crossorigin href="../${route.fileName}">`);
+          hints.push(
+            `<link rel="modulepreload" crossorigin href="../${route.fileName}">`,
+          );
           for (const css of route.viteMetadata.importedCss) {
-            hints.push(`<link rel="preload" as="style" crossorigin href="../${css}">`);
+            hints.push(
+              `<link rel="preload" as="style" crossorigin href="../${css}">`,
+            );
           }
         }
-        writeFileSync(join(dir, site, file), template.replace("</head>", hints.join("\n    ") + "\n  </head>"));
+        writeFileSync(
+          join(dir, site, file),
+          template.replace("</head>", hints.join("\n    ") + "\n  </head>"),
+        );
       }
     }
-  }
+  },
 };
 
 export default defineConfig({
   appType: "mpa",
   base: "./",
   build: {
-    rollupOptions: { input: ["index.html", "original.html", "home/index.html", "original/index.html"] }
+    rollupOptions: {
+      input: [
+        "index.html",
+        "original.html",
+        "home/index.html",
+        "original/index.html",
+      ],
+    },
   },
-  plugins: [vue(), staticEntries]
+  plugins: [vue(), staticEntries],
 });

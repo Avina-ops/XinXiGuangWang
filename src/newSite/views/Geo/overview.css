@@ -259,7 +259,9 @@ details {
   background: linear-gradient(120deg, #fffaf0, #f7ebcf);
   color: #8a6320;
   font-weight: 600;
-  box-shadow: inset 0 1px 0 #fffdf5, 0 2px 8px #d8ba6c26;
+  box-shadow:
+    inset 0 1px 0 #fffdf5,
+    0 2px 8px #d8ba6c26;
 }
 
 #avi .primary:hover,
@@ -381,7 +383,12 @@ details {
   cursor: pointer;
   transform: translate(var(--tx, 0), var(--ty, 0));
   box-shadow: 0 2px 8px #1b5bb314;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 
 .radar-node svg {
@@ -662,11 +669,27 @@ details {
     box-sizing: border-box;
   }
 
-  .steps.with-outcomes article:nth-child(1) { grid-column: span 7; --mini-w: 230px; padding: 18px 20px; }
-  .steps.with-outcomes article:nth-child(2) { grid-column: span 5; --mini-w: 150px; }
-  .steps.with-outcomes article:nth-child(3) { grid-column: span 3; --mini-w: 104px; }
-  .steps.with-outcomes article:nth-child(4) { grid-column: span 4; --mini-w: 120px; }
-  .steps.with-outcomes article:nth-child(5) { grid-column: span 5; --mini-w: 148px; }
+  .steps.with-outcomes article:nth-child(1) {
+    grid-column: span 7;
+    --mini-w: 230px;
+    padding: 18px 20px;
+  }
+  .steps.with-outcomes article:nth-child(2) {
+    grid-column: span 5;
+    --mini-w: 150px;
+  }
+  .steps.with-outcomes article:nth-child(3) {
+    grid-column: span 3;
+    --mini-w: 104px;
+  }
+  .steps.with-outcomes article:nth-child(4) {
+    grid-column: span 4;
+    --mini-w: 120px;
+  }
+  .steps.with-outcomes article:nth-child(5) {
+    grid-column: span 5;
+    --mini-w: 148px;
+  }
 
   /* 01 / 02 / 05：左右两列，文字占满左列，示意图放大居中 */
   .steps.with-outcomes article:nth-child(1),
@@ -747,11 +770,21 @@ details {
     padding: 18px 20px;
   }
 
-  .steps.with-outcomes article:nth-child(1) { --mini-w: 196px; }
-  .steps.with-outcomes article:nth-child(2) { --mini-w: 126px; }
-  .steps.with-outcomes article:nth-child(3) { --mini-w: 90px; }
-  .steps.with-outcomes article:nth-child(4) { --mini-w: 104px; }
-  .steps.with-outcomes article:nth-child(5) { --mini-w: 124px; }
+  .steps.with-outcomes article:nth-child(1) {
+    --mini-w: 196px;
+  }
+  .steps.with-outcomes article:nth-child(2) {
+    --mini-w: 126px;
+  }
+  .steps.with-outcomes article:nth-child(3) {
+    --mini-w: 90px;
+  }
+  .steps.with-outcomes article:nth-child(4) {
+    --mini-w: 104px;
+  }
+  .steps.with-outcomes article:nth-child(5) {
+    --mini-w: 124px;
+  }
 }
 
 .steps h3 {
@@ -904,13 +937,21 @@ details p {
   width: max(100cqw, 100cqh);
   aspect-ratio: 1;
   background-position: inherit;
-  background-image: url(/website/geo-industries.png);
+  background-image: url(/website/geo-industries.webp);
   background-size: 201% 201%;
 }
-.scene.local { background-image: url(/website/team-sales.webp); }
-.scene.education { background-image: url(/website/team-content.webp); }
-.scene.electronics { background-image: url(/website/team-dev.webp); }
-.scene.beauty { background-image: url(/website/content.webp); }
+.scene.local {
+  background-image: url(/website/team-sales.webp);
+}
+.scene.education {
+  background-image: url(/website/team-content.webp);
+}
+.scene.electronics {
+  background-image: url(/website/team-dev.webp);
+}
+.scene.beauty {
+  background-image: url(/website/content.webp);
+}
 .scene:is(.local, .education, .electronics, .beauty) {
   background-position: center;
   background-size: cover;
@@ -923,7 +964,9 @@ details p {
   width: 100%;
   grid-template-columns: repeat(8, minmax(0, 1fr));
 }
-.choices.expanded button { padding: 8px 6px; }
+.choices.expanded button {
+  padding: 8px 6px;
+}
 @media (max-width: 1150px) {
   .markets .choices.expanded {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -936,7 +979,9 @@ details p {
   }
 }
 @media (max-width: 640px) {
-  .markets .choices.expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .markets .choices.expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .scene-preview {
   position: absolute;
