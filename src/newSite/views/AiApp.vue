@@ -14,7 +14,9 @@
             <a href="#features">{{ app.detail }} →</a>
           </div>
         </div>
-        <AiPreview :item="app.preview" />
+        <div class="hero-art">
+          <AiHeroMockup :label="app.name" />
+        </div>
       </div>
     </section>
     <div id="features">
@@ -42,6 +44,7 @@ import { computed } from "vue";
 import SiteFooter from "../layout/SiteFooter.vue";
 import { productsById } from "../data/products";
 import AiPreview from "./AiPreview.vue";
+import AiHeroMockup from "./AiHeroMockup.vue";
 
 const props = defineProps({ app: { type: Object, required: true } });
 const demo = computed(() => ({
@@ -90,10 +93,11 @@ const demo = computed(() => ({
   padding-block: 60px 72px;
 }
 
-.ai-hero .stage :deep(.preview) {
+.hero-art {
+  position: relative;
   width: min(100%, var(--hero-art-width));
   aspect-ratio: var(--hero-art-ratio);
-  margin-inline: auto;
+  justify-self: center;
 }
 
 .copy {
