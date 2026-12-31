@@ -15,23 +15,10 @@
           <div v-if="current.visual === 'overview'" class="hub" aria-hidden="true">
             <i></i><i></i><i></i><strong>AI</strong>
           </div>
+          <HeroPrism v-else-if="current.target === 'products'" :visual="current.visual"
+            :title="copy[4].rows[current.cloud][0]" />
           <div v-else class="scene">
-            <template v-if="current.visual === 'radar'">
-              <div class="sweep"></div><Aim />
-            </template>
-            <template v-else-if="current.visual === 'studio'">
-              <div class="poster"><VideoPlay /></div>
-            </template>
-            <svg v-else-if="current.visual === 'sales'" viewBox="0 0 220 160" aria-hidden="true">
-              <defs><linearGradient id="sales-fill" x2="0" y2="1">
-                <stop stop-color="#265cff"/><stop offset="1" stop-color="#4acfff"/>
-              </linearGradient></defs>
-              <rect v-for="(h,k) in [40,72,55,93,112]" :key="k" :x="12+k*41" :y="150-h"
-                width="24" :height="h" rx="6" fill="url(#sales-fill)" />
-              <path d="M12 92 65 52 107 72 198 10m-26 0h26v26" stroke="#2565fa" fill="none" stroke-width="6" stroke-linejoin="round"/>
-            </svg>
-            <template v-else><Share /><strong>AI 营销总管</strong></template>
-            <strong v-if="current.target === 'products'">{{ copy[4].rows[current.cloud][0] }}</strong>
+            <Share /><strong>AI 营销总管</strong>
           </div>
           <div v-for="[icon, label, caption] in current.features" :key="label" class="feature">
             <span>
@@ -254,6 +241,7 @@ import {
 import SiteFooter from "../../layout/SiteFooter.vue";
 import ReportExample from "../Geo/ReportExample.vue";
 import SecurityMatrix from "./SecurityMatrix.vue";
+import HeroPrism from "./HeroPrism.vue";
 import CoreEngines from "./CoreEngines.vue";
 import GlobalMarket from "./GlobalMarket.vue";
 import StageArt from "./StageArt.vue";

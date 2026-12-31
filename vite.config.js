@@ -7,6 +7,7 @@ import { join } from "node:path";
 
 const homePages = ["products.html", "geo.html", "solutions.html", "technology.html", "cases.html", "about.html", "news.html", "contact.html", "demo.html"];
 const sites = { home: "newSite", original: "originalSite" };
+const pagesFor = site => site === "home" ? [...homePages, "geo-functions.html"] : homePages;
 function redirectLegacy(req, res, next) {
   const [path, query] = req.url.split(/\?(.*)/);
   const match = path.match(/^\/(?:new-GuangWang\/(?:home\/)*|(?:home\/){2,})(index|products|geo)?(?:\.html)?$/);
@@ -30,7 +31,7 @@ const staticEntries = {
     server.middlewares.use((req, res, next) => {
       const [path, query] = req.url.split(/\?(.*)/);
       for (const site of Object.keys(sites)) {
-        if (homePages.some(file => "/" + site + "/" + file === path)) {
+        if (pagesFor(site).some(file => "/" + site + "/" + file === path)) {
           req.url = "/" + site + "/index.html" + (query ? "?" + query : "");
         }
       }
@@ -48,9 +49,9 @@ const staticEntries = {
         const view = chunk.facadeModuleId.match(/\/views\/(\w+)\/index\.vue$/)?.[1];
         if (view) routes.set(view.toLowerCase(), chunk);
       }
-      for (const file of ["index.html", ...homePages]) {
+      for (const file of ["index.html", ...pagesFor(site)]) {
         const page = file.replace(".html", "");
-        const route = routes.get(({ index: "home", demo: "contact" })[page] || page);
+        const route = routes.get(({ index: "home", "geo-functions": "geofunctions", demo: "contact" })[page] || page);
         const hints = [`<link rel="preload" as="image" href="${assets}/logo-site.webp">`];
         const hero = {
           index: "hero-home-sky",
