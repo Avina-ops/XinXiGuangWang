@@ -26,14 +26,7 @@
   background:
     radial-gradient(ellipse at 77% 72%, #b0d5ff, transparent 57%),
     linear-gradient(125deg, #e6f3ff, #cee4ff 60%, #ebf8ff);
-  padding: 68px 0;
-}
-
-.function-banner .panel {
-  width: 90%;
-  margin: auto;
-  outline: 10px solid #ffffff70;
-  transform: perspective(1200px) rotateY(-8deg);
+  padding: 60px 0 72px;
 }
 
 h1,
@@ -238,12 +231,8 @@ summary {
   }
 
   .function-banner {
-    padding: 38px 0;
+    padding: 38px 0 52px;
     text-align: center;
-  }
-
-  .function-banner .panel {
-    transform: none;
   }
 
   .function-banner .split {

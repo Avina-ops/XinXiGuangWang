@@ -63,11 +63,11 @@
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { Compass } from "@element-plus/icons-vue";
+import { isGeoPage } from "../data/geoNavigation";
 import { clouds } from "../data/products";
 
-
 const route = useRoute();
-const isGeo = computed(() => ["/geo.html", "/geo-functions.html"].includes(route.path));
+const isGeo = computed(() => isGeoPage(route.path));
 const home = computed(() => ["/", "/index.html"].includes(route.path));
 const contactTo = computed(() =>
   isGeo.value ? "/contact.html?topic=geo#book" : "/contact.html#book"

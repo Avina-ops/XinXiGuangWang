@@ -8,7 +8,7 @@
           <RouterLink class="cta" :to="audit">申请 GEO 诊断</RouterLink>
           <RouterLink to="#visibility">了解产品功能 →</RouterLink>
         </div>
-        <Panel title="品牌监测工作台" />
+        <HeroPreview :scenes="[3, 8]" />
       </div>
     </div>
     <GeoNav />
@@ -106,14 +106,14 @@ import {
   User,
   VideoCamera
 } from "@element-plus/icons-vue";
+import SiteFooter from "../../layout/SiteFooter.vue";
+import GeoNav from "../Geo/GeoNav.vue";
+import HeroPreview from "../Geo/HeroPreview.vue";
 import CampaignDemo from "./CampaignDemo.vue";
 import StrategyBoard from "./StrategyBoard.vue";
 import KnowledgeFlow from "./KnowledgeFlow.vue";
 import MonitorBoard from "./MonitorBoard.vue";
 import { monitors } from "./monitors";
-import GeoNav from "../Geo/GeoNav.vue";
-import Panel from "../Geo/Panel.vue";
-import SiteFooter from "../../layout/SiteFooter.vue";
 
 const audit = "/contact.html?topic=geo#book";
 const campaigns = [

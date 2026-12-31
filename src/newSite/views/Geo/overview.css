@@ -136,7 +136,6 @@ button {
   background: #1672ff;
 }
 
-.tags,
 .geo-sections,
 .strip,
 .choices,
@@ -148,9 +147,84 @@ button {
 
 .tags {
   background: #ffffff38;
-  gap: 16px;
-  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 15px 0;
+}
+.tag-row {
+  width: min(100%, 1240px);
+  margin: auto;
+  overflow: clip;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+.tag-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: geo-tags 38s linear infinite;
+}
+.tag-row + .tag-row .tag-track {
+  animation-direction: reverse;
+  animation-duration: 36s;
+}
+.tag-set {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+  gap: 14px;
+  padding-right: 14px;
+}
+.tags button {
+  white-space: nowrap;
+}
+.tags.showing-hint .tag-track {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .tags:hover .tag-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes geo-tags {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.tags:has(:focus-visible) .tag-track {
+  animation: none;
+  width: 100%;
+  min-width: 0;
+}
+.tags:has(:focus-visible) .tag-set {
   flex-wrap: wrap;
+  justify-content: center;
+  padding: 4px 6%;
+}
+.tags:has(:focus-visible) .tag-set + .tag-set {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tag-row {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .tag-track {
+    animation: none;
+    min-width: 100%;
+  }
+  .tag-set {
+    padding: 0 12px;
+  }
+  .tag-set + .tag-set {
+    display: none;
+  }
 }
 
 .tags button {
@@ -239,6 +313,10 @@ details {
   background: linear-gradient(#f7faff, #edf3ff);
 }
 
+.tools article:nth-child(-n + 3) > div:first-child p {
+  text-wrap: balance;
+}
+
 .tools article {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -256,20 +334,30 @@ details {
       "studio  sales";
     grid-template-rows: auto 34px auto 14px auto;
   }
-  .tools article:nth-child(1) { grid-area: insight; }
-  .tools article:nth-child(2) { grid-area: sources; }
-  .tools article:nth-child(3) { grid-area: facts; }
-  .tools article:nth-child(4) { grid-area: strategy; }
-  .tools article:nth-child(5) { grid-area: studio; }
-  .tools article:nth-child(6) { grid-area: sales; }
+  .tools article:nth-child(1) {
+    grid-area: insight;
+  }
+  .tools article:nth-child(2) {
+    grid-area: sources;
+  }
+  .tools article:nth-child(3) {
+    grid-area: facts;
+  }
+  .tools article:nth-child(4) {
+    grid-area: strategy;
+  }
+  .tools article:nth-child(5) {
+    grid-area: studio;
+  }
+  .tools article:nth-child(6) {
+    grid-area: sales;
+  }
 }
 
 .tools .primary,
 .markets .primary {
   margin-top: 32px;
 }
-
-
 
 .flow {
   background: white;
@@ -302,11 +390,22 @@ details {
   min-height: 218px;
 }
 
-.steps article:nth-child(3) { background: linear-gradient(115deg,#eef1ff,#e3ddff); }
-.steps article:nth-child(5) { background: linear-gradient(115deg,#eefaff,#d7f1ff); }
-.steps article p, .steps .output { max-width: 57%; font-size: 14px; }
-.steps article:nth-child(n+4) p { max-width: 62%; }
-.steps h3 { font-size: clamp(18px,1.45vw,21px); }
+.steps article:nth-child(3) {
+  background: linear-gradient(115deg, #eef1ff, #e3ddff);
+}
+.steps article:nth-child(5) {
+  background: linear-gradient(115deg, #eefaff, #d7f1ff);
+}
+.steps article p {
+  max-width: 57%;
+  font-size: 14px;
+}
+.steps article:nth-child(n + 4) p {
+  max-width: 62%;
+}
+.steps h3 {
+  font-size: clamp(18px, 1.45vw, 21px);
+}
 
 small {
   color: #1464d5;
@@ -323,12 +422,12 @@ small {
 }
 
 .markets {
-  background: white;
+  background: linear-gradient(160deg, #f5faff, #e6f0ff);
 }
 
 .choices {
   border-radius: 30px;
-  background: #edf4ff;
+  background: #ffffffcf;
   width: fit-content;
   margin: 0 auto 24px;
   padding: 4px;
@@ -341,34 +440,34 @@ small {
 }
 
 .markets article {
-  align-items: center;
-  padding: 20px;
+  align-items: stretch;
+  padding: 24px;
+  box-shadow: 0 10px 36px #294d8b0a;
 }
-
-.markets article div:first-child {
-  padding: 22px;
+.market-copy {
+  padding: 14px 16px;
 }
-
 .markets h3 {
-  margin-top: 14px;
+  margin: 0 0 14px;
+  text-wrap: balance;
 }
-
-.markets img {
-  width: 100%;
-  height: 100%;
-  min-height: 300px;
-  object-fit: cover;
-  border-radius: 10px;
+.market-copy p {
+  margin-bottom: 18px;
 }
-
 .tick {
-  margin-top: 10px;
+  display: grid;
+  grid-template-columns: auto 7em 1fr;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 12px;
 }
-
 .tick::before {
   content: "✓";
-  margin-right: 10px;
   color: #0878ff;
+}
+.tick b {
+  color: #183968;
+  font-weight: 600;
 }
 
 .trust article {
@@ -392,7 +491,7 @@ small {
 }
 
 .questions {
-  background: white;
+  background: #f3f8ff;
 }
 
 .questions h2 {
@@ -426,26 +525,76 @@ details p {
   padding-bottom: 24px;
 }
 
-.output {
-  color: #1561d8;
-  margin-top: 14px;
-  font-size: 14px;
-}
-
 .scene {
   position: relative;
+  min-height: 320px;
+  container-type: size;
+  border-radius: 12px;
+  overflow: hidden;
 }
-
-.scene span {
+.scene::before {
+  content: "";
   position: absolute;
-  left: 16px;
-  bottom: 18px;
-  background: #fffffff0;
-  padding: 10px;
-  border-radius: 8px;
-  color: #135abb;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+  background-position: inherit;
+  background-image: url(/website/geo-industries.png);
+  background-size: 201% 201%;
 }
-
+.scene-preview {
+  position: absolute;
+  bottom: 7%;
+  left: 6%;
+  max-width: 88%;
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-size: 13px;
+  background: #ffffffef;
+  box-shadow: 0 10px 32px #092b6040;
+  backdrop-filter: blur(12px);
+}
+.preview-heading,
+.preview-result {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.preview-heading :is(img, svg) {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  color: #2669ef;
+}
+.telecom .preview-heading svg {
+  color: #645be0;
+}
+.scene-preview b {
+  display: block;
+  font-size: 16px;
+  margin: 7px 0 10px;
+}
+.preview-result {
+  border-top: 1px solid #d9e5f4;
+  padding-top: 9px;
+  color: #1a539e;
+}
+.preview-result svg {
+  color: #099476;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-preview {
+    animation: market-in 0.35s ease-out;
+  }
+}
+@keyframes market-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
 #avi .sample h3 {
   clear: none;
 }
@@ -483,9 +632,10 @@ details p {
     padding: 20px;
   }
 
-  .markets img {
-    height: 240px;
+  .scene {
+    width: 100%;
     min-height: 0;
+    aspect-ratio: 1.5;
   }
 }
 
@@ -531,8 +681,7 @@ details p {
 
   .tags button {
     font-size: 12px;
-    width: 29%;
-    padding: 3px 0;
+    padding: 4px 13px;
   }
 
   article,
@@ -574,7 +723,37 @@ details p {
     padding: 8px 0;
   }
 
-  .markets article div:first-child {
+  .scene-preview {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .scene-preview b {
+    font-size: 13px;
+  }
+  .markets article {
+    padding: 16px;
+  }
+  .tick {
+    font-size: 14px;
+    grid-template-columns: auto 1fr;
+    gap: 2px 6px;
+  }
+  .tick span {
+    grid-column: 2;
+  }
+  .scene {
+    aspect-ratio: 1.28;
+  }
+  .scene-preview {
+    font-size: 12px;
+  }
+  .scene-preview b {
+    margin: 4px 0;
+  }
+  .preview-result {
+    padding-top: 5px;
+  }
+  .markets .market-copy {
     padding: 0;
   }
 
@@ -660,7 +839,7 @@ details p {
 }
 
 .trust {
-  background: linear-gradient(#f6faff, #edf5fc);
+  background: white;
 }
 
 .trust .engines {
@@ -668,7 +847,9 @@ details p {
   display: grid;
   align-content: center;
 }
-.engines h3 { margin-bottom: 26px; }
+.engines h3 {
+  margin-bottom: 26px;
+}
 .engines ul {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -677,8 +858,15 @@ details p {
   padding: 0;
   list-style: none;
 }
-.engines li { display: flex; align-items: center; gap: 8px; }
-.engines li:last-child { grid-column: 1 / -1; justify-self: center; }
+.engines li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.engines li:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
 .engines li svg {
   width: 28px;
   height: 28px;
@@ -689,8 +877,14 @@ details p {
 .geo-closing {
   background: radial-gradient(ellipse at center, #f5fbff, #dbeaff 85%);
 }
-.geo-closing h2 + p { margin: 12px auto 28px; }
-.geo-closing .bound > div { display: flex; justify-content: center; gap: 16px; }
+.geo-closing h2 + p {
+  margin: 12px auto 28px;
+}
+.geo-closing .bound > div {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
 .geo-closing .demo {
   background: white;
   color: #1464d5;
@@ -698,13 +892,32 @@ details p {
   border-radius: 8px;
   padding: 10px 26px;
 }
-.geo-closing .demo:hover { background: #eef6ff; }
+.geo-closing .demo:hover {
+  background: #eef6ff;
+}
 @media (max-width: 600px) {
-  .trust .engines { padding: 28px 8px; }
-  .engines ul { gap: 12px 6px; }
-  .engines li { gap: 4px; font-size: clamp(11px, 3.1vw, 13px); }
-  .engines li svg { width: 21px; height: 21px; padding: 3px; }
-  .geo-closing .bound > div { gap: 10px; }
-  .geo-closing a { font-size: 14px; }
-  .geo-closing .demo { padding: 9px 15px; }
+  .trust .engines {
+    padding: 28px 8px;
+  }
+  .engines ul {
+    gap: 12px 6px;
+  }
+  .engines li {
+    gap: 4px;
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+  .engines li svg {
+    width: 21px;
+    height: 21px;
+    padding: 3px;
+  }
+  .geo-closing .bound > div {
+    gap: 10px;
+  }
+  .geo-closing a {
+    font-size: 14px;
+  }
+  .geo-closing .demo {
+    padding: 9px 15px;
+  }
 }

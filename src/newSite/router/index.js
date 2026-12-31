@@ -1,8 +1,15 @@
 import { createRouter, createWebHistory } from "vue-router";
+import { geoLinks, isGeoPage } from "../data/geoNavigation";
 
 const router = createRouter({
   history: createWebHistory(new URL(".", location.href).pathname),
   routes: [
+    ...geoLinks.slice(2).map(([title, path], i) => ({
+      path,
+      component: () => import("../views/Geo/GeoPreview.vue"),
+      props: { title, scenes: [[4, 8], [5, 7], [6, 3]][i] },
+      meta: { title: title + "｜新熙 GEO", description: "新熙 GEO " + title }
+    })),
     {
       path: "/index.html",
       alias: "/",
@@ -93,7 +100,7 @@ const router = createRouter({
     if (!anchor) return { top: 0 };
     const fullScreen = window.matchMedia("(min-width: 1001px)").matches;
     const headerHeight = document.querySelector(".navbar")?.offsetHeight ?? 0;
-    if (["/geo.html", "/geo-functions.html"].includes(to.path)) {
+    if (isGeoPage(to.path)) {
       const subnav = document.querySelector(".geo-sections");
       return { el: anchor, top: headerHeight + (subnav?.offsetHeight ?? 0) };
     }

@@ -17,10 +17,17 @@
         </div>
         <HeroPreview :slide="slide" />
       </div>
-      <div class="tags">
-        <button v-for="metric in metrics" :key="metric.name" v-bind="metricEvents(metric)">
-          {{ metric.name }}
-        </button>
+      <div class="tags" :class="{ 'showing-hint': hint?.target.closest('.tags') }">
+        <div v-for="group in tagGroups" :key="group.name" class="tag-row" role="group" :aria-label="group.name">
+          <div class="tag-track">
+            <div v-for="copy in 2" :key="copy" class="tag-set" :aria-hidden="copy === 2">
+              <button v-for="metric in group.tags" :key="metric.name" type="button" :tabindex="copy === 2 ? -1 : 0"
+                v-bind="metricEvents(metric)" @mousedown.prevent>
+                {{ metric.name }}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <Teleport to="body">
@@ -33,7 +40,7 @@
     <GeoNav />
     <section id="avi">
       <div class="bound">
-        <h2>洞察品牌 AI 搜索表现，精准定位优化方向    </h2>
+        <h2>洞察品牌 AI 搜索表现，精准定位优化方向</h2>
         <p>全面了解品牌在主流 AI 平台中的曝光、推荐与竞争表现，快速发现影响客户选择的关键问题。</p>
         <div class="pair">
           <article class="radar">
@@ -47,9 +54,9 @@
               </g>
               <polygon :points="radarPoints" fill="#277aff99" stroke="#1262ff" stroke-width="2" />
               <text v-for="(metric, i) in metrics" :key="metric.name" v-bind="metricEvents(metric)" role="button"
-                tabindex="0" @keydown.enter.prevent="showHint($event, metric)"
-                @keydown.space.prevent="showHint($event, metric)" :x="[0, 135, 135, 0, -135, -135][i]"
-                :y="[-100, -40, 48, 112, 48, -40][i]" text-anchor="middle" fill="#245396">{{ metric.name }} {{ metric.score }}%</text>
+                tabindex="0" :x="[0, 135, 135, 0, -135, -135][i]" :y="[-100, -40, 48, 112, 48, -40][i]"
+                text-anchor="middle" fill="#245396" @keydown.enter.prevent="showHint($event, metric)"
+                @keydown.space.prevent="showHint($event, metric)">{{ metric.name }} {{ metric.score }}%</text>
             </svg>
           </article>
           <article class="sample">
@@ -70,7 +77,7 @@
       <section class="tools">
         <div class="bound">
           <h2>全方位提升品牌 AI 搜索竞争力</h2>
-          <p>从发现客户需求到追踪销售商机，新熙 GEO 帮您提升品牌推荐机会，看清内容带来的获客价值。</p>
+          <p>以 AI 搜索洞察驱动营销决策，让优质内容持续影响客户选择，创造更多增长机会。</p>
           <div class="pair">
             <article v-for="[title, desc, mode] in features" :key="title">
               <div>
@@ -84,13 +91,13 @@
       </section>
       <section id="process" class="flow">
         <div class="bound">
-          <h2>从品牌诊断到商机跟进，五步开展 GEO 营销</h2>
+          <h2>全链路 GEO 智能营销，让增长更高效</h2>
           <p>围绕获客目标制定策略，发布后对照 AI 推荐变化与客户反馈，持续优化下一轮内容。</p>
           <div class="steps">
-            <article v-for="([name, desc, output], i) in stages" :key="name">
+            <article v-for="([name, desc], i) in stages" :key="name">
               <StepPreview :step="i" /><small>0{{ i + 1 }}</small>
-              <h3>{{ name }}</h3><p>{{ desc }}</p>
-              <div class="output">{{ output }}</div>
+              <h3>{{ name }}</h3>
+              <p>{{ desc }}</p>
             </article>
           </div>
           <p class="feedback">
@@ -100,26 +107,43 @@
         </div>
       </section>
     </div>
-    <MarketingResults />
     <section id="markets" class="markets">
       <div class="bound">
         <h2>深耕行业场景，打造专属 GEO 营销方案</h2>
         <p>结合不同行业的业务特点与客户需求，提供更具针对性的品牌传播与营销增长方案。</p>
-        <div class="choices">
-          <button v-for="item in industries" :key="item[0]" :aria-pressed="industry[0] === item[0]"
-            @click="industry = item">{{ item[0] }}</button>
+        <div class="choices" role="group" aria-label="选择行业">
+          <button v-for="item in industries" :key="item.id" :aria-pressed="industry.id === item.id"
+            @click="industry = item">{{ item.name }}</button>
         </div>
-        <article>
-          <div>
-            <small>场景示例</small>
-            <h3>{{ industry[1] }}</h3>
-            <p>“{{ industry[2] }}”</p>
-            <div v-for="line in industry.slice(3, 6)" :key="line" class="tick">{{ line }}</div>
-            <RouterLink class="primary" :to="audit">咨询行业方案 →</RouterLink>
+        <article id="marketing-results" :key="industry.id">
+          <div class="market-copy">
+            <h3>{{ industry.title }}</h3>
+            <p>{{ industry.description }}</p>
+            <div v-for="[label, benefit] in industry.points" :key="label" class="tick">
+              <b>{{ label }}</b><span>{{ benefit }}</span>
+            </div>
+            <RouterLink class="primary" :to="{
+              path: '/contact.html',
+              query: { topic: 'geo-plan', sector: industry.sector, project: industry.name + ' GEO 营销' },
+              hash: '#book'
+            }">
+              {{ industry.action }} →
+            </RouterLink>
           </div>
-          <div class="scene">
-            <img :src="'/website/' + industry[6] + '.webp'" loading="lazy" alt="" />
-            <span>{{ industry[7] }} · {{ industry[3] }}</span>
+          <div class="scene" :class="industry.id" :style="{ backgroundPosition: industry.position }">
+            <div class="scene-preview">
+              <div class="preview-heading">
+                <template v-if="industry.id === 'export'">
+                  <img v-for="name in ['ChatGPT', 'Gemini']" :key="name" :src="platformIcons[name]" :alt="name" />
+                </template>
+                <component v-else :is="sceneIcons[industry.id]" aria-hidden="true" />
+                {{ industry.preview }}
+              </div>
+              <b>{{ industry.detail }}</b>
+              <div class="preview-result">
+                <CircleCheckFilled aria-hidden="true" />{{ industry.result }}
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -172,21 +196,44 @@
 </template>
 
 <script setup>
-import { View, Link, Search, Collection, Aim, Files, TrendCharts } from "@element-plus/icons-vue";
 import { computed, onMounted, onUnmounted, ref } from "vue";
+import {
+  Aim, CircleCheckFilled, Collection, Cpu, DataAnalysis, Document, Files,
+  Link, Search, TrendCharts, View
+} from "@element-plus/icons-vue";
+import { platformIcons } from "../../data/aiPlatforms";
 import SiteFooter from "../../layout/SiteFooter.vue";
 import HeroPreview from "./HeroPreview.vue";
 import GeoNav from "./GeoNav.vue";
 import DiagnosisPreview from "./DiagnosisPreview.vue";
 import StepPreview from "./StepPreview.vue";
-import MarketingResults from "./MarketingResults.vue";
 import FeatureVisual from "./FeatureVisual.vue";
 import Panel from "./Panel.vue";
-import { slides, metrics, abilities, features, stages, industries, faq } from "./overview";
+import { slides, metrics, tagGroups, abilities, features, stages, industries, faq } from "./overview";
 
 const audit = "/contact.html?topic=geo#book";
 const report = ref(null);
 const hint = ref(null);
+const slide = ref(0);
+const current = computed(() => slides[slide.value]);
+const industry = ref(industries[0]);
+const sceneIcons = { saas: DataAnalysis, telecom: Cpu, public: Document };
+const copyrights = ["GEO 分析", "渠道运营", "内容创作", "客户经营", "智能体开发"];
+const engines = [
+  [View, "AI 品牌认知引擎"],
+  [Link, "AI 引用信源引擎"],
+  [Search, "用户需求洞察引擎"],
+  [Collection, "企业品牌事实引擎"],
+  [Aim, "智能营销决策引擎"],
+  [Files, "多模态内容编排引擎"],
+  [TrendCharts, "营销效果归因引擎"]
+];
+const paused = ref(false);
+const radarPoints = metrics.map(({ score }, i) => {
+  const angle = (Math.PI * i) / 3;
+  return [Math.sin(angle) * score * 0.88, -Math.cos(angle) * score * 0.88].join(",");
+}).join(" ");
+
 function hideHint() {
   hint.value = null;
 }
@@ -208,58 +255,43 @@ function showHint(event, metric) {
 
 function metricEvents(metric) {
   return {
-    "aria-label": metric.name + " " + metric.score + "%，" + metric.hint,
+    "aria-label": metric.name + (metric.score == null ? "" : " " + metric.score + "%") + "，" + metric.hint,
     "data-active": hint.value?.text === metric.hint,
-    onPointerenter: e => { if (e.pointerType !== "touch") showHint(e, metric); },
-    onPointerleave: e => { if (e.pointerType !== "touch") hideHint(); },
-    onFocus: e => showHint(e, metric),
+    onPointerenter: (event) => {
+      if (event.pointerType !== "touch") showHint(event, metric);
+    },
+    onPointerleave: (event) => {
+      if (event.pointerType !== "touch") hideHint();
+    },
+    onFocus: (event) => showHint(event, metric),
     onBlur: hideHint,
-    onClick: e => showHint(e, metric),
-    onKeydown: e => { if (e.key === "Escape") hideHint(); }
+    onClick: (event) => showHint(event, metric),
+    onKeydown: (event) => {
+      if (event.key === "Escape") hideHint();
+    }
   };
 }
 
 function dismissOutside(event) {
   if (hint.value && !hint.value.target.contains(event.target)) hideHint();
 }
+
+let timer;
 onMounted(() => {
   document.addEventListener("pointerdown", dismissOutside);
   window.addEventListener("scroll", hideHint, true);
   window.addEventListener("resize", hideHint);
-});
-onUnmounted(() => {
-  document.removeEventListener("pointerdown", dismissOutside);
-  window.removeEventListener("scroll", hideHint, true);
-  window.removeEventListener("resize", hideHint);
-});
-
-const radarPoints = metrics.map(({ score }, i) => {
-  const angle = (Math.PI * i) / 3;
-  return [Math.sin(angle) * score * 0.88, -Math.cos(angle) * score * 0.88].join(",");
-}).join(" ");
-const slide = ref(0);
-const current = computed(() => slides[slide.value]);
-const industry = ref(industries[0]);
-const copyrights = ["GEO 分析", "渠道运营", "内容创作", "客户经营", "智能体开发"];
-const engines = [
-  [View, "AI 品牌认知引擎"],
-  [Link, "AI 引用信源引擎"],
-  [Search, "用户需求洞察引擎"],
-  [Collection, "企业品牌事实引擎"],
-  [Aim, "智能营销决策引擎"],
-  [Files, "多模态内容编排引擎"],
-  [TrendCharts, "营销效果归因引擎"]
-];
-const paused = ref(false);
-let timer;
-
-onMounted(() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   timer = setInterval(() => {
     if (!paused.value && !document.hidden) slide.value = (slide.value + 1) % slides.length;
   }, 7000);
 });
-onUnmounted(() => clearInterval(timer));
+onUnmounted(() => {
+  document.removeEventListener("pointerdown", dismissOutside);
+  window.removeEventListener("scroll", hideHint, true);
+  window.removeEventListener("resize", hideHint);
+  clearInterval(timer);
+});
 </script>
 
 <style scoped src="./overview.css"></style>

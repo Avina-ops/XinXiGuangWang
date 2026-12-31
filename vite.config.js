@@ -1,13 +1,19 @@
-import { inquiries } from "./src/newSite/server/inquiries.js";
-import { appointments } from "./appointments.js";
-import { defineConfig } from "vite";
-import vue from "@vitejs/plugin-vue";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import { inquiries } from "./src/newSite/server/inquiries.js";
+import { appointments } from "./appointments.js";
 
-const homePages = ["products.html", "geo.html", "solutions.html", "technology.html", "cases.html", "about.html", "news.html", "contact.html", "demo.html"];
+const homePages = [
+  "products.html", "geo.html", "solutions.html", "technology.html",
+  "cases.html", "about.html", "news.html", "contact.html", "demo.html"
+];
 const sites = { home: "newSite", original: "originalSite" };
-const pagesFor = site => site === "home" ? [...homePages, "geo-functions.html"] : homePages;
+const pagesFor = (site) => site === "home"
+  ? [...homePages, "geo-functions.html", "geo-service.html", "geo-overseas.html", "geo-report.html"]
+  : homePages;
+
 function redirectLegacy(req, res, next) {
   const [path, query] = req.url.split(/\?(.*)/);
   const match = path.match(/^\/(?:new-GuangWang\/(?:home\/)*|(?:home\/){2,})(index|products|geo)?(?:\.html)?$/);
@@ -31,7 +37,7 @@ const staticEntries = {
     server.middlewares.use((req, res, next) => {
       const [path, query] = req.url.split(/\?(.*)/);
       for (const site of Object.keys(sites)) {
-        if (pagesFor(site).some(file => "/" + site + "/" + file === path)) {
+        if (pagesFor(site).some((file) => "/" + site + "/" + file === path)) {
           req.url = "/" + site + "/index.html" + (query ? "?" + query : "");
         }
       }
@@ -57,10 +63,13 @@ const staticEntries = {
           index: "hero-home-sky",
           technology: "hero-technology",
           solutions: "hero-solutions",
-          geo: "hero-geo",
+          geo: site === "original" ? "hero-geo" : null,
           cases: "hero-solutions",
-          about: "global",
+          about: "global"
         }[page];
+        if (site === "home" && (page === "geo" || page.startsWith("geo-"))) {
+          hints.push('<link rel="preload" as="image" href="/website/geo-hero-atlas.png" fetchpriority="high">');
+        }
         if (hero) {
           hints.push(`<link rel="preload" as="image" fetchpriority="high" media="(max-width: 1000px)" href="${assets}/website/${hero}-small.webp">`);
           hints.push(`<link rel="preload" as="image" fetchpriority="high" media="not all and (max-width: 1000px)" href="${assets}/website/${hero}.webp">`);
@@ -74,13 +83,14 @@ const staticEntries = {
         writeFileSync(join(dir, site, file), template.replace("</head>", hints.join("\n    ") + "\n  </head>"));
       }
     }
-  },
+  }
 };
+
 export default defineConfig({
   appType: "mpa",
   base: "./",
   build: {
-    rollupOptions: { input: ["index.html", "original.html", "home/index.html", "original/index.html"] },
+    rollupOptions: { input: ["index.html", "original.html", "home/index.html", "original/index.html"] }
   },
-  plugins: [vue(), staticEntries],
+  plugins: [vue(), staticEntries]
 });

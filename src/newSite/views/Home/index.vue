@@ -12,14 +12,7 @@
           </div>
         </div>
         <div class="art" :class="current.visual" :key="current.title">
-          <div v-if="current.visual === 'overview'" class="hub" aria-hidden="true">
-            <i></i><i></i><i></i><strong>AI</strong>
-          </div>
-          <HeroPrism v-else-if="current.target === 'products'" :visual="current.visual"
-            :title="copy[4].rows[current.cloud][0]" />
-          <div v-else class="scene">
-            <Share /><strong>AI 营销总管</strong>
-          </div>
+          <HeroPrism :visual="current.visual" :title="heroTitle" />
           <div v-for="[icon, label, caption] in current.features" :key="label" class="feature">
             <span>
               <component :is="heroIcons[icon]" aria-hidden="true" />
@@ -258,6 +251,10 @@ const slide = ref(0);
 const paused = ref(false);
 const banner = ref();
 const current = computed(() => slides[slide.value]);
+const heroTitle = computed(() => {
+  if (current.value.target === "products") return copy[4].rows[current.value.cloud][0];
+  return current.value.visual === "agents" ? "AI 营销总管" : "";
+});
 const industry = ref(0);
 const cloud = ref(0);
 const phase = ref(null);
@@ -284,7 +281,11 @@ const productIcons = {
   "01": Monitor, "02": Postcard, "03": Connection, "04": VideoCamera, "05": Share, "06": Aim,
   "07": Search, "08": EditPen, "09": Picture, "10": VideoPlay, "11": User, "12": DataAnalysis
 };
-const heroIcons = { ...productIcons, view: View, strategy: Flag, create: MagicStick, platform: Management, knowledge: Document, chat: ChatDotRound, check: CircleCheck, team: Share };
+const heroIcons = {
+  ...productIcons,
+  view: View, strategy: Flag, create: MagicStick, platform: Management,
+  knowledge: Document, chat: ChatDotRound, check: CircleCheck, team: Share
+};
 const applicationIcons = {
   brand: Aim, global: Monitor, prospecting: Search, content: EditPen,
   video: VideoCamera, channels: Share, customers: User, analytics: DataAnalysis
