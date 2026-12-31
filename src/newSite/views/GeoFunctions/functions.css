@@ -81,7 +81,21 @@ a,
 }
 
 .monitoring {
-  padding-bottom: 0;
+  padding-bottom: clamp(40px, 5vw, 80px);
+}
+
+.monitoring .report-link {
+  margin: 0;
+}
+
+.monitoring h3 span {
+  display: block;
+  color: #1468ee;
+}
+
+.monitoring h3 {
+  font-size: clamp(21px, 2.15vw, 30px);
+  line-height: 1.42;
 }
 
 .tinted {

@@ -1,12 +1,12 @@
 <template>
   <div class="dashboard" :class="{ visibility: id === 'visibility' }">
-    <header><b>{{ titles[id] }}</b><small v-if="id === 'visibility'">近 7 天提及率</small><small v-if="id === 'competition'"
-        class="rank-key"><span>推荐率</span><span>声量占比</span></small></header>
+    <header><b>{{ titles[id] }}</b><small v-if="id === 'visibility'">近 7 天 · 多平台监测</small><small
+        v-if="id === 'competition'" class="rank-key"><span>推荐率</span><span>声量占比</span></small></header>
     <div v-if="id === 'visibility'" class="stats">
       <div v-for="[name, value] in metrics" :key="name">{{ name }}<strong>{{ value }}</strong></div>
     </div>
     <template v-if="id === 'visibility'">
-      <div class="legend"><span>豆包</span><span>DeepSeek</span></div>
+      <div class="legend"><span>豆包提及率</span><span>DeepSeek 提及率</span></div>
       <svg class="chart" viewBox="0 0 400 96" role="img" aria-label="七天内豆包提及率从 60% 升至 82%，DeepSeek 从 50% 升至 73%">
         <path d="M36 12H397M36 48H397M36 84H397" stroke="#cbdcf2" stroke-dasharray="4 4" />
         <g fill="#637794" font-size="12"><text y="16">90%</text><text y="52">70%</text><text y="88">50%</text></g>
@@ -32,14 +32,10 @@
         <div v-for="{ brand, reasons } in rankings" :key="brand" class="reason-row">
           <span>{{ brand }}</span>
           <em v-for="reason in reasons" :key="reason">{{ reason }}</em>
-          <b v-if="brand === '本品牌'" class="rank-tip" aria-label="优化建议">
-            <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true">
-              <path d="M1 6H22M17 1L22 6L17 11" stroke="currentColor" stroke-width="1.6" fill="none" />
-            </svg>
-            <span>优化建议</span>
-          </b>
+
         </div>
       </div>
+      <div class="insight"><b>竞争机会</b>补充制造业私有化部署案例，突出 ERP 集成能力</div>
     </template>
     <template v-else-if="id === 'questions'">
       <div class="bubbles">
@@ -47,28 +43,26 @@
       </div>
       <div class="analysis">✦　AI 分析　↓</div>
       <div class="opportunity">
-        <div><small>高价值营销机会</small><b>CRM 私有化部署选型指南</b></div>
-        <span>优先优化</span>
+        <div><small>高意向采购场景</small><b>企业软件选型 · 私有化部署</b></div>
+        <span>优先布局</span>
       </div>
     </template>
     <template v-else-if="id === 'sources'">
-      <svg class="chart" viewBox="0 0 420 208" role="img" aria-label="品牌与企业官网、行业媒体、知识社区、技术文档、社交媒体和第三方平台的引用关联">
-        <defs>
-          <radialGradient id="nodeGlow">
-            <stop stop-color="#3468ff" />
-            <stop offset="1" stop-color="#90bbff" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <g v-for="[name, x, y] in nodes" :key="name">
-          <path :d="'M210 104 Q' + x + ' 104 ' + x + ' ' + y" fill="none" stroke="#559bff" stroke-width="2" />
-          <rect :x="x - 50" :y="y - 17" width="100" height="34" rx="17" fill="white" stroke="#bcd8ff" />
-          <text :x="x" :y="y + 5" text-anchor="middle" fill="#245399" font-size="15">{{ name }}</text>
-        </g>
-        <circle cx="210" cy="104" r="72" fill="url(#nodeGlow)" />
-        <circle cx="210" cy="104" r="41" fill="#2768f5" />
-        <text x="210" y="110" text-anchor="middle" fill="white" font-size="18">本品牌</text>
-      </svg>
-      <aside><img :src="platformIcons.DeepSeek" alt="DeepSeek"> 选型问答 → 企业官网 →《CRM 部署指南》</aside>
+      <div class="sources">
+        <div class="source-chart">
+          <div class="source-caption">信源类型 <small>引用次数</small></div>
+          <div v-for="[name, count, color, icon] in sources" :key="name" class="source-row">
+            <component :is="icon" :style="{ color }" aria-hidden="true" />
+            {{ name }}
+            <i :style="{ width: count / sources[0][1] * 100 + '%', backgroundColor: color }"></i>
+            <strong>{{ count }}</strong>
+          </div>
+        </div>
+        <div class="citation">
+          <img :src="platformIcons.DeepSeek" alt="DeepSeek">
+          <div><small>高频引用文章 · 企业官网</small><b>制造业 CRM 私有化部署指南</b></div>
+        </div>
+      </div>
     </template>
     <template v-else>
       <div class="review">
@@ -79,9 +73,10 @@
         </div>
         <div class="correction">
           <b>AI 认知纠偏</b>
-          <div><small>原始回答</small>全部版本支持定制开发</div>
+          <div><small>AI 原始回答</small>全部版本支持定制开发</div>
           <span aria-hidden="true">↓</span>
-          <div><small>✓ 事实核验</small>仅企业版支持定制开发</div>
+          <div><small>✓ 企业知识库核验</small>仅企业版支持定制开发</div>
+          <small class="status">已识别信息偏差</small>
         </div>
       </div>
     </template>
@@ -89,6 +84,7 @@
 </template>
 
 <script setup>
+import { Monitor, Reading, ChatDotRound, Document, Promotion } from "@element-plus/icons-vue";
 import { platformIcons } from "../../data/aiPlatforms";
 
 defineProps({ id: String });
@@ -102,13 +98,13 @@ const metrics = [
 const questions = [
   "制造业适合哪些 CRM 系统？",
   "哪些 CRM 支持私有化部署？",
-  "CRM 选型有哪些注意事项？"
+  "CRM 如何与 ERP 对接？"
 ];
 const titles = {
-  visibility: "品牌曝光与推荐趋势",
+  visibility: "品牌可见度趋势",
   competition: "品牌与竞品排名",
   questions: "高价值选型问题",
-  sources: "品牌引用关系图谱",
+  sources: "AI 引用来源排行",
   reputation: "口碑监测与事实核验"
 };
 const rankings = [
@@ -131,13 +127,13 @@ const rankings = [
     reasons: ["上线快", "培训服务完善"]
   }
 ];
-const nodes = [
-  ["企业官网", 82, 34],
-  ["行业媒体", 338, 34],
-  ["知识社区", 65, 104],
-  ["技术文档", 355, 104],
-  ["社交媒体", 82, 174],
-  ["第三方平台", 338, 174]
+// 看板演示数据，按引用次数降序显示。
+const sources = [
+  ["企业官网", 86, "#3979f7", Monitor],
+  ["行业媒体", 64, "#8868ed", Reading],
+  ["专业社区", 48, "#10aaa9", ChatDotRound],
+  ["技术文档", 32, "#f6a040", Document],
+  ["社交媒体", 21, "#eb7395", Promotion]
 ];
 </script>
 
@@ -255,24 +251,6 @@ const nodes = [
   container-type: inline-size;
 }
 
-.rank-tip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #1766e8;
-  font-size: 12px;
-}
-
-@container (max-width: 285px) {
-  .rank-tip span {
-    display: none;
-  }
-
-  .rank-tip svg {
-    width: 16px;
-  }
-}
-
 header,
 .opportunity {
   display: flex;
@@ -373,9 +351,67 @@ img {
   border-radius: 5px;
 }
 
-aside {
-  margin-top: 14px;
-  border-left: 3px solid #448bff;
+.insight {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f0f5ff;
+  color: #37577f;
+}
+
+.insight b {
+  color: #195ccc;
+  margin-right: 10px;
+}
+
+.source-chart {
+  padding: 14px 0 0;
+}
+
+.source-caption {
+  display: flex;
+  justify-content: space-between;
+  color: #536c91;
+}
+
+.source-row {
+  display: grid;
+  grid-template-columns: 1.3em 4.2em 1fr 2em;
+  align-items: center;
+  gap: 8px;
+  margin: 13px 0;
+}
+
+.source-row i {
+  height: 10px;
+  border-radius: 5px;
+}
+
+.source-row strong {
+  color: #22447b;
+  text-align: right;
+}
+
+.citation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #dfebff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px #1a5eae12;
+  background: linear-gradient(120deg, white, #f4f9ff);
+}
+
+.citation img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.citation b {
+  display: block;
+  color: #193c75;
+  margin-top: 3px;
 }
 
 .dashboard {
@@ -442,8 +478,8 @@ aside {
 
 .opportunity span {
   font-size: 12px;
-  background: #edf4ff;
-  color: #1755c7;
+  background: #fff1dc;
+  color: #a64a07;
   border-radius: 12px;
   white-space: nowrap;
   padding: 3px 9px;
@@ -521,17 +557,28 @@ aside {
 
 .correction div:first-of-type {
   margin-top: 12px;
-  color: #586884;
+  background: #fff5e9;
+  border: 1px solid #ffe1bb;
 }
 
-.correction div:last-child {
-  border: 1px solid #aed0ff;
+.correction div:first-of-type small,
+.correction .status {
+  color: #ae4d0e;
+}
+
+.correction div:last-of-type {
+  border: 1px solid #aeebd6;
+  background: #edfcf6;
   font-weight: 600;
 }
 
-.correction div:last-child small,
-.correction span {
-  color: #145eef;
+.correction div:last-of-type small {
+  color: #007854;
+}
+
+.correction .status {
+  margin-top: 8px;
+  text-align: center;
 }
 
 .correction span {

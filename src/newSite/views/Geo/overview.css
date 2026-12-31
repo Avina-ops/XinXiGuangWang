@@ -313,7 +313,7 @@ details {
   background: linear-gradient(#f7faff, #edf3ff);
 }
 
-.tools article:nth-child(-n + 3) > div:first-child p {
+.tools article:nth-child(-n + 5) > div:first-child p {
   text-wrap: balance;
 }
 

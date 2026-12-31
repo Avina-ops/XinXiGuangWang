@@ -93,6 +93,8 @@
         <header>
           <MagicStick />AI 优化任务
         </header>
+        <div class="completion">本周任务进度<small>示例</small><b>75%</b></div>
+        <div class="track"></div>
         <span v-for="(task, i) in tasks" :key="task">
           <i></i>{{ task }}<small>{{ ['优先', '待发布', '待完善'][i] }}</small>
         </span>
@@ -101,27 +103,37 @@
         <header>
           <Clock />本周计划
         </header>
-        <div class="days"><i v-for="n in 14" :key="n"></i></div>
+        <div class="days">
+          <div v-for="(day, i) in '一二三四五六日'" :key="day">
+            {{ day }}<b>{{ i + 2 }}</b>
+          </div>
+        </div>
       </div>
     </template>
 
     <template v-else-if="mode === 'creation'">
-      <div class="poster pane">社媒图文<b>企业选型指南</b></div>
-      <div class="article pane">
+      <div class="poster pane">产品资料<b>企业选型指南</b></div>
+      <div class="spark" aria-hidden="true">✦</div>
+      <div class="output pane">
         <header>
           <Document />官网文章
         </header>
-        <i class="line"></i><i class="line"></i>
+        <div>企业选型的三个关键指标</div>
       </div>
-      <div class="film pane">
+      <div class="output social pane">
         <header>
-          <VideoPlay />视频分镜
+          <Picture />社媒图文
         </header>
-        <div class="frames">
-          <img v-for="img in ['hero-technology-small', 'team-dev', 'industry-mobile']" :key="img"
-            :src="'/website/' + img + '.webp'" loading="lazy" alt="" />
-        </div>
+        <div>一图看懂部署方式</div>
+        <img src="/website/team-dev.webp" loading="lazy" alt="" />
       </div>
+      <div class="output script pane">
+        <header>
+          <VideoPlay />短视频脚本
+        </header>
+        <div>00:03　产品功能演示</div>
+      </div>
+      <div class="status pane">✓ 已生成 3 种内容</div>
     </template>
 
     <template v-else-if="mode === 'results'">
@@ -150,8 +162,10 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
-import { Location } from "@element-plus/icons-vue";
+
 import {
+  Location,
+  Picture,
   Monitor,
   Link,
   Document,
@@ -171,7 +185,7 @@ const chart = ref(null);
 const entered = ref(false);
 let observer;
 onMounted(() => {
-  if (!["visibility", "sources", "knowledge"].includes(props.mode) || !window.IntersectionObserver) return;
+  if (!["visibility", "sources", "knowledge", "questions", "creation"].includes(props.mode) || !window.IntersectionObserver) return;
   observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     entered.value = true;
@@ -221,8 +235,7 @@ const tasks = ["补充部署说明", "发布选型指南", "更新客户案例"]
 header,
 span,
 .legend,
-.platforms,
-.frames {
+.platforms {
   display: flex;
   gap: 1.8cqw;
   align-items: center;
@@ -262,12 +275,12 @@ small {
   width: 62%;
 }
 
-.feature-chart:is(.visibility, .sources, .knowledge) {
+.feature-chart:is(.visibility, .sources, .knowledge, .questions, .creation) {
   width: min(100%, 440px);
   aspect-ratio: 2;
 }
 
-.feature-chart:is(.visibility, .sources, .knowledge)::before {
+.feature-chart:is(.visibility, .sources, .knowledge, .questions, .creation)::before {
   inset: -6% -4%;
   background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 20%, white), transparent 71%);
 }
@@ -536,26 +549,76 @@ sup {
   }
 }
 
-.questions {
+.feature-chart.questions {
+  background: transparent;
+}
+
+.questions,
+.creation {
   --accent: #7353ea;
 }
 
 .plan {
-  width: 64%;
-  top: 4%;
+  width: 68%;
+  top: 3%;
   left: 2%;
+  padding: 2.6cqw 14cqw 3cqw 4cqw;
+}
+
+.plan header {
+  color: #5445cd;
+}
+
+.completion {
+  display: flex;
+  align-items: baseline;
+  gap: 2cqw;
+  font-size: 3.1cqw;
+  margin-top: 1.5cqw;
+}
+
+.completion small {
+  margin: 0;
+  color: #667698;
+  font-size: 2.7cqw;
+}
+
+.completion b {
+  margin-left: auto;
+  color: #5263ed;
+  font: bold 4cqw Arial;
+}
+
+.track {
+  margin: 1cqw 0 2.5cqw;
+  border-radius: 2cqw;
+  background: #eef1ff;
+}
+
+.track::before {
+  content: "";
+  display: block;
+  width: 75%;
+  height: 1.4cqw;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3687ff, #9060ff);
+  transform-origin: left;
+}
+
+.plan span {
+  font-size: 3.4cqw;
 }
 
 .plan small {
-  color: #3968b5;
-  padding: 0 1.5cqw;
+  color: #2564cf;
+  padding: .25cqw 1.4cqw;
   border-radius: 1cqw;
   background: #eef5ff;
 }
 
 .plan span:first-of-type small {
-  color: #c04c18;
-  background: #fff0e3;
+  color: #b44812;
+  background: #fff1e5;
 }
 
 .plan span:first-of-type i {
@@ -566,78 +629,162 @@ sup {
   background: #9773f8;
 }
 
+.plan span:last-child small {
+  color: #7042cd;
+  background: #f4efff;
+}
+
 .calendar {
-  right: 1%;
-  bottom: 5%;
-  width: 36%;
+  right: 2%;
+  bottom: 9%;
+  width: 40%;
+  padding: 3cqw 2cqw;
   transform: rotate(4deg);
+  background: linear-gradient(165deg, #f1f2ff, white 55%);
 }
 
 .days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 1cqw;
-  margin-top: 3cqw;
+  margin-top: 2cqw;
+  text-align: center;
+  color: #647496;
+  font-size: 2.9cqw;
 }
 
-.days i {
-  aspect-ratio: 1;
-  border-radius: 0.6cqw;
-  background: #e8eafa;
+.days b {
+  display: block;
+  margin-top: 1.2cqw;
+  line-height: 5cqw;
+  border-radius: 1.3cqw;
 }
 
-.days i:nth-child(3n) {
-  background: #8b77f8;
-}
-
-.days i:nth-child(5) {
-  background: #ff9963;
+.days div:nth-child(even) b {
+  background: linear-gradient(135deg, #4282ff, #925af8);
+  color: white;
 }
 
 .poster {
   color: white;
-  width: 37%;
-  height: 88%;
-  left: 7%;
-  top: 6%;
+  width: 35%;
+  height: 73%;
+  left: 4%;
+  top: 7%;
   transform: rotate(-4deg);
-  background:
-    linear-gradient(155deg, #4b258df5, #b5479211),
+  background: linear-gradient(155deg, #281a80f5, #4360ce88 55%, #283d8611),
     url(/website/team-content.webp) center/cover;
 }
 
 .poster b {
   display: block;
   margin-top: 1cqw;
-  font-size: 4.4cqw;
+  font-size: 4.2cqw;
 }
 
-.article,
-.film {
-  right: 5%;
-  width: 50%;
-  padding: 2cqw 3cqw;
+.spark {
+  position: absolute;
+  left: 34%;
+  top: 34%;
+  width: 12cqw;
+  text-align: center;
+  font: 8cqw/12cqw Arial;
+  color: white;
+  border-radius: 35%;
+  background: linear-gradient(140deg, #52afff, #7056fa 60%, #de91ff);
+  box-shadow: 0 1cqw 4cqw #6342dc44;
+  border: .6cqw solid white;
 }
 
-.article {
+.output {
+  left: 46%;
   top: 1%;
+  width: 47%;
+  padding: 1.6cqw 3cqw;
+  font-size: 3.5cqw;
 }
 
-.film {
-  bottom: 1%;
-  --accent: #ea5781;
+.output div {
+  font-size: 3cqw;
+  margin-top: .6cqw;
+  color: #53698d;
 }
 
-.frames {
-  margin-top: 1cqw;
-  gap: 1cqw;
+.output header svg {
+  color: #317afa;
 }
 
-.frames img {
-  width: 31%;
-  height: 8cqw;
+.social {
+  top: 35%;
+  left: 51%;
+}
+
+.social header svg {
+  color: #f47749;
+}
+
+.social img {
+  position: absolute;
+  right: 3cqw;
+  top: 2.5cqw;
+  width: 10cqw;
+  height: 8.5cqw;
   object-fit: cover;
-  border-radius: 1cqw;
+  border-radius: 1.6cqw;
+}
+
+.script {
+  top: 69%;
+  left: 48%;
+}
+
+.script header svg {
+  color: #8156ed;
+}
+
+.creation .status {
+  bottom: 6%;
+  left: 7%;
+  padding: 1.5cqw 3cqw;
+  border: 1px solid white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entered .track::before {
+    animation: advance .85s ease-out;
+  }
+
+  .entered .plan span,
+  .entered .output {
+    animation: appear .45s .15s backwards;
+  }
+
+  .entered .plan span:nth-of-type(2),
+  .entered .social {
+    animation-delay: .35s;
+  }
+
+  .entered .plan span:last-child,
+  .entered .script {
+    animation-delay: .55s;
+  }
+
+  .entered .days div:nth-child(even) b {
+    animation: appear .35s .55s backwards;
+  }
+
+  .entered .days div:nth-child(4) b {
+    animation-delay: .75s;
+  }
+
+  .entered .days div:nth-child(6) b {
+    animation-delay: .95s;
+  }
+}
+
+@keyframes advance {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .leads {
