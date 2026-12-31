@@ -65,8 +65,8 @@ const scene = computed(() => props.scenes[index.value] ?? props.slide);
 
 <style scoped>
 .art-stage {
-  width: min(100%, 550px);
-  aspect-ratio: 1.53;
+  width: min(100%, var(--hero-art-width));
+  aspect-ratio: var(--hero-art-ratio);
   position: relative;
   margin: auto;
   isolation: isolate;

@@ -76,8 +76,16 @@ const demo = computed(() => ({
 }
 
 .ai-hero .stage {
-  min-height: 480px;
+  grid-template-columns: var(--hero-columns);
+  gap: var(--hero-column-gap);
+  min-height: var(--hero-stage-height);
   padding-block: 60px 72px;
+}
+
+.ai-hero .stage :deep(.preview) {
+  width: min(100%, var(--hero-art-width));
+  aspect-ratio: var(--hero-art-ratio);
+  margin-inline: auto;
 }
 
 .copy {

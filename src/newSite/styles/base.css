@@ -22,6 +22,12 @@ svg {
   --column-gap: clamp(24px, 2.5vw, 40px);
   --equal-columns: repeat(2, minmax(0, 1fr));
   --intro-columns: minmax(0, 2fr) minmax(0, 3fr);
+  /* 首屏两栏尺寸：GEO 页与 AI 应用页共用同一套舞台尺寸。 */
+  --hero-columns: repeat(2, minmax(0, 1fr));
+  --hero-column-gap: 20px;
+  --hero-art-width: 550px;
+  --hero-art-ratio: 1.53;
+  --hero-stage-height: 480px;
 }
 
 .container,
