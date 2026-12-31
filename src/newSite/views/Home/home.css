@@ -91,7 +91,7 @@ svg {
 .mast .wrap {
   display: flex;
   align-items: center;
-  height: 436px;
+  height: var(--hero-body-height);
   text-align: left;
 }
 .pitch {
@@ -153,9 +153,10 @@ svg {
 }
 .art {
   position: absolute;
-  right: 0;
-  width: 52%;
-  aspect-ratio: 620 / 398;
+  /* 与 GEO 页一致：展示区限宽 550px，并在右侧半栏内居中 */
+  right: calc((52% - min(52%, var(--hero-art-width))) / 2);
+  width: min(52%, var(--hero-art-width));
+  aspect-ratio: var(--hero-art-ratio);
   container-type: inline-size;
   display: grid;
   place-items: center;
@@ -325,7 +326,7 @@ svg {
 }
 .dots {
   position: absolute;
-  bottom: 24px;
+  bottom: 16px;
   left: 0;
   z-index: 3;
 }

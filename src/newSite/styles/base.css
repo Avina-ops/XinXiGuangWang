@@ -24,10 +24,12 @@ svg {
   --intro-columns: minmax(0, 2fr) minmax(0, 3fr);
   /* 首屏两栏尺寸：GEO 页与 AI 应用页共用同一套舞台尺寸。 */
   --hero-columns: repeat(2, minmax(0, 1fr));
-  --hero-column-gap: 20px;
+  /* 屏幕变窄时同步收窄左右两栏间距，避免中间留白过多 */
+  --hero-column-gap: clamp(12px, 1.6vw, 20px);
   --hero-art-width: 550px;
   --hero-art-ratio: 1.53;
-  --hero-stage-height: 480px;
+  /* 首屏正文区高度 = 展示区 550/1.53 + 上下留白 60/72，不含 GEO 页下方标签条 */
+  --hero-body-height: 491px;
 }
 
 .container,

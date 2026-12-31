@@ -97,7 +97,7 @@ button {
 .lead {
   grid-template-columns: var(--hero-columns);
   gap: var(--hero-column-gap);
-  min-height: var(--hero-stage-height);
+  min-height: var(--hero-body-height);
   align-items: center;
   padding: 60px 0 72px;
   position: relative;

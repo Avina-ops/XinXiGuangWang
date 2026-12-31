@@ -4,7 +4,9 @@
       <div class="stage">
         <div class="copy">
           <strong>新熙 {{ app.name }}</strong>
-          <h1>{{ app.title[0] }}<br><span>{{ app.title[1] }}</span></h1>
+          <h1>
+            {{ app.title[0] }}<br /><span>{{ app.title[1] }}</span>
+          </h1>
           <p>{{ app.copy }}</p>
           <b>{{ app.benefit }}</b>
           <div class="actions">
@@ -45,7 +47,7 @@ const props = defineProps({ app: { type: Object, required: true } });
 const demo = computed(() => ({
   path: "/contact.html",
   hash: "#book",
-  query: { intent: "demo", interest: productsById.get(props.app.product).name }
+  query: { intent: "demo", interest: productsById.get(props.app.product).name },
 }));
 </script>
 
@@ -62,7 +64,8 @@ const demo = computed(() => ({
 
 .ai-hero,
 .closing {
-  background: radial-gradient(ellipse at 78% 78%, var(--tint), transparent 58%),
+  background:
+    radial-gradient(ellipse at 78% 78%, var(--tint), transparent 58%),
     linear-gradient(115deg, #f7faff, #eef6ff 56%, var(--tint));
 }
 
@@ -78,7 +81,7 @@ const demo = computed(() => ({
 .ai-hero .stage {
   grid-template-columns: var(--hero-columns);
   gap: var(--hero-column-gap);
-  min-height: var(--hero-stage-height);
+  min-height: var(--hero-body-height);
   padding-block: 60px 72px;
 }
 
@@ -113,6 +116,7 @@ h1 {
 
 .ai-hero .copy {
   max-width: 550px;
+  padding-right: 0;
 }
 
 .ai-hero p {
@@ -159,7 +163,7 @@ b {
   background: var(--accent);
   color: white;
   border-radius: 7px;
-  transition: filter .2s;
+  transition: filter 0.2s;
 }
 
 .actions a:first-child {
@@ -169,7 +173,7 @@ b {
 
 .actions a:hover,
 .closing a:hover {
-  filter: brightness(.85);
+  filter: brightness(0.85);
 }
 
 #features {

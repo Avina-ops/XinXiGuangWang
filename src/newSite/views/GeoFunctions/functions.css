@@ -24,10 +24,18 @@
 
 .function-banner {
   position: relative;
+  min-height: var(--hero-body-height);
   background:
     radial-gradient(ellipse at 77% 72%, #b0d5ff, transparent 57%),
     linear-gradient(125deg, #e6f3ff, #cee4ff 60%, #ebf8ff);
   padding: 60px 0 72px;
+}
+
+@media (min-width: 851px) {
+  .function-banner .split {
+    grid-template-columns: var(--hero-columns);
+    gap: var(--hero-column-gap);
+  }
 }
 
 .function-banner h1 {
