@@ -116,24 +116,6 @@ button {
 .pager {
   position: absolute;
   bottom: 16px;
-  display: flex;
-  gap: 6px;
-}
-
-.pager button {
-  padding: 14px 0;
-  width: 38px;
-}
-
-.pager button::after {
-  content: "";
-  display: block;
-  height: 3px;
-  background: #b4cbe7;
-}
-
-.pager button[aria-pressed="true"]::after {
-  background: #1672ff;
 }
 
 .geo-sections,

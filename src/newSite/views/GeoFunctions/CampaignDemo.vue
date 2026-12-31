@@ -2,6 +2,8 @@
   <div class="demo">
     <div class="canvas" :class="mode">
       <template v-if="mode === 'creation'">
+        <header><b>AI 创作工作台</b><small>内容已生成</small></header>
+        <div class="subject">制造企业如何选择支持私有化部署的 CRM？</div>
         <div class="studio">
           <div class="poster"><small>社媒图文</small><b>选型前，先确认<br>这三个部署条件</b><span>网络　/　存储　/　权限</span></div>
           <div class="outputs">
@@ -21,6 +23,7 @@
             </div>
           </div>
         </div>
+        <div class="verified">✓ 品牌事实核验通过</div>
       </template>
 
       <template v-else-if="mode === 'publish'">
@@ -47,30 +50,23 @@
       </template>
 
       <template v-else>
-        <div class="paper plot">
-          <header><b>优化复测</b><small>有效回答各 100 条</small></header>
-          <svg class="slope" viewBox="0 0 420 198" role="img"
-            aria-label="优化前后对比，品牌提及率从28%到46%，推荐率从15%到31%，官网引用率从8%到19%，信息准确率从82%到96%">
-            <path d="M146 18V174 M282 18V174" stroke="#dae5f6" stroke-dasharray="4 4" />
-            <g v-for="([name, before, after], i) in metrics" :key="name" :fill="colors[i]">
-              <text x="2" :y="147 - before * 1.24 + offset[i]" fill="#354e72">{{ name }}</text>
-              <text x="132" :y="147 - before * 1.24 + offset[i]" text-anchor="end">{{ before }}%</text>
-              <line x1="146" :y1="142 - before * 1.24 + offset[i]" x2="282" :y2="142 - after * 1.24 + offset[i]"
-                :stroke="colors[i]" stroke-width="2.5" />
-              <circle cx="146" :cy="142 - before * 1.24 + offset[i]" r="4" />
-              <circle cx="282" :cy="142 - after * 1.24 + offset[i]" r="4" />
-              <text x="294" :y="147 - after * 1.24 + offset[i]" font-weight="bold">{{ after }}%</text>
-              <text x="417" :y="147 - after * 1.24 + offset[i]" text-anchor="end">+{{ after - before }} 百分点</text>
-            </g>
-            <g fill="#6c809d" text-anchor="middle"><text x="146" y="192">优化前</text><text x="282" y="192">优化后</text></g>
-          </svg>
+        <header><b>营销效果分析</b><small>制造业 CRM · 选型推广</small></header>
+        <div class="totals">
+          <div>有效访问<b>1,200</b></div>
+          <div>有效销售线索<b>{{ total }}</b></div>
+          <div>销售商机<b>15</b></div>
         </div>
-        <div class="paper paths">
-          <b>来源归因</b>
-          <div v-for="[icon, name, proof, result] in paths" :key="name" :title="proof">
-            <component :is="icon" />{{ name }}<small>{{ result }}</small>
+        <div class="sources">
+          <div class="ring" :style="{ background: ring }" aria-hidden="true">
+            <div><b>{{ total }}</b>有效线索</div>
+          </div>
+          <div>
+            <div v-for="[label, count, color] in sources" :key="label" class="legend">
+              <i :style="{ background: color }"></i>{{ label }}<b>{{ count }}</b>
+            </div>
           </div>
         </div>
+        <div class="insight"><b>✦ AI 营销洞察</b>建议围绕制造业 CRM 私有化部署，补充技术方案与行业案例。</div>
       </template>
     </div>
   </div>
@@ -82,9 +78,7 @@ import {
   Document,
   Microphone,
   Monitor,
-  Phone,
   Promotion,
-  User,
   VideoCamera
 } from "@element-plus/icons-vue";
 
@@ -124,19 +118,22 @@ const channels = [
     value: "待发布"
   }
 ];
-const metrics = [
-  ["品牌提及率", 28, 46],
-  ["推荐率", 15, 31],
-  ["官网引用率", 8, 19],
-  ["信息准确率", 82, 96]
+// 产品演示数据，按来源互斥统计。
+const sources = [
+  ["可验证 AI 引荐", 12, "#266dff"],
+  ["AI 辅助影响", 6, "#8665ef"],
+  ["客户自述 AI 来源", 5, "#ffb64c"],
+  ["其他营销内容", 26, "#23b8af"],
+  ["来源未知", 9, "#ccd8ed"]
 ];
-const offset = [0, 8, 23, 0];
-const colors = ["#1564e8", "#234680", "#346aaa", "#365886"];
-const paths = [
-  [Document, "官网表单", "AI 引荐与留资记录关联", "可验证引荐"],
-  [User, "销售咨询", "曾有 AI 访问记录", "辅助影响"],
-  [Phone, "电话询盘", "缺少来源记录", "来源待确认"]
-];
+const total = sources.reduce((sum, [, count]) => sum + count, 0);
+let end = 0;
+const stops = sources.map(([, count, color]) => {
+  const start = end;
+  end += count;
+  return `${color} ${start / total}turn ${end / total}turn`;
+});
+const ring = `conic-gradient(${stops.join(", ")})`;
 </script>
 
 <style scoped>
@@ -169,9 +166,7 @@ small {
   font-size: 12px;
 }
 
-.paths {
-  border-top: 1px solid #dae6f7;
-}
+
 
 .studio {
   display: grid;
@@ -219,8 +214,7 @@ small {
   margin-top: 5px;
 }
 
-.outputs svg,
-.paths svg {
+.outputs svg {
   margin-right: 6px;
   color: #2569e6;
 }
@@ -310,32 +304,130 @@ small {
   color: var(--tone);
 }
 
-.plot {
-  padding: 16px 20px 8px;
+.creation,
+.results {
+  background: white;
+  border: 1px solid #e0ebfc;
+  box-shadow: 0 14px 40px #214f9b12;
+  border-radius: 16px;
+  padding: clamp(12px, 4cqw, 22px);
 }
 
-.slope {
-  width: 100%;
-  height: auto;
+.subject,
+.insight {
+  background: #eff5ff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.insight b {
   display: block;
-  margin-top: 6px;
+  color: #285ddb;
+  margin-bottom: 4px;
+}
+
+.verified {
+  color: #087c69;
+  text-align: right;
   font-size: 13px;
 }
 
-.paths {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 4px;
-  margin: 12px auto 0;
-  width: 94%;
-  padding: 13px 6px;
-  font-size: 13px;
+.frames {
+  position: relative;
+}
+
+.frames::after {
+  content: "▶";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #132e6099;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  line-height: 24px;
+  font-size: 10px;
   text-align: center;
 }
 
-.paths small {
-  margin-top: 3px;
+.totals,
+.sources {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  align-items: center;
+}
+
+.totals {
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font-size: 12px;
+}
+
+.totals b,
+.ring b {
+  display: block;
+  color: #2065ed;
+  font-size: clamp(19px, 5cqw, 26px);
+}
+
+.sources {
+  grid-template-columns: 2fr 3fr;
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  width: min(100%, 144px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: auto;
+}
+
+.ring div {
+  background: white;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 12px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.legend b {
+  margin-left: auto;
+}
+
+.legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@container (max-width: 320px) {
+  .totals {
+    gap: 2px;
+  }
+
+  .sources {
+    grid-template-columns: 1fr;
+  }
+
+  .creation .studio {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -363,8 +455,7 @@ small {
 
 @container (max-width: 400px) {
 
-  .studio,
-  .plot {
+  .studio {
     padding: 9px;
   }
 
@@ -386,14 +477,7 @@ small {
     gap: 2px;
   }
 
-  .paths {
-    width: 100%;
-    font-size: 11px;
-  }
 
-  .paths svg {
-    display: none;
-  }
 
   small,
   .poster span {

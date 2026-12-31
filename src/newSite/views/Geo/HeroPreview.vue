@@ -1,26 +1,33 @@
 <template>
-  <div class="art-stage" @mouseenter="paused = true" @mouseleave="paused = false">
+  <div class="art-stage" @mouseenter="hovered = true" @mouseleave="hovered = false">
     <div class="halo"></div>
     <div class="floor"></div>
     <Transition name="swap">
       <div :key="scene" class="object" role="img" :aria-label="labels[scene]">
-        <div class="sprite" :style="{ backgroundPosition: positions[scene] }"></div>
+        <div class="sprite" :class="{ growth: scene >= 9 }" :style="{ backgroundPosition: positions[scene] }"></div>
       </div>
     </Transition>
     <i class="spark"></i><i class="bubble"></i><i class="gem"></i>
     <div v-if="scenes.length > 1" class="switches">
-      <button v-for="(key, i) in scenes" :key="key" type="button" :aria-label="labels[key]" :aria-pressed="i === index"
-        @click="index = i"></button>
+      <CarouselDots
+        v-model="index"
+        v-model:paused="paused"
+        :labels="scenes.map((s) => labels[s] ?? `场景 ${s}`)"
+        :progress="progress"
+        aria-label="场景轮播控制"
+      />
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, ref, onMounted, onUnmounted } from "vue";
+import { computed, ref } from "vue";
+import CarouselDots from "../../layout/CarouselDots.vue";
+import { useCarousel } from "../../layout/useCarousel";
 
 const props = defineProps({
   slide: { type: Number, default: 0 },
-  scenes: { type: Array, default: () => [] },
+  scenes: { type: Array, default: () => [] }
 });
 const labels = [
   "AI 搜索助手",
@@ -32,6 +39,10 @@ const labels = [
   "品牌诊断报告",
   "海外增长",
   "企业知识库",
+  "客户与销售商机增长",
+  "AI 营销策略与优先任务",
+  "智能助手创作图文与视频",
+  "多渠道内容发布与排期"
 ];
 const positions = [
   "0% 0%",
@@ -43,25 +54,17 @@ const positions = [
   "0% 100%",
   "50% 100%",
   "100% 100%",
+  "0% 0%",
+  "100% 0%",
+  "0% 100%",
+  "100% 100%"
 ];
-const index = ref(0);
-const paused = ref(false);
+const hovered = ref(false);
+const { slide: index, paused, progress } = useCarousel(
+  () => props.scenes,
+  () => hovered.value
+);
 const scene = computed(() => props.scenes[index.value] ?? props.slide);
-let timer;
-onMounted(() => {
-  if (
-    props.scenes.length < 2 ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    return;
-  }
-  timer = setInterval(() => {
-    if (!paused.value && !document.hidden) {
-      index.value = (index.value + 1) % props.scenes.length;
-    }
-  }, 7000);
-});
-onUnmounted(() => clearInterval(timer));
 </script>
 
 <style scoped>
@@ -85,10 +88,7 @@ onUnmounted(() => clearInterval(timer));
 
 .halo {
   inset: -12% -4%;
-  background: radial-gradient(ellipse,
-      #ffffffef 0%,
-      #eefaff80 45%,
-      transparent 70%);
+  background: radial-gradient(ellipse, #ffffffef 0%, #eefaff80 45%, transparent 70%);
 }
 
 .floor {
@@ -112,6 +112,11 @@ onUnmounted(() => clearInterval(timer));
     linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   mask-composite: intersect;
   animation: drift 5s ease-in-out infinite;
+}
+
+.sprite.growth {
+  background-image: url(/website/geo-growth-atlas.png);
+  background-size: 200% 200%;
 }
 
 .spark,
@@ -147,11 +152,7 @@ onUnmounted(() => clearInterval(timer));
   right: 9%;
   top: 25%;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 24%,
-      white,
-      #a5ccff 34%,
-      #6791f8 70%,
-      #d9edff);
+  background: radial-gradient(circle at 32% 24%, white, #a5ccff 34%, #6791f8 70%, #d9edff);
 }
 
 .switches {
@@ -160,27 +161,6 @@ onUnmounted(() => clearInterval(timer));
   top: 100%;
   width: 100%;
   justify-content: center;
-  gap: 6px;
-}
-
-.switches button {
-  padding: 12px 0;
-  border: none;
-  background: transparent;
-  width: 30px;
-  cursor: pointer;
-}
-
-.switches button::before {
-  display: block;
-  content: "";
-  background: #a3bfe3;
-  height: 4px;
-  border-radius: 4px;
-}
-
-.switches button[aria-pressed="true"]::before {
-  background: #226cf0;
 }
 
 .swap-enter-active,

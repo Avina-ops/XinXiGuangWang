@@ -1,7 +1,7 @@
 <template>
   <nav class="geo-sections" aria-label="GEO 营销专题">
-    <template v-for="[label, url] in geoLinks" :key="label">
-      <RouterLink v-if="url" :to="url" exact-active-class="selected">{{ label }}</RouterLink>
+    <template v-for="[label, url, enabled = true] in geoLinks" :key="label">
+      <RouterLink v-if="enabled" :to="url" exact-active-class="selected">{{ label }}</RouterLink>
       <span v-else aria-disabled="true" title="暂未开放">{{ label }}</span>
     </template>
   </nav>
@@ -44,8 +44,11 @@ import { geoLinks } from "../../data/geoNavigation";
 
 @media (max-width: 600px) {
   .geo-sections {
-    gap: 3vw;
-    font-size: 3.3vw;
+    gap: 2vw;
+    font-size: clamp(12px, 3.3vw, 16px);
+    justify-content: safe center;
+    overflow-x: auto;
+    padding-inline: 2vw;
   }
 }
 </style>

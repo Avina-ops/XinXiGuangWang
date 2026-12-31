@@ -1,12 +1,20 @@
 <template>
   <div class="strategy-board">
     <header>
-      <h4>AI 诊断与优化任务</h4>
-      <span>优先处理 {{ urgent }} 项</span>
+      <h4>✦ AI 诊断与优化任务</h4>
+      <span>诊断完成</span>
     </header>
+    <div class="metrics">
+      <div>营销机会 <b>{{ tasks.length }}</b> 项</div>
+      <div>优先优化任务 <b>{{ urgent }}</b> 项</div>
+    </div>
     <table aria-label="制造业 CRM 营销优化任务">
       <thead>
-        <tr><th>发现的问题</th><th>AI 优化建议</th><th>优先级</th></tr>
+        <tr>
+          <th>发现的问题</th>
+          <th>AI 优化建议</th>
+          <th>优先级</th>
+        </tr>
       </thead>
       <tbody>
         <tr v-for="[issue, action, priority] in tasks" :key="issue">
@@ -16,6 +24,7 @@
         </tr>
       </tbody>
     </table>
+    <div class="ready">✓ 优化方案已生成</div>
   </div>
 </template>
 
@@ -39,6 +48,7 @@ const urgent = tasks.filter(([, , priority]) => priority === "高").length;
   padding: clamp(12px, 2vw, 24px);
   container-type: inline-size;
 }
+
 header {
   display: flex;
   align-items: center;
@@ -47,20 +57,118 @@ header {
   gap: 8px;
   margin-bottom: 20px;
 }
-h4 { margin: 0; color: #173569; font-size: clamp(15px, 4.4cqw, 18px); }
-span { display: inline-block; border-radius: 6px; color: #215eca; background: #edf4ff; padding: 3px 9px; font-size: 12px; }
-table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: clamp(12px, 3cqw, 14px); }
-th, td { text-align: left; padding: 14px 1.6%; }
-th { white-space: nowrap; background: #f3f7ff; color: #37527b; font-weight: 500; }
-th:first-child { width: 45%; border-radius: 6px 0 0 6px; }
-th:last-child, td:last-child { width: 46px; text-align: center; }
-td { border-bottom: 1px solid #eaf0fa; }
-tr:last-child td { border: none; }
-td:nth-child(2) { color: #185dc3; }
-.high { color: #bd481b; background: #fff0e7; }
+
+h4 {
+  margin: 0;
+  color: #173569;
+  font-size: clamp(15px, 4.4cqw, 18px);
+}
+
+span {
+  display: inline-block;
+  border-radius: 6px;
+  color: #215eca;
+  background: #edf4ff;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: clamp(12px, 3cqw, 14px);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 1.6%;
+}
+
+th {
+  white-space: nowrap;
+  background: #f3f7ff;
+  color: #37527b;
+  font-weight: 500;
+}
+
+th:first-child {
+  width: 45%;
+  border-radius: 6px 0 0 6px;
+}
+
+th:last-child,
+td:last-child {
+  width: 46px;
+  text-align: center;
+}
+
+td {
+  border-bottom: 1px solid #eaf0fa;
+}
+
+tr:last-child td {
+  border: none;
+}
+
+td:nth-child(2) {
+  color: #185dc3;
+}
+
+.metrics {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.metrics div {
+  flex: 1;
+  padding: 10px 4px;
+  text-align: center;
+  background: #eff6ff;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.metrics div+div {
+  background: #f4f1ff;
+}
+
+.metrics b {
+  color: #236afa;
+  font-size: 21px;
+}
+
+.metrics div+div b {
+  color: #7154db;
+}
+
+.ready {
+  margin-top: 10px;
+  color: #07806a;
+  font-size: 13px;
+}
+
+.high {
+  color: #bd481b;
+  background: #fff0e7;
+}
+
 @container (max-width: 290px) {
-  th, td { padding: 12px 2px; }
-  th:first-child { width: 42%; }
-  th:last-child, td:last-child { width: 42px; }
+
+  th,
+  td {
+    padding: 12px 2px;
+  }
+
+  th:first-child {
+    width: 42%;
+  }
+
+  th:last-child,
+  td:last-child {
+    width: 42px;
+  }
 }
 </style>

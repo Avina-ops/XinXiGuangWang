@@ -327,25 +327,7 @@ svg {
   position: absolute;
   bottom: 24px;
   left: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
   z-index: 3;
-}
-.dots button {
-  width: 38px;
-  height: 32px;
-  color: #4271ae;
-}
-.dots button[aria-pressed]:before {
-  display: block;
-  content: "";
-  height: 4px;
-  background: #afc8e8;
-  border-radius: 3px;
-}
-.dots button[aria-pressed="true"]:before {
-  background: var(--blue);
 }
 .shortcuts {
   background: #eaf3fd;
@@ -1202,10 +1184,6 @@ dialog::backdrop {
   .pitch .action {
     font-size: 15px;
   }
-  .dots button {
-    width: 29px;
-  }
-
   .dots {
     left: 50%;
     transform: translateX(-50%);
@@ -1375,8 +1353,7 @@ dialog::backdrop {
   .action,
   .more,
   .menu button,
-  .tabs button,
-  .dots button:before {
+  .tabs button {
     transition:
       background-color 0.22s,
       color 0.22s,

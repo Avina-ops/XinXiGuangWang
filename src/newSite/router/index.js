@@ -31,7 +31,7 @@ const router = createRouter({
       path: "/geo-functions.html",
       component: () => import("../views/GeoFunctions/index.vue"),
       meta: {
-        title: "GEO 产品功能｜新熙科技",
+        title: "GEO产品能力｜新熙科技",
         description: "查看品牌可见度、竞争洞察、场景监测、内容分发和效果复测示例。"
       }
     },
@@ -39,7 +39,7 @@ const router = createRouter({
       path: "/geo.html",
       component: () => import("../views/Geo/index.vue"),
       meta: {
-        title: "新熙 GEO｜生成式引擎优化与品牌可见度监测",
+        title: "新熙 GEO 营销服务｜生成式引擎优化与品牌可见度监测",
         description: "了解新熙全栈 GEO 智擎如何通过提及率、引用来源和推荐排名分析品牌在 AI 搜索中的表现，以及具体的评估方法与服务流程。"
       }
     },
@@ -131,7 +131,7 @@ router.beforeEach((to) => {
 
 router.afterEach(({ meta }) => {
   document.title = meta.title;
-  document.querySelector('meta[name="description"]').content = meta.description;
+  document.querySelector("meta[name='description']").content = meta.description;
 });
 
 export default router;

@@ -21,9 +21,8 @@
           </div>
         </div>
         <div class="dots">
-          <button v-for="(item, i) in slides" :key="item.title" :aria-label="item.title" :aria-pressed="slide === i"
-            @pointerenter="$event.pointerType === 'mouse' && (slide = i)" @click="slide = i"></button>
-          <button :aria-label="paused ? '播放' : '暂停'" @click="paused = !paused">{{ paused ? '▶' : 'Ⅱ' }}</button>
+          <CarouselDots v-model="slide" v-model:paused="paused" :labels="slides.map((s) => s.title)"
+            :progress="progress" aria-label="首页轮播控制" />
         </div>
       </div>
     </div>
@@ -224,7 +223,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, ref } from "vue";
 import {
   Aim, Calendar, ChatDotRound, CircleCheck, Collection, Connection, Cpu, DataAnalysis,
   Document, EditPen, Goods, Histogram, Location, Lock, Money, Monitor, OfficeBuilding,
@@ -232,6 +231,8 @@ import {
   Share, Shop, ShoppingCart, TrendCharts, User, View, Flag, MagicStick, Management, VideoCamera, VideoPlay
 } from "@element-plus/icons-vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
+import CarouselDots from "../../layout/CarouselDots.vue";
+import { useCarousel } from "../../layout/useCarousel";
 import ReportExample from "../Geo/ReportExample.vue";
 import SecurityMatrix from "./SecurityMatrix.vue";
 import HeroPrism from "./HeroPrism.vue";
@@ -247,9 +248,10 @@ const audit = "/contact.html?topic=geo#book";
 const demo = "/contact.html?intent=demo#book";
 const questions = ref(copy[3].rows.map(([text]) => text));
 const slides = copy[2].rows;
-const slide = ref(0);
-const paused = ref(false);
 const banner = ref();
+const { slide, paused, progress } = useCarousel(slides, () =>
+  banner.value?.matches(":hover,:focus-within")
+);
 const current = computed(() => slides[slide.value]);
 const heroTitle = computed(() => {
   if (current.value.target === "products") return copy[4].rows[current.value.cloud][0];
@@ -327,15 +329,6 @@ function jump(id, index) {
   target.scrollIntoView();
 }
 
-let timer;
-onMounted(() => {
-  paused.value = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  timer = setInterval(() => {
-    if (!paused.value && !document.hidden && !banner.value.matches(":hover,:focus-within"))
-      slide.value = (slide.value + 1) % slides.length;
-  }, 6500);
-});
-onUnmounted(() => clearInterval(timer));
 </script>
 
 <style scoped src="./home.css"></style>

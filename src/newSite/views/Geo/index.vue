@@ -1,28 +1,53 @@
 <template>
   <div class="overview">
-    <div class="sky" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true"
-      @focusout="paused = false">
+    <div
+      class="sky"
+      @mouseenter="hovered = true"
+      @mouseleave="hovered = false"
+      @focusin="focused = true"
+      @focusout="focused = false"
+    >
       <div class="bound lead">
         <div>
           <h1>{{ current[0] }}<br />{{ current[1] }}</h1>
           <p>{{ current[2] }}</p>
           <RouterLink v-if="slide === 0" class="primary" :to="audit">立即申请品牌诊断</RouterLink>
           <RouterLink v-else-if="slide === 1" class="primary" to="#process">查看优化流程 →</RouterLink>
-          <RouterLink v-else class="primary" to="#markets" @click="industry = industries[0]">查看制造业场景 →</RouterLink>
+          <RouterLink
+            v-else-if="slide === 2"
+            class="primary"
+            to="#markets"
+            @click="industry = industries[0]"
+          >查看制造业场景 →</RouterLink>
+          <template v-else>
+            <RouterLink class="primary" to="/contact.html?topic=geo-plan#book">获取专属营销方案</RouterLink>
+            <RouterLink class="more" to="/contact.html?intent=demo&interest=全栈%20GEO%20智擎#book">预约产品演示</RouterLink>
+          </template>
           <RouterLink v-if="!slide" class="more" to="/contact.html?intent=demo#book">预约产品演示</RouterLink>
           <div class="pager">
-            <button v-for="(item, i) in slides" :key="item[1]" :aria-label="item[1]" :aria-pressed="slide === i"
-              @click="slide = i"></button>
+            <CarouselDots
+              v-model="slide"
+              v-model:paused="paused"
+              :labels="slides.map((s) => s[1])"
+              :progress="progress"
+              aria-label="GEO 轮播控制"
+            />
           </div>
         </div>
-        <HeroPreview :slide="slide" />
+        <HeroPreview :slide="slide === 3 ? 9 : slide" />
       </div>
       <div class="tags" :class="{ 'showing-hint': hint?.target.closest('.tags') }">
         <div v-for="group in tagGroups" :key="group.name" class="tag-row" role="group" :aria-label="group.name">
           <div class="tag-track">
             <div v-for="copy in 2" :key="copy" class="tag-set" :aria-hidden="copy === 2">
-              <button v-for="metric in group.tags" :key="metric.name" type="button" :tabindex="copy === 2 ? -1 : 0"
-                v-bind="metricEvents(metric)" @mousedown.prevent>
+              <button
+                v-for="metric in group.tags"
+                :key="metric.name"
+                type="button"
+                :tabindex="copy === 2 ? -1 : 0"
+                v-bind="metricEvents(metric)"
+                @mousedown.prevent
+              >
                 {{ metric.name }}
               </button>
             </div>
@@ -48,15 +73,28 @@
             <h3>GEO 营销顾问</h3>了解品牌在 AI 回答中的表现
             <svg viewBox="-210 -124 420 248" role="group" aria-label="品牌六维诊断示例">
               <g v-for="i in 6" :key="i">
-                <path d="M0 -88L76 -44V44L0 88L-76 44V-44Z" :transform="`scale(${i / 6})`" stroke="#78aaff"
-                  fill="#4589ff0a" />
+                <path
+                  d="M0 -88L76 -44V44L0 88L-76 44V-44Z"
+                  :transform="`scale(${i / 6})`"
+                  stroke="#78aaff"
+                  fill="#4589ff0a"
+                />
                 <path d="M0 0V-88" stroke="#89b4ff" :transform="`rotate(${60 * i})`" />
               </g>
               <polygon :points="radarPoints" fill="#277aff99" stroke="#1262ff" stroke-width="2" />
-              <text v-for="(metric, i) in metrics" :key="metric.name" v-bind="metricEvents(metric)" role="button"
-                tabindex="0" :x="[0, 135, 135, 0, -135, -135][i]" :y="[-100, -40, 48, 112, 48, -40][i]"
-                text-anchor="middle" fill="#245396" @keydown.enter.prevent="showHint($event, metric)"
-                @keydown.space.prevent="showHint($event, metric)">{{ metric.name }} {{ metric.score }}%</text>
+              <text
+                v-for="(metric, i) in metrics"
+                :key="metric.name"
+                v-bind="metricEvents(metric)"
+                role="button"
+                tabindex="0"
+                :x="[0, 135, 135, 0, -135, -135][i]"
+                :y="[-100, -40, 48, 112, 48, -40][i]"
+                text-anchor="middle"
+                fill="#245396"
+                @keydown.enter.prevent="showHint($event, metric)"
+                @keydown.space.prevent="showHint($event, metric)"
+              >{{ metric.name }} {{ metric.score }}%</text>
             </svg>
           </article>
           <article class="sample">
@@ -101,8 +139,7 @@
             </article>
           </div>
           <p class="feedback">
-            用同一组问题复测 AI 回答，再结合咨询和商机进展，决定下一轮优化重点。<RouterLink class="more" to="/geo-functions.html#results">查看复测方法 →
-            </RouterLink>
+            用同一组问题复测 AI 回答，再结合咨询和商机进展，决定下一轮优化重点。<RouterLink class="more" to="/geo-functions.html#results">查看复测方法 →</RouterLink>
           </p>
         </div>
       </section>
@@ -112,8 +149,12 @@
         <h2>深耕行业场景，打造专属 GEO 营销方案</h2>
         <p>结合不同行业的业务特点与客户需求，提供更具针对性的品牌传播与营销增长方案。</p>
         <div class="choices" role="group" aria-label="选择行业">
-          <button v-for="item in industries" :key="item.id" :aria-pressed="industry.id === item.id"
-            @click="industry = item">{{ item.name }}</button>
+          <button
+            v-for="item in industries"
+            :key="item.id"
+            :aria-pressed="industry.id === item.id"
+            @click="industry = item"
+          >{{ item.name }}</button>
         </div>
         <article id="marketing-results" :key="industry.id">
           <div class="market-copy">
@@ -122,13 +163,14 @@
             <div v-for="[label, benefit] in industry.points" :key="label" class="tick">
               <b>{{ label }}</b><span>{{ benefit }}</span>
             </div>
-            <RouterLink class="primary" :to="{
-              path: '/contact.html',
-              query: { topic: 'geo-plan', sector: industry.sector, project: industry.name + ' GEO 营销' },
-              hash: '#book'
-            }">
-              {{ industry.action }} →
-            </RouterLink>
+            <RouterLink
+              class="primary"
+              :to="{
+                path: '/contact.html',
+                query: { topic: 'geo-plan', sector: industry.sector, project: industry.name + ' GEO 营销' },
+                hash: '#book'
+              }"
+            >{{ industry.action }} →</RouterLink>
           </div>
           <div class="scene" :class="industry.id" :style="{ backgroundPosition: industry.position }">
             <div class="scene-preview">
@@ -203,6 +245,8 @@ import {
 } from "@element-plus/icons-vue";
 import { platformIcons } from "../../data/aiPlatforms";
 import SiteFooter from "../../layout/SiteFooter.vue";
+import CarouselDots from "../../layout/CarouselDots.vue";
+import { useCarousel } from "../../layout/useCarousel";
 import HeroPreview from "./HeroPreview.vue";
 import GeoNav from "./GeoNav.vue";
 import DiagnosisPreview from "./DiagnosisPreview.vue";
@@ -214,7 +258,9 @@ import { slides, metrics, tagGroups, abilities, features, stages, industries, fa
 const audit = "/contact.html?topic=geo#book";
 const report = ref(null);
 const hint = ref(null);
-const slide = ref(0);
+const hovered = ref(false);
+const focused = ref(false);
+const { slide, paused, progress } = useCarousel(slides, () => hovered.value || focused.value);
 const current = computed(() => slides[slide.value]);
 const industry = ref(industries[0]);
 const sceneIcons = { saas: DataAnalysis, telecom: Cpu, public: Document };
@@ -228,7 +274,6 @@ const engines = [
   [Files, "多模态内容编排引擎"],
   [TrendCharts, "营销效果归因引擎"]
 ];
-const paused = ref(false);
 const radarPoints = metrics.map(({ score }, i) => {
   const angle = (Math.PI * i) / 3;
   return [Math.sin(angle) * score * 0.88, -Math.cos(angle) * score * 0.88].join(",");
@@ -276,21 +321,15 @@ function dismissOutside(event) {
   if (hint.value && !hint.value.target.contains(event.target)) hideHint();
 }
 
-let timer;
 onMounted(() => {
   document.addEventListener("pointerdown", dismissOutside);
   window.addEventListener("scroll", hideHint, true);
   window.addEventListener("resize", hideHint);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  timer = setInterval(() => {
-    if (!paused.value && !document.hidden) slide.value = (slide.value + 1) % slides.length;
-  }, 7000);
 });
 onUnmounted(() => {
   document.removeEventListener("pointerdown", dismissOutside);
   window.removeEventListener("scroll", hideHint, true);
   window.removeEventListener("resize", hideHint);
-  clearInterval(timer);
 });
 </script>
 

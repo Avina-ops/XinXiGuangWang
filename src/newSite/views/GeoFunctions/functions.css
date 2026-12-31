@@ -23,10 +23,36 @@
 }
 
 .function-banner {
+  position: relative;
   background:
     radial-gradient(ellipse at 77% 72%, #b0d5ff, transparent 57%),
     linear-gradient(125deg, #e6f3ff, #cee4ff 60%, #ebf8ff);
   padding: 60px 0 72px;
+}
+
+.function-banner h1 {
+  font-size: min(var(--page-title-size), 4.1vw);
+}
+.function-banner p {
+  line-height: 1.7;
+  min-height: 5.1em;
+}
+.banner-nav {
+  position: absolute;
+  bottom: 16px;
+}
+@media (max-width: 850px) {
+  .function-banner h1 {
+    font-size: min(8.4vw, 40px);
+  }
+  .function-banner {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+  .banner-nav {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 6px;
+  }
 }
 
 h1,
@@ -81,11 +107,45 @@ a,
 }
 
 .monitoring {
-  padding-bottom: clamp(40px, 5vw, 80px);
+  padding: 0 0 clamp(40px, 5vw, 80px);
+  background: #fff;
+}
+
+.monitoring-intro {
+  padding-block: clamp(44px, 5vw, 84px);
+}
+
+.monitoring-intro h2 {
+  font-size: clamp(22px, 2.5vw, 36px);
+  margin-bottom: 12px;
+}
+
+.monitoring-intro p {
+  margin: 0;
+}
+
+.monitoring .monitor-visibility {
+  background: linear-gradient(110deg, #eaf1fb, #f7f9ff 58%, #faf5f8);
+}
+
+.monitoring .monitor-competition {
+  background: #eef9fa;
+}
+
+.monitoring .monitor-questions {
+  background: #f5f3ff;
+}
+
+.monitoring .monitor-sources {
+  background: #eef6ff;
+}
+
+.monitoring .monitor-reputation {
+  background: #eff9f5;
 }
 
 .monitoring .report-link {
-  margin: 0;
+  margin: clamp(32px, 4vw, 64px) 0 0;
 }
 
 .monitoring h3 span {
@@ -112,6 +172,7 @@ a,
 }
 
 @media (min-width: 851px) {
+  #knowledge .library,
   .monitoring .tinted .board {
     order: -1;
   }
@@ -207,8 +268,8 @@ td {
   border-bottom: 2px solid #dfebff;
 }
 
-#knowledge {
-  padding-block: 36px 0;
+.decision .cta {
+  margin-right: 0;
 }
 
 #publish .demo,
@@ -268,10 +329,6 @@ summary {
     padding: 32px 12px;
   }
 
-  #knowledge {
-    padding: 18px 12px 0;
-  }
-
   table {
     font-size: 11px;
   }
@@ -305,81 +362,47 @@ summary {
   min-width: 0;
 }
 
-.step-number {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #1766e8;
-  font: 700 16px Arial;
-  letter-spacing: 1px;
+.execution .monitoring-intro {
+  background: linear-gradient(#f2f7ff, white);
 }
-
-.step-number:after {
-  content: "";
-  height: 2px;
-  width: 38px;
-  background: #3887ff;
+.questions,
+.closing {
+  padding-block: clamp(44px, 6vw, 84px);
 }
-
-.campaign h3 {
-  margin-top: 10px;
-  font-size: var(--feature-title-size);
-  font-weight: 600;
+.questions .wrap {
+  max-width: 980px;
 }
-
-.campaign p {
+.questions details {
   line-height: 1.8;
-  margin: 14px 0 20px;
-  font-size: 16px;
+  padding-inline: 24px;
 }
-
-.topic {
+.questions summary {
+  font-weight: 500;
+}
+.questions details[open] summary {
+  color: #1468ee;
+  margin-bottom: 6px;
+}
+.closing {
+  background: radial-gradient(ellipse at center, #f5fbff, #dbeaff 85%);
+}
+.actions {
   display: flex;
-  gap: 10px;
-  align-items: baseline;
-  border-left: 2px solid #3380ff;
-  padding-left: 10px;
-  font-size: 14px;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
-
-.topic strong {
-  white-space: nowrap;
+.actions .cta {
+  margin: 0;
+  border: 1px solid #216eff;
 }
-
-.campaign ul {
-  margin: 18px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.campaign li {
-  display: grid;
-  grid-template-columns: 34px auto 1fr;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.campaign li b {
-  font-size: 16px;
-}
-
-.campaign li svg {
-  width: 34px;
-  height: 34px;
-  padding: 7px;
-  border-radius: 10px;
-  color: #1766e8;
+.actions .secondary {
   background: white;
-  border: 1px solid #e1ebff;
+  color: #1464d5;
 }
-
-.campaign .cta {
-  margin-top: 18px;
+.actions .secondary:hover {
+  background: #eef6ff;
 }
-
 @media (max-width: 850px) {
   .execution .campaign,
   .execution #publish,
@@ -387,18 +410,5 @@ summary {
     grid-template-columns: 1fr;
     gap: 24px;
     padding: 24px 16px;
-  }
-
-  .campaign li {
-    grid-template-columns: 32px 1fr;
-    gap: 2px 12px;
-  }
-
-  .campaign li svg {
-    grid-row: span 2;
-  }
-
-  .campaign p {
-    font-size: 15px;
   }
 }
