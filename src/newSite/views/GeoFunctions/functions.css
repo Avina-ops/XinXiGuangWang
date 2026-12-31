@@ -38,9 +38,6 @@
   }
 }
 
-.function-banner h1 {
-  font-size: min(var(--page-title-size), 4.1vw);
-}
 .function-banner p {
   line-height: 1.7;
   min-height: 5.1em;
@@ -74,7 +71,7 @@ summary {
 }
 
 h1 {
-  font-size: var(--page-title-size);
+  font-size: var(--app-hero-title);
   font-style: italic;
   margin: 8px 0;
 }

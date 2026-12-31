@@ -243,7 +243,8 @@ const marks = computed(() =>
   color: #0565db;
 }
 .pitch h1 {
-  font-size: clamp(34px, 3.1vw, 46px);
+  font-size: var(--app-hero-title);
+  font-style: italic;
   line-height: 1.32;
   margin: 12px 0;
   letter-spacing: -0.03em;
