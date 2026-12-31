@@ -76,7 +76,8 @@ const demo = computed(() => ({
 }
 
 .ai-hero .stage {
-  min-height: 540px;
+  min-height: 480px;
+  padding-block: 60px 72px;
 }
 
 .copy {
@@ -95,10 +96,25 @@ strong {
 }
 
 h1 {
-  font-size: clamp(32px, 3.6vw, 54px);
-  line-height: 1.35;
-  letter-spacing: -.03em;
-  margin: 16px 0;
+  font-size: var(--app-hero-title);
+  line-height: var(--app-hero-line);
+  font-style: var(--app-hero-style);
+  letter-spacing: var(--app-hero-tracking);
+  margin: 10px 0 20px;
+}
+
+.ai-hero .copy {
+  max-width: 550px;
+}
+
+.ai-hero p {
+  font-size: var(--app-hero-copy);
+  line-height: var(--app-hero-leading);
+  margin: 0 0 8px;
+}
+
+.ai-hero strong {
+  font-size: inherit;
 }
 
 h2 {
@@ -116,7 +132,9 @@ p {
 }
 
 b {
-  font-size: 17px;
+  font-size: var(--app-hero-copy);
+  line-height: var(--app-hero-leading);
+  font-weight: var(--heading-weight);
 }
 
 .actions {
@@ -134,6 +152,11 @@ b {
   color: white;
   border-radius: 7px;
   transition: filter .2s;
+}
+
+.actions a:first-child {
+  padding: 10px 26px;
+  line-height: 1.8;
 }
 
 .actions a:hover,
@@ -174,6 +197,11 @@ b {
 }
 
 @media (max-width: 800px) {
+  .ai-hero .stage {
+    --app-hero-copy: 16px;
+    --app-hero-title: clamp(26px, 7.5vw, 38px);
+    padding-block: 36px;
+  }
   .stage {
     grid-template-columns: 100%;
     width: min(94%, 600px);

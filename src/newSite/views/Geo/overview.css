@@ -32,9 +32,10 @@ summary {
 }
 
 h1 {
-  font-size: clamp(28px, 3.24vw, 46px);
-  font-style: italic;
-  letter-spacing: -0.035em;
+  font-size: var(--app-hero-title);
+  line-height: var(--app-hero-line);
+  font-style: var(--app-hero-style);
+  letter-spacing: var(--app-hero-tracking);
 }
 
 h2 {
@@ -103,8 +104,8 @@ button {
 .lead p {
   max-width: 550px;
   margin: 20px 0 32px;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--app-hero-copy);
+  line-height: var(--app-hero-leading);
   min-height: 5.1em;
 }
 
@@ -659,7 +660,7 @@ details {
     box-sizing: border-box;
   }
 
-  .steps.with-outcomes article:nth-child(1) { grid-column: span 7; --mini-w: 200px; }
+  .steps.with-outcomes article:nth-child(1) { grid-column: span 7; --mini-w: 230px; padding: 18px 20px; }
   .steps.with-outcomes article:nth-child(2) { grid-column: span 5; --mini-w: 150px; }
   .steps.with-outcomes article:nth-child(3) { grid-column: span 3; --mini-w: 104px; }
   .steps.with-outcomes article:nth-child(4) { grid-column: span 4; --mini-w: 120px; }
@@ -744,7 +745,7 @@ details {
     padding: 18px 20px;
   }
 
-  .steps.with-outcomes article:nth-child(1) { --mini-w: 172px; }
+  .steps.with-outcomes article:nth-child(1) { --mini-w: 196px; }
   .steps.with-outcomes article:nth-child(2) { --mini-w: 126px; }
   .steps.with-outcomes article:nth-child(3) { --mini-w: 90px; }
   .steps.with-outcomes article:nth-child(4) { --mini-w: 104px; }

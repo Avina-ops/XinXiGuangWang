@@ -7,6 +7,7 @@ import { plans } from "../../data/plans";
 import { combinations } from "../../data/combinations";
 import { banners, benefits, presentations, journeys, editions, faq } from "./content";
 import HeroPrism from "../Home/HeroPrism.vue";
+import ProductPreview from "./ProductPreview.vue";
 import AiPreview from "../AiPreview.vue";
 import Contact from "../Contact/index.vue";
 import CarouselDots from "../../layout/CarouselDots.vue";
@@ -16,6 +17,16 @@ import { useCarousel } from "../../layout/useCarousel";
 const route = useRoute();
 const { slide, progress, paused } = useCarousel(banners);
 const banner = computed(() => banners[slide.value]);
+let startTouch;
+function swipe(event) {
+  if (!startTouch) return;
+  const dx = event.changedTouches[0].clientX - startTouch.clientX;
+  const dy = event.changedTouches[0].clientY - startTouch.clientY;
+  startTouch = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    slide.value = (slide.value + (dx < 0 ? 1 : -1) + banners.length) % banners.length;
+  }
+}
 const nav = [
   ["product-guide","产品全景"], ["product-features","产品功能"], ["product-combinations","产品组合"],
   ["sku","服务版本"], ["product-faq","常见问题"]
@@ -64,7 +75,9 @@ const comparisons = [
 
 <template>
   <div class="products-page">
-    <section class="product-hero" :style="{ '--wash': banner[6] }" aria-roledescription="轮播" aria-label="产品与服务">
+    <section class="product-hero" :style="{ '--wash': banner[6] }" aria-roledescription="轮播" aria-label="产品与服务"
+      @touchstart.passive="startTouch = $event.touches.length === 1 ? $event.touches[0] : null"
+      @touchend="swipe" @touchcancel="startTouch = null">
       <div class="wrap hero-grid">
         <div class="pitch" :key="banner[0]">
           <h1>{{ banner[0] }}<br>{{ banner[1] }}</h1>
@@ -114,7 +127,8 @@ const comparisons = [
               <button class="secondary" @click="consult('quote',product.name)">咨询产品价格</button>
             </div>
           </div>
-          <AiPreview :item="preview"/>
+          <ProductPreview v-if="preview.rows || product.icon === '01'" :product="product" :preview="preview"/>
+          <AiPreview v-else :item="preview"/>
         </article>
       </div>
     </section>

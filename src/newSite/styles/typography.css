@@ -1,5 +1,11 @@
 /* 首页与 GEO 轮播保留独立字号。 */
 #site-content {
+  --app-hero-title: clamp(28px, 3.24vw, 46px);
+  --app-hero-line: 1.4;
+  --app-hero-tracking: -0.035em;
+  --app-hero-style: italic;
+  --app-hero-copy: 18px;
+  --app-hero-leading: 1.7;
   --eyebrow-size: clamp(15px, 1.35vw, 19px);
   --page-title-size: clamp(22px, 3vw, 32px);
   --heading-size: clamp(20px, 2.2vw, 24px);
