@@ -5,7 +5,7 @@ import { CircleCheckFilled, Right, Close } from "@element-plus/icons-vue";
 import { clouds, productsById } from "../../data/products";
 import { plans } from "../../data/plans";
 import { combinations } from "../../data/combinations";
-import { banners, benefits, presentations, journeys, editions, faq } from "./content";
+import { banners, benefits, presentations, editions, faq } from "./content";
 import HeroPrism from "../Home/HeroPrism.vue";
 import ProductPreview from "./ProductPreview.vue";
 import AiPreview from "../AiPreview.vue";
@@ -41,7 +41,7 @@ const preview = computed(() => {
   return { title: product.value.position, type, badge, value, rows };
 });
 const combo = ref(0);
-const journey = computed(() => journeys[combo.value]);
+const journey = computed(() => combinations[combo.value]);
 const current = ref(nav[0][0]);
 const navEl = ref(null);
 function updateNav() {
@@ -137,15 +137,15 @@ const comparisons = [
       <h2>多款产品协同使用，减少跨环节重复工作</h2>
       <p>从新品上市到海外市场拓展，根据实际工作流程组合产品，让市场、内容与销售团队更顺畅地协作。</p>
       <div class="tabs combo-tabs" role="group" aria-label="应用场景">
-        <button v-for="([name],i) in journeys" :key="name" :aria-pressed="i===combo" @click="combo=i">{{ name }}</button>
+        <button v-for="({title:name},i) in combinations" :key="name" :aria-pressed="i===combo" @click="combo=i">{{ name }}</button>
       </div>
       <article class="journey" :key="combo" aria-live="polite">
-        <h3>{{ journey[1] }}</h3><p>{{ journey[2] }}</p>
-        <ol><li v-for="(step,i) in journey[3].split(' ')" :key="step"><b>0{{ i+1 }}</b>{{ step }}<Right v-if="i<3"/></li></ol>
+        <h3>{{ journey.headline }}</h3><p>{{ journey.desc }}</p>
+        <ol><li v-for="(step,i) in journey.steps" :key="step"><b>0{{ i+1 }}</b>{{ step }}<Right v-if="i<3"/></li></ol>
         <div class="bundle">
-          <RouterLink v-for="item in combinations[combo].products" :key="item.icon" :to="'#product-'+item.icon" @click="product=item"><component :is="presentations[item.icon][0]"/>{{ item.name }}</RouterLink>
+          <RouterLink v-for="item in journey.products" :key="item.icon" :to="'#product-'+item.icon" @click="product=item"><component :is="presentations[item.icon][0]"/>{{ item.name }}</RouterLink>
         </div>
-        <button class="text-link" @click="consult('quote',combinations[combo].title+'组合')">咨询产品组合 →</button>
+        <button class="text-link" @click="consult('quote',journey.title+'组合')">咨询产品组合 →</button>
       </article>
     </section>
 
