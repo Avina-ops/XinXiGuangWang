@@ -3,6 +3,7 @@
     <div class="sky">
       <div class="bound lead">
         <div>
+          <b class="kicker">GEO 智能营销</b>
           <h1>{{ current[0] }}<br />{{ current[1] }}</h1>
           <p>{{ current[2] }}</p>
           <RouterLink v-if="slide === 0" class="primary" :to="audit"

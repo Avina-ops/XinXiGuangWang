@@ -103,6 +103,13 @@ button {
   position: relative;
 }
 
+.lead .kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 17px;
+  color: #1464d5;
+}
+
 .lead p {
   max-width: 550px;
   margin: 20px 0 32px;
