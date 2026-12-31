@@ -42,7 +42,10 @@
                       </svg>
                       <small v-if="desc">{{ desc }}</small>
                     </RouterLink>
-                    <span v-else aria-disabled="true" title="暂未开放">{{ label }}</span>
+                    <span v-else aria-disabled="true" title="暂未开放">
+                      {{ label }}
+                      <small v-if="desc">{{ desc }}</small>
+                    </span>
                   </template>
                 </div>
               </div>
@@ -85,6 +88,7 @@ import { Compass } from "@element-plus/icons-vue";
 import { isGeoPage } from "../data/geoNavigation";
 
 import { aiApps } from "../data/aiApps";
+import { clouds } from "../data/products";
 
 // 下拉菜单中「推荐」标识的火焰图标路径
 const flameOuter = "M12 22c4 0 6.5-2.6 6.5-6.2 0-2.6-1.5-4.8-3-6.4-.3 1.8-1.3 2.9-2.5 3.3.3-3-1.2-6.1-4.2-8.7-.2 3.4-2 5.5-3.1 7.5-.5.9-.7 1.9-.7 3 0 3.6 2.5 7.5 7 7.5Z";
@@ -103,6 +107,14 @@ const links = [
   ["关于新熙", "/about.html"]
 ].map(([label, to]) => ({ label, to }));
 const menus = {
+  "/products.html": clouds.map(group => ({
+    title: group.label.split(" · ")[1],
+    items: group.products.map(product => [
+      product.icon === "07" ? "GEO 智能营销" : product.name,
+      null,
+      product.position
+    ])
+  })),
   ai: [
     {
       title: "",
@@ -642,10 +654,16 @@ button.workspace-login:focus-visible {
     margin-bottom: 8px;
   }
 
-  .corporate .flyout a {
+  .corporate .flyout a,
+  .corporate .flyout [aria-disabled] {
     display: block;
     padding: 7px 0;
     font-size: 14px;
+  }
+
+  .corporate .flyout [aria-disabled] {
+    color: #19243a;
+    cursor: default;
   }
 
   .flyout small {
