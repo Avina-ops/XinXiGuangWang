@@ -680,11 +680,11 @@ details {
   }
   .steps.with-outcomes article:nth-child(3) {
     grid-column: span 3;
-    --mini-w: 104px;
+    --mini-w: 138px;
   }
   .steps.with-outcomes article:nth-child(4) {
     grid-column: span 4;
-    --mini-w: 120px;
+    --mini-w: 150px;
   }
   .steps.with-outcomes article:nth-child(5) {
     grid-column: span 5;
@@ -777,10 +777,10 @@ details {
     --mini-w: 126px;
   }
   .steps.with-outcomes article:nth-child(3) {
-    --mini-w: 90px;
+    --mini-w: 114px;
   }
   .steps.with-outcomes article:nth-child(4) {
-    --mini-w: 104px;
+    --mini-w: 126px;
   }
   .steps.with-outcomes article:nth-child(5) {
     --mini-w: 124px;
@@ -794,6 +794,23 @@ details {
 small {
   color: #1464d5;
   font-weight: bold;
+}
+
+/* 04 多渠道传播：卡片左下角补充渠道示例 */
+.step-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.step-channels span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffffffd9;
+  color: #1464d5;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .step-head {
