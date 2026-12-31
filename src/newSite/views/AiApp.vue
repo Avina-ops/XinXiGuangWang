@@ -69,6 +69,11 @@ const demo = computed(() => ({
     linear-gradient(115deg, #f7faff, #eef6ff 56%, var(--tint));
 }
 
+.ai-hero {
+  /* 首屏高度由 .stage 决定，去掉全局 section 的上下留白 */
+  padding-block: 0;
+}
+
 .stage {
   width: min(var(--site-content-max), 92%);
   margin: auto;

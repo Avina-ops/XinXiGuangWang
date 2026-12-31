@@ -2,7 +2,7 @@
   <div class="suite">
     <div class="hero-inner">
       <div class="pitch" :key="current.id">
-        <b>{{ current.label }}解决方案</b>
+        <b>{{ kicker }}</b>
         <h1>
           {{ current.head }}<br /><span>{{ current.benefit }}</span>
         </h1>
@@ -17,14 +17,7 @@
             {{ item.name }}
           </button>
         </div>
-        <RouterLink
-          class="consult"
-          :to="{
-            path: '/contact.html',
-            query: { topic: 'solutions', solution: current.id },
-            hash: '#book',
-          }"
-        >
+        <RouterLink class="consult" :to="consultTo">
           咨询{{ current.short }}方案
         </RouterLink>
       </div>
@@ -52,10 +45,10 @@
     </div>
     <div class="suite-tabs">
       <button
-        v-for="(s, i) in suites"
+        v-for="(s, i) in solutions"
         :key="s.id"
-        :aria-pressed="slide === i"
-        @click="choose(i)"
+        :aria-pressed="slide === i + 1"
+        @click="choose(i + 1)"
       >
         <strong>{{ s.label }}</strong><span>{{ s.summary }}</span>
       </button>
@@ -73,7 +66,37 @@ import { scenes } from "./scenes";
 
 const emit = defineEmits(["select"]);
 const route = useRoute();
+// 首屏先展示解决方案总览，再轮播三个行业方案
+const overview = {
+  id: "overview",
+  label: "行业解决方案",
+  short: "行业",
+  visual: "overview",
+  head: "把产品能力",
+  benefit: "组合成可落地的行业方案",
+  summary: "行业场景与方案总览",
+  copy: "围绕制造、零售、政企等重点行业的客户决策场景，组合获客、内容与经营能力，形成可落地的营销方案。",
+  abilities: [
+    {
+      name: "行业洞察",
+      solution:
+        "梳理目标行业的客户决策路径与竞争格局，确定优先投入的内容与渠道。",
+      flow: ["客户路径", "竞争格局", "优先渠道"],
+    },
+    {
+      name: "方案组合",
+      solution: "按行业需求组合全域获客云、可信内容工场与数智经营云的能力。",
+      flow: ["获客", "内容", "经营"],
+    },
+    {
+      name: "分阶段落地",
+      solution: "从内容建设到渠道分发，再按效果复测持续调整。",
+      flow: ["内容建设", "渠道分发", "效果复测"],
+    },
+  ],
+};
 const suites = [
+  overview,
   {
     id: "operator",
     label: "通信运营商",
@@ -117,6 +140,20 @@ const suites = [
 
 const { slide, paused, progress } = useCarousel(suites, 8000);
 const current = computed(() => suites[slide.value]);
+const solutions = suites.slice(1);
+const kicker = computed(() =>
+  current.value.id === "overview"
+    ? "新熙解决方案"
+    : current.value.label + "解决方案",
+);
+const consultTo = computed(() => ({
+  path: "/contact.html",
+  query:
+    current.value.id === "overview"
+      ? { topic: "solutions" }
+      : { topic: "solutions", solution: current.value.id },
+  hash: "#book",
+}));
 const selected = ref(null);
 
 const ability = computed(() => current.value.abilities[selected.value]);
@@ -146,6 +183,11 @@ watch(
   { immediate: true },
 );
 const metrics = {
+  overview: [
+    ["覆盖行业", "7 大"],
+    ["标准方案", "12+ 套"],
+    ["客户实践", "30+ 家"],
+  ],
   operator: [
     ["本月服务客户", "128 家"],
     ["账单已核对", "126 家"],
