@@ -1,5 +1,5 @@
 <template>
-  <PageBanner id="audit-intro" :label="content.label" :title="content.title" :intro="content.intro">
+  <PageBanner v-if="!embedded" id="audit-intro" :label="content.label" :title="content.title" :intro="content.intro">
     <template v-if="content.showGeneralBanner" #headline>携手同行<br />探索增长新可能</template>
     <div class="banner-actions">
       <RouterLink class="btn btn-primary btn-lg" :to="bookLink">{{ content.action }}
@@ -10,10 +10,10 @@
     </div>
   </PageBanner>
 
-  <section id="book" class="section section-white contact-section audit-book">
+  <section id="book" class="section section-white contact-section audit-book" :class="{ embedded }">
     <div class="container contact-grid split-layout">
       <!-- 预约表单 -->
-      <form class="contact-card reveal" @submit.prevent="submit">
+      <form class="contact-card" :class="{ reveal: !productRequest }" @submit.prevent="submit">
         <div class="sec-tag">{{ formTag }}</div>
         <h2 class="sec-title">{{ content.formTitle }}</h2>
         <div class="heading-rule" aria-hidden="true"></div>
@@ -75,7 +75,8 @@
       </form>
 
       <!-- 联系信息 + 预约价值 -->
-      <aside class="contact-aside">
+      <slot v-if="embedded" />
+      <aside v-else class="contact-aside">
         <div class="contact-info reveal">
           <h3>联系信息</h3>
           <div v-for="item in contactInfo" :key="item.label" class="contact-row">
@@ -107,7 +108,7 @@
       </aside>
     </div>
   </section>
-  <section id="audit-contact">
+  <section v-if="!embedded" id="audit-contact">
     <div class="audit-help reveal">
       <div class="sec-tag">CONTACT US</div>
       <h2>与顾问沟通</h2>
@@ -133,17 +134,9 @@ import { plans } from "../../data/plans";
 import PageBanner from "../../layout/PageBanner.vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 
-const industries = [
-  "制造业",
-  "工业制造",
-  "消费零售",
-  "医疗健康",
-  "教育培训",
-  "本地生活",
-  "企业服务",
-  "政企 / 央国企",
-  "其他",
-];
+import { sectors } from "../../data/industrySolutions";
+
+const industries = ["制造业", ...sectors.map(item => item.name), "政企 / 央国企", "其他"];
 const solutionNames = new Map([
   ["global", "中国制造全球出海"],
   ["operator", "通信运营商 AI 经营"],
@@ -152,10 +145,12 @@ const solutionNames = new Map([
 const route = useRoute();
 // 表单接口前缀由 .env.development / .env.production 的 VITE_API_BASE 提供
 const API_BASE = import.meta.env.VITE_API_BASE || "/api";
-const content = getContactContent(route.query);
+const props = defineProps({ embedded: Boolean, productRequest: Object });
+const query = props.productRequest ?? route.query;
+const content = getContactContent(props.embedded && !props.productRequest ? { topic: "geo" } : query);
 const { inquiryTopic, formTag, sentText, materials, steps } = content;
 const isCareer = inquiryTopic === "career";
-const isTech = route.query.topic === "technology";
+const isTech = query.topic === "technology";
 const interests = content.options ?? [
   ...plans.map((plan) => plan.name),
   "全域获客云",
@@ -198,30 +193,22 @@ const contactInfo = [
   },
 ];
 
-const industry = ref(
-  new Map([
-    ["manufacturing", "工业制造"],
-    ["retail", "消费零售"],
-    ["healthcare", "医疗健康"],
-    ["education", "教育培训"],
-    ["local", "本地生活"],
-    ["business", "企业服务"],
-    ["other", "其他"],
-  ]).get(route.query.sector) ?? "",
-);
-const isGeo = route.query.topic === "geo";
-const isGeoPlan = route.query.topic === "geo-plan";
-const isSolution = route.query.topic === "solutions";
+const industry = ref(query.sector === "other"
+  ? "其他"
+  : sectors.find(item => item.id === query.sector)?.name ?? "");
+const isGeo = (props.embedded && !props.productRequest) || query.topic === "geo";
+const isGeoPlan = !props.embedded && query.topic === "geo-plan";
+const isSolution = query.topic === "solutions";
 const submitLabel = content.submit + " →";
-const bookLink = { path: route.path, query: route.query, hash: "#book" };
-const solution = solutionNames.get(route.query.solution);
-const requested = interests.includes(route.query.interest)
-  ? route.query.interest
+const bookLink = { path: route.path, query: query, hash: "#book" };
+const solution = solutionNames.get(query.solution);
+const requested = interests.includes(query.interest)
+  ? query.interest
   : "";
 const interest = ref(
   isGeo || isGeoPlan
     ? "全栈 GEO 智擎"
-    : (plans.find((plan) => plan.id === route.query.plan)?.name ??
+    : (plans.find((plan) => plan.id === query.plan)?.name ??
       (isTech ? requested : (solution ?? requested))),
 );
 const sector = new Map([
@@ -231,12 +218,12 @@ const sector = new Map([
   ["ecommerce", "跨境电商"],
   ["professional", "专业服务"],
   ["enterprise", "大型企业"],
-]).get(route.query.industry);
+]).get(query.industry);
 const market = new Map([
   ["domestic", "国内市场"],
   ["global", "海外市场"],
-]).get(route.query.market);
-const project = route.query.project;
+]).get(query.market);
+const project = query.project;
 const initialMessage = isGeo
   ? ""
   : [
@@ -249,15 +236,16 @@ const initialMessage = isGeo
     .join("\n");
 const status = ref("");
 const excess = ref(0);
-const geoDemo = requested === "全栈 GEO 智擎" && route.query.intent === "demo";
+const geoDemo = requested === "全栈 GEO 智擎" && query.intent === "demo";
 const includeContact =
+  props.productRequest ||
   inquiryTopic ||
   isGeo ||
   isGeoPlan ||
   geoDemo ||
   isSolution ||
   isTech ||
-  route.query.intent === "demo";
+  query.intent === "demo";
 
 async function submit(event) {
   if (status.value === "sending") return;
@@ -266,8 +254,9 @@ async function submit(event) {
   const message = [
     includeContact && data.company && "公司名称：" + data.company,
     includeContact && data.email && "电子邮箱：" + data.email,
+    props.productRequest && query.intent === "quote" && "获取产品报价",
     isTech && "预约技术交流",
-    !geoDemo && route.query.intent === "demo" && "预约产品演示",
+    !geoDemo && query.intent === "demo" && "预约产品演示",
     isGeo && "申请 GEO 诊断",
     isGeoPlan && "咨询 GEO 营销方案",
     geoDemo && "预约 GEO 平台演示",
@@ -743,4 +732,7 @@ async function submit(event) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+#book.audit-book.embedded { min-height: auto; padding: 72px 0; }
+.embedded .contact-grid { width: min(1180px, 92%); grid-template-columns: 2fr 3fr; align-items: center; }
+.embedded .contact-card { order: 1; }
 </style>

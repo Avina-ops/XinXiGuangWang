@@ -1,237 +1,140 @@
-<template>
-  <PageBanner id="tech-hero" class="tech-banner" label="TECHNOLOGY ARCHITECTURE" title="技术架构"
-    intro="融合企业知识、AI 模型与业务系统，通过智能编排与全流程治理，让多个智能体协同执行复杂任务，关键决策由人把关。">
-    <template #headline>Agentic OS<br>让 AI 深入企业核心业务</template>
-    <template #backdrop>
-      <svg class="tech-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <g id="tech-corner">
-            <path d="M0 232h62l96-96h127l36-36h187M0 246h70l96-96h72M0 175h42l70-70h96" />
-            <path d="M13 360V282l110-110h70M342 0v61l-24 24H150" opacity=".5" />
-            <g fill="#84deff" stroke="none">
-              <circle cx="238" cy="150" r="3" />
-              <circle cx="285" cy="136" r="3" />
-              <circle cx="42" cy="175" r="2" />
-              <circle cx="508" cy="100" r="2" />
-            </g>
-            <path d="M228 105h48m5 0h6m6 0h6M94 204v12m-6-6h12" stroke-width="2" />
-          </g>
-        </defs>
-        <g fill="none" stroke="#57afff" stroke-opacity=".42">
-          <use href="#tech-corner" />
-          <use href="#tech-corner" transform="translate(1440 0) scale(-1 1)" />
-          <use href="#tech-corner" transform="translate(0 800) scale(1 -1)" />
-          <use href="#tech-corner" transform="translate(1440 800) scale(-1 -1)" />
-        </g>
-      </svg>
-    </template>
-    <div class="banner-actions">
-      <RouterLink class="btn btn-lg btn-primary" to="#technology">探索技术架构</RouterLink>
-      <RouterLink class="btn btn-lg btn-outline-light" to="/contact.html?topic=technology#book">预约技术交流</RouterLink>
-    </div>
-  </PageBanner>
-
-  <ArchitectureBlock tag="PLATFORM ARCHITECTURE" title="六层技术架构，" hl="构建企业智能化基石"
-    desc="以模块化、开放式的技术架构，连接底层基础设施、企业知识与智能应用，为多模型协同、业务系统集成及企业级智能化应用提供统一的技术支撑。" mech-tag="CORE TECHNOLOGIES"
-    mech-title="六大核心技术，" mech-hl="驱动智能体高效协同"
-    mech-desc="融合上下文工程、知识增强、多智能体协同与开放系统集成技术，让 AI 理解企业知识、遵循业务规则，并在复杂业务场景中协同执行任务。" />
-
-  <section class="section section-dark grid-bg-dark">
-    <div class="tech-horizon" aria-hidden="true"></div>
-    <div class="container">
-      <div class="sec-head center reveal">
-        <div class="sec-tag cyan">DEPLOYMENT &amp; OPERATIONS</div>
-        <h2 class="sec-title">灵活部署，稳定运行，<span class="hl">持续演进</span></h2>
-        <div class="heading-rule" aria-hidden="true"></div>
-        <p class="sec-desc">根据企业现有系统、数据管理要求与业务负载，评估适合的部署模式。具体部署方式与服务范围以项目方案为准。</p>
-      </div>
-      <div class="strength-grid deployments reveal" role="group" aria-label="部署模式">
-        <article v-for="mode in deployments" :key="mode.title" class="strength">
-          <small lang="en">{{ mode.en }}</small>
-          <h3>{{ mode.title }}</h3>
-          <p>{{ mode.text }}</p>
-        </article>
-      </div>
-      <div class="strength-grid operations reveal" role="group" aria-label="运行保障">
-        <article v-for="item in strengths" :key="item.title" class="strength">
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <PageClosing>
-    <PageContact eyebrow="TECHNICAL CONSULTATION" title="携手探索企业智能化新可能"
-      desc="围绕企业知识管理、智能体应用、系统集成与部署需求，与专业技术团队深入交流，共同规划适合企业发展的智能化实施路径。" primary-text="预约技术交流"
-      primary-to="/contact.html?topic=technology#book" secondary-text="查看行业解决方案" secondary-to="/solutions.html" />
-  </PageClosing>
-</template>
-
 <script setup>
-import PageBanner from "../../layout/PageBanner.vue";
-import PageClosing from "../../layout/PageClosing.vue";
-import PageContact from "../../layout/PageContact.vue";
-import ArchitectureBlock from "../../layout/ArchitectureBlock.vue";
-import "./horizon.css";
+import { ref } from "vue";
+import { useRoute } from "vue-router";
+import { Connection, Files, Cpu, SetUp, Coin, Grid, Lock, Monitor, DocumentChecked,
+  Wallet, Refresh, FolderOpened, Cloudy, OfficeBuilding, ScaleToOriginal, Service,
+  CircleCheckFilled, Link, ChatDotRound, User, Finished } from "@element-plus/icons-vue";
+import { layers } from "../../data/architecture";
+import SiteFooter from "../../layout/SiteFooter.vue";
+import PlatformArt from "./PlatformArt.vue";
 
-const deployments = [
-  { title: "云端订阅", en: "SaaS", text: "通过云端订阅使用标准应用，适合希望快速启动业务、减少基础设施维护投入的团队。" },
-  { title: "专属云部署", en: "VIRTUAL PRIVATE CLOUD", text: "在专属虚拟私有云（VPC）中配置网络与访问权限，适合有环境隔离和系统集成需求的企业。" },
-  { title: "私有化部署", en: "PRIVATE DEPLOYMENT", text: "依托企业现有基础设施部署应用，适合对数据存放、内网接入和自主运维有明确要求的机构。" },
+const route = useRoute();
+const consultation = "/contact.html?topic=technology#book";
+const layer = ref(0);
+const layerIcons = [Grid, SetUp, Cpu, Coin, Connection, Monitor];
+const tab = ref(0);
+const capabilities = [
+  ["上下文工程", "减少反复沟通，让 AI 理解业务需求", "结合历史对话、客户资料与当前任务，保留关键背景和业务要求，减少重复输入与信息遗漏。", ChatDotRound, ["历史沟通", "客户资料", "业务规则"], "已关联"],
+  ["知识增强", "让每一次回答都有据可查", "通过检索增强生成技术（RAG），从授权知识库中查找相关资料，在回答中标注出处，方便员工核对原文。", Files, ["规格书", "产品手册", "技术说明"], "引用来源 3"],
+  ["技能复用", "一次配置，多个业务场景灵活复用", "把资料核验、数据分析等常用操作封装成标准技能，供不同团队按需调用，减少重复开发和维护工作。", Grid, ["市场策划", "内容审核", "客户服务"], "技能已调用"],
+  ["智能体协同", "复杂任务，多位 AI 助手分工完成", "根据业务目标拆解任务，安排不同智能体的执行顺序，共享必要信息并汇总结果，减少跨环节的人工交接。", Connection, ["调研", "分析", "撰写", "复核"], "4/4 已完成"],
+  ["系统互联", "连接现有业务系统，减少重复录入", "通过标准 API 接口与开放协议，在授权范围内连接企业系统，支持跨系统查询、数据同步和业务操作。", Link, ["CRM", "ERP", "OA"], "同步完成"],
+  ["人机协同", "常规任务自动执行，关键决策由人把关", "在内容发布和重要业务操作前设置人工确认节点，审核人员可修改内容或退回任务，降低误操作风险。", User, ["待审核", "修改", "确认执行"], "审核通过"]
 ];
-
-const strengths = [
-  { title: "开放集成", text: "通过标准接口连接企业现有的 CRM、ERP 与 OA 系统，按授权范围共享数据与调用服务。" },
-  { title: "运行监测", text: "关注系统运行状态，结合异常告警与任务恢复机制，及时定位问题，降低业务中断风险。" },
-  { title: "弹性扩展", text: "根据业务规模和应用负载，灵活配置模型、算力及系统资源，适应业务高峰与长期增长。" },
-  { title: "持续运维", text: "结合版本管理、运行反馈与技术支持，持续改进系统配置与应用表现。" },
+const governance = [
+  ["security", Lock, "精细管理数据访问权限", "按部门、岗位与业务角色设置访问范围，保护企业资料和客户信息。", "管理员", "仅查看", "#2476ec"],
+  ["observability", Monitor, "快速定位任务异常", "追踪模型调用和任务执行过程，定位出错环节及发生时间。", "运行监测", "异常定位", "#009d99"],
+  ["quality", DocumentChecked, "持续把控 AI 输出质量", "结合质量评测与人工复核，识别回答偏差和任务执行问题。", "评测结果", "已复核", "#8054dc"],
+  ["cost", Wallet, "掌握每一笔 AI 使用成本", "按模型、应用和任务统计用量与费用，为预算分配提供依据。", "本月用量", "费用分布", "#e88727"],
+  ["devops", Refresh, "智能体版本有序管理", "统一管理测试、发布与版本更新，降低应用调整带来的运行风险。", "V1.0", "V1.1 已发布", "#5363d8"],
+  ["data", FolderOpened, "企业知识及时更新", "记录资料来源、版本与更新状态，减少过时信息对业务判断的影响。", "知识库", "最新版本", "#18996b"]
+];
+const deployments = [
+  [Cloudy, "云端订阅", "快速启用，减少运维投入", "直接使用云端标准应用，省去服务器采购和环境搭建，适合希望快速启动业务的团队。", "#247bfa"],
+  [Lock, "专属云部署", "独立运行环境，灵活配置资源", "在虚拟私有云（VPC）中配置网络、计算资源和访问权限，适合有环境隔离及系统集成需求的企业。", "#7855ec"],
+  [OfficeBuilding, "私有化部署", "自主掌握数据与运行环境", "依托企业现有基础设施部署应用，适合对内网接入、数据存放和自主运维有明确要求的机构。", "#0799ae"]
+];
+const support = [
+  [ScaleToOriginal, "弹性扩展", "根据业务高峰与应用负载调整计算资源。"],
+  [Refresh, "任务恢复", "支持恢复异常中断的任务，减少重复操作。"],
+  [Service, "持续运维", "结合版本更新与运行反馈，提供技术支持。"]
 ];
 </script>
 
-<style scoped>
-.tech-banner :deep(.page-banner-title) {
-  font-size: clamp(26px, 4vw, 60px);
-  line-height: 1.3;
-}
+<template>
+  <div class="tech-page">
+    <section id="tech-hero" class="tech-intro">
+      <div class="wrap split">
+        <div>
+          <h1><span>Agentic OS</span>让 AI 深入企业核心业务</h1>
+          <p>统一接入大模型、企业知识与业务系统，通过多智能体协同与灵活的流程编排，让 AI 参与企业日常工作，减少重复操作，提升业务执行效率。</p>
+          <RouterLink class="action" to="#technology">了解平台架构</RouterLink>
+          <RouterLink class="action outline" :to="consultation">预约技术交流</RouterLink>
+        </div>
+        <PlatformArt />
+      </div>
+    </section>
+    <section id="technology" class="wrap">
+      <h2>一套技术平台，支撑企业多元业务</h2>
+      <p>六层架构统一管理模型、数据与应用资源，让获客、内容创作和客户经营共用技术能力，减少重复建设。</p>
+      <div class="architecture">
+        <aside>安全治理</aside>
+        <div>
+          <button v-for="(row,i) in layers" :key="row.en" :aria-pressed="layer===i" @mouseenter="layer=i" @focus="layer=i" @click="layer=i">
+            <strong><component :is="layerIcons[i]"/>{{ row.title }}</strong>
+            <span v-for="item in (i ? row.items : row.items.slice(0,3))" :key="item">{{ item }}</span>
+          </button>
+        </div>
+        <aside>运行管理</aside>
+      </div>
+      <p class="explain" aria-live="polite">{{ layers[layer].role }}</p>
+    </section>
+    <section id="engineering" class="tint">
+      <div class="wrap">
+        <h2>六大核心技术，让 AI 更懂业务、更善执行</h2>
+        <p>从理解需求、调用知识到完成任务，让 AI 遵循企业的业务规则和工作流程。</p>
+        <div class="tabs" role="group" aria-label="核心技术">
+          <button v-for="([label],i) in capabilities" :key="label" :aria-pressed="tab===i" @click="tab=i">{{ label }}</button>
+        </div>
+        <div class="demo split" :key="tab" aria-live="polite">
+          <div><h3>{{ capabilities[tab][1] }}</h3><p>{{ capabilities[tab][2] }}</p></div>
+          <div class="diagram" :class="'mode-'+tab" aria-label="运行结果示例">
+            <div class="hub"><component :is="capabilities[tab][3]"/></div>
+            <div class="nodes">
+              <span v-for="(item,i) in capabilities[tab][4]" :key="item"><Files v-if="tab===1"/><Grid v-if="tab===2"/><CircleCheckFilled v-if="tab===3"/><Monitor v-if="tab===4"/>{{ item }}<sup v-if="tab===1">[{{ i+1 }}]</sup></span>
+            </div>
+            <small><CircleCheckFilled/>{{ capabilities[tab][5] }}</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="governance" class="wrap">
+      <h2>数据更安全，运行可追溯，成本看得清</h2>
+      <p>从访问权限到模型用量，统一管理 AI 应用的运行过程与资源投入。</p>
+      <div class="cards">
+        <article v-for="[key,icon,title,desc,a,b,color] in governance" :key="key" :class="[key,{highlight:route.query.governance===key}]" :style="{'--tone':color}">
+          <div><h3>{{ title }}</h3><p>{{ desc }}</p></div>
+          <div class="sample">
+            <small><component :is="icon"/>{{ a }}</small>
+            <svg v-if="key==='observability'" viewBox="0 0 260 58" aria-hidden="true">
+              <path d="M0 46H40L51 32 69 42 95 38 117 43 144 9 158 40 190 31 206 40 260 36" stroke="currentColor" stroke-width="3" fill="none"/>
+              <circle cx="144" cy="9" r="6" fill="#ff8051"/>
+            </svg>
+            <div v-else-if="key==='cost'" class="bars"><i v-for="h in [32,57,45,70,50,85,68,100]" :key="h" :style="{height:h+'%'}"/></div>
+            <div v-else-if="key==='quality'" class="ring"><Finished/></div>
+            <div v-else-if="key==='devops'" class="versions">● ─── ● ─── ●</div>
+            <div v-else class="lines"><i/><i/></div>
+            <b><CircleCheckFilled/>{{ b }}</b>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="tint" id="deployment">
+      <div class="wrap">
+        <h2>三种部署方式，适配不同企业需求</h2>
+        <p>根据业务规模、数据管理要求与现有 IT 环境，选择合适的部署方案。</p>
+        <div class="three">
+          <article v-for="[icon,title,value,desc,color] in deployments" :key="title" :style="{'--tone':color}">
+            <div class="platform"><component :is="icon"/></div>
+            <h3>{{ title }}</h3><strong>{{ value }}</strong><p>{{ desc }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap support">
+      <h2>从上线到日常运维，保障业务稳定运行</h2>
+      <div class="three">
+        <div v-for="[icon,title,desc] in support" :key="title"><component :is="icon"/><h3>{{ title }}</h3><p>{{ desc }}</p></div>
+      </div>
+    </section>
+    <section id="contact">
+      <h2>选择适合您企业的 AI 技术方案</h2>
+      <p>与技术团队交流智能体应用、企业知识库、系统对接和部署需求。</p>
+      <RouterLink class="action" :to="consultation">预约技术交流</RouterLink>
+      <RouterLink class="action outline" :to="{path:'/contact.html',query:{topic:'technology',interest:'私有化部署'},hash:'#book'}">咨询部署方案</RouterLink>
+    </section>
+  </div>
+  <SiteFooter/>
+</template>
 
-.tech-banner {
-  background: linear-gradient(90deg, #090f20e6, #090f2077 50%, transparent),
-    var(--hero-image) center / cover no-repeat #0c1730;
-}
-
-.tech-traces,
-.tech-banner::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .5;
-}
-
-.tech-banner::before {
-  content: "";
-  background:
-    radial-gradient(circle, #96eaff 1px, transparent 1.6px) 0 0 / 139px 113px,
-    radial-gradient(circle, #77adff 1px, transparent 1.5px) 29px 37px / 91px 87px,
-    radial-gradient(circle, #60adff66 1px, transparent 1.3px) 0 0 / 22px 22px;
-  mask-image: radial-gradient(ellipse, transparent 45%, #000 95%);
-}
-
-@media (min-width: 801px) {
-  .tech-banner :deep(.container) {
-    display: grid;
-    grid-template-columns: 56%;
-    grid-template-rows: repeat(5, auto);
-  }
-
-  .tech-banner :deep(.page-banner-tag) {
-    align-self: end;
-  }
-}
-
-@media (max-width: 800px) {
-  .tech-traces {
-    opacity: .24;
-  }
-
-  .tech-banner {
-    background-image: linear-gradient(#0c173066, #0c173099), var(--hero-image);
-    padding-bottom: 24px;
-  }
-}
-
-.strength-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 36px);
-  margin-top: clamp(20px, 3.5dvh, 42px);
-  text-align: center;
-  background: radial-gradient(ellipse 55% 48% at center, #287eff36, transparent);
-}
-
-.deployments {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.deployments small {
-  display: block;
-  margin-bottom: 6px;
-  font: 600 13px/1.4 var(--font-en);
-  letter-spacing: .1em;
-  color: #efc982;
-}
-
-.operations {
-  background: none;
-}
-
-.operations .strength::before {
-  display: none;
-}
-
-.operations .strength h3 {
-  font-size: clamp(19px, 1.55vw, 25px);
-}
-
-.strength {
-  position: relative;
-  padding: clamp(16px, 2.6dvh, 32px) 4%;
-}
-
-.strength::before,
-.strength::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-
-.strength::before {
-  inset: 0 10% auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #a4e4ff, transparent);
-}
-
-.strength::after {
-  inset: auto 0 0;
-  height: 4px;
-  background: radial-gradient(circle, #9adaff 1px, transparent 2px) center / 10px 4px;
-  filter: drop-shadow(0 0 4px #328aff);
-  mask-image: linear-gradient(90deg, transparent, black, transparent);
-}
-
-.strength h3 {
-  color: #c7edff;
-  text-shadow: 0 0 28px #318aff66;
-  font-size: clamp(24px, 2.3vw, 38px);
-  line-height: 1.3;
-  margin: 0 0 10px;
-}
-
-.strength p {
-  margin: 0 auto;
-  max-width: 21em;
-  color: #dbebff;
-  font-size: clamp(15px, 1vw, 17px);
-  line-height: 1.85;
-  text-wrap: pretty;
-}
-
-@media (max-width: 900px) {
-  .deployments {
-    grid-template-columns: 1fr;
-  }
-
-  .operations {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 540px) {
-  .strength-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+<style scoped src="./technology.css"></style>

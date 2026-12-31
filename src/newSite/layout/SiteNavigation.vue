@@ -26,7 +26,7 @@
                   <template v-for="[label, url, desc] in group.items" :key="label">
                     <RouterLink v-if="url" :to="url" @click="closeMenu">
                       {{ label }}<svg
-                        v-if="url === '/geo.html'"
+                        v-if="url === '/geo-new.html'"
                         class="recommended"
                         viewBox="0 0 24 24"
                         fill="none"
@@ -83,14 +83,15 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { Compass } from "@element-plus/icons-vue";
 import { isGeoPage } from "../data/geoNavigation";
-import { clouds } from "../data/products";
+
+import { aiApps } from "../data/aiApps";
 
 // 下拉菜单中「推荐」标识的火焰图标路径
 const flameOuter = "M12 22c4 0 6.5-2.6 6.5-6.2 0-2.6-1.5-4.8-3-6.4-.3 1.8-1.3 2.9-2.5 3.3.3-3-1.2-6.1-4.2-8.7-.2 3.4-2 5.5-3.1 7.5-.5.9-.7 1.9-.7 3 0 3.6 2.5 7.5 7 7.5Z";
 const flameInner = "M12 22c1.9 0 3.2-1.3 3.2-3.1 0-1.4-.8-2.5-1.9-3.5-.2 1-.8 1.6-1.5 1.8-.1-1.4-.7-2.6-1.8-3.7-.1 1.4-.8 2.4-1.3 3.3-.3.5-.4 1-.4 1.6 0 1.6 1.1 3.6 3.7 3.6Z";
 
 const route = useRoute();
-const isGeo = computed(() => isGeoPage(route.path));
+const isGeo = computed(() => isGeoPage(route.path) || route.meta.aiApp);
 const home = computed(() => ["/", "/index.html"].includes(route.path));
 const contactTo = "/contact.html?topic=geo#book";
 const links = [
@@ -102,40 +103,12 @@ const links = [
   ["关于新熙", "/about.html"]
 ].map(([label, to]) => ({ label, to }));
 const menus = {
-  "/products.html": clouds.map((group) => ({
-    title: group.label.split(" · ")[1],
-    items: group.products.map((p) => [
-      p.icon === "07" ? "GEO 智能营销" : p.name,
-      p.icon === "07" ? "/geo-functions.html" : "/products.html#product-" + p.icon,
-      p.position
-    ])
-  })),
-  "/solutions.html": [
-    {
-      title: "行业解决方案",
-      items: [
-        ["制造业全球出海", "/solutions.html#global"],
-        ["通信运营商", "/solutions.html#operator"],
-        ["政企可信传播", "/solutions.html#public"]
-      ]
-    },
-    {
-      title: "更多场景",
-      items: [
-        ["行业方案全景", "/solutions.html#classics"],
-        ["客户案例", "/solutions.html#applications"]
-      ]
-    }
-  ],
   ai: [
     {
       title: "",
       items: [
-        ["GEO 智能营销", "/geo.html"],
-        ["AI 智能获客", "/products.html#cloud1"],
-        ["AI 内容创作", "/products.html#cloud2"],
-        ["AI 智能销售", "/products.html#product-11"],
-        ["AI 经营分析", "/products.html#product-12"]
+        ["GEO 智能营销", "/geo-new.html"],
+        ...aiApps.map(app => [app.name, app.path])
       ]
     }
   ],
@@ -281,6 +254,12 @@ watch(() => route.fullPath, closeMenu);
     color: #19243a;
   }
 
+  .corporate .nav-menu.open button.workspace-login {
+    background: linear-gradient(120deg, #fffaf0, #f7ebcf);
+    color: #8a6320;
+    font-weight: 600;
+  }
+
   .corporate .nav-menu.open .apps-trigger[aria-expanded="true"] {
     color: #0073f5;
     background: #f6faff;
@@ -416,7 +395,7 @@ button.workspace-login:focus-visible {
 }
 
 .corporate .nav-inner {
-  width: min(92%, 1180px);
+  width: min(92%, var(--site-content-max));
 }
 
 .corporate .nav-brand {
@@ -495,28 +474,28 @@ button.workspace-login:focus-visible {
 }
 
 .corporate button.workspace-login {
-  box-shadow: none;
+  box-shadow: inset 0 1px 0 #fffdf5, 0 2px 8px #d8ba6c26;
   padding: 6px 14px;
-  border: 1px solid #a9d2ff;
+  border: 1px solid #d8ba6c;
   border-radius: 999px;
-  background: linear-gradient(120deg, #eaf4ff, #e4f8ff);
-  color: #0064d8;
+  background: linear-gradient(120deg, #fffaf0, #f7ebcf);
+  color: #8a6320;
   font-size: 14px;
   font-weight: 600;
 }
 
 .corporate button.workspace-login:hover,
 .corporate button.workspace-login:focus-visible {
-  background: linear-gradient(120deg, #dcecff, #d5f3ff);
-  border-color: #6fb2ff;
-  color: #0055c4;
+  background: linear-gradient(120deg, #f9efd6, #f2dfb3);
+  border-color: #c69b45;
+  color: #6f4d13;
 }
 
 .corporate .workspace-icon {
   display: block;
   width: 15px;
   height: 15px;
-  color: #0073f5;
+  color: #c69b45;
   filter: none;
 }
 

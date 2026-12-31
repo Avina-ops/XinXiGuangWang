@@ -8,7 +8,7 @@
       :aria-pressed="modelValue === i"
       @click="$emit('update:modelValue', i)"
     >
-      <span v-if="modelValue === i" class="carousel-fill" :style="{ transform: `scaleX(${progress})` }" />
+      <span v-if="modelValue === i" class="carousel-fill" :style="{ transform: `scaleX(${0.12 + 0.88 * progress})` }" />
     </button>
     <button
       type="button"
@@ -65,6 +65,10 @@ defineEmits(["update:modelValue", "update:paused"]);
   height: 4px;
   background: #afc8e8;
   border-radius: 3px;
+}
+
+.carousel-dots button[aria-pressed="true"]::before {
+  background: #89bafa;
 }
 
 .carousel-fill {

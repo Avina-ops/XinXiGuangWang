@@ -1,6 +1,6 @@
 <template>
   <div class="portal">
-    <div id="hero" ref="banner" class="mast">
+    <div id="hero" class="mast">
       <div class="wrap">
         <div class="pitch">
           <b class="topic">{{ current.title }}</b>
@@ -107,7 +107,7 @@
               </RouterLink>
             </div>
             <aside class="industry-products">
-              <h4>相关产品</h4>
+              <h4>推荐产品组合</h4>
               <div :key="industry" class="change">
                 <RouterLink v-for="product in industryProducts" :key="product.icon" :to="detail(product)">
                   <component :is="productIcons[product.icon]" />{{ product.name }}
@@ -226,8 +226,8 @@
 import { computed, ref } from "vue";
 import {
   Aim, Calendar, ChatDotRound, CircleCheck, Collection, Connection, Cpu, DataAnalysis,
-  Document, EditPen, Goods, Histogram, Location, Lock, Money, Monitor, OfficeBuilding,
-  Picture, Postcard, Promotion, Reading, Refresh, Right, School, Search, Service,
+  Document, EditPen, Goods, Histogram, Location, Link, Money, Monitor, OfficeBuilding,
+  Picture, Postcard, Promotion, Reading, Refresh, Right, School, Search, Timer,
   Share, Shop, ShoppingCart, TrendCharts, User, View, Flag, MagicStick, Management, VideoCamera, VideoPlay
 } from "@element-plus/icons-vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
@@ -248,10 +248,7 @@ const audit = "/contact.html?topic=geo#book";
 const demo = "/contact.html?intent=demo#book";
 const questions = ref(copy[3].rows.map(([text]) => text));
 const slides = copy[2].rows;
-const banner = ref();
-const { slide, paused, progress } = useCarousel(slides, () =>
-  banner.value?.matches(":hover,:focus-within")
-);
+const { slide, paused, progress } = useCarousel(slides);
 const current = computed(() => slides[slide.value]);
 const heroTitle = computed(() => {
   if (current.value.target === "products") return copy[4].rows[current.value.cloud][0];
@@ -269,14 +266,14 @@ const industryQuery = computed(() => {
 });
 const suiteIcons = [Search, Picture, DataAnalysis];
 const stepIcons = {
-  manufacturing: [Monitor, Aim, Postcard, Connection, TrendCharts],
-  operator: [Connection, OfficeBuilding, Service, Cpu, DataAnalysis],
-  public: [Collection, EditPen, CircleCheck, Lock, Histogram],
-  retail: [Goods, EditPen, VideoCamera, ChatDotRound, ShoppingCart],
-  healthcare: [Collection, Reading, CircleCheck, Promotion, Service],
+  manufacturing: [Monitor, Aim, Postcard, ChatDotRound, TrendCharts],
+  operator: [Cpu, Connection, Timer, OfficeBuilding, DataAnalysis],
+  public: [Collection, EditPen, CircleCheck, Link, Histogram],
+  retail: [Goods, EditPen, VideoCamera, User, ShoppingCart],
+  healthcare: [Collection, Reading, CircleCheck, Promotion, View],
   education: [School, Aim, Calendar, User, Money],
-  local: [Search, Location, Shop, Calendar, Refresh],
-  business: [Search, Document, Aim, User, TrendCharts]
+  local: [Location, VideoPlay, Shop, Calendar, Refresh],
+  business: [OfficeBuilding, Search, Document, Share, TrendCharts]
 };
 const stageIcons = [Search, Aim, EditPen, Share, User, DataAnalysis];
 const productIcons = {

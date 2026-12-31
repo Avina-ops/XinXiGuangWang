@@ -40,7 +40,7 @@
       </div>
       <svg class="links" viewBox="0 0 100 50" aria-hidden="true">
         <path d="M45 15 H50 Q54 15 54 19 V26 Q54 28 58 28 M45 23 H47 Q50 23 50 26 V33 Q50 35 58 35" fill="none"
-          stroke="#6099fd" stroke-width=".45" stroke-dasharray="1.2 1" />
+          stroke="var(--accent)" stroke-width=".45" stroke-dasharray="1.2 1" />
       </svg>
       <div class="citation pane">
         <header>
@@ -175,7 +175,7 @@ import {
   User,
   Trophy,
   FolderOpened,
-  Clock,
+  Clock
 } from "@element-plus/icons-vue";
 import { platformIcons } from "../../data/aiPlatforms";
 
@@ -201,29 +201,56 @@ const tasks = ["补充部署说明", "发布选型指南", "更新客户案例"]
 
 <style scoped>
 .feature-chart {
-  width: min(100%, 370px);
+  width: min(100%, var(--chart-width));
   justify-self: center;
   align-self: center;
   container-type: inline-size;
   position: relative;
   aspect-ratio: 2.4;
   color: #35496e;
+  --chart-width: 350px;
   --accent: #2e71ee;
+}
+
+.feature-chart.visibility {
+  --chart-width: 356px;
+}
+
+.feature-chart.sources {
+  --chart-width: 400px;
+  --accent: #009887;
+}
+
+.feature-chart.knowledge {
+  --chart-width: 376px;
+  --accent: #7954ee;
+}
+
+.feature-chart.questions {
+  --chart-width: 364px;
+  --accent: #d85644;
+}
+
+.feature-chart.creation {
+  --chart-width: 408px;
+  --accent: #c34491;
+}
+
+.feature-chart.results {
+  --accent: #d48616;
 }
 
 .feature-chart::before {
   content: "";
   position: absolute;
   inset: 3% 0;
-  background: radial-gradient(ellipse,
-      color-mix(in srgb, var(--accent) 14%, white),
-      transparent 72%);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 14%, white), transparent 72%);
 }
 
 .pane {
   position: absolute;
   background: white;
-  border: 1px solid #e5ebf6;
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, white);
   border-radius: 3cqw;
   box-shadow: 0 2cqw 5cqw #183e8714, 0 0.5cqw 1cqw #203a7808;
   padding: 3cqw 4cqw;
@@ -276,7 +303,6 @@ small {
 }
 
 .feature-chart:is(.visibility, .sources, .knowledge, .questions, .creation) {
-  width: min(100%, 440px);
   aspect-ratio: 2;
 }
 
@@ -356,7 +382,7 @@ span i {
   left: 2%;
   top: 4%;
   width: 66%;
-  background: linear-gradient(155deg, #eff6ff, white);
+  background: linear-gradient(155deg, #e2faf5, white);
 }
 
 .answer p {
@@ -416,8 +442,11 @@ sup {
   margin-top: 2cqw;
 }
 
-.knowledge {
-  --accent: #7954ee;
+.sources header, .sources sup, .plan header, .plan .completion b {
+  color: var(--accent);
+}
+.sources .line {
+  background: #cdeee7;
 }
 
 .library {
@@ -553,20 +582,11 @@ sup {
   background: transparent;
 }
 
-.questions,
-.creation {
-  --accent: #7353ea;
-}
-
 .plan {
   width: 68%;
   top: 3%;
   left: 2%;
   padding: 2.6cqw 14cqw 3cqw 4cqw;
-}
-
-.plan header {
-  color: #5445cd;
 }
 
 .completion {
@@ -601,7 +621,7 @@ sup {
   width: 75%;
   height: 1.4cqw;
   border-radius: inherit;
-  background: linear-gradient(90deg, #3687ff, #9060ff);
+  background: linear-gradient(90deg, #ffad62, #ed6356);
   transform-origin: left;
 }
 
@@ -640,7 +660,7 @@ sup {
   width: 40%;
   padding: 3cqw 2cqw;
   transform: rotate(4deg);
-  background: linear-gradient(165deg, #f1f2ff, white 55%);
+  background: linear-gradient(165deg, #ffede4, white 55%);
 }
 
 .days {
@@ -660,7 +680,7 @@ sup {
 }
 
 .days div:nth-child(even) b {
-  background: linear-gradient(135deg, #4282ff, #925af8);
+  background: linear-gradient(135deg, #ff925e, #dc5146);
   color: white;
 }
 
@@ -671,7 +691,7 @@ sup {
   left: 4%;
   top: 7%;
   transform: rotate(-4deg);
-  background: linear-gradient(155deg, #281a80f5, #4360ce88 55%, #283d8611),
+  background: linear-gradient(155deg, #701957f5, #ca448d88 55%, #96387911),
     url(/website/team-content.webp) center/cover;
 }
 
@@ -690,7 +710,7 @@ sup {
   font: 8cqw/12cqw Arial;
   color: white;
   border-radius: 35%;
-  background: linear-gradient(140deg, #52afff, #7056fa 60%, #de91ff);
+  background: linear-gradient(140deg, #ff9d99, #cc3989 60%, #af68dd);
   box-shadow: 0 1cqw 4cqw #6342dc44;
   border: .6cqw solid white;
 }

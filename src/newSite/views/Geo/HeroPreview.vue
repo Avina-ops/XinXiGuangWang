@@ -1,5 +1,5 @@
 <template>
-  <div class="art-stage" @mouseenter="hovered = true" @mouseleave="hovered = false">
+  <div class="art-stage">
     <div class="halo"></div>
     <div class="floor"></div>
     <Transition name="swap">
@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import CarouselDots from "../../layout/CarouselDots.vue";
 import { useCarousel } from "../../layout/useCarousel";
 
@@ -59,11 +59,7 @@ const positions = [
   "0% 100%",
   "100% 100%"
 ];
-const hovered = ref(false);
-const { slide: index, paused, progress } = useCarousel(
-  () => props.scenes,
-  () => hovered.value
-);
+const { slide: index, paused, progress } = useCarousel(() => props.scenes);
 const scene = computed(() => props.scenes[index.value] ?? props.slide);
 </script>
 

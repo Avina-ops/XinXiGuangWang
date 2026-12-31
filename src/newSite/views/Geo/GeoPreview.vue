@@ -1,83 +1,44 @@
 <template>
-  <div class="geo-preview">
-    <div class="preview-backdrop">
-      <div class="preview-wrap">
+  <div class="geo-topic">
+    <div class="mast">
+      <div class="inner two">
         <div>
-          <strong>新熙 GEO</strong>
-          <h1>{{ title }}</h1>
-          <RouterLink to="/contact.html?topic=geo#book">申请品牌诊断</RouterLink>
+          <strong>{{ label }}</strong>
+          <h1>{{ hero[0] }}<br>{{ hero[1] }}</h1>
+          <p>{{ hero[2] }}</p>
+          <RouterLink class="action" :to="link">{{ action }}</RouterLink>
+          <RouterLink class="more" :to="hero[5]">{{ hero[4] }} →</RouterLink>
+          <div v-if="slides.length > 1" class="dots">
+            <CarouselDots v-model="slide" v-model:paused="paused" :labels="slides.map(s => s[0])"
+              :progress="progress" :aria-label="label + '轮播控制'" />
+          </div>
         </div>
-        <HeroPreview :scenes="scenes" />
+        <HeroPreview :slide="hero[3]" />
       </div>
     </div>
     <GeoNav />
-    <SiteFooter />
+    <slot />
+    <section v-if="closing" class="band close">
+      <h2>{{ closing[0] }}</h2>
+      <p>{{ closing[1] }}</p>
+      <RouterLink class="action" :to="link">{{ action }}</RouterLink>
+      <RouterLink class="action secondary" :to="closing[3]">{{ closing[2] }}</RouterLink>
+    </section>
   </div>
+  <SiteFooter />
 </template>
 
 <script setup>
+import { computed } from "vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
+import CarouselDots from "../../layout/CarouselDots.vue";
+import { useCarousel } from "../../layout/useCarousel";
 import HeroPreview from "./HeroPreview.vue";
 import GeoNav from "./GeoNav.vue";
 
-defineProps({ title: String, scenes: Array });
+const props = defineProps({ label: String, slides: Array, link: String, action: String, closing: Array });
+const { slide, paused, progress } = useCarousel(props.slides);
+const hero = computed(() => props.slides[slide.value]);
 </script>
 
-<style scoped>
-:global(main.front::before) {
-  display: none;
-}
-
-.geo-preview {
-  padding-top: 64px;
-  overflow: clip;
-}
-
-.preview-backdrop {
-  background: radial-gradient(ellipse at 74% 60%, #accfff, transparent 54%),
-    linear-gradient(125deg, #e7f5ff, #cfe5ff 65%, #f1fbff);
-}
-
-.preview-wrap {
-  margin: auto;
-  width: min(1180px, 92%);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 20px;
-  padding: 60px 0 72px;
-  min-height: 480px;
-}
-
-strong {
-  color: #1562dc;
-}
-
-h1 {
-  color: #122341;
-  font-size: clamp(32px, 3.24vw, 46px);
-  font-style: italic;
-  margin: 8px 0 32px;
-}
-
-a {
-  display: inline-block;
-  padding: 11px 26px;
-  border-radius: 8px;
-  color: white;
-  background: linear-gradient(110deg, #1765ff, #008cf7);
-}
-
-@media (max-width: 850px) {
-  .preview-wrap {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding-top: 36px;
-    gap: 32px;
-  }
-
-  h1 {
-    margin: 4px 0 18px;
-  }
-}
-</style>
+<style src="./topic.css"></style>

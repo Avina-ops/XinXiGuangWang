@@ -17,7 +17,7 @@
         <div class="footer-col">
           <div class="footer-col-title">解决方案</div>
           <RouterLink to="/solutions.html#applications">客户案例</RouterLink>
-          <RouterLink to="/solutions.html#classics">行业方案全景</RouterLink>
+          <RouterLink to="/solutions.html">行业解决方案</RouterLink>
           <RouterLink to="/solutions.html#industries">更多行业应用</RouterLink>
         </div>
         <div class="footer-col">

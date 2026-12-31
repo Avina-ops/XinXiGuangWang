@@ -1,47 +1,48 @@
 import { computed, onMounted, onUnmounted, ref, toValue, watch } from "vue";
 
-export const CAROUSEL_DURATION = 5000;
+export const CAROUSEL_DURATION = 3000;
 
-// 全局统一轮播：5 秒一轮，进度与时间同步，悬停/聚焦/暂停/后台标签页时冻结
-export function useCarousel(source, blocked = () => false) {
+export function useCarousel(source, duration = CAROUSEL_DURATION) {
   const length = computed(() => toValue(source)?.length ?? 0);
   const slide = ref(0);
   const paused = ref(matchMedia("(prefers-reduced-motion: reduce)").matches);
   const progress = ref(0);
-  let elapsed = 0;
-  let last = 0;
+  let start = 0;
   let raf = 0;
 
-  function reset() {
-    elapsed = 0;
-    progress.value = 0;
-  }
-
   function tick(now) {
-    if (!last) last = now;
-    const delta = Math.min(Math.max(now - last, 0), 250);
-    last = now;
-    const len = length.value;
-    if (len > 1 && !paused.value && !blocked() && !document.hidden) {
-      elapsed += delta;
-      if (elapsed >= CAROUSEL_DURATION) {
-        elapsed = 0;
-        slide.value = (slide.value + 1) % len;
-      }
-      progress.value = elapsed / CAROUSEL_DURATION;
+    const elapsed = Math.max(0, now - start);
+    if (elapsed >= duration) {
+      slide.value = (slide.value + 1) % length.value;
+    } else {
+      progress.value = elapsed / duration;
     }
     raf = requestAnimationFrame(tick);
   }
 
-  watch(slide, reset);
-  watch(length, (len) => {
-    if (slide.value >= len) slide.value = 0;
+  function syncPlayback() {
+    cancelAnimationFrame(raf);
+    if (paused.value || document.hidden || length.value < 2) return;
+    start = performance.now() - progress.value * duration;
+    raf = requestAnimationFrame(tick);
+  }
+
+  watch(slide, () => {
+    start = performance.now();
+    progress.value = 0;
+  }, { flush: "sync" });
+  watch([paused, length], () => {
+    if (slide.value >= length.value) slide.value = 0;
+    syncPlayback();
   });
 
   onMounted(() => {
-    raf = requestAnimationFrame(tick);
+    document.addEventListener("visibilitychange", syncPlayback);
+    syncPlayback();
   });
-  onUnmounted(() => cancelAnimationFrame(raf));
-
+  onUnmounted(() => {
+    document.removeEventListener("visibilitychange", syncPlayback);
+    cancelAnimationFrame(raf);
+  });
   return { slide, paused, progress };
 }

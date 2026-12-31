@@ -116,7 +116,7 @@ export const cases = [
   {
     displayOrder: 2, clientType: "多城市本地服务品牌",
     headline: "让本地品牌在 AI 搜索中被发现",
-    client: "某本地服务品牌", industry: "本地生活", service: "AI 搜索优化",
+    client: "某本地服务品牌", industry: "服务", service: "AI 搜索优化",
     icon: Search, color: "#008668",
     background: "品牌在多个城市提供服务，顾客常用 AI 搜索比较服务范围和价格。",
     title: "客户询问附近服务时，AI 能找到门店吗？",

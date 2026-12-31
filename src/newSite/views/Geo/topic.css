@@ -1,0 +1,58 @@
+main.front:has(.geo-topic)::before { display:none }
+.geo-topic {
+  padding-top:64px;
+  color:#405575;
+  background:white;
+  line-height:1.75;
+  --blue:#1368ee;
+  --ink:#10274b;
+}
+.geo-topic .inner { width:min(1180px,92%); margin:auto }
+.geo-topic .two { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; text-align:left }
+.geo-topic .mast { background:radial-gradient(ellipse at 75% 75%,#acd2ff,transparent 55%),linear-gradient(125deg,#e5f2ff,#d5e8ff 60%,#ecf9ff) }
+.geo-topic .mast .inner { position:relative; min-height:490px; padding:58px 0 74px }
+.geo-topic .mast strong,.geo-topic .more { color:var(--blue) }
+.geo-topic .mast h1 { font-size:min(4vw,46px); color:var(--ink); line-height:1.42; font-style:italic; margin:10px 0 18px }
+.geo-topic .mast p { margin:0 0 24px; font-size:18px; min-height:5.25em }
+.geo-topic .dots { position:absolute; bottom:18px }
+.geo-topic .action { display:inline-block; background:linear-gradient(105deg,#1667fe,#008cfb); color:white; padding:10px 24px; border-radius:7px; font-weight:500 }
+.geo-topic .action:hover { box-shadow:0 6px 20px #186cff38 }
+.geo-topic .more,.geo-topic .secondary { margin-left:22px }
+.geo-topic .secondary { background:white; color:var(--blue); box-shadow:inset 0 0 0 1px #488af7 }
+.geo-topic .band { padding:78px 0; text-align:center }
+.geo-topic .ice { background:linear-gradient(#f6faff,#edf4ff) }
+.geo-topic .close { background:radial-gradient(ellipse,#f7fcff,#d8ebff) }
+.geo-topic .band h2,.geo-topic .band h3 { margin:0; line-height:1.42; font-weight:500; color:var(--ink) }
+.geo-topic .band h2 { font-size:clamp(25px,2.35vw,34px); text-wrap:balance }
+.geo-topic .band h3 { font-size:22px }
+.geo-topic .band p { margin:10px 0 0 }
+.geo-topic .band h2 + p { margin:10px 0 40px; font-size:17px }
+.geo-topic .close h2 + p { margin-bottom:26px }
+.geo-topic .sheet { background:white; border:1px solid #e5efff; box-shadow:0 10px 36px #214c8c0d; border-radius:18px }
+.geo-topic .quad { display:grid; grid-template-columns:repeat(4,1fr); gap:20px }
+.geo-topic .tile { padding:30px 18px; position:relative }
+.geo-topic .tile p { font-size:15px; color:#546b8c }
+.geo-topic .mini { height:120px; width:120px; position:relative; margin:0 auto 18px }
+.geo-topic .mini .art-stage { aspect-ratio:1 }
+.geo-topic .tabs { display:inline-flex; gap:4px; padding:5px; background:#eff5ff; border-radius:40px; margin-bottom:36px }
+.geo-topic .tabs button,.geo-topic .directory button { font:inherit; color:#365580; cursor:pointer; background:transparent; border:0; border-radius:30px; padding:10px 26px }
+.geo-topic .tabs button:hover,.geo-topic .directory button:hover { color:var(--blue) }
+.geo-topic .tabs button[aria-pressed=true],.geo-topic .directory button[aria-pressed=true] { color:white; background:linear-gradient(105deg,#2464fc,#008cff) }
+.geo-topic .showcase { padding:36px 44px; min-height:402px }
+.geo-topic .band .pitch h3 { font-size:clamp(22px,2vw,28px); margin:10px 0 18px }
+.geo-topic .pitch small { color:var(--blue); font-size:14px; font-weight:600 }
+.geo-topic .checks { margin:20px 0 0; padding:0; list-style:none }
+.geo-topic .checks li { margin-top:10px }
+.geo-topic .checks li::before { content:"✓"; color:var(--blue); margin-right:12px }
+.geo-topic .case-photo { width:100%; height:328px; border-radius:16px; object-fit:cover }
+.geo-topic .band .pitch .action { margin-top:26px }
+.geo-topic .stats { display:grid; grid-template-columns:repeat(4,1fr); margin:22px 0; gap:6px; font-size:13px }
+.geo-topic .stats b { display:block; color:var(--blue); font-size:30px; line-height:1.4 }
+.geo-topic .stats span { display:block; color:#7487a4; font-size:12px }
+.geo-topic .preview { background:linear-gradient(140deg,#ebf4ff,#f4f6ff); border-radius:16px; padding:24px; font-size:14px }
+.geo-topic .preview .sheet { padding:22px }
+.geo-topic .flow .tile:not(:last-child)::after { content:"›"; position:absolute; right:-16px; top:40%; font-size:30px; color:#86b3f9 }
+.geo-topic .flow strong { display:inline-block; color:var(--blue); margin-top:18px; padding:4px 14px; border-radius:7px; background:#edf5ff; font-size:14px }
+.geo-topic .flow .tile { background:linear-gradient(#f2f7ff,white); border-radius:18px }
+.geo-topic .flow .mini { width:90px; height:90px }
+

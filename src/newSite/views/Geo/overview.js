@@ -31,23 +31,20 @@ export const slides = [
 ];
 
 export const metrics = [
-  { name: "品牌提及率", score: 60, hint: "AI 是否知道您的品牌" },
-  { name: "品牌推荐率", score: 40, hint: "AI 是否主动推荐您的产品" },
+  { name: "品牌提及率", hint: "在相关问题中，AI 有多少次提到了您的品牌" },
+  { name: "品牌推荐率", hint: "AI 有多少次将您的品牌列为推荐对象" },
   {
     name: "首位推荐率",
-    score: 30,
     hint: "您的品牌能否优先进入客户视野",
   },
   {
     name: "品牌声量占比",
-    score: 40,
-    hint: "您与竞争对手的市场关注度差距",
+    hint: "与同类品牌相比，您的品牌获得了多少关注",
   },
-  { name: "官网引用率", score: 25, hint: "AI 是否采用您的官方资料" },
+  { name: "官网引用率", hint: "AI 是否采用您的官方资料" },
   {
     name: "信息准确率",
-    score: 75,
-    hint: "AI 是否正确理解您的产品和服务",
+    hint: "AI 是否正确理解您的品牌、产品及服务",
   },
 ];
 
@@ -202,7 +199,7 @@ export const industries = [
   },
   {
     id: "public",
-    name: "政企及品牌传播",
+    name: "政企可信传播",
     position: "100% 100%",
     title: "让权威信息被 AI 准确引用与传播",
     description:

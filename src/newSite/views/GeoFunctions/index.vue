@@ -1,7 +1,6 @@
 <template>
   <div class="product">
-    <div class="function-banner" @mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focused = true"
-      @focusout="focused = false">
+    <div class="function-banner">
       <div class="wrap split">
         <div><strong>新熙 GEO</strong>
           <h1>{{ current.title }}<br>{{ current.benefit }}</h1>
@@ -19,13 +18,14 @@
     <GeoNav />
     <section class="monitoring">
       <div class="wrap monitoring-intro">
-        <h2>全方位洞察品牌 AI 搜索表现</h2>
+        <h2>全方位洞察品牌在 AI 搜索中的竞争表现</h2>
         <p>精准捕捉市场机会，让每一次品牌曝光更具营销价值</p>
       </div>
       <div v-for="({ id, label, title, benefit, description, points }, index) in monitors" :key="id"
         :class="['monitor-' + id, { tinted: index % 2 === 1 }]">
         <article :id="id" class="wrap split monitor">
-          <div><strong>0{{ index + 1 }}　{{ label }}</strong>
+          <div>
+            <SectionBadge :number="String(index + 1).padStart(2, '0')" :label="label" />
             <h3>{{ title }}<span>{{ benefit }}</span></h3>
             <p>{{ description }}</p>
             <div class="check" v-for="[name, text] in points" :key="name">
@@ -45,7 +45,7 @@
       <div class="tinted">
         <article id="strategy" class="wrap split monitor">
           <div>
-            <strong>06　GEO 智能诊断与策略生成</strong>
+            <SectionBadge number="06" label="GEO 智能诊断与策略生成" />
             <h3>精准识别营销机会<span>降低营销试错成本</span></h3>
             <p>AI 分析品牌推荐差距，生成按优先级排列的优化清单。</p>
             <div class="check">
@@ -66,7 +66,7 @@
       </div>
       <article id="knowledge" class="wrap split monitor">
         <div>
-          <strong>07　企业品牌知识库</strong>
+          <SectionBadge number="07" label="企业品牌知识库" />
           <h3>沉淀企业专属知识资产<span>让 AI 更懂您的品牌</span></h3>
           <p>统一管理企业资料，为 AI 创作与品牌信息核验提供依据。</p>
           <div class="check">
@@ -95,7 +95,7 @@
         <div v-for="item in group.items" :key="item.id" :class="{ tinted: item.id === 'publish' }">
           <article :id="item.id" class="wrap split campaign monitor">
             <div class="copy">
-              <strong>{{ item.number }}　{{ item.name }}</strong>
+              <SectionBadge :number="item.number" :label="item.name" />
               <h3>{{ item.title }}<span>{{ item.benefit }}</span></h3>
               <p>{{ item.introduction }}</p>
               <div v-for="[name, detail] in item.points" :key="name" class="check">
@@ -131,7 +131,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import SiteFooter from "../../layout/SiteFooter.vue";
 import CarouselDots from "../../layout/CarouselDots.vue";
 import { useCarousel } from "../../layout/useCarousel";
@@ -141,6 +141,7 @@ import CampaignDemo from "./CampaignDemo.vue";
 import StrategyBoard from "./StrategyBoard.vue";
 import KnowledgeFlow from "./KnowledgeFlow.vue";
 import MonitorBoard from "./MonitorBoard.vue";
+import SectionBadge from "./SectionBadge.vue";
 import { monitors } from "./monitors";
 
 const audit = "/contact.html?topic=geo#book";
@@ -176,9 +177,7 @@ const banners = [
     anchor: "#publish", more: "了解全域分发"
   }
 ];
-const hovered = ref(false);
-const focused = ref(false);
-const { slide, paused, progress } = useCarousel(banners, () => hovered.value || focused.value);
+const { slide, paused, progress } = useCarousel(banners);
 const current = computed(() => banners[slide.value]);
 const groups = [
   {

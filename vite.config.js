@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { inquiries } from "./src/newSite/server/inquiries.js";
 import { appointments } from "./appointments.js";
+import { aiApps } from "./src/newSite/data/aiApps.js";
 
 const homePages = [
   "products.html", "geo.html", "solutions.html", "technology.html",
@@ -11,7 +12,12 @@ const homePages = [
 ];
 const sites = { home: "newSite", original: "originalSite" };
 const pagesFor = (site) => site === "home"
-  ? [...homePages, "geo-functions.html", "geo-service.html", "geo-overseas.html", "geo-report.html"]
+  ? [
+      ...homePages,
+      ...aiApps.map((app) => app.path.slice(1)),
+      "geo-new.html", "geo-old.html", "geo-functions.html",
+      "geo-service.html", "geo-overseas.html", "geo-report.html"
+    ]
   : homePages;
 
 function redirectLegacy(req, res, next) {
@@ -48,7 +54,7 @@ const staticEntries = {
     for (const [site, source] of Object.entries(sites)) {
       const assets = site === "original" ? "/original-assets" : "";
       const template = readFileSync(join(dir, site, "index.html"), "utf8");
-      // Start only the current route's downloads while Vue and the router initialize.
+      // 只预加载当前路由的资源，等 Vue 与路由初始化完成后再加载其它页面
       const routes = new Map();
       for (const chunk of Object.values(bundle)) {
         if (!chunk.facadeModuleId?.includes("/" + source + "/")) continue;
@@ -57,7 +63,7 @@ const staticEntries = {
       }
       for (const file of ["index.html", ...pagesFor(site)]) {
         const page = file.replace(".html", "");
-        const route = routes.get(({ index: "home", "geo-functions": "geofunctions", demo: "contact" })[page] || page);
+        const route = routes.get(({ index: "home", "geo-new": "geo", "geo-functions": "geofunctions", demo: "contact" })[page] || page);
         const hints = [`<link rel="preload" as="image" href="${assets}/logo-site.webp">`];
         const hero = {
           index: "hero-home-sky",

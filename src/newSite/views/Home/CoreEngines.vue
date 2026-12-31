@@ -119,7 +119,7 @@ h2 {
 
 .network {
   position: relative;
-  max-width: 1180px;
+  max-width: var(--site-content-max);
   height: 460px;
   margin: auto;
 }

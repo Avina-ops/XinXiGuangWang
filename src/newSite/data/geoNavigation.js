@@ -1,9 +1,10 @@
 export const geoLinks = [
-  ["GEO 营销服务", "/geo.html"],
+  ["GEO营销服务（新）", "/geo-new.html"],
+  ["GEO营销服务（旧）", "/geo-old.html"],
   ["GEO产品能力", "/geo-functions.html"],
-  ["运营服务", "/geo-service.html", false],
-  ["出海 GEO", "/geo-overseas.html", false],
-  ["诊断报告", "/geo-report.html", false]
+  ["运营服务", "/geo-service.html"],
+  ["出海 GEO", "/geo-overseas.html"],
+  ["诊断报告", "/geo-report.html"]
 ];
 
 export const isGeoPage = (path) => geoLinks.some(([, url]) => url === path);

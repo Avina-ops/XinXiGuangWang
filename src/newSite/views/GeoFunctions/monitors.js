@@ -25,7 +25,7 @@ export const monitors = [
   },
   {
     id: "questions",
-    label: "高价值问题监测",
+    label: "高价值场景问题监测",
     title: "精准锁定高意向客户",
     benefit: "减少无效营销投入",
     description: "结合 AI 搜索问题与社媒热点，智能识别产品选型、品牌对比及采购咨询等高价值场景。",

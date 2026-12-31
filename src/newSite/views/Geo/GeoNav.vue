@@ -42,7 +42,7 @@ import { geoLinks } from "../../data/geoNavigation";
   cursor: not-allowed;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .geo-sections {
     gap: 2vw;
     font-size: clamp(12px, 3.3vw, 16px);

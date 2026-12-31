@@ -1,0 +1,208 @@
+<template>
+  <div class="ai-page" :style="{ '--accent': app.color, '--tint': app.tint }">
+    <section class="ai-hero">
+      <div class="stage">
+        <div class="copy">
+          <strong>新熙 {{ app.name }}</strong>
+          <h1>{{ app.title[0] }}<br><span>{{ app.title[1] }}</span></h1>
+          <p>{{ app.copy }}</p>
+          <b>{{ app.benefit }}</b>
+          <div class="actions">
+            <RouterLink :to="demo">预约产品演示</RouterLink>
+            <a href="#features">{{ app.detail }} →</a>
+          </div>
+        </div>
+        <AiPreview :item="app.preview" />
+      </div>
+    </section>
+    <div id="features">
+      <section v-for="part in app.sections" :key="part.label">
+        <div class="stage">
+          <div class="copy">
+            <strong>{{ part.label }}</strong>
+            <h2>{{ part.title }}</h2>
+            <p>{{ part.copy }}</p>
+          </div>
+          <AiPreview :item="part.preview" />
+        </div>
+      </section>
+    </div>
+    <section class="closing">
+      <h2>{{ app.end }}</h2>
+      <RouterLink :to="demo">预约{{ app.name }}演示</RouterLink>
+    </section>
+    <SiteFooter />
+  </div>
+</template>
+
+<script setup>
+import { computed } from "vue";
+import SiteFooter from "../layout/SiteFooter.vue";
+import { productsById } from "../data/products";
+import AiPreview from "./AiPreview.vue";
+
+const props = defineProps({ app: { type: Object, required: true } });
+const demo = computed(() => ({
+  path: "/contact.html",
+  hash: "#book",
+  query: { intent: "demo", interest: productsById.get(props.app.product).name }
+}));
+</script>
+
+<style scoped>
+:global(main.front:has(.ai-page)::before) {
+  display: none;
+}
+
+.ai-page {
+  padding-top: 64px;
+  background: white;
+  color: #142748;
+}
+
+.ai-hero,
+.closing {
+  background: radial-gradient(ellipse at 78% 78%, var(--tint), transparent 58%),
+    linear-gradient(115deg, #f7faff, #eef6ff 56%, var(--tint));
+}
+
+.stage {
+  width: min(var(--site-content-max), 92%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  padding: 54px 0;
+}
+
+.ai-hero .stage {
+  min-height: 540px;
+}
+
+.copy {
+  max-width: 510px;
+  padding-right: 5%;
+}
+
+strong,
+span,
+.actions a {
+  color: var(--accent);
+}
+
+strong {
+  font-size: 18px;
+}
+
+h1 {
+  font-size: clamp(32px, 3.6vw, 54px);
+  line-height: 1.35;
+  letter-spacing: -.03em;
+  margin: 16px 0;
+}
+
+h2 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.45;
+  margin: 12px 0;
+  text-wrap: balance;
+}
+
+p {
+  font-size: clamp(16px, 1.32vw, 19px);
+  line-height: 1.9;
+  color: #526580;
+  margin: 12px 0;
+}
+
+b {
+  font-size: 17px;
+}
+
+.actions {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.actions a:first-child,
+.closing a {
+  display: inline-flex;
+  padding: 13px 26px;
+  background: var(--accent);
+  color: white;
+  border-radius: 7px;
+  transition: filter .2s;
+}
+
+.actions a:hover,
+.closing a:hover {
+  filter: brightness(.85);
+}
+
+#features {
+  scroll-margin-top: 68px;
+}
+
+#features section:nth-child(even) {
+  background: #f6f9fe;
+}
+
+#features .stage > :last-child {
+  background: radial-gradient(ellipse, var(--tint), transparent 70%);
+}
+
+.closing {
+  text-align: center;
+  padding: 58px 5%;
+}
+
+.closing h2 {
+  margin: 0 0 24px;
+}
+
+@media (min-width: 801px) {
+  #features section:nth-child(odd) .stage {
+    grid-template-columns: 54% 46%;
+  }
+
+  #features section:nth-child(odd) .copy {
+    order: 1;
+    padding: 0 0 0 7%;
+  }
+}
+
+@media (max-width: 800px) {
+  .stage {
+    grid-template-columns: 100%;
+    width: min(94%, 600px);
+    padding: 36px 0;
+    gap: 16px;
+  }
+
+  .copy {
+    padding: 0 4%;
+    max-width: none;
+  }
+
+  .actions {
+    gap: 14px;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  .actions a:first-child {
+    padding: 12px 16px;
+  }
+
+  strong,
+  b {
+    font-size: 15px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+</style>

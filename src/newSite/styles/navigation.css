@@ -4,6 +4,7 @@
   color: white;
 }
 :root {
+  --site-content-max: 1320px;
   --header-height: 82px;
 }
 .navbar {

@@ -8,7 +8,7 @@
   overflow: clip;
 }
 .wrap {
-  width: min(1180px, 92%);
+  width: min(var(--site-content-max), 92%);
   margin: auto;
   position: relative;
 }
@@ -629,6 +629,16 @@ section {
 }
 #industries .body {
   padding: 48px 5%;
+}
+#industries .body h3 {
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 600;
+  text-wrap: balance;
+}
+#industries .steps span {
+  flex: 1;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .industry-products h4 {

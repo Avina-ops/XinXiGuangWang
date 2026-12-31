@@ -1,15 +1,31 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { geoLinks, isGeoPage } from "../data/geoNavigation";
+import { isGeoPage } from "../data/geoNavigation";
+import { aiApps } from "../data/aiApps";
 
 const router = createRouter({
   history: createWebHistory(new URL(".", location.href).pathname),
   routes: [
-    ...geoLinks.slice(2).map(([title, path], i) => ({
-      path,
-      component: () => import("../views/Geo/GeoPreview.vue"),
-      props: { title, scenes: [[4, 8], [5, 7], [6, 3]][i] },
-      meta: { title: title + "｜新熙 GEO", description: "新熙 GEO " + title }
+    ...aiApps.map(app => ({
+      path: app.path,
+      component: () => import("../views/AiApp.vue"),
+      props: { app },
+      meta: { aiApp: true, title: app.name + "｜新熙科技", description: app.copy }
     })),
+    {
+      path: "/geo-service.html",
+      component: () => import("../views/Geo/Operations.vue"),
+      meta: { title: "GEO 运营服务｜新熙科技", description: "了解品牌诊断、运营策略、内容制作、信源建设与营销效果交付。" }
+    },
+    {
+      path: "/geo-overseas.html",
+      component: () => import("../views/Geo/Overseas.vue"),
+      meta: { title: "出海 GEO｜新熙科技", description: "从多语言官网到海外采购询盘，了解制造业海外 AI 搜索营销方案。" }
+    },
+    {
+      path: "/geo-report.html",
+      component: () => import("../views/Geo/Report.vue"),
+      meta: { title: "GEO 品牌诊断报告｜新熙科技", description: "预览品牌 AI 搜索诊断报告，申请品牌分析与优化建议。" }
+    },
     {
       path: "/index.html",
       alias: "/",
@@ -36,7 +52,20 @@ const router = createRouter({
       }
     },
     {
+      path: "/geo-new.html",
+      component: () => import("../views/Geo/index.vue"),
+      props: { revised: true },
+      meta: {
+        title: "GEO 营销服务（新）｜新熙科技",
+        description: "了解新熙 GEO 的六项差异化能力，以及从品牌诊断到效果复测的服务流程。"
+      }
+    },
+    {
       path: "/geo.html",
+      redirect: { path: "/geo-new.html" }
+    },
+    {
+      path: "/geo-old.html",
       component: () => import("../views/Geo/index.vue"),
       meta: {
         title: "新熙 GEO 营销服务｜生成式引擎优化与品牌可见度监测",
@@ -97,9 +126,10 @@ const router = createRouter({
     if (saved) return saved;
     const costLink = to.path === "/technology.html" && to.query.governance === "cost";
     const anchor = to.hash || (costLink ? "#governance" : "");
-    if (!anchor) return { top: 0 };
+    if (!anchor || (to.path === "/solutions.html" && /^#(classics|global|operator|public)$/.test(anchor))) return { top: 0 };
     const fullScreen = window.matchMedia("(min-width: 1001px)").matches;
     const headerHeight = document.querySelector(".navbar")?.offsetHeight ?? 0;
+    if (["/technology.html", "/solutions.html"].includes(to.path)) return { el: anchor, top: headerHeight };
     if (isGeoPage(to.path)) {
       const subnav = document.querySelector(".geo-sections");
       return { el: anchor, top: headerHeight + (subnav?.offsetHeight ?? 0) };
@@ -107,14 +137,10 @@ const router = createRouter({
     if (to.path === "/contact.html" && anchor === "#book") {
       return { el: anchor, top: fullScreen ? 0 : headerHeight, behavior: "instant" };
     }
-    if (to.path === "/products.html" && /^#product-\d+$/.test(anchor)) {
-      const row = document.querySelector(anchor);
-      if (row) {
-        const section = row.closest("section");
-        const fits = section && row.getBoundingClientRect().bottom - section.getBoundingClientRect().top <= window.innerHeight;
-        if (fullScreen && fits) return { el: section, behavior: "instant" };
-        return { el: row, top: headerHeight + 16, behavior: "instant" };
-      }
+    if (to.path === "/products.html") {
+      const target = /^#(product-\d+|cloud[123])$/.test(anchor) ? "#product-features" : anchor;
+      const tabs = document.querySelector(".product-nav")?.offsetHeight ?? 0;
+      return { el: target, top: headerHeight + tabs };
     }
     return { el: anchor, top: fullScreen ? 0 : headerHeight };
   }
